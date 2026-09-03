@@ -1,0 +1,84 @@
+.wwb-settings {
+	max-width: 1100px;
+}
+
+.wwb-hero {
+	background: linear-gradient(135deg, #12263f, #2457a7);
+	border-radius: 14px;
+	color: #fff;
+	margin: 18px 0;
+	padding: 28px;
+}
+
+.wwb-hero h1 {
+	color: #fff;
+	margin: 0 0 8px;
+}
+
+.wwb-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.wwb-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	padding: 20px;
+}
+
+.wwb-card h2 {
+	margin-top: 0;
+}
+
+.wwb-switch {
+	border-bottom: 1px solid #f0f0f1;
+	display: flex;
+	gap: 18px;
+	justify-content: space-between;
+	padding: 10px 0;
+}
+
+.wwb-switch:last-child {
+	border: 0;
+}
+
+.wwb-field {
+	margin: 14px 0;
+}
+
+.wwb-field label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 5px;
+}
+
+.wwb-field input[type="text"],
+.wwb-field input[type="url"],
+.wwb-field input[type="email"],
+.wwb-field input[type="number"],
+.wwb-field textarea,
+.wwb-field select {
+	max-width: none;
+	width: 100%;
+}
+
+.wwb-badge {
+	background: #e7f5ec;
+	border-radius: 99px;
+	color: #0a6b35;
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 3px 8px;
+}
+
+.wwb-note {
+	color: #50575e;
+}
+
+.wwb-danger {
+	border-left: 4px solid #d63638;
+}

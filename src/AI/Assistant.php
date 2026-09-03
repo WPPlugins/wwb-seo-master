@@ -1,0 +1,87 @@
+<?php
+/**
+ * @package WWBSEOMA
+ */
+
+namespace WildWebBuilder\SEOMaster\AI;
+
+use WildWebBuilder\SEOMaster\Core\Meta;
+
+final class Assistant {
+	public function __construct( private OpenAIClient $client, private Meta $meta ) {}
+
+	public function ajaxAnalyze(): void {
+		check_ajax_referer( 'wwb_seo_ai', 'nonce' );
+		$postId = absint( $_POST['post_id'] ?? 0 );
+		if ( ! $postId || ! current_user_can( 'edit_post', $postId ) ) {
+			wp_send_json_error( array( 'message' => __( 'You cannot analyze this page.', 'wwb-seo-master' ) ), 403 );}
+		$post = get_post( $postId );
+		if ( ! $post instanceof \WP_Post ) {
+			wp_send_json_error( array( 'message' => __( 'Page not found.', 'wwb-seo-master' ) ), 404 );}
+		$settings = $this->client->settings();
+		$usage    = $this->usage();
+		if ( $usage['count'] >= (int) $settings['daily_limit'] ) {
+			wp_send_json_error( array( 'message' => __( "The site's daily AI request limit has been reached.", 'wwb-seo-master' ) ), 429 );}
+		$cooldown = 'wwb_seo_ai_cooldown_' . get_current_user_id();
+		if ( get_transient( $cooldown ) ) {
+			wp_send_json_error( array( 'message' => __( 'Please wait a few seconds before running another analysis.', 'wwb-seo-master' ) ), 429 );}
+		$globalLock = 'wwb_seo_ai_global_lock';
+		if ( get_transient( $globalLock ) ) {
+			wp_send_json_error( array( 'message' => __( 'Another AI optimization is already running. Please wait for it to finish.', 'wwb-seo-master' ) ), 429 );}
+		set_transient( $cooldown, 1, 10 );
+		set_transient( $globalLock, 1, 90 );
+		$content      = trim( wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ), true ) );
+		$analyzedMeta = array(
+			'seo_title'          => $this->meta->get( $postId, 'title' ),
+			'meta_description'   => $this->meta->get( $postId, 'description' ),
+			'focus_phrase'       => $this->meta->get( $postId, 'focus_keyword' ),
+			'social_title'       => $this->meta->get( $postId, 'og_title' ),
+			'social_description' => $this->meta->get( $postId, 'og_description' ),
+			'schema_type'        => $this->meta->get( $postId, 'schema_type', 'WebPage' ),
+		);
+		try {
+			$result = $this->client->analyze(
+				array(
+					'user_id'        => get_current_user_id(),
+					'site_name'      => get_bloginfo( 'name' ),
+					'language'       => get_locale(),
+					'title'          => sanitize_text_field( $post->post_title ),
+					'seo_title'      => $analyzedMeta['seo_title'],
+					'description'    => $analyzedMeta['meta_description'],
+					'focus'          => $analyzedMeta['focus_phrase'],
+					'og_title'       => $analyzedMeta['social_title'],
+					'og_description' => $analyzedMeta['social_description'],
+					'schema_type'    => $analyzedMeta['schema_type'],
+					'content'        => $content,
+				)
+			);
+		} finally {
+			delete_transient( $globalLock );
+		}
+		if ( is_wp_error( $result ) ) {
+			delete_transient( $cooldown );
+			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );}
+		$result['analyzed_meta'] = $analyzedMeta;
+		$this->incrementUsage( $usage );
+		wp_send_json_success( $result );
+	}
+
+	private function usage(): array {
+		$today = gmdate( 'Y-m-d' );
+		$usage = get_option( 'wwb_seo_ai_usage', array() );
+		if ( ! is_array( $usage ) || ( $usage['date'] ?? '' ) !== $today ) {
+			return array(
+				'date'  => $today,
+				'count' => 0,
+			);}
+		return array(
+			'date'  => $today,
+			'count' => absint( $usage['count'] ?? 0 ),
+		);
+	}
+
+	private function incrementUsage( array $usage ): void {
+		$usage['count'] = absint( $usage['count'] ?? 0 ) + 1;
+		update_option( 'wwb_seo_ai_usage', $usage, false );
+	}
+}

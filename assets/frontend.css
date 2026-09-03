@@ -1,0 +1,42 @@
+/*
+ * WWB SEO Master
+ * Copyright (c) 2026 Wild Web Builder
+ * GPL-2.0-or-later
+ */
+
+.wwb-answer,
+.wwb-howto,
+.wwb-faq {
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: .75rem;
+  margin-block: 1.5rem;
+}
+
+.wwb-answer,
+.wwb-howto {
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.wwb-answer > :first-child,
+.wwb-howto > :first-child {
+  margin-top: 0;
+}
+
+.wwb-answer-source {
+  font-size: .875em;
+  margin-bottom: 0;
+}
+
+.wwb-faq {
+  padding: .9rem 1rem;
+}
+
+.wwb-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.wwb-faq[open] summary {
+  margin-bottom: .75rem;
+}

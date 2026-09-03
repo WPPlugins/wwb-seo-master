@@ -1,0 +1,84 @@
+<?php
+/**
+ * WWB SEO Master
+ *
+ * Copyright (c) 2026 Wild Web Builder
+ * https://wildwebbuilder.com
+ *
+ * Licensed under the GNU General Public License v2.0 or later.
+ * You may redistribute and modify this software under the GPL.
+ *
+ * @package WWBSEOMA
+ * @copyright 2026 Wild Web Builder
+ * @license GPL-2.0-or-later
+ */
+
+/**
+ * Plugin Name: WWB SEO Master
+ * Description: International, modular and privacy-first WordPress SEO.
+ * Version: 5.6.2
+ * Requires at least: 6.0
+ * Requires PHP: 8.0
+ * Author: Wild Web Builder
+ * Author URI: https://wildwebbuilder.com
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: wwb-seo-master
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
+if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
+	return;
+}
+
+define( 'WWBSEOMA_VERSION', '5.6.2' );
+define( 'WWBSEOMA_FILE', __FILE__ );
+define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
+
+require_once WWBSEOMA_DIR . 'src/Core/Meta.php';
+require_once WWBSEOMA_DIR . 'src/Core/Environment.php';
+require_once WWBSEOMA_DIR . 'src/Core/TermMeta.php';
+require_once WWBSEOMA_DIR . 'src/Core/Options.php';
+require_once WWBSEOMA_DIR . 'src/Core/SecretStore.php';
+require_once WWBSEOMA_DIR . 'src/Core/Redirects.php';
+require_once WWBSEOMA_DIR . 'src/Core/NotFoundMonitor.php';
+require_once WWBSEOMA_DIR . 'src/Core/Migration.php';
+require_once WWBSEOMA_DIR . 'src/Core/Transfer.php';
+require_once WWBSEOMA_DIR . 'src/Core/SearchConsole.php';
+require_once WWBSEOMA_DIR . 'src/Core/SchemaBuilder.php';
+require_once WWBSEOMA_DIR . 'src/Core/Sitemap.php';
+require_once WWBSEOMA_DIR . 'src/Core/Indexability.php';
+require_once WWBSEOMA_DIR . 'src/Core/LlmsTxt.php';
+require_once WWBSEOMA_DIR . 'src/Core/CrawlerPolicy.php';
+require_once WWBSEOMA_DIR . 'src/Core/BacklinkCenter.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/LanguageRegistry.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/ContentDocument.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/Analyzer.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/TechnicalScanner.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/InternalLinks.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/SmartFinisher.php';
+require_once WWBSEOMA_DIR . 'src/AI/OpenAIClient.php';
+require_once WWBSEOMA_DIR . 'src/AI/Assistant.php';
+require_once WWBSEOMA_DIR . 'src/Frontend/SchemaGraph.php';
+require_once WWBSEOMA_DIR . 'src/Frontend/Breadcrumbs.php';
+require_once WWBSEOMA_DIR . 'src/Frontend/Presenter.php';
+require_once WWBSEOMA_DIR . 'src/Frontend/ArchivePresenter.php';
+require_once WWBSEOMA_DIR . 'src/Frontend/AnswerBlocks.php';
+require_once WWBSEOMA_DIR . 'src/Admin/Editor.php';
+require_once WWBSEOMA_DIR . 'src/Admin/Dashboard.php';
+require_once WWBSEOMA_DIR . 'src/Admin/Settings.php';
+require_once WWBSEOMA_DIR . 'src/Admin/Audit.php';
+require_once WWBSEOMA_DIR . 'src/Admin/SearchConsolePage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/TechnicalAuditPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/AISettingsPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/BacklinkCenterPage.php';
+require_once WWBSEOMA_DIR . 'src/Integrations/Multilingual.php';
+require_once WWBSEOMA_DIR . 'src/Integrations/PageBuilders.php';
+require_once WWBSEOMA_DIR . 'src/Integrations/WooCommerce.php';
+require_once WWBSEOMA_DIR . 'src/Core/Plugin.php';
+
+register_activation_hook( __FILE__, array( 'WildWebBuilder\\SEOMaster\\Core\\Plugin', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'WildWebBuilder\\SEOMaster\\Core\\Plugin', 'deactivate' ) );
+add_action( 'plugins_loaded', array( 'WildWebBuilder\\SEOMaster\\Core\\Plugin', 'boot' ) );

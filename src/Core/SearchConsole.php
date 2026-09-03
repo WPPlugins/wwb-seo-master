@@ -1,0 +1,465 @@
+<?php
+/**
+ * WWB SEO Master
+ *
+ * Copyright (c) 2026 Wild Web Builder
+ * https://wildwebbuilder.com
+ *
+ * Licensed under the GNU General Public License v2.0 or later.
+ * You may redistribute and modify this software under the GPL.
+ *
+ * @package WWBSEOMA
+ * @copyright 2026 Wild Web Builder
+ * @license GPL-2.0-or-later
+ */
+
+namespace WildWebBuilder\SEOMaster\Core;
+
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Explicit administrator cache clearing must remove a bounded plugin-owned transient prefix immediately.
+
+final class SearchConsole {
+	public const CREDENTIALS = 'wwb_seo_search_console_credentials';
+	public const TOKENS      = 'wwb_seo_search_console_tokens';
+	public const PROPERTY    = 'wwb_seo_search_console_property';
+	private const SCOPE      = 'https://www.googleapis.com/auth/webmasters.readonly';
+
+	public function redirectUri(): string {
+		return admin_url( 'admin-post.php?action=wwb_seo_search_console_callback' );
+	}
+
+	public function configured(): bool {
+		$credentials = $this->credentials();
+		return $credentials['client_id'] !== '' && $credentials['client_secret'] !== '';
+	}
+
+	public function connected(): bool {
+		$tokens = $this->tokens();
+		return $tokens['access_token'] !== '' || $tokens['refresh_token'] !== '';
+	}
+
+	public function credentials(): array {
+		$stored = get_option( self::CREDENTIALS, array() );
+		if ( ! is_array( $stored ) ) {
+			return array(
+				'client_id'     => '',
+				'client_secret' => '',
+			);}
+		return array(
+			'client_id'     => sanitize_text_field( (string) ( $stored['client_id'] ?? '' ) ),
+			'client_secret' => $this->decrypt( (string) ( $stored['client_secret'] ?? '' ) ),
+		);
+	}
+
+	public function saveCredentials( string $clientId, string $clientSecret ): bool {
+		$current   = $this->credentials();
+		$secret    = trim( $clientSecret ) !== '' ? trim( $clientSecret ) : $current['client_secret'];
+		$encrypted = $this->encrypt( $secret );
+		if ( trim( $clientId ) === '' || $secret === '' || $encrypted === '' ) {
+			return false;}
+		update_option(
+			self::CREDENTIALS,
+			array(
+				'client_id'     => sanitize_text_field( trim( $clientId ) ),
+				'client_secret' => $encrypted,
+			),
+			false
+		);
+		return true;
+	}
+
+	public function authorizationUrl(): string|\WP_Error {
+		$credentials = $this->credentials();
+		if ( $credentials['client_id'] === '' || $credentials['client_secret'] === '' ) {
+			return new \WP_Error( 'not_configured', __( 'Save the Google OAuth client ID and secret first.', 'wwb-seo-master' ) );
+		}
+		return add_query_arg(
+			array(
+				'client_id'              => $credentials['client_id'],
+				'redirect_uri'           => $this->redirectUri(),
+				'response_type'          => 'code',
+				'scope'                  => self::SCOPE,
+				'access_type'            => 'offline',
+				'prompt'                 => 'consent',
+				'include_granted_scopes' => 'true',
+				'state'                  => wp_create_nonce( 'wwb_seo_search_console_oauth' ),
+			),
+			'https://accounts.google.com/o/oauth2/v2/auth'
+		);
+	}
+
+	public function exchangeCode( string $code ): bool|\WP_Error {
+		$credentials = $this->credentials();
+		if ( $credentials['client_id'] === '' || $credentials['client_secret'] === '' ) {
+			return new \WP_Error( 'not_configured', __( 'Save the Google OAuth client ID and secret first.', 'wwb-seo-master' ) );}
+		$response = wp_safe_remote_post(
+			'https://oauth2.googleapis.com/token',
+			array(
+				'timeout'             => 20,
+				'redirection'         => 0,
+				'reject_unsafe_urls'  => true,
+				'limit_response_size' => 1048576,
+				'body'                => array(
+					'code'          => $code,
+					'client_id'     => $credentials['client_id'],
+					'client_secret' => $credentials['client_secret'],
+					'redirect_uri'  => $this->redirectUri(),
+					'grant_type'    => 'authorization_code',
+				),
+			)
+		);
+		$data     = $this->responseData( $response );
+		if ( is_wp_error( $data ) ) {
+			return $data;}
+		if ( empty( $data['access_token'] ) ) {
+			return new \WP_Error( 'oauth_token', __( 'Google did not return an access token.', 'wwb-seo-master' ) );}
+		$this->storeTokens( $data );
+		return true;
+	}
+
+	public function disconnect(): void {
+		delete_option( self::TOKENS );
+		delete_option( self::PROPERTY );
+		$this->clearCache();
+	}
+
+	public function property(): string {
+		return sanitize_text_field( (string) get_option( self::PROPERTY, '' ) );
+	}
+
+	public function setProperty( string $property ): bool|\WP_Error {
+		$sites = $this->sites();
+		if ( is_wp_error( $sites ) ) {
+			return $sites;}
+		$allowed = array_column( $sites, 'siteUrl' );
+		if ( ! in_array( $property, $allowed, true ) ) {
+			return new \WP_Error( 'invalid_property', __( 'Select a Search Console property available to the connected account.', 'wwb-seo-master' ) );}
+		update_option( self::PROPERTY, $property, false );
+		$this->clearCache();
+		return true;
+	}
+
+	public function sites(): array|\WP_Error {
+		$cached = get_transient( 'wwb_seo_sc_sites' );
+		if ( is_array( $cached ) ) {
+			return $cached;}
+		$data = $this->request( 'GET', 'https://www.googleapis.com/webmasters/v3/sites' );
+		if ( is_wp_error( $data ) ) {
+			return $data;}
+		$sites = array();
+		foreach ( is_array( $data['siteEntry'] ?? null ) ? $data['siteEntry'] : array() as $site ) {
+			if ( ! is_array( $site ) || empty( $site['siteUrl'] ) ) {
+				continue;}
+			$sites[] = array(
+				'siteUrl'         => sanitize_text_field( (string) $site['siteUrl'] ),
+				'permissionLevel' => sanitize_key( (string) ( $site['permissionLevel'] ?? '' ) ),
+			);
+		}
+		set_transient( 'wwb_seo_sc_sites', $sites, HOUR_IN_SECONDS );
+		return $sites;
+	}
+
+	public function analytics( string $dimension, int $days = 28, int $limit = 10 ): array|\WP_Error {
+		$days  = max( 2, min( 90, $days ) );
+		$end   = gmdate( 'Y-m-d', strtotime( '-2 days' ) );
+		$start = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 1 ) . ' days' ) );
+		return $this->analyticsRange( $dimension, $start, $end, $limit );
+	}
+
+	public function analyticsRange( string $dimension, string $start, string $end, int $limit = 10 ): array|\WP_Error {
+		if ( ! in_array( $dimension, array( 'query', 'page', 'date', 'device', 'country' ), true ) ) {
+			return new \WP_Error( 'invalid_dimension', __( 'Unsupported Search Console dimension.', 'wwb-seo-master' ) );}
+		$property = $this->property();
+		if ( $property === '' ) {
+			return new \WP_Error( 'missing_property', __( 'Choose a Search Console property first.', 'wwb-seo-master' ) );}
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $start ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $end ) || $start > $end ) {
+			return new \WP_Error( 'invalid_dates', __( 'Use a valid Search Console date range.', 'wwb-seo-master' ) );}
+		$limit    = max( 1, min( 100, $limit ) );
+		$cacheKey = 'wwb_seo_sc_' . md5( $property . '|' . $dimension . '|' . $start . '|' . $end . '|' . $limit );
+		$cached   = get_transient( $cacheKey );
+		if ( is_array( $cached ) ) {
+			return $cached;}
+		$url  = 'https://www.googleapis.com/webmasters/v3/sites/' . rawurlencode( $property ) . '/searchAnalytics/query';
+		$data = $this->request(
+			'POST',
+			$url,
+			array(
+				'startDate'       => $start,
+				'endDate'         => $end,
+				'dimensions'      => array( $dimension ),
+				'type'            => 'web',
+				'aggregationType' => 'auto',
+				'rowLimit'        => $limit,
+				'dataState'       => 'final',
+			)
+		);
+		if ( is_wp_error( $data ) ) {
+			return $data;}
+		$rows = array();
+		foreach ( is_array( $data['rows'] ?? null ) ? $data['rows'] : array() as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;}
+			$rows[] = array(
+				'key'         => sanitize_text_field( (string) ( $row['keys'][0] ?? '' ) ),
+				'clicks'      => (float) ( $row['clicks'] ?? 0 ),
+				'impressions' => (float) ( $row['impressions'] ?? 0 ),
+				'ctr'         => (float) ( $row['ctr'] ?? 0 ),
+				'position'    => (float) ( $row['position'] ?? 0 ),
+			);
+		}
+		set_transient( $cacheKey, $rows, HOUR_IN_SECONDS );
+		return $rows;
+	}
+
+	public function totals( int $days = 28 ): array|\WP_Error {
+		$rows = $this->analytics( 'date', $days, 100 );
+		return is_wp_error( $rows ) ? $rows : $this->sumRows( $rows );
+	}
+
+	public function comparison( int $days = 28 ): array|\WP_Error {
+		$days          = max( 2, min( 90, $days ) );
+		$currentEnd    = gmdate( 'Y-m-d', strtotime( '-2 days' ) );
+		$currentStart  = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 1 ) . ' days' ) );
+		$previousEnd   = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 2 ) . ' days' ) );
+		$previousStart = gmdate( 'Y-m-d', strtotime( '-' . ( ( $days * 2 ) + 1 ) . ' days' ) );
+		$current       = $this->analyticsRange( 'date', $currentStart, $currentEnd, 100 );
+		if ( is_wp_error( $current ) ) {
+			return $current;}
+		$previous = $this->analyticsRange( 'date', $previousStart, $previousEnd, 100 );
+		if ( is_wp_error( $previous ) ) {
+			return $previous;}
+		return array(
+			'current'  => $this->sumRows( $current ),
+			'previous' => $this->sumRows( $previous ),
+		);
+	}
+
+	public function opportunities( int $days = 28, int $limit = 10 ): array|\WP_Error {
+		$rows = $this->analytics( 'query', $days, 100 );
+		if ( is_wp_error( $rows ) ) {
+			return $rows;}
+		$opportunities = array();
+		foreach ( $rows as $row ) {
+			$reasons = array();
+			if ( $row['position'] >= 4 && $row['position'] <= 15 ) {
+				$reasons[] = __( 'Ranking 4–15: strengthen content and relevant internal links.', 'wwb-seo-master' );}
+			if ( $row['impressions'] >= 50 && $row['ctr'] < 0.03 ) {
+				$reasons[] = __( 'High visibility but low CTR: improve the title and meta description.', 'wwb-seo-master' );}
+			if ( $reasons === array() ) {
+				continue;}
+			$row['recommendation']    = implode( ' ', $reasons );
+			$row['opportunity_score'] = $row['impressions'] * ( 16 - min( 15, max( 4, $row['position'] ) ) ) * ( 1.1 - min( 1, $row['ctr'] ) );
+			$opportunities[]          = $row;
+		}
+		usort( $opportunities, static fn( $a, $b )=>$b['opportunity_score'] <=> $a['opportunity_score'] );
+		return array_slice( $opportunities, 0, max( 1, min( 25, $limit ) ) );
+	}
+
+	private function sumRows( array $rows ): array {
+		$totals         = array(
+			'clicks'      => 0.0,
+			'impressions' => 0.0,
+			'ctr'         => 0.0,
+			'position'    => 0.0,
+		);
+		$positionWeight = 0.0;
+		foreach ( $rows as $row ) {
+			$totals['clicks']      += $row['clicks'];
+			$totals['impressions'] += $row['impressions'];
+			$totals['position']    += $row['position'] * $row['impressions'];
+			$positionWeight        += $row['impressions'];
+		}
+		$totals['ctr']      = $totals['impressions'] > 0 ? $totals['clicks'] / $totals['impressions'] : 0;
+		$totals['position'] = $positionWeight > 0 ? $totals['position'] / $positionWeight : 0;
+		return $totals;
+	}
+
+	public function inspect( string $url ): array|\WP_Error {
+		$url      = esc_url_raw( $url, array( 'http', 'https' ) );
+		$property = $this->property();
+		if ( $url === '' || $property === '' ) {
+			return new \WP_Error( 'invalid_inspection', __( 'Choose a property and enter a valid URL.', 'wwb-seo-master' ) );}
+		$allowed = false;
+		if ( str_starts_with( $property, 'sc-domain:' ) ) {
+			$propertyHost = substr( $property, 10 );
+			$urlHost      = (string) wp_parse_url( $url, PHP_URL_HOST );
+			$allowed      = $urlHost === $propertyHost || str_ends_with( $urlHost, '.' . $propertyHost );
+		} else {
+			$propertyParts = wp_parse_url( $property );
+			$urlParts      = wp_parse_url( $url );
+			$propertyPath  = '/' . ltrim( (string) ( $propertyParts['path'] ?? '' ), '/' );
+			$propertyPath  = $propertyPath === '/' ? '/' : trailingslashit( $propertyPath );
+			$urlPath       = '/' . ltrim( (string) ( $urlParts['path'] ?? '' ), '/' );
+			$allowed       = is_array( $propertyParts ) && is_array( $urlParts )
+				&& in_array( (string) ( $urlParts['scheme'] ?? '' ), array( 'http', 'https' ), true )
+				&& strcasecmp( (string) ( $urlParts['scheme'] ?? '' ), (string) ( $propertyParts['scheme'] ?? '' ) ) === 0
+				&& strcasecmp( (string) ( $urlParts['host'] ?? '' ), (string) ( $propertyParts['host'] ?? '' ) ) === 0
+				&& (int) ( $urlParts['port'] ?? 0 ) === (int) ( $propertyParts['port'] ?? 0 )
+				&& ( $propertyPath === '/' || str_starts_with( trailingslashit( $urlPath ), $propertyPath ) );
+		}
+		if ( ! $allowed ) {
+			return new \WP_Error( 'outside_property', __( 'The inspection URL must belong to the selected Search Console property.', 'wwb-seo-master' ) );}
+		$cacheKey = 'wwb_seo_sc_inspect_' . md5( $property . '|' . $url );
+		$cached   = get_transient( $cacheKey );
+		if ( is_array( $cached ) ) {
+			return $cached;}
+		$data = $this->request(
+			'POST',
+			'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',
+			array(
+				'inspectionUrl' => $url,
+				'siteUrl'       => $property,
+				'languageCode'  => str_replace( '_', '-', get_locale() ),
+			)
+		);
+		if ( is_wp_error( $data ) ) {
+			return $data;}
+		$status = is_array( $data['inspectionResult']['indexStatusResult'] ?? null ) ? $data['inspectionResult']['indexStatusResult'] : array();
+		$result = array(
+			'url'             => $url,
+			'verdict'         => sanitize_key( (string) ( $status['verdict'] ?? 'VERDICT_UNSPECIFIED' ) ),
+			'coverageState'   => sanitize_text_field( (string) ( $status['coverageState'] ?? '' ) ),
+			'robotsTxtState'  => sanitize_key( (string) ( $status['robotsTxtState'] ?? '' ) ),
+			'indexingState'   => sanitize_key( (string) ( $status['indexingState'] ?? '' ) ),
+			'pageFetchState'  => sanitize_key( (string) ( $status['pageFetchState'] ?? '' ) ),
+			'lastCrawlTime'   => sanitize_text_field( (string) ( $status['lastCrawlTime'] ?? '' ) ),
+			'googleCanonical' => esc_url_raw( (string) ( $status['googleCanonical'] ?? '' ) ),
+			'userCanonical'   => esc_url_raw( (string) ( $status['userCanonical'] ?? '' ) ),
+		);
+		set_transient( $cacheKey, $result, 6 * HOUR_IN_SECONDS );
+		return $result;
+	}
+
+	public function clearCache(): void {
+		global $wpdb;
+		$like        = $wpdb->esc_like( '_transient_wwb_seo_sc_' ) . '%';
+		$timeoutLike = $wpdb->esc_like( '_transient_timeout_wwb_seo_sc_' ) . '%';
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $like, $timeoutLike ) );
+	}
+
+	private function request( string $method, string $url, array $body = array() ): array|\WP_Error {
+		$token = $this->accessToken();
+		if ( is_wp_error( $token ) ) {
+			return $token;}
+		$args = array(
+			'method'  => $method,
+			'timeout' => 20,
+			'headers' => array(
+				'Authorization' => 'Bearer ' . $token,
+				'Accept'        => 'application/json',
+			),
+		);
+		if ( $method === 'POST' ) {
+			$args['headers']['Content-Type'] = 'application/json';
+			$args['body']                    = wp_json_encode( $body );
+		}
+		$args['redirection']         = 0;
+		$args['reject_unsafe_urls']  = true;
+		$args['limit_response_size'] = 1048576;
+		return $this->responseData( wp_safe_remote_request( $url, $args ) );
+	}
+
+	private function accessToken(): string|\WP_Error {
+		$tokens = $this->tokens();
+		if ( $tokens['access_token'] !== '' && $tokens['expires_at'] > time() + 60 ) {
+			return $tokens['access_token'];}
+		if ( $tokens['refresh_token'] === '' ) {
+			return new \WP_Error( 'not_connected', __( 'Connect a Google Search Console account first.', 'wwb-seo-master' ) );}
+		$credentials = $this->credentials();
+		$response    = wp_safe_remote_post(
+			'https://oauth2.googleapis.com/token',
+			array(
+				'timeout'             => 20,
+				'redirection'         => 0,
+				'reject_unsafe_urls'  => true,
+				'limit_response_size' => 1048576,
+				'body'                => array(
+					'client_id'     => $credentials['client_id'],
+					'client_secret' => $credentials['client_secret'],
+					'refresh_token' => $tokens['refresh_token'],
+					'grant_type'    => 'refresh_token',
+				),
+			)
+		);
+		$data        = $this->responseData( $response );
+		if ( is_wp_error( $data ) ) {
+			return $data;}
+		$data['refresh_token'] = $tokens['refresh_token'];
+		$this->storeTokens( $data );
+		return (string) ( $data['access_token'] ?? '' );
+	}
+
+	private function responseData( mixed $response ): array|\WP_Error {
+		if ( is_wp_error( $response ) ) {
+			return $response;}
+		$status = wp_remote_retrieve_response_code( $response );
+		$data   = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( $status < 200 || $status >= 300 ) {
+			$message = is_array( $data ) ? (string) ( $data['error']['message'] ?? $data['error_description'] ?? __( 'Google API request failed.', 'wwb-seo-master' ) ) : __( 'Google API request failed.', 'wwb-seo-master' );
+			return new \WP_Error( 'google_api', sanitize_text_field( $message ) );
+		}
+		return is_array( $data ) ? $data : array();
+	}
+
+	private function tokens(): array {
+		$stored = get_option( self::TOKENS, array() );
+		if ( ! is_array( $stored ) ) {
+			return array(
+				'access_token'  => '',
+				'refresh_token' => '',
+				'expires_at'    => 0,
+			);}
+		return array(
+			'access_token'  => $this->decrypt( (string) ( $stored['access_token'] ?? '' ) ),
+			'refresh_token' => $this->decrypt( (string) ( $stored['refresh_token'] ?? '' ) ),
+			'expires_at'    => absint( $stored['expires_at'] ?? 0 ),
+		);
+	}
+
+	private function storeTokens( array $data ): void {
+		$current = $this->tokens();
+		update_option(
+			self::TOKENS,
+			array(
+				'access_token'  => $this->encrypt( (string) ( $data['access_token'] ?? '' ) ),
+				'refresh_token' => $this->encrypt( (string) ( $data['refresh_token'] ?? $current['refresh_token'] ) ),
+				'expires_at'    => time() + max( 60, absint( $data['expires_in'] ?? 3600 ) ),
+			),
+			false
+		);
+	}
+
+	private function encrypt( string $value ): string {
+		if ( $value === '' ) {
+			return '';}
+		if ( ! function_exists( 'openssl_encrypt' ) ) {
+			return '';}
+		$key = hash( 'sha256', ( defined( 'AUTH_KEY' ) ? AUTH_KEY : '' ) . ( defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : '' ), true );
+		try {
+			$iv = random_bytes( 16 );
+		} catch ( \Throwable ) {
+			return '';}
+		$encrypted = openssl_encrypt( $value, 'aes-256-cbc', $key, OPENSSL_RAW_DATA, $iv );
+		if ( ! is_string( $encrypted ) ) {
+			return '';}
+		$mac = hash_hmac( 'sha256', $iv . $encrypted, $key, true );
+		return base64_encode( $iv . $mac . $encrypted );
+	}
+
+	private function decrypt( string $value ): string {
+		if ( $value === '' ) {
+			return '';}
+		if ( ! function_exists( 'openssl_decrypt' ) ) {
+			return '';}
+		$decoded = base64_decode( $value, true );
+		if ( ! is_string( $decoded ) || strlen( $decoded ) < 49 ) {
+			return '';}
+		$key       = hash( 'sha256', ( defined( 'AUTH_KEY' ) ? AUTH_KEY : '' ) . ( defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : '' ), true );
+		$iv        = substr( $decoded, 0, 16 );
+		$mac       = substr( $decoded, 16, 32 );
+		$encrypted = substr( $decoded, 48 );
+		if ( ! hash_equals( $mac, hash_hmac( 'sha256', $iv . $encrypted, $key, true ) ) ) {
+			return '';}
+		$plain = openssl_decrypt( $encrypted, 'aes-256-cbc', $key, OPENSSL_RAW_DATA, $iv );
+		return is_string( $plain ) ? $plain : '';
+	}
+}
