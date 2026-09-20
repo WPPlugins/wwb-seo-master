@@ -39,7 +39,8 @@ final class Audit {
 				'update_post_term_cache' => false,
 			)
 		);
-		echo '<div class="wrap"><h1>' . esc_html__( 'WWB SEO Audit', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Results are cached per content version. Only this page is analyzed during the request.', 'wwb-seo-master' ) . '</p>';
+		echo '<div class="wrap"><h1>' . esc_html__( 'WWB SEO Audit', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Review core SEO checks and optional recommendations. A recommendation does not mean an article is badly written, and no score guarantees rankings.', 'wwb-seo-master' ) . '</p>';
+		echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Red items need attention, amber items should be reviewed, and blue items are optional opportunities. Advisory items do not reduce the SEO score.', 'wwb-seo-master' ) . '</p></div>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_rebuild_audit"><input type="hidden" name="offset" value="0">';
 		wp_nonce_field( 'wwb_seo_rebuild_audit' );
 		submit_button( __( 'Rebuild audit cache', 'wwb-seo-master' ), 'secondary', 'submit', false );
@@ -50,18 +51,27 @@ final class Audit {
 			wp_nonce_field( 'wwb_seo_rebuild_audit' );
 			submit_button( __( 'Continue rebuilding', 'wwb-seo-master' ), 'primary', 'submit', false );
 			echo '</p></form></div>';}
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Content', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'SEO score', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Passed', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Warnings/errors', 'wwb-seo-master' ) . '</th><th></th></tr></thead><tbody>';
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Content', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Core score', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Core checks passed', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'What to review first', 'wwb-seo-master' ) . '</th><th></th></tr></thead><tbody>';
 		while ( $query->have_posts() ) {
 			$query->the_post();
 			$post     = get_post();
 			$checks   = $this->analyzer->analyze( $post );
 			$score    = $this->analyzer->score( $checks );
-			$passed   = count( array_filter( $checks, static fn( $check )=>$check['passed'] ) );
-			$problems = array_values( array_filter( $checks, static fn( $check )=> ! $check['passed'] && in_array( $check['severity'], array( 'warning', 'error' ), true ) ) );
-			echo '<tr><td><strong>' . esc_html( get_the_title() ) . '</strong><br><small>' . esc_url( get_permalink() ) . '</small></td><td><strong>' . esc_html( $score . '/100' ) . '</strong></td><td>' . esc_html( $passed . ' / ' . count( $checks ) ) . '</td><td>';
+			$coreChecks = array_values( array_filter( $checks, static fn( $check ) => $check['severity'] !== 'info' ) );
+			$passed     = count( array_filter( $coreChecks, static fn( $check ) => $check['passed'] ) );
+			$problems = array_values( array_filter( $checks, static fn( $check )=> ! $check['passed'] ) );
+			usort( $problems, static fn( $a, $b ) => ( array( 'error' => 0, 'warning' => 1, 'info' => 2 )[ $a['severity'] ] ?? 2 ) <=> ( array( 'error' => 0, 'warning' => 1, 'info' => 2 )[ $b['severity'] ] ?? 2 ) );
+			echo '<tr><td><strong>' . esc_html( get_the_title() ) . '</strong><br><small>' . esc_url( get_permalink() ) . '</small></td><td><strong>' . esc_html( $score . '/100' ) . '</strong></td><td>' . esc_html( $passed . ' / ' . count( $coreChecks ) ) . '</td><td>';
 			foreach ( array_slice( $problems, 0, 3 ) as $problem ) {
-				echo '<div><code>' . esc_html( $problem['id'] ) . '</code> ' . esc_html( $problem['recommendation'] ) . '</div>';}
-			echo '</td><td><a class="button" href="' . esc_url( get_edit_post_link() ) . '">' . esc_html__( 'Edit', 'wwb-seo-master' ) . '</a></td></tr>';
+				$status = match ( $problem['severity'] ) {
+					'error'   => __( 'Needs attention', 'wwb-seo-master' ),
+					'warning' => __( 'Review', 'wwb-seo-master' ),
+					default   => __( 'Optional', 'wwb-seo-master' ),
+				};
+				echo '<div><strong>' . esc_html( $status ) . ':</strong> ' . esc_html( $problem['label'] ) . ' — ' . esc_html( $problem['recommendation'] ) . '</div>';}
+			$editUrl = get_edit_post_link( get_the_ID(), 'raw' );
+			$editUrl = is_string( $editUrl ) ? $editUrl . '#wwb_seo_v4' : '';
+			echo '</td><td><a class="button" href="' . esc_url( $editUrl ) . '">' . esc_html__( 'Open WWB SEO panel', 'wwb-seo-master' ) . '</a></td></tr>';
 		}
 		wp_reset_postdata();
 		echo '</tbody></table>';

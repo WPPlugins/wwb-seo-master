@@ -1,12 +1,14 @@
-# Translation template for WWB SEO Master.
-# Copyright (C) 2026 Wild Web Builder
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the WWB SEO Master package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master 5.6.2\n"
-"Report-Msgid-Bugs-To: https://wildwebbuilder.com\n"
-"POT-Creation-Date: 2026-08-31 00:00+0000\n"
+"Project-Id-Version: WWB SEO Master 5.7.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wwb-seo-master/\n"
+"POT-Creation-Date: 2026-09-20 11:30+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +32,16 @@ msgstr ""
 msgid " — semantic type"
 msgstr ""
 
-#. translators: %d: Number of recommended SEO improvements.
+#: src/Analysis/TechnicalScanner.php:120
+#, php-format
+msgid "%1$s schema is incomplete: %2$s"
+msgstr ""
+
+#: src/Admin/TechnicalAuditPage.php:134
+#, php-format
+msgid "%d additional findings are hidden in this summary."
+msgstr ""
+
 #: src/Analysis/SmartFinisher.php:88
 #, php-format
 msgid "%d improvement is recommended."
@@ -43,7 +54,6 @@ msgstr[1] ""
 msgid "%d required field(s) need attention"
 msgstr ""
 
-#. translators: %s: Schema field label.
 #: src/Core/SchemaBuilder.php:225
 #, php-format
 msgid "%s is required."
@@ -71,7 +81,6 @@ msgid ""
 "preferred. The OpenAI key below is optional fallback configuration."
 msgstr ""
 
-#. translators: %s: Description of the site's ideal audience.
 #: src/Core/BacklinkCenter.php:120
 #, php-format
 msgid ""
@@ -79,7 +88,7 @@ msgid ""
 "other sites a natural reason to link."
 msgstr ""
 
-#: src/Admin/Dashboard.php:99
+#: src/Admin/Dashboard.php:100
 msgid "A person"
 msgstr ""
 
@@ -112,11 +121,11 @@ msgid ""
 "AI could not create backlink candidates. Check the AI settings and try again."
 msgstr ""
 
-#: src/Admin/Settings.php:122
+#: src/Admin/Settings.php:123
 msgid "AI crawler policy"
 msgstr ""
 
-#: src/Admin/Settings.php:113
+#: src/Admin/Settings.php:114
 msgid "AI discovery file"
 msgstr ""
 
@@ -124,7 +133,7 @@ msgstr ""
 msgid "AI returned unreadable backlink suggestions."
 msgstr ""
 
-#: src/Admin/Settings.php:125
+#: src/Admin/Settings.php:126
 msgid "AI search indexing"
 msgstr ""
 
@@ -138,7 +147,7 @@ msgid ""
 "Quality and consistency matter more than quantity."
 msgstr ""
 
-#: src/Admin/BacklinkCenterPage.php:114
+#: src/Admin/BacklinkCenterPage.php:114 src/Admin/Settings.php:191
 msgid "Action"
 msgstr ""
 
@@ -146,7 +155,7 @@ msgstr ""
 msgid "Add a meta description to preview it here."
 msgstr ""
 
-#: src/Analysis/Analyzer.php:49
+#: src/Analysis/Analyzer.php:50
 msgid "Add a relevant internal link when it helps the reader."
 msgstr ""
 
@@ -154,11 +163,17 @@ msgstr ""
 msgid "Add a video file URL or an embed player URL."
 msgstr ""
 
+#: src/Analysis/Analyzer.php:44
+msgid ""
+"Add an accurate meta description that summarizes the page and helps people "
+"decide whether to visit."
+msgstr ""
+
 #: src/Admin/BacklinkCenterPage.php:126 src/Admin/BacklinkCenterPage.php:141
 msgid "Add entry"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:48
+#: src/Analysis/Analyzer.php:49
 msgid "Add meaningful alt text to informative images."
 msgstr ""
 
@@ -166,11 +181,11 @@ msgstr ""
 msgid "Add more page content before running the AI analysis."
 msgstr ""
 
-#: src/Admin/Dashboard.php:144
+#: src/Admin/Dashboard.php:145
 msgid "Add name and logo"
 msgstr ""
 
-#: src/Admin/Settings.php:147
+#: src/Admin/Settings.php:148
 msgid "Add redirect"
 msgstr ""
 
@@ -194,11 +209,11 @@ msgstr ""
 msgid "Add to my plan"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:47
+#: src/Analysis/Analyzer.php:48
 msgid "Add useful content when the topic requires more explanation."
 msgstr ""
 
-#: src/Admin/Dashboard.php:141
+#: src/Admin/Dashboard.php:142
 msgid "Add your public identity"
 msgstr ""
 
@@ -208,7 +223,7 @@ msgid ""
 "after WordPress confirms Update or Publish."
 msgstr ""
 
-#: src/Admin/Settings.php:117
+#: src/Admin/Settings.php:118
 msgid "Additional verified information"
 msgstr ""
 
@@ -216,7 +231,7 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/Dashboard.php:104
+#: src/Admin/Dashboard.php:105
 msgid "Advanced Google insights"
 msgstr ""
 
@@ -224,11 +239,29 @@ msgstr ""
 msgid "Advanced: custom JSON-LD override"
 msgstr ""
 
+#: src/Admin/TechnicalAuditPage.php:114
+msgid "Affected pages"
+msgstr ""
+
+#: src/Admin/Editor.php:126
+msgid ""
+"Aim for a clear, unique title. Roughly 35–60 characters often display well, "
+"but accuracy matters more than hitting an exact length."
+msgstr ""
+
+#: src/Core/Migration.php:61
+msgid "All in One SEO"
+msgstr ""
+
+#: src/Core/Migration.php:65
+msgid "All in One SEO (legacy)"
+msgstr ""
+
 #: src/Admin/Editor.php:66 src/Admin/Editor.php:187
 msgid "All page and SEO changes are saved."
 msgstr ""
 
-#: src/Admin/Settings.php:129
+#: src/Admin/Settings.php:130
 msgid "Allow"
 msgstr ""
 
@@ -238,19 +271,18 @@ msgid ""
 "provider"
 msgstr ""
 
-#. translators: %s: Comma-separated list of other active SEO plugins.
-#: src/Admin/Dashboard.php:127
+#: src/Admin/Dashboard.php:128
 #, php-format
 msgid ""
 "Also active: %s. Duplicate metadata is automatically suppressed, but migrate "
 "and keep only one SEO plugin."
 msgstr ""
 
-#: src/Admin/Dashboard.php:99
+#: src/Admin/Dashboard.php:100
 msgid "An organization or business"
 msgstr ""
 
-#: src/Admin/Dashboard.php:142
+#: src/Admin/Dashboard.php:143
 msgid ""
 "An organization or person name helps complete the site-wide schema graph."
 msgstr ""
@@ -268,7 +300,6 @@ msgstr ""
 msgid "Applied — update page to save"
 msgstr ""
 
-#. translators: %s: SEO field label.
 #: src/Admin/Editor.php:243
 #, php-format
 msgid "Apply %s"
@@ -286,11 +317,11 @@ msgstr ""
 msgid "Authority"
 msgstr ""
 
-#: src/Admin/Settings.php:154
+#: src/Admin/Settings.php:155
 msgid "Automatic URL change"
 msgstr ""
 
-#: src/Admin/Settings.php:91
+#: src/Admin/Settings.php:92
 msgid "Automatic redirects after URL changes"
 msgstr ""
 
@@ -302,7 +333,7 @@ msgstr ""
 msgid "Average position"
 msgstr ""
 
-#: src/Admin/Dashboard.php:151
+#: src/Admin/Dashboard.php:152
 msgid ""
 "Avoid duplicate Google setup while keeping Site Kit responsible for its own "
 "account connection."
@@ -328,17 +359,17 @@ msgstr ""
 msgid "Best SEO opportunities"
 msgstr ""
 
-#: src/Admin/Settings.php:129
+#: src/Admin/Settings.php:130
 msgid "Block"
 msgstr ""
 
-#: src/Admin/Settings.php:131
+#: src/Admin/Settings.php:132
 msgid ""
 "Blocking search or user-retrieval bots may reduce visibility in AI answers. "
 "Training controls are kept separate."
 msgstr ""
 
-#: src/Admin/Settings.php:92
+#: src/Admin/Settings.php:93
 msgid "Breadcrumb HTML and schema"
 msgstr ""
 
@@ -346,7 +377,6 @@ msgstr ""
 msgid "Breadcrumbs"
 msgstr ""
 
-#. translators: %s: Geographic area supplied by the user.
 #: src/Core/BacklinkCenter.php:155
 #, php-format
 msgid "Build local recognition in %s"
@@ -365,9 +395,15 @@ msgstr ""
 msgid "Candidate"
 msgstr ""
 
-#: src/Admin/Dashboard.php:196 src/Admin/Editor.php:137
-#: src/Admin/Editor.php:221 src/Core/TermMeta.php:84
+#: src/Admin/Dashboard.php:199 src/Admin/Editor.php:137
+#: src/Admin/Editor.php:221 src/Core/Migration.php:72 src/Core/Migration.php:81
+#: src/Core/TermMeta.php:84
 msgid "Canonical URL"
+msgstr ""
+
+#: src/Admin/Dashboard.php:198
+msgid ""
+"Change Robots in the WWB SEO panel if this page should appear in search."
 msgstr ""
 
 #: src/Admin/Editor.php:188
@@ -376,7 +412,7 @@ msgid ""
 "Publish."
 msgstr ""
 
-#: src/Admin/Settings.php:126
+#: src/Admin/Settings.php:127
 msgid "ChatGPT-User, Claude-User, Perplexity-User"
 msgstr ""
 
@@ -384,6 +420,13 @@ msgstr ""
 msgid ""
 "Check the version of a URL currently known to Google. This is not a live "
 "crawl."
+msgstr ""
+
+#: src/Admin/Dashboard.php:72
+msgid ""
+"Check whether WWB SEO is giving search engines consistent permission, "
+"canonical and sitemap signals for a published page. Use this before "
+"requesting indexing or when a page is missing from search results."
 msgstr ""
 
 #: src/Core/BacklinkCenter.php:143
@@ -397,7 +440,7 @@ msgstr ""
 msgid "Choose a Search Console property first."
 msgstr ""
 
-#: src/Analysis/Analyzer.php:50
+#: src/Analysis/Analyzer.php:51
 msgid "Choose a focus phrase when you want phrase-specific feedback."
 msgstr ""
 
@@ -405,7 +448,7 @@ msgstr ""
 msgid "Choose a property and enter a valid URL."
 msgstr ""
 
-#: src/Admin/Dashboard.php:73
+#: src/Admin/Dashboard.php:74
 msgid "Choose a published page"
 msgstr ""
 
@@ -433,7 +476,7 @@ msgstr ""
 msgid "Choose property"
 msgstr ""
 
-#: src/Admin/Dashboard.php:96
+#: src/Admin/Dashboard.php:97
 msgid ""
 "Choose the essentials. Recommended technical settings are already enabled "
 "and can be changed later."
@@ -457,7 +500,7 @@ msgstr ""
 msgid "Citation-ready content helpers"
 msgstr ""
 
-#: src/Admin/Settings.php:164
+#: src/Admin/Settings.php:165
 msgid "Clear log"
 msgstr ""
 
@@ -473,12 +516,11 @@ msgstr ""
 msgid "Client secret"
 msgstr ""
 
-#: src/Admin/Settings.php:148
+#: src/Admin/Settings.php:149
 msgid "Code"
 msgstr ""
 
-#. translators: 1: Scan completion date/time, 2: Number of published pages scanned.
-#: src/Admin/TechnicalAuditPage.php:78
+#: src/Admin/TechnicalAuditPage.php:80
 #, php-format
 msgid "Completed %1$s — %2$d published pages scanned."
 msgstr ""
@@ -487,7 +529,7 @@ msgstr ""
 msgid "Confidence:"
 msgstr ""
 
-#: src/Admin/Settings.php:74
+#: src/Admin/Settings.php:75
 msgid "Configuration transfer"
 msgstr ""
 
@@ -511,7 +553,7 @@ msgstr ""
 msgid "Connect a Google Search Console account first."
 msgstr ""
 
-#: src/Admin/Settings.php:87
+#: src/Admin/Settings.php:88
 msgid "Connected Schema.org graph"
 msgstr ""
 
@@ -523,20 +565,20 @@ msgstr ""
 msgid "Contact email"
 msgstr ""
 
-#: src/Admin/Audit.php:53
+#: src/Admin/Audit.php:54
 msgid "Content"
 msgstr ""
 
-#: src/Admin/Audit.php:51
+#: src/Admin/Settings.php:188
+msgid "Continue migration"
+msgstr ""
+
+#: src/Admin/TechnicalAuditPage.php:47
+msgid "Continue now"
+msgstr ""
+
+#: src/Admin/Audit.php:52
 msgid "Continue rebuilding"
-msgstr ""
-
-#: src/Admin/TechnicalAuditPage.php:45
-msgid "Continue scan"
-msgstr ""
-
-#: src/Admin/TechnicalAuditPage.php:42
-msgid "Continue until the scan is complete."
 msgstr ""
 
 #: src/Core/BacklinkCenter.php:133
@@ -551,8 +593,30 @@ msgstr ""
 msgid "Copy URL"
 msgstr ""
 
-#: src/Admin/Settings.php:83
+#: src/Admin/Settings.php:177
+msgid ""
+"Copy supported SEO metadata from another plugin into WWB SEO Master. "
+"Existing WWB values are never overwritten, and every changed page receives a "
+"rollback backup."
+msgstr ""
+
+#: src/Admin/Settings.php:84
 msgid "Core SEO modules"
+msgstr ""
+
+#: src/Admin/Audit.php:54
+msgid "Core checks passed"
+msgstr ""
+
+#: src/Admin/Audit.php:54
+msgid "Core score"
+msgstr ""
+
+#: src/Admin/TechnicalAuditPage.php:82
+msgid ""
+"Counts are individual signals, not a count of broken pages. Start with red "
+"errors, then amber warnings. Blue opportunities are optional and may be "
+"valid as-is."
 msgstr ""
 
 #: src/Admin/SearchConsolePage.php:46
@@ -599,7 +663,7 @@ msgstr ""
 msgid "Daily request limit"
 msgstr ""
 
-#: src/Admin/Settings.php:70
+#: src/Admin/Settings.php:71
 msgid "Data lifecycle"
 msgstr ""
 
@@ -607,11 +671,11 @@ msgstr ""
 msgid "Declared canonical"
 msgstr ""
 
-#: src/Admin/BacklinkCenterPage.php:123 src/Admin/Settings.php:155
+#: src/Admin/BacklinkCenterPage.php:123 src/Admin/Settings.php:156
 msgid "Delete"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:100
+#: src/Analysis/Analyzer.php:103
 msgid "Descriptive main heading"
 msgstr ""
 
@@ -619,11 +683,15 @@ msgstr ""
 msgid "Desktop"
 msgstr ""
 
-#: src/Admin/Settings.php:66
-msgid "Direct read-only Search Console"
+#: src/Admin/Settings.php:191
+msgid "Detected records"
 msgstr ""
 
 #: src/Admin/Settings.php:67
+msgid "Direct read-only Search Console"
+msgstr ""
+
+#: src/Admin/Settings.php:68
 msgid "Disable overlapping output when a major SEO plugin is active"
 msgstr ""
 
@@ -635,19 +703,15 @@ msgstr ""
 msgid "Disconnect"
 msgstr ""
 
-#: src/Admin/Audit.php:64 src/Admin/TechnicalAuditPage.php:107
+#: src/Admin/TechnicalAuditPage.php:130
 msgid "Edit"
 msgstr ""
 
-#: src/Admin/Dashboard.php:201
-msgid "Edit SEO settings"
-msgstr ""
-
-#: src/Admin/Dashboard.php:197
+#: src/Admin/Dashboard.php:200
 msgid "Eligible for sitemap"
 msgstr ""
 
-#: src/Admin/Dashboard.php:150
+#: src/Admin/Dashboard.php:151
 msgid "Enable Site Kit companion mode"
 msgstr ""
 
@@ -655,7 +719,7 @@ msgstr ""
 msgid "Enable assistant"
 msgstr ""
 
-#: src/Admin/Dashboard.php:104
+#: src/Admin/Dashboard.php:105
 msgid "Enable optional direct Search Console integration"
 msgstr ""
 
@@ -682,11 +746,17 @@ msgstr ""
 msgid "Enable the optional Backlink Center workspace"
 msgstr ""
 
+#: src/Admin/Dashboard.php:200
+msgid ""
+"Enable the sitemap module and resolve robots or canonical warnings if this "
+"page belongs in the sitemap."
+msgstr ""
+
 #: src/Core/Environment.php:49
 msgid "Enabled"
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:82
+#: src/Admin/TechnicalAuditPage.php:85
 msgid "Errors"
 msgstr ""
 
@@ -714,15 +784,15 @@ msgstr ""
 msgid "Explainable audit"
 msgstr ""
 
-#: src/Admin/Settings.php:74
+#: src/Admin/Settings.php:75
 msgid "Export configuration"
 msgstr ""
 
-#: src/Admin/Settings.php:74
+#: src/Admin/Settings.php:75
 msgid "Export module settings and redirects as a portable JSON file."
 msgstr ""
 
-#: src/Admin/Settings.php:55
+#: src/Admin/Settings.php:56
 msgid ""
 "Fast SEO with connected entities, consistent indexability, AI crawler "
 "controls and an opt-in AI assistant. No advertising or telemetry."
@@ -736,13 +806,12 @@ msgstr ""
 msgid "Find candidates with AI"
 msgstr ""
 
-#: src/Admin/Dashboard.php:159
+#: src/Admin/Dashboard.php:160
 msgid ""
 "Find indexability, metadata, schema, image and internal-link issues across "
 "published content."
 msgstr ""
 
-#. translators: %s: Description of the site's ideal audience.
 #: src/Core/BacklinkCenter.php:136
 #, php-format
 msgid ""
@@ -750,11 +819,11 @@ msgid ""
 "to their existing coverage. Personalize every message."
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:101
-msgid "Finding"
+#: src/Admin/TechnicalAuditPage.php:114
+msgid "Finding type"
 msgstr ""
 
-#: src/Admin/Dashboard.php:105
+#: src/Admin/Dashboard.php:106
 msgid "Finish setup"
 msgstr ""
 
@@ -765,30 +834,35 @@ msgid ""
 "Third step"
 msgstr ""
 
-#: src/Admin/Editor.php:125 src/Admin/Editor.php:215
+#: src/Admin/TechnicalAuditPage.php:119
+msgid "Fix first"
+msgstr ""
+
+#: src/Admin/Editor.php:125 src/Admin/Editor.php:215 src/Core/Migration.php:72
+#: src/Core/Migration.php:80
 msgid "Focus phrase"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:105
+#: src/Analysis/Analyzer.php:108
 msgid "Focus phrase in SEO title"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:106
+#: src/Analysis/Analyzer.php:109
 msgid "Focus phrase in content"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:104
+#: src/Analysis/Analyzer.php:107
 msgid "Focus phrase selected"
 msgstr ""
 
-#: src/Admin/AISettingsPage.php:55 src/Admin/Audit.php:83
+#: src/Admin/AISettingsPage.php:55 src/Admin/Audit.php:93
 #: src/Admin/BacklinkCenterPage.php:201 src/Admin/Dashboard.php:54
 #: src/Admin/SearchConsolePage.php:101 src/Admin/SearchConsolePage.php:237
-#: src/Admin/Settings.php:293 src/Admin/TechnicalAuditPage.php:57
+#: src/Admin/Settings.php:303 src/Admin/TechnicalAuditPage.php:59
 msgid "Forbidden"
 msgstr ""
 
-#: src/Admin/Settings.php:148
+#: src/Admin/Settings.php:149
 msgid "From"
 msgstr ""
 
@@ -804,7 +878,7 @@ msgstr ""
 msgid "GPT-5.6 Terra — balanced"
 msgstr ""
 
-#: src/Admin/Settings.php:127
+#: src/Admin/Settings.php:128
 msgid "GPTBot, ClaudeBot, Google-Extended, CCBot"
 msgstr ""
 
@@ -849,11 +923,11 @@ msgstr ""
 msgid "Google Search Console disconnected and stored tokens removed."
 msgstr ""
 
-#: src/Admin/Dashboard.php:103
+#: src/Admin/Dashboard.php:104
 msgid "Google Site Kit"
 msgstr ""
 
-#: src/Admin/Settings.php:65
+#: src/Admin/Settings.php:66
 msgid "Google Site Kit companion mode"
 msgstr ""
 
@@ -888,7 +962,7 @@ msgid ""
 "sites."
 msgstr ""
 
-#: src/Analysis/Analyzer.php:103
+#: src/Analysis/Analyzer.php:106
 msgid "Helpful internal links"
 msgstr ""
 
@@ -896,7 +970,7 @@ msgstr ""
 msgid "High visibility but low CTR: improve the title and meta description."
 msgstr ""
 
-#: src/Admin/Settings.php:148 src/Admin/Settings.php:165
+#: src/Admin/Settings.php:149 src/Admin/Settings.php:166
 msgid "Hits"
 msgstr ""
 
@@ -904,7 +978,7 @@ msgstr ""
 msgid "How to"
 msgstr ""
 
-#: src/Admin/SearchConsolePage.php:220 src/Admin/TechnicalAuditPage.php:101
+#: src/Admin/SearchConsolePage.php:220
 msgid "How to improve"
 msgstr ""
 
@@ -918,24 +992,28 @@ msgid ""
 "where a genuine membership, contribution or story makes sense."
 msgstr ""
 
-#: src/Admin/Settings.php:101
+#: src/Admin/Settings.php:102
 msgid "Identity type"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:102
+#: src/Analysis/Analyzer.php:105
 msgid "Image alternative text"
 msgstr ""
 
-#: src/Admin/Settings.php:78
+#: src/Admin/Settings.php:79
 msgid "Import configuration"
 msgstr ""
 
-#: src/Admin/Settings.php:280 src/Admin/Settings.php:282
-#: src/Admin/Settings.php:286
+#: src/Admin/Settings.php:200
+msgid "Import detected metadata"
+msgstr ""
+
+#: src/Admin/Settings.php:290 src/Admin/Settings.php:292
+#: src/Admin/Settings.php:296
 msgid "Import failed"
 msgstr ""
 
-#: src/Admin/Settings.php:282
+#: src/Admin/Settings.php:292
 msgid "Import file is too large"
 msgstr ""
 
@@ -962,11 +1040,11 @@ msgstr ""
 msgid "Indexability inspector"
 msgstr ""
 
-#: src/Admin/Settings.php:89
+#: src/Admin/Settings.php:90
 msgid "Indexability-aware XML sitemap"
 msgstr ""
 
-#: src/Admin/Dashboard.php:198
+#: src/Admin/Dashboard.php:201
 msgid "Indexable"
 msgstr ""
 
@@ -974,7 +1052,7 @@ msgstr ""
 msgid "Indexing"
 msgstr ""
 
-#: src/Admin/Dashboard.php:87
+#: src/Admin/Dashboard.php:88
 msgid "Inspect"
 msgstr ""
 
@@ -982,11 +1060,11 @@ msgstr ""
 msgid "Inspect URL"
 msgstr ""
 
-#: src/Admin/Dashboard.php:166
+#: src/Admin/Dashboard.php:167
 msgid "Inspect an important page"
 msgstr ""
 
-#: src/Admin/Settings.php:63
+#: src/Admin/Settings.php:64
 msgid "Integrations and safety"
 msgstr ""
 
@@ -994,18 +1072,12 @@ msgstr ""
 msgid "Internal link suggestions"
 msgstr ""
 
-#: src/Admin/Settings.php:90
+#: src/Admin/Settings.php:91
 msgid "Internal redirects"
 msgstr ""
 
 #: src/Admin/SearchConsolePage.php:104
 msgid "Invalid OAuth state. Please start the connection again."
-msgstr ""
-
-#: src/Admin/Settings.php:72
-msgid ""
-"Keep this off unless you intentionally want permanent cleanup. Deactivation "
-"never deletes data."
 msgstr ""
 
 #: src/Admin/Editor.php:72
@@ -1016,11 +1088,11 @@ msgstr ""
 msgid "Last crawl"
 msgstr ""
 
-#: src/Admin/Settings.php:165
+#: src/Admin/Settings.php:166
 msgid "Last seen"
 msgstr ""
 
-#: src/Admin/Settings.php:148
+#: src/Admin/Settings.php:149
 msgid "Last used"
 msgstr ""
 
@@ -1030,7 +1102,7 @@ msgid ""
 "preferred version of substantially duplicate content."
 msgstr ""
 
-#: src/Admin/Dashboard.php:104
+#: src/Admin/Dashboard.php:105
 msgid ""
 "Leave this off when Site Kit is enough. It can be enabled later for WWB-"
 "specific query opportunities and URL inspection."
@@ -1050,7 +1122,7 @@ msgid ""
 "your expertise or resource genuinely helps their readers."
 msgstr ""
 
-#: src/Admin/Dashboard.php:198
+#: src/Admin/Dashboard.php:201
 msgid "Local indexability verdict"
 msgstr ""
 
@@ -1060,11 +1132,11 @@ msgid ""
 "qualified visitors and strong geographic relevance."
 msgstr ""
 
-#: src/Admin/Dashboard.php:101
+#: src/Admin/Dashboard.php:102
 msgid "Logo URL"
 msgstr ""
 
-#: src/Admin/Settings.php:104
+#: src/Admin/Settings.php:105
 msgid "Logo or profile image URL"
 msgstr ""
 
@@ -1072,6 +1144,10 @@ msgstr ""
 msgid ""
 "Longer input may improve context but increases cost. Content beyond this "
 "limit is not transmitted."
+msgstr ""
+
+#: src/Admin/Editor.php:63 src/Admin/Editor.php:151
+msgid "Looks good"
 msgstr ""
 
 #: src/Admin/AISettingsPage.php:45
@@ -1093,7 +1169,7 @@ msgstr ""
 msgid "Make trusted business profiles consistent"
 msgstr ""
 
-#: src/Admin/Settings.php:154
+#: src/Admin/Settings.php:155
 msgid "Manual"
 msgstr ""
 
@@ -1101,7 +1177,7 @@ msgstr ""
 msgid "Maximum characters sent"
 msgstr ""
 
-#: src/Admin/Settings.php:116
+#: src/Admin/Settings.php:117
 msgid "Maximum important pages"
 msgstr ""
 
@@ -1109,19 +1185,24 @@ msgstr ""
 msgid "Maximum optimization"
 msgstr ""
 
-#: src/Admin/Editor.php:127 src/Admin/Editor.php:217 src/Core/TermMeta.php:83
+#: src/Admin/Editor.php:127 src/Admin/Editor.php:217 src/Core/Migration.php:72
+#: src/Core/Migration.php:79 src/Core/TermMeta.php:83
 msgid "Meta description"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:98
-msgid "Meta description length"
+#: src/Analysis/Analyzer.php:101
+msgid "Meta description display length"
 msgstr ""
 
-#: src/Admin/Settings.php:35 src/Admin/Settings.php:154
+#: src/Analysis/Analyzer.php:100
+msgid "Meta description present"
+msgstr ""
+
+#: src/Admin/Settings.php:35 src/Admin/Settings.php:155
 msgid "Migration"
 msgstr ""
 
-#: src/Admin/Settings.php:280
+#: src/Admin/Settings.php:290
 msgid "Missing upload"
 msgstr ""
 
@@ -1133,7 +1214,7 @@ msgstr ""
 msgid "Model"
 msgstr ""
 
-#: src/Admin/Settings.php:127
+#: src/Admin/Settings.php:128
 msgid "Model training and extended use"
 msgstr ""
 
@@ -1141,24 +1222,28 @@ msgstr ""
 msgid "Module and Backlink Strategy"
 msgstr ""
 
-#: src/Admin/Audit.php:49
+#: src/Admin/Audit.php:50
 msgid "More content remains."
 msgstr ""
 
+#: src/Admin/Settings.php:186
+msgid "More source records remain."
+msgstr ""
+
 #: src/Admin/BacklinkCenterPage.php:114 src/Admin/BacklinkCenterPage.php:128
-#: src/Admin/Dashboard.php:100
+#: src/Admin/Dashboard.php:101
 msgid "Name"
 msgstr ""
 
-#: src/Admin/Editor.php:61 src/Admin/Editor.php:296
-msgid "Needs improvement"
+#: src/Admin/Audit.php:67 src/Admin/Editor.php:62 src/Admin/Editor.php:297
+msgid "Needs attention"
 msgstr ""
 
-#: src/Admin/Dashboard.php:198
+#: src/Admin/Dashboard.php:201
 msgid "Needs review"
 msgstr ""
 
-#: src/Admin/Dashboard.php:197
+#: src/Admin/Dashboard.php:200
 msgid "No"
 msgstr ""
 
@@ -1176,8 +1261,18 @@ msgstr ""
 msgid "No entries yet."
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:51
+#: src/Admin/Dashboard.php:195
+msgid "No local indexability problem detected."
+msgstr ""
+
+#: src/Admin/TechnicalAuditPage.php:53
 msgid "No scan has been run yet."
+msgstr ""
+
+#: src/Admin/Settings.php:196
+msgid ""
+"No stored supported metadata was found. The source plugin may use generated "
+"templates instead of per-page values."
 msgstr ""
 
 #: src/Admin/SearchConsolePage.php:222
@@ -1191,7 +1286,7 @@ msgid ""
 "choose a clear focus phrase and save the page."
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:103
+#: src/Admin/TechnicalAuditPage.php:116
 msgid "No technical SEO issues were found by this scan."
 msgstr ""
 
@@ -1203,7 +1298,7 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-#: src/Admin/Settings.php:125
+#: src/Admin/Settings.php:126
 msgid "OAI-SearchBot, Claude-SearchBot, PerplexityBot"
 msgstr ""
 
@@ -1217,7 +1312,7 @@ msgstr ""
 msgid "OAuth credentials saved."
 msgstr ""
 
-#: src/Admin/Settings.php:109
+#: src/Admin/Settings.php:110
 msgid "Official profile URLs (one per line)"
 msgstr ""
 
@@ -1228,18 +1323,29 @@ msgid ""
 "contacted or submitted automatically."
 msgstr ""
 
-#: src/Analysis/Analyzer.php:99
+#: src/Analysis/Analyzer.php:102
 msgid "One main heading"
+msgstr ""
+
+#: src/Admin/Dashboard.php:195
+msgid "One or more local signals need review."
 msgstr ""
 
 #: src/Core/SchemaBuilder.php:231
 msgid "Online event URL is required for online or mixed events."
 msgstr ""
 
-#: src/Admin/Settings.php:163
+#: src/Admin/Settings.php:164
 msgid ""
 "Only URL paths are stored; query strings are discarded. Repeated hits are "
 "grouped for one minute to protect database performance."
+msgstr ""
+
+#: src/Admin/Settings.php:178
+msgid ""
+"Only stored SEO titles, meta descriptions, focus phrases and canonical URLs. "
+"Generated title templates, redirects, schema settings and global plugin "
+"options are not imported."
 msgstr ""
 
 #: src/Admin/Editor.php:271
@@ -1250,7 +1356,7 @@ msgstr ""
 msgid "Open Google Rich Results Test"
 msgstr ""
 
-#: src/Admin/Settings.php:88
+#: src/Admin/Settings.php:89
 msgid "Open Graph and X Cards"
 msgstr ""
 
@@ -1266,11 +1372,15 @@ msgstr ""
 msgid "Open Graph title"
 msgstr ""
 
-#: src/Admin/Dashboard.php:169
+#: src/Admin/Audit.php:74
+msgid "Open WWB SEO panel"
+msgstr ""
+
+#: src/Admin/Dashboard.php:170
 msgid "Open inspector"
 msgstr ""
 
-#: src/Admin/Dashboard.php:153
+#: src/Admin/Dashboard.php:154
 msgid "Open settings"
 msgstr ""
 
@@ -1278,21 +1388,23 @@ msgstr ""
 msgid "Open suggested page"
 msgstr ""
 
-#: src/Admin/Dashboard.php:161
+#: src/Admin/Dashboard.php:162
 msgid "Open technical SEO"
+msgstr ""
+
+#: src/Admin/Dashboard.php:206
+msgid "Open this page’s WWB SEO panel"
 msgstr ""
 
 #: src/Admin/AISettingsPage.php:37
 msgid "OpenAI fallback API key"
 msgstr ""
 
-#. translators: %s: Error message returned by the OpenAI request.
 #: src/AI/OpenAIClient.php:379
 #, php-format
 msgid "OpenAI request failed: %s"
 msgstr ""
 
-#. translators: %d: HTTP status code returned by OpenAI.
 #: src/AI/OpenAIClient.php:386
 #, php-format
 msgid "OpenAI returned HTTP %d."
@@ -1311,7 +1423,7 @@ msgid ""
 "OpenSSL protects optional Search Console credentials and the OpenAI API key."
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:84
+#: src/Admin/TechnicalAuditPage.php:87
 msgid "Opportunities"
 msgstr ""
 
@@ -1327,6 +1439,10 @@ msgstr ""
 msgid "Optimize with AI"
 msgstr ""
 
+#: src/Admin/Audit.php:69 src/Admin/TechnicalAuditPage.php:121
+msgid "Optional"
+msgstr ""
+
 #: src/Admin/AISettingsPage.php:37
 msgid ""
 "Optional on WordPress 7.0+ when a compatible AI Client connector is "
@@ -1334,13 +1450,30 @@ msgid ""
 "never included in configuration exports or browser responses."
 msgstr ""
 
-#: src/Admin/Settings.php:117
+#: src/Admin/Settings.php:118
 msgid ""
 "Optional policies, documentation or service notes. Plain Markdown is allowed."
 msgstr ""
 
-#: src/Admin/Settings.php:101
+#: src/Analysis/Analyzer.php:43
+msgid ""
+"Optional review: 35–60 characters often display well, but a useful title "
+"outside this range is not automatically bad. Keep it accurate and "
+"distinctive."
+msgstr ""
+
+#: src/Analysis/Analyzer.php:45
+msgid ""
+"Optional review: roughly 120–160 characters often fit common snippets, but "
+"search engines may show more, less or different text."
+msgstr ""
+
+#: src/Admin/Settings.php:102
 msgid "Organization"
+msgstr ""
+
+#: src/Admin/TechnicalAuditPage.php:94
+msgid "Other"
 msgstr ""
 
 #: src/Admin/BacklinkCenterPage.php:42
@@ -1353,10 +1486,6 @@ msgstr ""
 
 #: src/Core/Environment.php:23
 msgid "PHP version"
-msgstr ""
-
-#: src/Admin/TechnicalAuditPage.php:101
-msgid "Page"
 msgstr ""
 
 #: src/Admin/SearchConsolePage.php:199
@@ -1375,19 +1504,15 @@ msgstr ""
 msgid "Partner Links"
 msgstr ""
 
-#: src/Admin/Audit.php:53 src/Admin/Editor.php:63 src/Admin/Editor.php:151
-msgid "Passed"
-msgstr ""
-
 #: src/Admin/SearchConsolePage.php:165
 msgid "Performance — last 28 finalized days"
 msgstr ""
 
-#: src/Admin/Settings.php:71
+#: src/Admin/Settings.php:72
 msgid "Permanently delete WWB data when the plugin is deleted"
 msgstr ""
 
-#: src/Admin/Settings.php:101
+#: src/Admin/Settings.php:102
 msgid "Person"
 msgstr ""
 
@@ -1397,10 +1522,6 @@ msgstr ""
 
 #: src/AI/Assistant.php:27
 msgid "Please wait a few seconds before running another analysis."
-msgstr ""
-
-#: src/Admin/Editor.php:62 src/Admin/Editor.php:297
-msgid "Poor"
 msgstr ""
 
 #: src/Admin/SearchConsolePage.php:210 src/Admin/SearchConsolePage.php:220
@@ -1419,7 +1540,7 @@ msgstr ""
 msgid "Preview device"
 msgstr ""
 
-#: src/Admin/Settings.php:118
+#: src/Admin/Settings.php:119
 msgid "Preview llms.txt"
 msgstr ""
 
@@ -1429,11 +1550,10 @@ msgid ""
 "the page to keep it."
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:101
+#: src/Admin/TechnicalAuditPage.php:114
 msgid "Priority"
 msgstr ""
 
-#. translators: %d: Backlink action-plan priority number.
 #: src/Admin/BacklinkCenterPage.php:97
 #, php-format
 msgid "Priority %d"
@@ -1443,8 +1563,15 @@ msgstr ""
 msgid "Privacy notice:"
 msgstr ""
 
-#: src/Admin/Settings.php:93
+#: src/Admin/Settings.php:94
 msgid "Privacy-safe 404 monitor"
+msgstr ""
+
+#: src/Admin/Settings.php:181
+#, php-format
+msgid ""
+"Processed %1$d source records and imported %2$d individual fields. A zero "
+"import count means the source fields were empty or WWB already had values."
 msgstr ""
 
 #: src/Admin/BacklinkCenterPage.php:83
@@ -1455,31 +1582,31 @@ msgstr ""
 msgid "Provider-aware AI optimization"
 msgstr ""
 
-#: src/Admin/Settings.php:105
+#: src/Admin/Settings.php:106
 msgid "Public contact email"
 msgstr ""
 
-#: src/Admin/Settings.php:100
+#: src/Admin/Settings.php:101
 msgid "Public identity and knowledge graph"
 msgstr ""
 
-#: src/Admin/Settings.php:103
+#: src/Admin/Settings.php:104
 msgid "Public name"
 msgstr ""
 
-#: src/Admin/Settings.php:106
+#: src/Admin/Settings.php:107
 msgid "Public telephone"
 msgstr ""
 
-#: src/Admin/Settings.php:114
+#: src/Admin/Settings.php:115
 msgid "Publish a dynamic /llms.txt"
 msgstr ""
 
-#: src/Admin/Settings.php:123
+#: src/Admin/Settings.php:124
 msgid "Publish explicit AI crawler rules"
 msgstr ""
 
-#: src/Admin/Dashboard.php:194
+#: src/Admin/Dashboard.php:197
 msgid "Published URL"
 msgstr ""
 
@@ -1495,8 +1622,12 @@ msgstr ""
 msgid "Query"
 msgstr ""
 
-#: src/Admin/Dashboard.php:96
+#: src/Admin/Dashboard.php:97
 msgid "Quick setup"
+msgstr ""
+
+#: src/Core/Migration.php:63
+msgid "Rank Math"
 msgstr ""
 
 #: src/Core/SearchConsole.php:244
@@ -1515,7 +1646,7 @@ msgid ""
 "management easier."
 msgstr ""
 
-#: src/Admin/Audit.php:45
+#: src/Admin/Audit.php:46
 msgid "Rebuild audit cache"
 msgstr ""
 
@@ -1538,6 +1669,14 @@ msgstr ""
 msgid "Recommended"
 msgstr ""
 
+#: src/Admin/Settings.php:73
+msgid ""
+"Recommended for clean removal. When enabled, deleting the plugin removes its "
+"settings, reports, cached data and WWB metadata. Deactivation never deletes "
+"anything. Turn this off only if you plan to reinstall and want to keep the "
+"data."
+msgstr ""
+
 #: src/Admin/Editor.php:133
 msgid ""
 "Recommended image: 1200 × 630 pixels, crawlable and representative of the "
@@ -1548,42 +1687,27 @@ msgstr ""
 msgid "Recommended improvements"
 msgstr ""
 
-#: src/Admin/Dashboard.php:103
+#: src/Admin/Dashboard.php:104
 msgid ""
 "Recommended. Site Kit keeps its own Google connection; WWB SEO will not ask "
 "you to duplicate basic reporting."
 msgstr ""
 
-#: src/Admin/Editor.php:127
-msgid ""
-"Recommended: 120–160 characters. Summarize the page accurately and explain "
-"why someone should click."
-msgstr ""
-
-#: src/Admin/Editor.php:126
-msgid ""
-"Recommended: 35–60 characters. Make every title unique and place the main "
-"topic near the beginning."
-msgstr ""
-
-#: src/Admin/Editor.php:131
-msgid "Recommended: 40–60 characters. Leave empty to reuse the SEO title."
-msgstr ""
-
-#: src/Admin/Editor.php:132
-msgid ""
-"Recommended: 80–160 characters. Leave empty to reuse the meta description."
-msgstr ""
-
-#: src/Admin/Dashboard.php:101
+#: src/Admin/Dashboard.php:102
 msgid "Recommended: a square, crawlable image of at least 112 × 112 pixels."
+msgstr ""
+
+#: src/Admin/Audit.php:43
+msgid ""
+"Red items need attention, amber items should be reviewed, and blue items are "
+"optional opportunities. Advisory items do not reduce the SEO score."
 msgstr ""
 
 #: src/Admin/Settings.php:33
 msgid "Redirects"
 msgstr ""
 
-#: src/Admin/Settings.php:141
+#: src/Admin/Settings.php:142
 msgid ""
 "Redirects preserve visitors and search signals when URLs change. WWB SEO "
 "automatically creates a permanent redirect after a published permalink "
@@ -1598,7 +1722,6 @@ msgstr ""
 msgid "Related content type or category"
 msgstr ""
 
-#. translators: %s: Comma-separated list of related terms.
 #: src/Analysis/InternalLinks.php:76
 #, php-format
 msgid "Related terms: %s"
@@ -1608,7 +1731,6 @@ msgstr ""
 msgid "Relevance"
 msgstr ""
 
-#. translators: 1: Relevance score from 0 to 100, 2: Backlink risk level.
 #: src/Admin/BacklinkCenterPage.php:66
 #, php-format
 msgid "Relevance %1$d/100 · Risk: %2$s · Verify manually"
@@ -1625,7 +1747,7 @@ msgstr ""
 msgid "Remove the saved key"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:46
+#: src/Analysis/Analyzer.php:47
 msgid ""
 "Replace missing or generic welcome/home wording with a descriptive heading."
 msgstr ""
@@ -1638,29 +1760,38 @@ msgstr ""
 msgid "Restore previous metadata"
 msgstr ""
 
-#: src/Admin/Audit.php:42
-msgid ""
-"Results are cached per content version. Only this page is analyzed during "
-"the request."
+#: src/Admin/Dashboard.php:195
+msgid "Result:"
 msgstr ""
 
-#: src/Admin/BacklinkCenterPage.php:63 src/Admin/Editor.php:274
+#: src/Admin/Audit.php:68 src/Admin/BacklinkCenterPage.php:63
+#: src/Admin/Editor.php:274 src/Admin/TechnicalAuditPage.php:120
 #: src/Core/BacklinkCenter.php:282
 msgid "Review"
 msgstr ""
 
-#: src/Admin/Dashboard.php:167
+#: src/Admin/Dashboard.php:168
 msgid ""
 "Review canonical, robots and sitemap signals together before asking search "
 "engines to index it."
 msgstr ""
 
-#: src/Admin/Dashboard.php:134
+#: src/Admin/Audit.php:42
+msgid ""
+"Review core SEO checks and optional recommendations. A recommendation does "
+"not mean an article is badly written, and no score guarantees rankings."
+msgstr ""
+
+#: src/Admin/Dashboard.php:135
 msgid "Review plugins"
 msgstr ""
 
-#: src/Admin/Dashboard.php:122
+#: src/Admin/Dashboard.php:123
 msgid "Review settings"
+msgstr ""
+
+#: src/Admin/Editor.php:61 src/Admin/Editor.php:296
+msgid "Review suggested"
 msgstr ""
 
 #: src/Admin/Editor.php:70
@@ -1673,7 +1804,7 @@ msgstr ""
 msgid "Robots"
 msgstr ""
 
-#: src/Admin/Dashboard.php:195
+#: src/Admin/Dashboard.php:198
 msgid "Robots directive"
 msgstr ""
 
@@ -1681,7 +1812,21 @@ msgstr ""
 msgid "Robots.txt"
 msgstr ""
 
-#: src/Admin/Dashboard.php:158
+#: src/Admin/Settings.php:205
+msgid "Rollback imported WWB values"
+msgstr ""
+
+#: src/Admin/Settings.php:203
+msgid "Rollback imported values"
+msgstr ""
+
+#: src/Admin/Settings.php:203
+msgid ""
+"Rollback restores only pages changed by the importer. Content and settings "
+"outside WWB SEO fields are not affected."
+msgstr ""
+
+#: src/Admin/Dashboard.php:159
 msgid "Run a technical scan"
 msgstr ""
 
@@ -1701,20 +1846,25 @@ msgstr ""
 msgid "SEO changes saved."
 msgstr ""
 
-#: src/Admin/Dashboard.php:131
+#: src/Admin/Dashboard.php:132
 msgid "SEO plugin conflict detected"
 msgstr ""
 
-#: src/Admin/Audit.php:53 src/Admin/Editor.php:101 src/Admin/Editor.php:146
+#: src/Admin/Editor.php:101 src/Admin/Editor.php:146
 msgid "SEO score"
 msgstr ""
 
-#: src/Admin/Editor.php:126 src/Admin/Editor.php:216 src/Core/TermMeta.php:82
+#: src/Admin/Editor.php:126 src/Admin/Editor.php:216 src/Core/Migration.php:72
+#: src/Core/Migration.php:78 src/Core/TermMeta.php:82
 msgid "SEO title"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:97
+#: src/Analysis/Analyzer.php:99
 msgid "SEO title length"
+msgstr ""
+
+#: src/Core/Migration.php:64
+msgid "SEOPress"
 msgstr ""
 
 #: src/Admin/Editor.php:234
@@ -1764,29 +1914,21 @@ msgid ""
 "does not send content to an external service."
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:79
+#: src/Admin/TechnicalAuditPage.php:81
 msgid "Scan results"
 msgstr ""
 
-#. translators: 1: Number of pages scanned, 2: Total number of pages to scan.
 #: src/Admin/TechnicalAuditPage.php:41
 #, php-format
 msgid "Scanned %1$d of %2$d pages."
 msgstr ""
 
-#. translators: %d: Number of required schema fields that need attention.
 #: src/Admin/Editor.php:317
 msgid "Schema is complete"
 msgstr ""
 
 #: src/Admin/Editor.php:223
 msgid "Schema type"
-msgstr ""
-
-#: src/Admin/Editor.php:147
-msgid ""
-"Score updates live from metadata, headings, content, images, links and focus "
-"phrase usage."
 msgstr ""
 
 #: src/Admin/BacklinkCenterPage.php:47
@@ -1827,12 +1969,6 @@ msgstr ""
 msgid "Secure encryption"
 msgstr ""
 
-#: src/Admin/Dashboard.php:72
-msgid ""
-"See the signals WWB SEO sends for a published page. This local check does "
-"not guarantee that a search engine will index the URL."
-msgstr ""
-
 #: src/Core/SearchConsole.php:135
 msgid "Select a Search Console property available to the connected account."
 msgstr ""
@@ -1863,12 +1999,8 @@ msgstr ""
 msgid "Short answer"
 msgstr ""
 
-#. translators: %d: Total number of findings in the technical SEO scan.
-#: src/Admin/TechnicalAuditPage.php:112
-#, php-format
-msgid ""
-"Showing the first 500 of %d findings. Fix high-priority items and run the "
-"scan again."
+#: src/Admin/TechnicalAuditPage.php:123
+msgid "Show affected pages and details"
 msgstr ""
 
 #: src/Admin/SearchConsolePage.php:38
@@ -1889,7 +2021,6 @@ msgstr ""
 msgid "Smart SEO Finisher"
 msgstr ""
 
-#. translators: %s: Date and time when the metadata snapshot was saved.
 #: src/Admin/Editor.php:261
 #, php-format
 msgid "Snapshot saved %s"
@@ -1911,7 +2042,8 @@ msgstr ""
 msgid "Social title"
 msgstr ""
 
-#: src/Admin/Settings.php:148 src/Frontend/AnswerBlocks.php:39
+#: src/Admin/Settings.php:149 src/Admin/Settings.php:191
+#: src/Frontend/AnswerBlocks.php:39
 msgid "Source"
 msgstr ""
 
@@ -1931,7 +2063,6 @@ msgstr ""
 msgid "Strategy notes"
 msgstr ""
 
-#. translators: %s: Page title.
 #: src/Core/BacklinkCenter.php:169
 #, php-format
 msgid "Strengthen “%s”"
@@ -1955,13 +2086,24 @@ msgid ""
 "shared categories. Existing links in this page are excluded."
 msgstr ""
 
+#: src/Admin/Editor.php:127
+msgid ""
+"Summarize the page accurately and explain its value. Roughly 120–160 "
+"characters often fit common snippets, but search engines may show more, less "
+"or different text."
+msgstr ""
+
 #: src/Core/BacklinkCenter.php:127
 msgid ""
 "Suppliers, associations, customers and complementary businesses are usually "
 "more relevant than random directories."
 msgstr ""
 
-#: src/Admin/Dashboard.php:175
+#: src/Admin/Settings.php:191
+msgid "Supported fields"
+msgstr ""
+
+#: src/Admin/Dashboard.php:176
 msgid "System health"
 msgstr ""
 
@@ -2019,10 +2161,41 @@ msgid ""
 "when the page is saved."
 msgstr ""
 
+#: src/Admin/TechnicalAuditPage.php:43
+msgid ""
+"The next batch starts automatically. You can leave this page to pause the "
+"scan."
+msgstr ""
+
+#: src/Admin/Dashboard.php:198
+msgid "The page is not blocked by a WWB noindex directive."
+msgstr ""
+
+#: src/Admin/Dashboard.php:199
+msgid ""
+"The page points search engines to another website as the preferred version. "
+"Confirm that this is intentional."
+msgstr ""
+
+#: src/Admin/Dashboard.php:199
+msgid "The preferred URL is on this website."
+msgstr ""
+
 #: src/Admin/Editor.php:129
 msgid ""
 "The preview may show only two lines, like a search result. The complete "
 "metadata remains visible and editable in the field above."
+msgstr ""
+
+#: src/Admin/Dashboard.php:197
+msgid "The public address inspected by this local check."
+msgstr ""
+
+#: src/Admin/Editor.php:147
+msgid ""
+"The score summarizes core technical checks. Blue recommendations such as "
+"title length, content depth and link opportunities are advisory and do not "
+"reduce the score."
 msgstr ""
 
 #: src/Admin/SearchConsolePage.php:51
@@ -2039,7 +2212,7 @@ msgstr ""
 msgid "The selected SEO recommendations were saved with the page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:185
 msgid "The selected content is not published."
 msgstr ""
 
@@ -2079,15 +2252,21 @@ msgid ""
 "and breadcrumbs."
 msgstr ""
 
-#: src/Admin/Dashboard.php:99
+#: src/Admin/Dashboard.php:201
+msgid ""
+"This verdict checks local configuration only; search engines make the final "
+"indexing decision."
+msgstr ""
+
+#: src/Admin/Dashboard.php:100
 msgid "This website represents"
 msgstr ""
 
-#: src/Admin/Settings.php:86
+#: src/Admin/Settings.php:87
 msgid "Titles, descriptions, canonical and robots"
 msgstr ""
 
-#: src/Admin/Settings.php:148
+#: src/Admin/Settings.php:149
 msgid "To"
 msgstr ""
 
@@ -2106,7 +2285,7 @@ msgid ""
 "page yourself."
 msgstr ""
 
-#: src/Admin/BacklinkCenterPage.php:128 src/Admin/Settings.php:165
+#: src/Admin/BacklinkCenterPage.php:128 src/Admin/Settings.php:166
 msgid "URL"
 msgstr ""
 
@@ -2130,43 +2309,53 @@ msgstr ""
 msgid "Unsupported Search Console dimension."
 msgstr ""
 
-#: src/Admin/Dashboard.php:85 src/Admin/TechnicalAuditPage.php:107
+#: src/Admin/Dashboard.php:86 src/Admin/TechnicalAuditPage.php:130
 msgid "Untitled"
 msgstr ""
 
-#: src/Admin/Dashboard.php:103
+#: src/Admin/Dashboard.php:104
 msgid "Use Site Kit companion mode"
+msgstr ""
+
+#: src/Admin/Editor.php:131
+msgid "Use a clear social title, or leave this empty to reuse the SEO title."
 msgstr ""
 
 #: src/Core/SearchConsole.php:175
 msgid "Use a valid Search Console date range."
 msgstr ""
 
-#: src/Analysis/Analyzer.php:45
+#: src/Admin/Editor.php:132
+msgid ""
+"Use an accurate social summary, or leave this empty to reuse the meta "
+"description."
+msgstr ""
+
+#: src/Analysis/Analyzer.php:46
 msgid "Use exactly one descriptive H1 in the analyzed content."
 msgstr ""
 
-#: src/Admin/Settings.php:100
+#: src/Admin/Settings.php:101
 msgid "Use facts that are publicly visible and consistent across your website."
 msgstr ""
 
-#: src/Analysis/Analyzer.php:51
+#: src/Analysis/Analyzer.php:52
 msgid "Use the focus phrase naturally in the SEO title."
 msgstr ""
 
-#: src/Analysis/Analyzer.php:52
+#: src/Analysis/Analyzer.php:53
 msgid "Use the focus phrase naturally in the content."
 msgstr ""
 
-#: src/Admin/Dashboard.php:100
+#: src/Admin/Dashboard.php:101
 msgid "Use the public name visitors recognize."
 msgstr ""
 
-#: src/Analysis/Analyzer.php:101
+#: src/Analysis/Analyzer.php:104
 msgid "Useful content depth"
 msgstr ""
 
-#: src/Admin/Settings.php:126
+#: src/Admin/Settings.php:127
 msgid "User-requested retrieval"
 msgstr ""
 
@@ -2188,19 +2377,23 @@ msgstr ""
 msgid "Verdict"
 msgstr ""
 
-#: src/Admin/Settings.php:55
-msgid "Version 5.6.2 — WordPress.org review fixes"
+#: src/Admin/Settings.php:56
+msgid "Version 5.7.0 — clarity and cleanup"
 msgstr ""
 
 #: src/Admin/Editor.php:365
 msgid "View"
 msgstr ""
 
+#: src/Admin/Dashboard.php:206
+msgid "View published page"
+msgstr ""
+
 #: src/Admin/AISettingsPage.php:25
 msgid "WWB AI Optimization Assistant"
 msgstr ""
 
-#: src/Admin/Settings.php:163
+#: src/Admin/Settings.php:164
 msgid "WWB SEO 404 Monitor"
 msgstr ""
 
@@ -2208,19 +2401,22 @@ msgstr ""
 msgid "WWB SEO Audit"
 msgstr ""
 
-#: src/Admin/Settings.php:31 src/Admin/Settings.php:55
+#: src/Admin/Settings.php:31 src/Admin/Settings.php:56
 msgid "WWB SEO Master"
+msgstr ""
+
+#: src/Admin/Settings.php:176
+msgid "WWB SEO Migration"
 msgstr ""
 
 #: src/Admin/Dashboard.php:36
 msgid "WWB SEO Overview"
 msgstr ""
 
-#: src/Admin/Settings.php:141
+#: src/Admin/Settings.php:142
 msgid "WWB SEO Redirects"
 msgstr ""
 
-#. translators: 1: Previous URL, 2: New URL.
 #: src/Core/Redirects.php:134
 #, php-format
 msgid ""
@@ -2232,7 +2428,7 @@ msgstr ""
 msgid "WWB SEO is synchronized with the saved WordPress page."
 msgstr ""
 
-#: src/Admin/Settings.php:85
+#: src/Admin/Settings.php:86
 msgid "WWB SEO master switch"
 msgstr ""
 
@@ -2246,20 +2442,36 @@ msgstr ""
 msgid "WWB SEO requires WordPress 6.0 or newer."
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:83
-msgid "Warnings"
+#: src/Admin/Dashboard.php:200
+msgid "WWB can include this page in the WordPress XML sitemap."
 msgstr ""
 
-#: src/Admin/Audit.php:53
-msgid "Warnings/errors"
+#: src/Admin/TechnicalAuditPage.php:86
+msgid "Warnings"
 msgstr ""
 
 #: src/Core/BacklinkCenter.php:282
 msgid "Weak"
 msgstr ""
 
+#: src/Admin/Settings.php:178
+msgid "What is imported?"
+msgstr ""
+
+#: src/Admin/Dashboard.php:73
+msgid "What this result means:"
+msgstr ""
+
+#: src/Admin/TechnicalAuditPage.php:114
+msgid "What to do"
+msgstr ""
+
 #: src/Admin/BacklinkCenterPage.php:98
 msgid "What to do:"
+msgstr ""
+
+#: src/Admin/Audit.php:54
+msgid "What to review first"
 msgstr ""
 
 #: src/Admin/AISettingsPage.php:30
@@ -2280,7 +2492,6 @@ msgstr ""
 msgid "Why this verdict?"
 msgstr ""
 
-#. translators: %s: Local time when WordPress saved the page.
 #: src/Admin/Editor.php:192
 #, php-format
 msgid "WordPress confirmed the save at %s."
@@ -2294,24 +2505,16 @@ msgstr ""
 msgid "WordPress version"
 msgstr ""
 
-#: src/Analysis/Analyzer.php:43
-msgid ""
-"Write a clear, unique SEO title of roughly 35–60 characters. Put the main "
-"topic near the beginning."
-msgstr ""
-
-#: src/Analysis/Analyzer.php:44
-msgid ""
-"Write a useful meta description of roughly 120–160 characters. Explain the "
-"value of the page and give readers a reason to click."
-msgstr ""
-
-#: src/Admin/Dashboard.php:197
+#: src/Admin/Dashboard.php:200
 msgid "Yes"
 msgstr ""
 
 #: src/Core/SchemaBuilder.php:236
 msgid "Yield is required when calories are provided."
+msgstr ""
+
+#: src/Core/Migration.php:62
+msgid "Yoast SEO"
 msgstr ""
 
 #: src/AI/Assistant.php:17
@@ -2336,10 +2539,11 @@ msgstr ""
 msgid "e.g. small business owners"
 msgstr ""
 
-#: src/Admin/Settings.php:115
+#: src/Admin/Settings.php:116
 msgid ""
-"llms.txt is an emerging convention. It can improve discovery clarity but "
-"cannot guarantee AI inclusion or citations."
+"llms.txt is an experimental convention for services that choose to read it. "
+"Google Search states that it ignores llms.txt, so this setting does not "
+"improve Google rankings or AI Overview eligibility."
 msgstr ""
 
 #: src/Admin/Editor.php:225
@@ -2354,7 +2558,13 @@ msgstr ""
 msgid "your ideal customers"
 msgstr ""
 
-#: src/Admin/TechnicalAuditPage.php:115
+#: src/Admin/Dashboard.php:73
+msgid ""
+"“Indexable” means WWB SEO found no local blocking signal. It does not "
+"confirm that Google or Bing has crawled, indexed or ranked the page."
+msgstr ""
+
+#: src/Admin/TechnicalAuditPage.php:139
 msgid ""
 "“Potential broken link” and “No contextual inbound link found” are advisory "
 "checks. Verify them before changing content because menus, custom routes and "

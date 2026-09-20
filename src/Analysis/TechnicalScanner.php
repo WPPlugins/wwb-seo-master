@@ -98,9 +98,11 @@ final class TechnicalScanner {
 		$titleLength                          = $this->length( $title );
 		$descriptionLength                    = $this->length( $description );
 		if ( $titleLength < 35 || $titleLength > 60 ) {
-			$this->issue( $state, $postId, 'warning', 'SEO title length', sprintf( 'The effective SEO title is %d characters.', $titleLength ), 'Aim for roughly 35–60 clear, unique characters. Put the main topic near the beginning.', $url );}
-		if ( $descriptionLength < 120 || $descriptionLength > 160 ) {
-			$this->issue( $state, $postId, 'warning', 'Meta description length', sprintf( 'The meta description is %d characters.', $descriptionLength ), 'Write roughly 120–160 accurate characters that explain the value of the page.', $url );}
+			$this->issue( $state, $postId, 'info', 'SEO title length review', sprintf( 'The effective SEO title is %d characters.', $titleLength ), 'This is optional guidance, not a writing error. Keep the title accurate and distinctive; roughly 35–60 characters often display well.', $url );}
+		if ( $descriptionLength === 0 ) {
+			$this->issue( $state, $postId, 'warning', 'Missing meta description', 'No custom meta description is set.', 'Add a concise, accurate summary when you want more control over the search snippet.', $url );
+		} elseif ( $descriptionLength < 120 || $descriptionLength > 160 ) {
+			$this->issue( $state, $postId, 'info', 'Meta description length review', sprintf( 'The meta description is %d characters.', $descriptionLength ), 'This is optional display guidance. Keep the description accurate; roughly 120–160 characters often fit common search snippets.', $url );}
 		$this->duplicates( $state, 'titles', $this->lower( $title ), $postId, 'Duplicate SEO title', 'Write a unique title that distinguishes this page from similar content.', $url );
 		if ( $description !== '' ) {
 			$this->duplicates( $state, 'descriptions', $this->lower( $description ), $postId, 'Duplicate meta description', 'Write a unique description based on this page’s specific value.', $url );}
@@ -111,10 +113,12 @@ final class TechnicalScanner {
 		if ( $canonical !== '' && strcasecmp( (string) wp_parse_url( $canonical, PHP_URL_HOST ), (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) !== 0 ) {
 			$this->issue( $state, $postId, 'info', 'External canonical', 'The canonical points to a different website.', 'Confirm that the external page is intentionally the preferred version.', $url );}
 		$type         = $this->meta->get( $postId, 'schema_type', $post->post_type === 'post' ? 'Article' : 'WebPage' );
-		$schemaData   = $this->schemaBuilder->sanitize( $type, $this->schemaBuilder->data( $postId ) );
+		$schemaData   = $this->schemaBuilder->resolvedData( $postId, $type, $this->schemaBuilder->data( $postId ), $title );
 		$schemaErrors = $this->schemaBuilder->validate( $type, $schemaData );
 		if ( $type !== 'WebPage' && $schemaErrors !== array() ) {
-			$this->issue( $state, $postId, 'warning', 'Incomplete guided schema', sprintf( '%d required schema field(s) are incomplete.', count( $schemaErrors ) ), 'Open the guided schema builder and complete the highlighted required fields.', $url );}
+			/* translators: 1: Schema type, 2: Human-readable missing-field messages. */
+			$message = sprintf( __( '%1$s schema is incomplete: %2$s', 'wwb-seo-master' ), $type, implode( ' ', array_values( $schemaErrors ) ) );
+			$this->issue( $state, $postId, 'warning', 'Incomplete guided schema', $message, 'Open WWB SEO Master on this page, find Guided schema, and complete the named fields. If this schema type does not describe the page, select a more appropriate type.', $url );}
 		$html = apply_filters( 'wwb_seo_analysis_html', $post->post_content, $post );
 		if ( ! class_exists( '\DOMDocument' ) ) {
 			return;}

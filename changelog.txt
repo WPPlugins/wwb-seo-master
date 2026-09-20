@@ -1,0 +1,42 @@
+WWB SEO Master release history
+
+= 5.6.2 =
+* Moved settings-page CSS to a local stylesheet loaded with admin_enqueue_scripts.
+* Passed Smart Finisher data through wp_add_inline_script() instead of printing a script element in admin markup.
+* Changed the answer-helper shortcodes to the unique wwbseo_answer, wwbseo_faq and wwbseo_howto names before the public directory release.
+* Removed the global PHP compatibility notice and kept the permalink-change confirmation inside the relevant post-editing form.
+* Corrected the WordPress.org contributor username and replaced the short internal namespace and constant prefixes with unique plugin-specific names.
+* Retained WordPress AI Client priority with the documented OpenAI compatibility fallback for older WordPress versions.
+
+= 5.6.1 =
+* Added a persistent, accessible saved, unsaved, saving and save-failed status inside the page SEO panel.
+* Added reliable save confirmation for both the classic editor and block editor workflows.
+* Clarified that Smart Finisher and AI actions add recommendations to the editor but do not store them until WordPress confirms Update or Publish.
+* Highlighted modified SEO and schema fields and guided users to the WordPress save button.
+* Completed the four-step AI progress indicator only after a successful WordPress save.
+* Added selection counts, duplicate-click protection, busy states and clearer undo and restore feedback.
+
+= 5.6.0 =
+* Added WordPress AI Client support with capability checks, structured output, model preference, token limits and optional web search.
+* Kept a safe direct OpenAI fallback for WordPress 6.x and unsupported native requests without making WordPress 7.0 a requirement.
+* Prevented duplicate provider calls when a native AI request fails after execution starts.
+* Hardened external requests with safe URL validation, disabled redirects and bounded responses.
+* Improved OAuth property-boundary validation, AI lock cleanup and provider-aware settings guidance.
+* Completed uninstall cleanup for Smart Finisher snapshots and removed unused custom update metadata.
+* Expanded External Services, privacy, compatibility and data-flow documentation.
+* Updated the translation template, compatibility declarations and release checks.
+
+= 5.5.1 =
+* Added manual AI web search for relevant backlink and recognition candidates.
+* Added reviewable candidate details, selection controls and strict URL/output validation.
+* Kept discovery manual with no automatic outreach or posting.
+
+= 5.5.0 =
+* Added the local Backlink Center planning workflow and quality scoring.
+
+= 5.4.1 =
+* Protected populated or changed metadata from unintended AI overwrite.
+* Unified title and description limits across the editor, server and AI output.
+
+= 5.0.0 =
+* Rebuilt the plugin around consistent indexability, connected entities, crawler controls and visible answer helpers.

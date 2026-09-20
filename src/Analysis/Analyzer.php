@@ -40,8 +40,9 @@ final class Analyzer {
 		$plainLower = $this->lower( $document['plain'] );
 
 		$checks = array(
-			$this->check( 'meta.title_length', $this->length( $title ) >= 35 && $this->length( $title ) <= 60, 'warning', $this->length( $title ), __( 'Write a clear, unique SEO title of roughly 35–60 characters. Put the main topic near the beginning.', 'wwb-seo-master' ) ),
-			$this->check( 'meta.description', $this->length( $description ) >= 120 && $this->length( $description ) <= 160, 'error', $this->length( $description ), __( 'Write a useful meta description of roughly 120–160 characters. Explain the value of the page and give readers a reason to click.', 'wwb-seo-master' ) ),
+			$this->check( 'meta.title_length', $this->length( $title ) >= 35 && $this->length( $title ) <= 60, 'info', $this->length( $title ), __( 'Optional review: 35–60 characters often display well, but a useful title outside this range is not automatically bad. Keep it accurate and distinctive.', 'wwb-seo-master' ) ),
+			$this->check( 'meta.description', $description !== '', 'error', $this->length( $description ), __( 'Add an accurate meta description that summarizes the page and helps people decide whether to visit.', 'wwb-seo-master' ) ),
+			$this->check( 'meta.description_length', $description === '' || ( $this->length( $description ) >= 120 && $this->length( $description ) <= 160 ), 'info', $this->length( $description ), __( 'Optional review: roughly 120–160 characters often fit common snippets, but search engines may show more, less or different text.', 'wwb-seo-master' ) ),
 			$this->check( 'content.single_h1', count( $document['h1'] ) === 1, 'error', count( $document['h1'] ), __( 'Use exactly one descriptive H1 in the analyzed content.', 'wwb-seo-master' ) ),
 			$this->check( 'content.descriptive_h1', $h1 !== '' && count( $weak ) === 0, 'warning', $h1, __( 'Replace missing or generic welcome/home wording with a descriptive heading.', 'wwb-seo-master' ) ),
 			$this->check( 'content.depth', count( $document['words'] ) >= 250, 'info', count( $document['words'] ), __( 'Add useful content when the topic requires more explanation.', 'wwb-seo-master' ) ),
@@ -68,14 +69,15 @@ final class Analyzer {
 
 	public function score( array $checks ): int {
 		$weights  = array(
-			'meta.title_length'      => 15,
+			'meta.title_length'      => 0,
 			'meta.description'       => 15,
+			'meta.description_length' => 0,
 			'content.single_h1'      => 15,
 			'content.descriptive_h1' => 10,
-			'content.depth'          => 10,
+			'content.depth'          => 0,
 			'images.alt'             => 10,
-			'links.internal'         => 5,
-			'focus.present'          => 5,
+			'links.internal'         => 0,
+			'focus.present'          => 0,
 			'focus.in_title'         => 8,
 			'focus.in_content'       => 7,
 		);
@@ -95,7 +97,8 @@ final class Analyzer {
 	private function check( string $id, bool $passed, string $severity, mixed $observed, string $recommendation ): array {
 		$labels = array(
 			'meta.title_length'      => __( 'SEO title length', 'wwb-seo-master' ),
-			'meta.description'       => __( 'Meta description length', 'wwb-seo-master' ),
+			'meta.description'       => __( 'Meta description present', 'wwb-seo-master' ),
+			'meta.description_length' => __( 'Meta description display length', 'wwb-seo-master' ),
 			'content.single_h1'      => __( 'One main heading', 'wwb-seo-master' ),
 			'content.descriptive_h1' => __( 'Descriptive main heading', 'wwb-seo-master' ),
 			'content.depth'          => __( 'Useful content depth', 'wwb-seo-master' ),

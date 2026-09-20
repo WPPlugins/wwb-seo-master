@@ -51,11 +51,11 @@ final class Meta {
 			$value = $this->sanitizeJson( $value ); } else {
 				$value = sanitize_text_field( (string) $value ); }
 			$limits = array(
-				'title'          => 60,
-				'description'    => 160,
+				'title'          => 120,
+				'description'    => 320,
 				'focus_keyword'  => 80,
-				'og_title'       => 60,
-				'og_description' => 160,
+				'og_title'       => 120,
+				'og_description' => 320,
 			);
 			if ( isset( $limits[ $field ] ) ) {
 				$value = $this->limit( (string) $value, $limits[ $field ] );}

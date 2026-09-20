@@ -25,7 +25,9 @@ function wwb_seo_v4_uninstall_site(): void {
 		return;}
 	foreach ( array(
 		'wwb_seo_v4_options',
+		'wwb_seo_master_options',
 		'wwb_seo_v4_redirects',
+		'wwb_seo_master_redirects',
 		'wwb_seo_v4_redirect_stats',
 		'wwb_seo_v4_404s',
 		'wwb_seo_v4_migration_log',

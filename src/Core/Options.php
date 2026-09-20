@@ -47,7 +47,7 @@ final class Options {
 			'organization_same_as'     => array(),
 			'organization_email'       => '',
 			'organization_telephone'   => '',
-			'delete_data_on_uninstall' => 0,
+			'delete_data_on_uninstall' => 1,
 		);
 	}
 

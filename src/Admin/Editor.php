@@ -58,9 +58,9 @@ final class Editor {
 				'aiSettingsUrl' => admin_url( 'admin.php?page=wwb-seo-ai' ),
 				'labels'        => array(
 					'good'                   => __( 'Good', 'wwb-seo-master' ),
-					'improve'                => __( 'Needs improvement', 'wwb-seo-master' ),
-					'poor'                   => __( 'Poor', 'wwb-seo-master' ),
-					'passed'                 => __( 'Passed', 'wwb-seo-master' ),
+					'improve'                => __( 'Review suggested', 'wwb-seo-master' ),
+					'poor'                   => __( 'Needs attention', 'wwb-seo-master' ),
+					'passed'                 => __( 'Looks good', 'wwb-seo-master' ),
 					'descriptionPlaceholder' => __( 'Add a meta description to preview it here.', 'wwb-seo-master' ),
 					'copied'                 => __( 'Copied', 'wwb-seo-master' ),
 					'allSaved'               => __( 'All page and SEO changes are saved.', 'wwb-seo-master' ),
@@ -123,13 +123,13 @@ final class Editor {
 		$this->renderAiAssistant( $post );
 		echo '<h3>' . esc_html__( 'Search appearance', 'wwb-seo-master' ) . '</h3>';
 		$this->input( $post, 'focus_keyword', __( 'Focus phrase', 'wwb-seo-master' ), array(), __( 'Choose one natural phrase that describes the page’s main search intent. Do not force it into every paragraph.', 'wwb-seo-master' ) );
-		$this->input( $post, 'title', __( 'SEO title', 'wwb-seo-master' ), array( 'maxlength' => '60' ), __( 'Recommended: 35–60 characters. Make every title unique and place the main topic near the beginning.', 'wwb-seo-master' ) );
-		$this->textarea( $post, 'description', __( 'Meta description', 'wwb-seo-master' ), array( 'maxlength' => '160' ), __( 'Recommended: 120–160 characters. Summarize the page accurately and explain why someone should click.', 'wwb-seo-master' ) );
+		$this->input( $post, 'title', __( 'SEO title', 'wwb-seo-master' ), array( 'maxlength' => '120' ), __( 'Aim for a clear, unique title. Roughly 35–60 characters often display well, but accuracy matters more than hitting an exact length.', 'wwb-seo-master' ) );
+		$this->textarea( $post, 'description', __( 'Meta description', 'wwb-seo-master' ), array( 'maxlength' => '320' ), __( 'Summarize the page accurately and explain its value. Roughly 120–160 characters often fit common snippets, but search engines may show more, less or different text.', 'wwb-seo-master' ) );
 		echo '<div class="wwb-preview-toolbar"><strong>' . esc_html__( 'Google preview', 'wwb-seo-master' ) . '</strong><div role="group" aria-label="' . esc_attr__( 'Preview device', 'wwb-seo-master' ) . '"><button type="button" class="button button-small is-active" data-wwb-device="desktop">' . esc_html__( 'Desktop', 'wwb-seo-master' ) . '</button><button type="button" class="button button-small" data-wwb-device="mobile">' . esc_html__( 'Mobile', 'wwb-seo-master' ) . '</button></div></div>';
 		echo '<div class="wwb-serp-preview" data-device="desktop"><div class="wwb-serp-site"><span class="wwb-serp-favicon">W</span><span><strong>' . esc_html( get_bloginfo( 'name' ) ) . '</strong><small class="wwb-preview-url">' . esc_html( get_permalink( $post ) ) . '</small></span></div><div class="wwb-preview-title">' . esc_html( $this->meta->get( $post->ID, 'title', get_the_title( $post ) ) ) . '</div><div class="wwb-preview-description" title="' . esc_attr( $this->meta->get( $post->ID, 'description' ) ) . '">' . esc_html( $this->meta->get( $post->ID, 'description', __( 'Add a meta description to preview it here.', 'wwb-seo-master' ) ) ) . '</div></div><p class="description wwb-preview-note">' . esc_html__( 'The preview may show only two lines, like a search result. The complete metadata remains visible and editable in the field above.', 'wwb-seo-master' ) . '</p>';
 		echo '<h3>' . esc_html__( 'Social sharing', 'wwb-seo-master' ) . '</h3>';
-		$this->input( $post, 'og_title', __( 'Open Graph title', 'wwb-seo-master' ), array( 'maxlength' => '60' ), __( 'Recommended: 40–60 characters. Leave empty to reuse the SEO title.', 'wwb-seo-master' ) );
-		$this->textarea( $post, 'og_description', __( 'Open Graph description', 'wwb-seo-master' ), array( 'maxlength' => '160' ), __( 'Recommended: 80–160 characters. Leave empty to reuse the meta description.', 'wwb-seo-master' ) );
+		$this->input( $post, 'og_title', __( 'Open Graph title', 'wwb-seo-master' ), array( 'maxlength' => '120' ), __( 'Use a clear social title, or leave this empty to reuse the SEO title.', 'wwb-seo-master' ) );
+		$this->textarea( $post, 'og_description', __( 'Open Graph description', 'wwb-seo-master' ), array( 'maxlength' => '320' ), __( 'Use an accurate social summary, or leave this empty to reuse the meta description.', 'wwb-seo-master' ) );
 		$this->input( $post, 'og_image', __( 'Open Graph image URL', 'wwb-seo-master' ), array( 'type' => 'url' ), __( 'Recommended image: 1200 × 630 pixels, crawlable and representative of the page.', 'wwb-seo-master' ) );
 		echo '<div class="wwb-social-preview"><img class="wwb-social-image" alt="" hidden><div><small class="wwb-social-domain">' . esc_html( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) . '</small><strong class="wwb-social-title">' . esc_html( $this->meta->get( $post->ID, 'og_title', $this->meta->get( $post->ID, 'title', get_the_title( $post ) ) ) ) . '</strong><p class="wwb-social-description">' . esc_html( $this->meta->get( $post->ID, 'og_description', $this->meta->get( $post->ID, 'description' ) ) ) . '</p></div></div>';
 		$this->renderSchemaBuilder( $post );
@@ -144,11 +144,11 @@ final class Editor {
 		$score                     = $this->analyzer->score( $checks );
 		[$scoreLabel, $scoreColor] = $this->scorePresentation( $score );
 		echo '</select></label></p><h3>' . esc_html__( 'SEO score', 'wwb-seo-master' ) . '</h3>';
-		echo '<div class="wwb-score-card"><div class="wwb-score-ring" style="--wwb-score-color:' . esc_attr( $scoreColor ) . '"><span class="wwb-score-value">' . esc_html( (string) $score ) . '</span><small>/100</small></div><div><strong class="wwb-score-label">' . esc_html( $scoreLabel ) . '</strong><p>' . esc_html__( 'Score updates live from metadata, headings, content, images, links and focus phrase usage.', 'wwb-seo-master' ) . '</p></div></div>';
+		echo '<div class="wwb-score-card"><div class="wwb-score-ring" style="--wwb-score-color:' . esc_attr( $scoreColor ) . '"><span class="wwb-score-value">' . esc_html( (string) $score ) . '</span><small>/100</small></div><div><strong class="wwb-score-label">' . esc_html( $scoreLabel ) . '</strong><p>' . esc_html__( 'The score summarizes core technical checks. Blue recommendations such as title length, content depth and link opportunities are advisory and do not reduce the score.', 'wwb-seo-master' ) . '</p></div></div>';
 		echo '<h3>' . esc_html__( 'Explainable audit', 'wwb-seo-master' ) . '</h3><ul>';
 		foreach ( $checks as $check ) {
 			$symbol = $check['passed'] ? '✓' : '•';
-			echo '<li data-check-id="' . esc_attr( $check['id'] ) . '" data-severity="' . esc_attr( $check['severity'] ) . '" data-recommendation="' . esc_attr( $check['recommendation'] ) . '"><strong><span class="wwb-check-symbol">' . esc_html( $symbol ) . '</span> ' . esc_html( $check['label'] ?? $check['id'] ) . '</strong>: <span class="wwb-check-message">' . esc_html( $check['passed'] ? __( 'Passed', 'wwb-seo-master' ) : $check['recommendation'] ) . '</span> <small>(<span class="wwb-check-observed">' . esc_html( (string) $check['observed'] ) . '</span>)</small></li>';
+			echo '<li data-check-id="' . esc_attr( $check['id'] ) . '" data-severity="' . esc_attr( $check['severity'] ) . '" data-recommendation="' . esc_attr( $check['recommendation'] ) . '"><strong><span class="wwb-check-symbol">' . esc_html( $symbol ) . '</span> ' . esc_html( $check['label'] ?? $check['id'] ) . '</strong>: <span class="wwb-check-message">' . esc_html( $check['passed'] ? __( 'Looks good', 'wwb-seo-master' ) : $check['recommendation'] ) . '</span> <small>(<span class="wwb-check-observed">' . esc_html( (string) $check['observed'] ) . '</span>)</small></li>';
 		}
 		echo '</ul><p><small>' . esc_html__( 'The live result is advisory. The saved audit is recalculated on the server when the page is saved.', 'wwb-seo-master' ) . '</small></p>';
 		echo '<details><summary><strong>' . esc_html__( 'Citation-ready content helpers', 'wwb-seo-master' ) . '</strong></summary><p>' . esc_html__( 'These shortcodes always produce visible HTML. FAQ and how-to markup is added only when the matching visible content is present.', 'wwb-seo-master' ) . '</p><p><code>[wwbseo_answer title="Short answer"]...[/wwbseo_answer]</code></p><p><code>[wwbseo_faq question="A real question?"]A factual answer.[/wwbseo_faq]</code></p><p><code>[wwbseo_howto title="How to do it"]' . esc_html__( "First step\nSecond step\nThird step", 'wwb-seo-master' ) . '[/wwbseo_howto]</code></p></details>';
@@ -293,8 +293,8 @@ final class Editor {
 		if ( $score >= 80 ) {
 			return array( __( 'Good', 'wwb-seo-master' ), '#16833b' );}
 		if ( $score >= 50 ) {
-			return array( __( 'Needs improvement', 'wwb-seo-master' ), '#b26200' );}
-		return array( __( 'Poor', 'wwb-seo-master' ), '#c62828' );
+			return array( __( 'Review suggested', 'wwb-seo-master' ), '#b26200' );}
+		return array( __( 'Needs attention', 'wwb-seo-master' ), '#c62828' );
 	}
 
 	private function renderSchemaBuilder( \WP_Post $post ): void {
@@ -304,8 +304,8 @@ final class Editor {
 		if ( ! isset( $types[ $current ] ) ) {
 			$current = 'WebPage';}
 		$data   = $this->schemaBuilder->data( $post->ID );
-		$errors = $this->schemaBuilder->validate( $current, $this->schemaBuilder->sanitize( $current, $data ) );
-		echo '<section class="wwb-schema-builder"><h3>' . esc_html__( 'Guided schema builder', 'wwb-seo-master' ) . '</h3>';
+		$errors = $this->schemaBuilder->validate( $current, $this->schemaBuilder->resolvedData( $post->ID, $current, $data, $this->meta->get( $post->ID, 'title', get_the_title( $post ) ) ) );
+		echo '<section class="wwb-schema-builder" id="wwb-seo-guided-schema"><h3>' . esc_html__( 'Guided schema builder', 'wwb-seo-master' ) . '</h3>';
 		echo '<p>' . esc_html__( 'Choose the type that best matches the main visible content. Required fields must be complete before WWB SEO publishes the selected structured-data node.', 'wwb-seo-master' ) . '</p>';
 		echo '<p><label><strong>' . esc_html__( 'Main schema type', 'wwb-seo-master' ) . '</strong><br><select class="wwb-schema-type" name="wwb_seo[schema_type]">';
 		foreach ( $types as $type => $definition ) {

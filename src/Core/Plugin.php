@@ -59,7 +59,7 @@ final class Plugin {
 	}
 
 	private static function activateSite(): void {
-		update_option( 'wwb_seo_schema_version', 560, false );
+		update_option( 'wwb_seo_schema_version', 570, false );
 		add_rewrite_rule( '^wwb-seo-sitemap\.xml$', 'index.php?wwb_seo_legacy_sitemap=1', 'top' );
 		add_rewrite_rule( '^llms\.txt$', 'index.php?wwb_seo_llms_txt=1', 'top' );
 		flush_rewrite_rules();
@@ -96,10 +96,10 @@ final class Plugin {
 	}
 
 	public static function maybeUpgrade(): void {
-		if ( (int) get_option( 'wwb_seo_schema_version', 0 ) >= 560 ) {
+		if ( (int) get_option( 'wwb_seo_schema_version', 0 ) >= 570 ) {
 			return;}
 		flush_rewrite_rules( false );
-		update_option( 'wwb_seo_schema_version', 560, false );
+		update_option( 'wwb_seo_schema_version', 570, false );
 	}
 
 	private function register(): void {

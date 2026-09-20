@@ -21,14 +21,15 @@
     }
 
     var weights = {
-        'meta.title_length': 15,
+		'meta.title_length': 0,
         'meta.description': 15,
+		'meta.description_length': 0,
         'content.single_h1': 15,
         'content.descriptive_h1': 10,
-        'content.depth': 10,
+		'content.depth': 0,
         'images.alt': 10,
-        'links.internal': 5,
-        'focus.present': 5,
+		'links.internal': 0,
+		'focus.present': 0,
         'focus.in_title': 8,
         'focus.in_content': 7
     };
@@ -230,7 +231,8 @@
         }).length;
         var checks = {
             'meta.title_length': [title.length >= 35 && title.length <= 60, title.length],
-            'meta.description': [description.length >= 120 && description.length <= 160, description.length],
+			'meta.description': [description.length > 0, description.length],
+			'meta.description_length': [description.length === 0 || (description.length >= 120 && description.length <= 160), description.length],
             'content.single_h1': [headings.length === 1, headings.length],
             'content.descriptive_h1': [firstHeading !== '' && weakHeadings.indexOf(firstHeading) === -1, firstHeading],
             'content.depth': [words >= 250, words],

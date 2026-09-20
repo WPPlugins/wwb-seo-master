@@ -46,13 +46,14 @@ final class Settings {
 			return;
 		}
 		wp_enqueue_style( 'wwb-seo-admin-settings', plugins_url( 'assets/admin-settings.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
+		wp_enqueue_script( 'wwb-seo-admin-tools', plugins_url( 'assets/admin-tools.js', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION, true );
 	}
 
 	public function page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return; }
 		$values = $this->options->all();
-		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html__( 'Version 5.6.2 — WordPress.org review fixes', 'wwb-seo-master' ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
+		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html__( 'Version 5.7.0 — clarity and cleanup', 'wwb-seo-master' ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
 		settings_fields( 'wwb_seo_v4' );
 		$key = Options::KEY;
 		echo '<input type="hidden" name="' . esc_attr( $key ) . '[setup_complete]" value="1"><div class="wwb-grid">';
@@ -69,7 +70,7 @@ final class Settings {
 			$this->toggle( $key, $values, $name, $label );}
 		echo '</section><section class="wwb-card wwb-danger"><h2>' . esc_html__( 'Data lifecycle', 'wwb-seo-master' ) . '</h2>';
 		$this->toggle( $key, $values, 'delete_data_on_uninstall', __( 'Permanently delete WWB data when the plugin is deleted', 'wwb-seo-master' ) );
-		echo '<p class="wwb-note">' . esc_html__( 'Keep this off unless you intentionally want permanent cleanup. Deactivation never deletes data.', 'wwb-seo-master' ) . '</p></section></div>';
+		echo '<p class="wwb-note">' . esc_html__( 'Recommended for clean removal. When enabled, deleting the plugin removes its settings, reports, cached data and WWB metadata. Deactivation never deletes anything. Turn this off only if you plan to reinstall and want to keep the data.', 'wwb-seo-master' ) . '</p></section></div>';
 		submit_button();
 		echo '</form><hr><h2>' . esc_html__( 'Configuration transfer', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Export module settings and redirects as a portable JSON file.', 'wwb-seo-master' ) . '</p><p><a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wwb_seo_export' ), 'wwb_seo_export' ) ) . '">' . esc_html__( 'Export configuration', 'wwb-seo-master' ) . '</a></p>';
 		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_import">';
@@ -112,7 +113,7 @@ final class Settings {
 	private function aiCard( string $key, array $values ): void {
 		echo '<section class="wwb-card"><h2>' . esc_html__( 'AI discovery file', 'wwb-seo-master' ) . '</h2>';
 		$this->toggle( $key, $values, 'llms_txt', __( 'Publish a dynamic /llms.txt', 'wwb-seo-master' ) );
-		echo '<p class="wwb-note">' . esc_html__( 'llms.txt is an emerging convention. It can improve discovery clarity but cannot guarantee AI inclusion or citations.', 'wwb-seo-master' ) . '</p>';
+		echo '<p class="wwb-note">' . esc_html__( 'llms.txt is an experimental convention for services that choose to read it. Google Search states that it ignores llms.txt, so this setting does not improve Google rankings or AI Overview eligibility.', 'wwb-seo-master' ) . '</p>';
 		echo '<div class="wwb-field"><label>' . esc_html__( 'Maximum important pages', 'wwb-seo-master' ) . '</label><input type="number" min="5" max="50" name="' . esc_attr( $key ) . '[llms_limit]" value="' . esc_attr( (string) $values['llms_limit'] ) . '"></div>';
 		echo '<div class="wwb-field"><label>' . esc_html__( 'Additional verified information', 'wwb-seo-master' ) . '</label><textarea rows="6" name="' . esc_attr( $key ) . '[llms_custom]" placeholder="' . esc_attr__( 'Optional policies, documentation or service notes. Plain Markdown is allowed.', 'wwb-seo-master' ) . '">' . esc_textarea( (string) $values['llms_custom'] ) . '</textarea></div>';
 		echo '<p><a href="' . esc_url( home_url( '/llms.txt' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Preview llms.txt', 'wwb-seo-master' ) . ' ↗</a></p></section>';
@@ -172,27 +173,36 @@ final class Settings {
 	public function migrationPage(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return; }
-		echo '<div class="wrap"><h1>WWB SEO Migration</h1><p>Imports only empty WWB fields. Every changed post receives a rollback backup.</p>';
+		echo '<div class="wrap"><h1>' . esc_html__( 'WWB SEO Migration', 'wwb-seo-master' ) . '</h1>';
+		echo '<p>' . esc_html__( 'Copy supported SEO metadata from another plugin into WWB SEO Master. Existing WWB values are never overwritten, and every changed page receives a rollback backup.', 'wwb-seo-master' ) . '</p>';
+		echo '<div class="notice notice-info inline"><p><strong>' . esc_html__( 'What is imported?', 'wwb-seo-master' ) . '</strong> ' . esc_html__( 'Only stored SEO titles, meta descriptions, focus phrases and canonical URLs. Generated title templates, redirects, schema settings and global plugin options are not imported.', 'wwb-seo-master' ) . '</p></div>';
 		if ( isset( $_GET['processed'] ) ) {
-			echo '<div class="notice notice-success"><p>Processed ' . esc_html( absint( $_GET['processed'] ) ) . ' posts; imported ' . esc_html( absint( $_GET['imported'] ?? 0 ) ) . ' fields.</p></div>';}
+			/* translators: 1: Number of source records processed, 2: Number of individual metadata fields imported. */
+			$resultLabel = sprintf( __( 'Processed %1$d source records and imported %2$d individual fields. A zero import count means the source fields were empty or WWB already had values.', 'wwb-seo-master' ), absint( $_GET['processed'] ), absint( $_GET['imported'] ?? 0 ) );
+			echo '<div class="notice notice-success"><p>' . esc_html( $resultLabel ) . '</p></div>';}
 		if ( isset( $_GET['continue_source'], $_GET['next_offset'] ) ) {
 			$source = sanitize_key( wp_unslash( $_GET['continue_source'] ) );
 			$offset = absint( $_GET['next_offset'] );
-			echo '<div class="notice notice-info"><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><p>More posts remain. <input type="hidden" name="action" value="wwb_seo_migrate"><input type="hidden" name="source" value="' . esc_attr( $source ) . '"><input type="hidden" name="offset" value="' . esc_attr( $offset ) . '">';
+			echo '<div class="notice notice-info"><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><p>' . esc_html__( 'More source records remain.', 'wwb-seo-master' ) . ' <input type="hidden" name="action" value="wwb_seo_migrate"><input type="hidden" name="source" value="' . esc_attr( $source ) . '"><input type="hidden" name="offset" value="' . esc_attr( $offset ) . '">';
 			wp_nonce_field( 'wwb_seo_migrate' );
-			submit_button( 'Continue migration', 'primary', 'submit', false );
+			submit_button( __( 'Continue migration', 'wwb-seo-master' ), 'primary', 'submit', false );
 			echo '</p></form></div>';
 		}
-		echo '<table class="widefat striped"><thead><tr><th>Source</th><th>Detected posts</th><th>Action</th></tr></thead><tbody>';
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Source', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Supported fields', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Detected records', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Action', 'wwb-seo-master' ) . '</th></tr></thead><tbody>';
 		foreach ( $this->migration->sources() as $source ) {
-			echo '<tr><td>' . esc_html( $source ) . '</td><td>' . esc_html( (string) $this->migration->count( $source ) ) . '</td><td><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_migrate"><input type="hidden" name="source" value="' . esc_attr( $source ) . '"><input type="hidden" name="offset" value="0">';
+			$count = $this->migration->count( $source );
+			echo '<tr><td><strong>' . esc_html( $this->migration->label( $source ) ) . '</strong></td><td>' . esc_html( implode( ', ', $this->migration->fields( $source ) ) ) . '</td><td><strong>' . esc_html( (string) $count ) . '</strong>';
+			if ( $count === 0 ) {
+				echo '<br><small>' . esc_html__( 'No stored supported metadata was found. The source plugin may use generated templates instead of per-page values.', 'wwb-seo-master' ) . '</small>';
+			}
+			echo '</td><td><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_migrate"><input type="hidden" name="source" value="' . esc_attr( $source ) . '"><input type="hidden" name="offset" value="0">';
 			wp_nonce_field( 'wwb_seo_migrate' );
-			submit_button( 'Import next batch', 'secondary', 'submit', false );
+			submit_button( __( 'Import detected metadata', 'wwb-seo-master' ), 'secondary', 'submit', false, $count === 0 ? array( 'disabled' => 'disabled' ) : array() );
 			echo '</form></td></tr>';
 		}
-		echo '</tbody></table><h2>Rollback</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_rollback">';
+		echo '</tbody></table><h2>' . esc_html__( 'Rollback imported values', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Rollback restores only pages changed by the importer. Content and settings outside WWB SEO fields are not affected.', 'wwb-seo-master' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_rollback">';
 		wp_nonce_field( 'wwb_seo_rollback' );
-		submit_button( 'Rollback next batch', 'delete', 'submit', false );
+		submit_button( __( 'Rollback imported WWB values', 'wwb-seo-master' ), 'delete', 'submit', false );
 		echo '</form></div>';
 	}
 

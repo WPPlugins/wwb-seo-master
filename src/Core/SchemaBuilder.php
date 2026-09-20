@@ -239,7 +239,7 @@ final class SchemaBuilder {
 		return $errors;
 	}
 
-	public function node( int $postId, string $type, array $data, string $canonical, string $title, string $description ): array {
+	public function resolvedData( int $postId, string $type, array $data, string $title ): array {
 		$data = $this->sanitize( $type, $data );
 		if ( $type === 'Article' ) {
 			$post = get_post( $postId );
@@ -257,6 +257,11 @@ final class SchemaBuilder {
 			if ( $data['author_url'] === '' && $post instanceof \WP_Post ) {
 				$data['author_url'] = (string) get_author_posts_url( (int) $post->post_author );}
 		}
+		return $data;
+	}
+
+	public function node( int $postId, string $type, array $data, string $canonical, string $title, string $description ): array {
+		$data = $this->resolvedData( $postId, $type, $data, $title );
 		if ( $this->validate( $type, $data ) !== array() || $type === 'WebPage' ) {
 			return array();}
 		$id     = $canonical . '#' . strtolower( $type );

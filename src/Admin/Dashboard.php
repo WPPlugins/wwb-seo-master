@@ -69,7 +69,8 @@ final class Dashboard {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;}
 		$postId = absint( $_GET['post_id'] ?? 0 );
-		echo '<div class="wrap"><h1>' . esc_html__( 'Indexability inspector', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'See the signals WWB SEO sends for a published page. This local check does not guarantee that a search engine will index the URL.', 'wwb-seo-master' ) . '</p>';
+		echo '<div class="wrap"><h1>' . esc_html__( 'Indexability inspector', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Check whether WWB SEO is giving search engines consistent permission, canonical and sitemap signals for a published page. Use this before requesting indexing or when a page is missing from search results.', 'wwb-seo-master' ) . '</p>';
+		echo '<div class="notice notice-info inline"><p><strong>' . esc_html__( 'What this result means:', 'wwb-seo-master' ) . '</strong> ' . esc_html__( '“Indexable” means WWB SEO found no local blocking signal. It does not confirm that Google or Bing has crawled, indexed or ranked the page.', 'wwb-seo-master' ) . '</p></div>';
 		echo '<form method="get"><input type="hidden" name="page" value="wwb-seo-v4-indexability"><select name="post_id"><option value="">' . esc_html__( 'Choose a published page', 'wwb-seo-master' ) . '</option>';
 		$posts = get_posts(
 			array(
@@ -189,15 +190,19 @@ final class Dashboard {
 		$indexable      = ! str_contains( strtolower( $robots ), 'noindex' );
 		$canonicalLocal = strcasecmp( (string) wp_parse_url( $canonical, PHP_URL_HOST ), (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) === 0;
 		$sitemap        = $this->options->enabled( 'sitemap' ) && $indexable && $canonicalLocal;
-		echo '<div class="postbox" style="max-width:900px;padding:20px;margin-top:18px"><h2 style="margin-top:0">' . esc_html( get_the_title( $post ) ) . '</h2><table class="widefat striped"><tbody>';
+		$verdictGood = $indexable && $canonicalLocal && $sitemap;
+		echo '<div class="postbox" style="max-width:900px;padding:20px;margin-top:18px"><h2 style="margin-top:0">' . esc_html( get_the_title( $post ) ) . '</h2>';
+		echo '<p><strong>' . esc_html__( 'Result:', 'wwb-seo-master' ) . '</strong> ' . esc_html( $verdictGood ? __( 'No local indexability problem detected.', 'wwb-seo-master' ) : __( 'One or more local signals need review.', 'wwb-seo-master' ) ) . '</p><table class="widefat striped"><tbody>';
 		foreach ( array(
-			__( 'Published URL', 'wwb-seo-master' )        => array( $url, true ),
-			__( 'Robots directive', 'wwb-seo-master' )     => array( $robots, $indexable ),
-			__( 'Canonical URL', 'wwb-seo-master' )        => array( $canonical, $canonicalLocal ),
-			__( 'Eligible for sitemap', 'wwb-seo-master' ) => array( $sitemap ? __( 'Yes', 'wwb-seo-master' ) : __( 'No', 'wwb-seo-master' ), $sitemap ),
-			__( 'Local indexability verdict', 'wwb-seo-master' ) => array( $indexable && $canonicalLocal ? __( 'Indexable', 'wwb-seo-master' ) : __( 'Needs review', 'wwb-seo-master' ), $indexable && $canonicalLocal ),
+			__( 'Published URL', 'wwb-seo-master' )        => array( $url, true, __( 'The public address inspected by this local check.', 'wwb-seo-master' ) ),
+			__( 'Robots directive', 'wwb-seo-master' )     => array( $robots, $indexable, $indexable ? __( 'The page is not blocked by a WWB noindex directive.', 'wwb-seo-master' ) : __( 'Change Robots in the WWB SEO panel if this page should appear in search.', 'wwb-seo-master' ) ),
+			__( 'Canonical URL', 'wwb-seo-master' )        => array( $canonical, $canonicalLocal, $canonicalLocal ? __( 'The preferred URL is on this website.', 'wwb-seo-master' ) : __( 'The page points search engines to another website as the preferred version. Confirm that this is intentional.', 'wwb-seo-master' ) ),
+			__( 'Eligible for sitemap', 'wwb-seo-master' ) => array( $sitemap ? __( 'Yes', 'wwb-seo-master' ) : __( 'No', 'wwb-seo-master' ), $sitemap, $sitemap ? __( 'WWB can include this page in the WordPress XML sitemap.', 'wwb-seo-master' ) : __( 'Enable the sitemap module and resolve robots or canonical warnings if this page belongs in the sitemap.', 'wwb-seo-master' ) ),
+			__( 'Local indexability verdict', 'wwb-seo-master' ) => array( $indexable && $canonicalLocal ? __( 'Indexable', 'wwb-seo-master' ) : __( 'Needs review', 'wwb-seo-master' ), $indexable && $canonicalLocal, __( 'This verdict checks local configuration only; search engines make the final indexing decision.', 'wwb-seo-master' ) ),
 		) as $label => $row ) {
-			echo '<tr><th style="width:220px">' . esc_html( $label ) . '</th><td><span class="dashicons ' . ( $row[1] ? 'dashicons-yes-alt' : 'dashicons-warning' ) . '" style="color:' . ( $row[1] ? '#16833b' : '#b32d2e' ) . '"></span> ' . esc_html( $row[0] ) . '</td></tr>';}
-		echo '</tbody></table><p><a class="button" href="' . esc_url( get_edit_post_link( $postId ) ) . '">' . esc_html__( 'Edit SEO settings', 'wwb-seo-master' ) . '</a></p></div>';
+			echo '<tr><th style="width:220px">' . esc_html( $label ) . '</th><td><span class="dashicons ' . ( $row[1] ? 'dashicons-yes-alt' : 'dashicons-warning' ) . '" style="color:' . ( $row[1] ? '#16833b' : '#b32d2e' ) . '"></span> <strong>' . esc_html( $row[0] ) . '</strong><br><small>' . esc_html( $row[2] ) . '</small></td></tr>';}
+		$editUrl = get_edit_post_link( $postId, 'raw' );
+		$editUrl = is_string( $editUrl ) ? $editUrl . '#wwb_seo_v4' : '';
+		echo '</tbody></table><p><a class="button button-primary" href="' . esc_url( $editUrl ) . '">' . esc_html__( 'Open this page’s WWB SEO panel', 'wwb-seo-master' ) . '</a> <a class="button" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'View published page', 'wwb-seo-master' ) . '</a></p></div>';
 	}
 }

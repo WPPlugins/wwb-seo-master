@@ -1,45 +1,71 @@
 === WWB SEO Master ===
 Contributors: aleksa64
-Tags: seo, schema, sitemap, redirects, content analysis
+Tags: seo, metadata, schema, sitemap, redirects
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.6.2
+Stable tag: 5.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Fast, modular and privacy-first WordPress SEO with optional, manual AI assistance.
+Easy WordPress SEO for metadata, schema, XML sitemaps, redirects, content checks and optional AI assistance.
 
 == Description ==
 
-WWB SEO Master is developed by [Wild Web Builder] Aleksander Auset Bækkelund (https://www.wildwebbuilder.com/).
-Visit our website for more information about our WordPress tools and services like WebDesign and Plugin automation.
+= SEO made easier =
 
-WWB SEO Master provides technical and editorial SEO tools without advertising,
-license checks or telemetry:
+WWB SEO Master is a free WordPress SEO plugin that helps search engines understand
+your website and helps you control how your pages can appear in search results and
+when shared on social media. You do not need to be an SEO expert: the plugin
+explains what it finds, why it matters and what you can do next.
 
-* SEO titles, descriptions, canonical URLs and robots directives.
-* Open Graph and X metadata with featured-image fallback.
-* Connected JSON-LD graphs and a guided schema builder.
-* WordPress core XML sitemap integration and robots.txt controls.
-* Internal redirects, automatic permalink-change redirects and loop protection.
-* Privacy-safe 404 monitoring that discards query strings.
-* Cached multilingual content audits and batched technical scans.
-* Taxonomy SEO, breadcrumbs, internal-link suggestions and `/llms.txt`.
-* Migration from WWB SEO V3, Yoast SEO, Rank Math, SEOPress and AIOSEO.
-* Optional read-only Google Search Console reports and URL inspection.
-* Optional AI Optimization Assistant and manual backlink candidate research.
+Start with the essentials such as SEO titles and meta descriptions, then use the
+technical, structured-data and content tools when you need them. Modules can be
+enabled separately, so you stay in control of what runs on your site.
 
-AI features are disabled by default and run only after an authorized user clicks
-the relevant action. WordPress 7.0 or newer uses the built-in, provider-agnostic
-WordPress AI Client when a compatible connector supports the request. On older
-WordPress versions, or when the native client cannot support the request, an
-administrator can configure the backward-compatible OpenAI fallback. The plugin
-still requires only WordPress 6.0 and does not require WordPress 7.0.
+= Main features =
 
-AI output is sanitized, bounded and review-only. It is never published, posted,
-emailed or adopted automatically. Deactivation preserves all data. Deletion also
-preserves data unless permanent cleanup is explicitly enabled in Settings.
+* Write SEO titles and meta descriptions for posts, pages and public taxonomies.
+* Set canonical URLs and robots metadata to control preferred URLs and indexing.
+* Add Open Graph and X metadata for clearer social-media sharing.
+* Generate connected JSON-LD structured data with a guided schema builder.
+* Use the WordPress XML sitemap with additional sitemap and robots.txt controls.
+* Run understandable content audits and technical SEO scans with prioritized actions.
+* Find internal-link opportunities and pages that may need more incoming links.
+* Create redirects, automatically redirect changed permalinks and monitor 404 errors.
+* Add breadcrumbs and manage SEO for categories, tags and other public taxonomies.
+* Import supported metadata from Yoast SEO, Rank Math, SEOPress and All in One SEO.
+* View optional read-only Google Search Console reports and inspect individual URLs.
+* Use multilingual checks and integrations for common WordPress content workflows.
+
+= AEO, GEO and AI search tools =
+
+Search is changing, but the basics still matter. Clear metadata, crawlable pages,
+useful content and accurate structured data help traditional search engines and
+can also make content easier for answer engines and AI-powered search to understand.
+
+WWB SEO Master includes answer helpers, entity-based schema, AI crawler controls
+and an optional `/llms.txt` file. These tools support answer engine optimization
+(AEO), generative engine optimization (GEO) and AI-search readiness, but they do
+not guarantee rankings, citations or inclusion in AI answers. Google Search does
+not currently use `llms.txt`.
+
+The optional AI assistant can suggest metadata and content improvements. AI is
+disabled by default, runs only after an authorized user requests it and never
+publishes changes automatically. WordPress 7.0 or newer can use the built-in
+WordPress AI Client. Older versions can use an administrator-configured OpenAI
+fallback.
+
+= Privacy and control =
+
+There are no advertisements, license checks or usage telemetry. Most features run
+entirely on your WordPress site. Optional external services are documented below
+and are contacted only when an authorized user configures and uses them.
+
+Deactivation keeps your settings and SEO metadata. When the plugin is deleted,
+permanent cleanup follows the setting under WWB SEO > Settings. Clean removal is
+enabled by default for new installations; existing installations keep their saved
+preference.
 
 == Installation ==
 
@@ -134,7 +160,15 @@ and outreach.
 = Does deactivation delete SEO data? =
 
 No. Deactivation never deletes data. Optional permanent cleanup applies only
-when the plugin itself is deleted and the setting was enabled beforehand.
+when the plugin itself is deleted and the setting was enabled beforehand. Clean
+removal is enabled for new installations; existing installations keep their
+previous choice so an update never changes a data-retention preference silently.
+
+= Does llms.txt improve Google rankings or AI Overviews? =
+
+No. Google states that Search ignores llms.txt. WWB provides it only as an
+experimental, optional discovery file for other services that may choose to
+read the convention.
 
 = Does it replace the WordPress sitemap? =
 
@@ -143,43 +177,17 @@ index remains available at `/wp-sitemap.xml`.
 
 == Changelog ==
 
-= 5.6.2 =
-* Moved settings-page CSS to a local stylesheet loaded with `admin_enqueue_scripts`.
-* Passed Smart Finisher data through `wp_add_inline_script()` instead of printing a script element in admin markup.
-* Changed the answer-helper shortcodes to the unique `wwbseo_answer`, `wwbseo_faq` and `wwbseo_howto` names before the public directory release.
-* Removed the global PHP compatibility notice and kept the permalink-change confirmation inside the relevant post-editing form.
-* Corrected the WordPress.org contributor username and replaced the short internal namespace and constant prefixes with unique plugin-specific names.
-* Retained WordPress AI Client priority with the documented OpenAI compatibility fallback for older WordPress versions.
+= 5.7.0 =
+* Rewrote the WordPress.org description in plain language and improved discovery for SEO, metadata, schema, AEO, GEO and AI-search topics.
+* Fixed migration detection and explained supported fields, zero results and unchanged imports.
+* Prevented unresolved title-template variables from being copied as literal page metadata.
+* Added clear indexability explanations and direct links to each page's SEO panel.
+* Made title length, content depth and link suggestions optional guidance outside the core score.
+* Removed rigid 60/160-character storage limits while retaining practical display guidance.
+* Replaced harsh audit wording with Needs attention, Review and Optional statuses.
+* Made technical scans continue automatically and grouped results by type and affected pages.
+* Listed missing schema fields, added direct edit links and reduced false Article schema findings.
+* Completed uninstall cleanup for legacy WWB option keys and enabled clean removal by default for new installations.
+* Clarified that llms.txt is experimental and is ignored by Google Search.
 
-= 5.6.1 =
-* Added a persistent, accessible saved, unsaved, saving and save-failed status inside the page SEO panel.
-* Added reliable save confirmation for both the classic editor and block editor workflows.
-* Clarified that Smart Finisher and AI actions add recommendations to the editor but do not store them until WordPress confirms Update or Publish.
-* Highlighted modified SEO and schema fields and guided users to the WordPress save button.
-* Completed the four-step AI progress indicator only after a successful WordPress save.
-* Added selection counts, duplicate-click protection, busy states and clearer undo and restore feedback.
-
-= 5.6.0 =
-* Added WordPress AI Client support with capability checks, structured output, model preference, token limits and optional web search.
-* Kept a safe direct OpenAI fallback for WordPress 6.x and unsupported native requests without making WordPress 7.0 a requirement.
-* Prevented duplicate provider calls when a native AI request fails after execution starts.
-* Hardened external requests with safe URL validation, disabled redirects and bounded responses.
-* Improved OAuth property-boundary validation, AI lock cleanup and provider-aware settings guidance.
-* Completed uninstall cleanup for Smart Finisher snapshots and removed unused custom update metadata.
-* Expanded External Services, privacy, compatibility and data-flow documentation.
-* Updated the translation template, compatibility declarations and release checks.
-
-= 5.5.1 =
-* Added manual AI web search for relevant backlink and recognition candidates.
-* Added reviewable candidate details, selection controls and strict URL/output validation.
-* Kept discovery manual with no automatic outreach or posting.
-
-= 5.5.0 =
-* Added the local Backlink Center planning workflow and quality scoring.
-
-= 5.4.1 =
-* Protected populated or changed metadata from unintended AI overwrite.
-* Unified title and description limits across the editor, server and AI output.
-
-= 5.0.0 =
-* Rebuilt the plugin around consistent indexability, connected entities, crawler controls and visible answer helpers.
+Earlier release notes are available in `changelog.txt` inside the plugin package.

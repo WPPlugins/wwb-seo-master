@@ -56,6 +56,33 @@ final class Migration {
 	public function sources(): array {
 		return array_keys( $this->sources ); }
 
+	public function label( string $source ): string {
+		return match ( $source ) {
+			'aioseo'        => __( 'All in One SEO', 'wwb-seo-master' ),
+			'yoast'         => __( 'Yoast SEO', 'wwb-seo-master' ),
+			'rank_math'     => __( 'Rank Math', 'wwb-seo-master' ),
+			'seopress'      => __( 'SEOPress', 'wwb-seo-master' ),
+			'aioseo_legacy' => __( 'All in One SEO (legacy)', 'wwb-seo-master' ),
+			default         => $source,
+		};
+	}
+
+	public function fields( string $source ): array {
+		if ( $source === 'aioseo' ) {
+			return array( __( 'SEO title', 'wwb-seo-master' ), __( 'Meta description', 'wwb-seo-master' ), __( 'Focus phrase', 'wwb-seo-master' ), __( 'Canonical URL', 'wwb-seo-master' ) );
+		}
+		if ( ! isset( $this->sources[ $source ] ) ) {
+			return array();
+		}
+		$labels = array(
+			'title'         => __( 'SEO title', 'wwb-seo-master' ),
+			'description'   => __( 'Meta description', 'wwb-seo-master' ),
+			'focus_keyword' => __( 'Focus phrase', 'wwb-seo-master' ),
+			'canonical'     => __( 'Canonical URL', 'wwb-seo-master' ),
+		);
+		return array_values( array_intersect_key( $labels, $this->sources[ $source ] ) );
+	}
+
 	public function count( string $source ): int {
 		if ( ! isset( $this->sources[ $source ] ) ) {
 			return 0; }
@@ -66,8 +93,24 @@ final class Migration {
 				return 0;}
 			return (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$table}`" );
 		}
-		global $wpdb;
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta} WHERE meta_key=%s", reset( $this->sources[ $source ] ) ) );
+		$metaQuery = array( 'relation' => 'OR' );
+		foreach ( $this->sources[ $source ] as $sourceKey ) {
+			$metaQuery[] = array(
+				'key'     => $sourceKey,
+				'compare' => 'EXISTS',
+			);
+		}
+		$query = new \WP_Query(
+			array(
+				'post_type'      => 'any',
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'no_found_rows'  => false,
+				'meta_query'     => $metaQuery,
+			)
+		);
+		return (int) $query->found_posts;
 	}
 
 	public function importBatch( string $source, int $offset = 0, int $limit = 100 ): array {
@@ -80,6 +123,13 @@ final class Migration {
 			); }
 		if ( $source === 'aioseo' ) {
 			return $this->importAioseoBatch( $offset, $limit );}
+		$metaQuery = array( 'relation' => 'OR' );
+		foreach ( $this->sources[ $source ] as $sourceKey ) {
+			$metaQuery[] = array(
+				'key'     => $sourceKey,
+				'compare' => 'EXISTS',
+			);
+		}
 		$ids      = get_posts(
 			array(
 				'post_type'      => 'any',
@@ -90,12 +140,7 @@ final class Migration {
 				'orderby'        => 'ID',
 				'order'          => 'ASC',
 				'no_found_rows'  => false,
-				'meta_query'     => array(
-					array(
-						'key'     => reset( $this->sources[ $source ] ),
-						'compare' => 'EXISTS',
-					),
-				),
+				'meta_query'     => $metaQuery,
 			)
 		);
 		$imported = 0;
@@ -132,6 +177,7 @@ final class Migration {
 		$changes = 0;
 		foreach ( $this->sources[ $source ] as $field => $sourceKey ) {
 			$value = get_post_meta( $postId, $sourceKey, true );
+			$value = $this->importableValue( $field, $value );
 			if ( ! is_scalar( $value ) || trim( (string) $value ) === '' || $this->meta->get( $postId, $field ) !== '' ) {
 				continue;}
 			$this->meta->set( $postId, $field, (string) $value );
@@ -148,6 +194,17 @@ final class Migration {
 				)
 			);}
 		return $changes;
+	}
+
+	private function importableValue( string $field, mixed $value ): mixed {
+		if ( ! is_scalar( $value ) || ! in_array( $field, array( 'title', 'description' ), true ) ) {
+			return $value;
+		}
+		$text = (string) $value;
+		if ( preg_match( '/%%[^%]+%%|%[a-z][a-z0-9_-]*%/i', $text ) ) {
+			return '';
+		}
+		return $text;
 	}
 
 	private function importAioseoBatch( int $offset, int $limit ): array {
@@ -191,6 +248,7 @@ final class Migration {
 			$backup[ $field ] = get_post_meta( $postId, Meta::PREFIX . $field, true );}
 		$changes = 0;
 		foreach ( $values as $field => $value ) {
+			$value = $this->importableValue( (string) $field, $value );
 			if ( ! in_array( $field, Meta::FIELDS, true ) || ! is_scalar( $value ) || trim( (string) $value ) === '' || $this->meta->get( $postId, $field ) !== '' ) {
 				continue;}
 			$this->meta->set( $postId, $field, (string) $value );
