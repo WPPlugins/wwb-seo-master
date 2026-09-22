@@ -49,35 +49,42 @@ final class Indexability {
 		$key      = 'wwb_seo_sitemap_excluded_posts_' . md5( $postType . '|' . WWBSEOMA_VERSION );
 		$excluded = get_transient( $key );
 		if ( ! is_array( $excluded ) ) {
-			$candidates = get_posts(
-				array(
-					'post_type'              => $postType,
-					'post_status'            => 'publish',
-					'fields'                 => 'ids',
-					'posts_per_page'         => 500,
-					'no_found_rows'          => true,
-					'update_post_meta_cache' => true,
-					'update_post_term_cache' => false,
-					'meta_query'             => array(
-						'relation' => 'OR',
-						array(
-							'key'     => Meta::PREFIX . 'robots',
-							'value'   => 'noindex',
-							'compare' => 'LIKE',
+			$excluded = array();
+			$page     = 1;
+			do {
+				$candidates = get_posts(
+					array(
+						'post_type'              => $postType,
+						'post_status'            => 'publish',
+						'fields'                 => 'ids',
+						'posts_per_page'         => 500,
+						'paged'                  => $page,
+						'orderby'                => 'ID',
+						'order'                  => 'ASC',
+						'no_found_rows'          => true,
+						'update_post_meta_cache' => true,
+						'update_post_term_cache' => false,
+						'meta_query'             => array(
+							'relation' => 'OR',
+							array(
+								'key'     => Meta::PREFIX . 'robots',
+								'value'   => 'noindex',
+								'compare' => 'LIKE',
+							),
+							array(
+								'key'     => Meta::PREFIX . 'canonical',
+								'compare' => 'EXISTS',
+							),
 						),
-						array(
-							'key'     => Meta::PREFIX . 'canonical',
-							'compare' => 'EXISTS',
-						),
-					),
-				)
-			);
-			$excluded   = array();
-			foreach ( $candidates as $id ) {
-				$id = (int) $id;
-				if ( ! $this->postIsIndexable( $id ) ) {
-					$excluded[] = $id;}
-			}
+					)
+				);
+				foreach ( $candidates as $id ) {
+					$id = (int) $id;
+					if ( ! $this->postIsIndexable( $id ) ) {
+						$excluded[] = $id;}
+				}
+				++$page;
+			} while ( count( $candidates ) === 500 );
 			set_transient( $key, $excluded, HOUR_IN_SECONDS );
 		}
 		$args['post__not_in'] = array_values( array_unique( array_merge( array_map( 'intval', (array) ( $args['post__not_in'] ?? array() ) ), array_map( 'intval', $excluded ) ) ) );
@@ -88,22 +95,29 @@ final class Indexability {
 		$key      = 'wwb_seo_sitemap_excluded_terms_' . md5( $taxonomy . '|' . WWBSEOMA_VERSION );
 		$excluded = get_transient( $key );
 		if ( ! is_array( $excluded ) ) {
-			$terms    = get_terms(
-				array(
-					'taxonomy'   => $taxonomy,
-					'hide_empty' => false,
-					'fields'     => 'ids',
-					'number'     => 500,
-				)
-			);
 			$excluded = array();
-			if ( ! is_wp_error( $terms ) ) {
+			$offset   = 0;
+			do {
+				$terms = get_terms(
+					array(
+						'taxonomy'   => $taxonomy,
+						'hide_empty' => false,
+						'fields'     => 'ids',
+						'number'     => 500,
+						'offset'     => $offset,
+						'orderby'    => 'term_id',
+						'order'      => 'ASC',
+					)
+				);
+				if ( is_wp_error( $terms ) ) {
+					break;}
 				foreach ( $terms as $id ) {
 					$id = (int) $id;
 					if ( ! $this->termIsIndexable( $id ) ) {
 						$excluded[] = $id;}
 				}
-			}
+				$offset += count( $terms );
+			} while ( count( $terms ) === 500 );
 			set_transient( $key, $excluded, HOUR_IN_SECONDS );
 		}
 		$args['exclude'] = array_values( array_unique( array_merge( array_map( 'intval', (array) ( $args['exclude'] ?? array() ) ), array_map( 'intval', $excluded ) ) ) );

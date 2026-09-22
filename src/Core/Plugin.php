@@ -59,7 +59,7 @@ final class Plugin {
 	}
 
 	private static function activateSite(): void {
-		update_option( 'wwb_seo_schema_version', 570, false );
+		update_option( 'wwb_seo_schema_version', 571, false );
 		add_rewrite_rule( '^wwb-seo-sitemap\.xml$', 'index.php?wwb_seo_legacy_sitemap=1', 'top' );
 		add_rewrite_rule( '^llms\.txt$', 'index.php?wwb_seo_llms_txt=1', 'top' );
 		flush_rewrite_rules();
@@ -96,10 +96,10 @@ final class Plugin {
 	}
 
 	public static function maybeUpgrade(): void {
-		if ( (int) get_option( 'wwb_seo_schema_version', 0 ) >= 570 ) {
+		if ( (int) get_option( 'wwb_seo_schema_version', 0 ) >= 571 ) {
 			return;}
 		flush_rewrite_rules( false );
-		update_option( 'wwb_seo_schema_version', 570, false );
+		update_option( 'wwb_seo_schema_version', 571, false );
 	}
 
 	private function register(): void {
@@ -200,12 +200,16 @@ final class Plugin {
 		add_action( 'wp_head', array( $frontend, 'render' ), 1 );
 		add_action( 'wp_head', array( $archives, 'render' ), 1 );
 		add_action( 'template_redirect', array( $redirects, 'handle' ), 0 );
+		add_action( 'template_redirect', array( $archives, 'redirectDisabledAuthorArchive' ), 0 );
+		add_action( 'template_redirect', array( $archives, 'redirectDisabledDateArchive' ), 0 );
+		add_action( 'template_redirect', array( $archives, 'redirectAttachmentPage' ), 0 );
 		add_action( 'template_redirect', array( $sitemap, 'legacyRedirect' ), 1 );
 		add_action( 'template_redirect', array( $llms, 'render' ), 2 );
 		add_action( 'template_redirect', array( $monitor, 'log' ), 99 );
 		add_filter( 'robots_txt', array( $sitemap, 'robots' ), 10, 2 );
 		add_filter( 'robots_txt', array( $crawlerPolicy, 'robots' ), 20, 2 );
 		add_filter( 'wp_sitemaps_enabled', array( $sitemap, 'enabled' ) );
+		add_filter( 'wp_sitemaps_add_provider', array( $archives, 'filterSitemapProvider' ), 10, 2 );
 		add_filter( 'wp_sitemaps_posts_query_args', array( $indexability, 'filterPostQuery' ), 10, 2 );
 		add_filter( 'wp_sitemaps_taxonomies_query_args', array( $indexability, 'filterTermQuery' ), 10, 2 );
 		add_action( 'save_post', array( $indexability, 'invalidatePost' ), 30 );

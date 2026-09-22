@@ -283,19 +283,22 @@ final class Migration {
 	}
 
 	public function rollbackBatch( int $offset = 0, int $limit = 100 ): array {
+		$limit = max( 1, min( 200, $limit ) );
 		$ids = get_posts(
 			array(
 				'post_type'      => 'any',
 				'post_status'    => 'any',
 				'fields'         => 'ids',
-				'posts_per_page' => max( 1, min( 200, $limit ) ),
-				'offset'         => 0,
+				'posts_per_page' => $limit + 1,
+				'offset'         => max( 0, $offset ),
 				'orderby'        => 'ID',
 				'order'          => 'ASC',
 				'no_found_rows'  => true,
 				'meta_key'       => self::BACKUP,
 			)
 		);
+		$done = count( $ids ) <= $limit;
+		$ids  = array_slice( $ids, 0, $limit );
 		foreach ( $ids as $postId ) {
 			$backup = get_post_meta( $postId, self::BACKUP, true );
 			if ( ! is_array( $backup ) || ! is_array( $backup['values'] ?? null ) ) {
@@ -307,7 +310,7 @@ final class Migration {
 		return array(
 			'processed' => count( $ids ),
 			'next'      => 0,
-			'done'      => count( $ids ) < $limit,
+			'done'      => $done,
 		);
 	}
 }

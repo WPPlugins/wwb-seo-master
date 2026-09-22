@@ -24,6 +24,7 @@ use WildWebBuilder\SEOMaster\Analysis\InternalLinks;
 use WildWebBuilder\SEOMaster\Analysis\ContentDocument;
 use WildWebBuilder\SEOMaster\Analysis\SmartFinisher;
 use WildWebBuilder\SEOMaster\AI\OpenAIClient;
+use WildWebBuilder\SEOMaster\AI\Assistant;
 
 final class Editor {
 	public function __construct( private Meta $meta, private Analyzer $analyzer, private ?SchemaBuilder $schemaBuilder = null, private ?InternalLinks $internalLinks = null, private ?SmartFinisher $finisher = null, private ?OpenAIClient $aiClient = null ) {
@@ -42,7 +43,9 @@ final class Editor {
 		wp_enqueue_script( 'wwb-seo-live', plugins_url( 'assets/admin-live.js', WWBSEOMA_FILE ), array( 'wp-data' ), WWBSEOMA_VERSION, true );
 		wp_enqueue_script( 'wwb-seo-schema', plugins_url( 'assets/admin-schema.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION, true );
 		wp_enqueue_script( 'wwb-seo-finisher', plugins_url( 'assets/admin-finisher.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION, true );
-		wp_enqueue_script( 'wwb-seo-ai', plugins_url( 'assets/admin-ai.js', WWBSEOMA_FILE ), array( 'wwb-seo-live', 'wp-data' ), WWBSEOMA_VERSION, true );
+		$canUseAi = current_user_can( Assistant::capability() );
+		if ( $canUseAi ) {
+			wp_enqueue_script( 'wwb-seo-ai', plugins_url( 'assets/admin-ai.js', WWBSEOMA_FILE ), array( 'wwb-seo-live', 'wp-data' ), WWBSEOMA_VERSION, true );}
 		wp_enqueue_media();
 		$post_url = get_permalink( get_the_ID() );
 		wp_localize_script(
@@ -53,8 +56,8 @@ final class Editor {
 				'homeUrl'       => home_url( '/' ),
 				'postUrl'       => $post_url ? $post_url : home_url( '/' ),
 				'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
-				'aiNonce'       => wp_create_nonce( 'wwb_seo_ai' ),
-				'aiEnabled'     => $this->aiClient ? ( ! empty( $this->aiClient->settings()['enabled'] ) && $this->aiClient->hasUsableProvider() ) : false,
+				'aiNonce'       => $canUseAi ? wp_create_nonce( 'wwb_seo_ai' ) : '',
+				'aiEnabled'     => $canUseAi && $this->aiClient ? ( ! empty( $this->aiClient->settings()['enabled'] ) && $this->aiClient->hasUsableProvider() ) : false,
 				'aiSettingsUrl' => admin_url( 'admin.php?page=wwb-seo-ai' ),
 				'labels'        => array(
 					'good'                   => __( 'Good', 'wwb-seo-master' ),
@@ -120,7 +123,8 @@ final class Editor {
 		echo '<div class="wwb-seo-v4-editor" data-post-url="' . esc_url( get_permalink( $post ) ) . '" data-just-saved="' . ( $just_saved ? '1' : '0' ) . '">';
 		$this->render_save_state( $post, $just_saved );
 		$this->renderFinisher( $post );
-		$this->renderAiAssistant( $post );
+		if ( current_user_can( Assistant::capability() ) ) {
+			$this->renderAiAssistant( $post );}
 		echo '<h3>' . esc_html__( 'Search appearance', 'wwb-seo-master' ) . '</h3>';
 		$this->input( $post, 'focus_keyword', __( 'Focus phrase', 'wwb-seo-master' ), array(), __( 'Choose one natural phrase that describes the page’s main search intent. Do not force it into every paragraph.', 'wwb-seo-master' ) );
 		$this->input( $post, 'title', __( 'SEO title', 'wwb-seo-master' ), array( 'maxlength' => '120' ), __( 'Aim for a clear, unique title. Roughly 35–60 characters often display well, but accuracy matters more than hitting an exact length.', 'wwb-seo-master' ) );

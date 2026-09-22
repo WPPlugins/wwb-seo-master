@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, redirects
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.7.0
+Stable tag: 5.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,7 @@ enabled separately, so you stay in control of what runs on your site.
 * Find internal-link opportunities and pages that may need more incoming links.
 * Create redirects, automatically redirect changed permalinks and monitor 404 errors.
 * Add breadcrumbs and manage SEO for categories, tags and other public taxonomies.
+* Control indexing and redirects for author archives, date archives and media attachment pages.
 * Import supported metadata from Yoast SEO, Rank Math, SEOPress and All in One SEO.
 * View optional read-only Google Search Console reports and inspect individual URLs.
 * Use multilingual checks and integrations for common WordPress content workflows.
@@ -89,7 +90,7 @@ WordPress AI Client selects a compatible AI provider from connectors installed
 and configured by the site owner. WWB SEO does not install a connector and does
 not control which provider the owner selects.
 
-When an authorized editor manually requests page optimization, the prompt may
+When an authorized administrator manually requests page optimization, the prompt may
 contain the site name, locale, saved page title, saved SEO/social metadata,
 schema type and a bounded plain-text copy of the saved page content. When an
 administrator manually requests backlink candidates, it may contain the site
@@ -176,6 +177,16 @@ It controls and extends the sitemap system built into WordPress. The sitemap
 index remains available at `/wp-sitemap.xml`.
 
 == Changelog ==
+
+= 5.7.1 =
+* Added simple Index, Noindex, and Disable controls for author archives.
+* Removed noindexed or disabled author archives from the WordPress XML sitemap.
+* Added an optional permanent homepage redirect when author archives are disabled.
+* Added Index, Noindex, and Disable controls for date archives.
+* Added options to keep, noindex, or redirect thin media attachment pages.
+* Completed sitemap exclusion scans for sites with more than 500 matching posts or terms.
+* Made migration rollback resumable until every backup has been restored.
+* Restricted use of the site-wide AI provider and quota to administrators by default, with a filterable capability.
 
 = 5.7.0 =
 * Rewrote the WordPress.org description in plain language and improved discovery for SEO, metadata, schema, AEO, GEO and AI-search topics.

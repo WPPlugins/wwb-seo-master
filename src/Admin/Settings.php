@@ -53,11 +53,12 @@ final class Settings {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return; }
 		$values = $this->options->all();
-		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html__( 'Version 5.7.0 — clarity and cleanup', 'wwb-seo-master' ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
+		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html__( 'Version 5.7.1 — archive controls', 'wwb-seo-master' ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
 		settings_fields( 'wwb_seo_v4' );
 		$key = Options::KEY;
 		echo '<input type="hidden" name="' . esc_attr( $key ) . '[setup_complete]" value="1"><div class="wwb-grid">';
 		$this->moduleCard( $key, $values );
+		$this->archiveCard( $key, $values );
 		$this->identityCard( $key, $values );
 		$this->aiCard( $key, $values );
 		$this->crawlerCard( $key, $values );
@@ -78,6 +79,31 @@ final class Settings {
 		echo '<input type="file" name="wwb_import" accept="application/json,.json" required> ';
 		submit_button( __( 'Import configuration', 'wwb-seo-master' ), 'secondary', 'submit', false );
 		echo '</form></div>';
+	}
+
+	private function archiveCard( string $key, array $values ): void {
+		$mode           = (string) ( $values['author_archives'] ?? 'index' );
+		$dateMode       = (string) ( $values['date_archives'] ?? 'index' );
+		$attachmentMode = (string) ( $values['attachment_pages'] ?? 'keep' );
+		echo '<section class="wwb-card"><h2>' . esc_html__( 'Archive indexing', 'wwb-seo-master' ) . '</h2>';
+		echo '<div class="wwb-field"><label for="wwb-author-archives">' . esc_html__( 'Author archives', 'wwb-seo-master' ) . '</label>';
+		echo '<select id="wwb-author-archives" name="' . esc_attr( $key ) . '[author_archives]">';
+		echo '<option value="index" ' . selected( $mode, 'index', false ) . '>' . esc_html__( 'Index author archives', 'wwb-seo-master' ) . '</option>';
+		echo '<option value="noindex" ' . selected( $mode, 'noindex', false ) . '>' . esc_html__( 'Noindex author archives', 'wwb-seo-master' ) . '</option>';
+		echo '<option value="disable" ' . selected( $mode, 'disable', false ) . '>' . esc_html__( 'Disable and redirect to homepage', 'wwb-seo-master' ) . '</option>';
+		echo '</select><p class="description">' . esc_html__( 'Choose Noindex for thin or duplicate author pages. Disable redirects author archives to the homepage. Noindex and disabled author archives are removed from the XML sitemap.', 'wwb-seo-master' ) . '</p></div>';
+		echo '<div class="wwb-field"><label for="wwb-date-archives">' . esc_html__( 'Date archives', 'wwb-seo-master' ) . '</label>';
+		echo '<select id="wwb-date-archives" name="' . esc_attr( $key ) . '[date_archives]">';
+		echo '<option value="index" ' . selected( $dateMode, 'index', false ) . '>' . esc_html__( 'Index date archives', 'wwb-seo-master' ) . '</option>';
+		echo '<option value="noindex" ' . selected( $dateMode, 'noindex', false ) . '>' . esc_html__( 'Noindex date archives', 'wwb-seo-master' ) . '</option>';
+		echo '<option value="disable" ' . selected( $dateMode, 'disable', false ) . '>' . esc_html__( 'Disable and redirect to homepage', 'wwb-seo-master' ) . '</option>';
+		echo '</select><p class="description">' . esc_html__( 'Date archives often repeat posts already available elsewhere. Noindex keeps them usable for visitors; Disable redirects them to the homepage.', 'wwb-seo-master' ) . '</p></div>';
+		echo '<div class="wwb-field"><label for="wwb-attachment-pages">' . esc_html__( 'Media attachment pages', 'wwb-seo-master' ) . '</label>';
+		echo '<select id="wwb-attachment-pages" name="' . esc_attr( $key ) . '[attachment_pages]">';
+		echo '<option value="keep" ' . selected( $attachmentMode, 'keep', false ) . '>' . esc_html__( 'Keep and index attachment pages', 'wwb-seo-master' ) . '</option>';
+		echo '<option value="noindex" ' . selected( $attachmentMode, 'noindex', false ) . '>' . esc_html__( 'Keep attachment pages but noindex them', 'wwb-seo-master' ) . '</option>';
+		echo '<option value="redirect" ' . selected( $attachmentMode, 'redirect', false ) . '>' . esc_html__( 'Redirect to the attached post or media file', 'wwb-seo-master' ) . '</option>';
+		echo '</select><p class="description">' . esc_html__( 'Redirect prevents thin standalone media pages. An attachment with a published parent goes to that post; otherwise it goes directly to its media file.', 'wwb-seo-master' ) . '</p></div></section>';
 	}
 
 	private function moduleCard( string $key, array $values ): void {
@@ -188,6 +214,19 @@ final class Settings {
 			submit_button( __( 'Continue migration', 'wwb-seo-master' ), 'primary', 'submit', false );
 			echo '</p></form></div>';
 		}
+		if ( isset( $_GET['rollback_remaining'] ) ) {
+			$rolledBack = absint( $_GET['rolled_back'] ?? 0 );
+			/* translators: %d: Number of posts restored in the preceding rollback batch. */
+			$rollbackLabel = sprintf( __( 'Restored %d posts in this rollback batch. More rollback backups remain.', 'wwb-seo-master' ), $rolledBack );
+			echo '<div class="notice notice-warning"><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><p>' . esc_html( $rollbackLabel ) . ' <input type="hidden" name="action" value="wwb_seo_rollback">';
+			wp_nonce_field( 'wwb_seo_rollback' );
+			submit_button( __( 'Continue rollback', 'wwb-seo-master' ), 'primary', 'submit', false );
+			echo '</p></form></div>';
+		} elseif ( isset( $_GET['rollback_complete'] ) ) {
+			/* translators: %d: Number of posts restored in the final rollback batch. */
+			$rollbackLabel = sprintf( __( 'Rollback complete. Restored %d posts in the final batch.', 'wwb-seo-master' ), absint( $_GET['rolled_back'] ?? 0 ) );
+			echo '<div class="notice notice-success"><p>' . esc_html( $rollbackLabel ) . '</p></div>';
+		}
 		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Source', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Supported fields', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Detected records', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Action', 'wwb-seo-master' ) . '</th></tr></thead><tbody>';
 		foreach ( $this->migration->sources() as $source ) {
 			$count = $this->migration->count( $source );
@@ -257,9 +296,9 @@ final class Settings {
 		$result = $this->migration->rollbackBatch( 0, 100 );
 		$url    = add_query_arg(
 			array(
-				'page'      => 'wwb-seo-v4-migration',
-				'processed' => $result['processed'],
-				'imported'  => 0,
+				'page'              => 'wwb-seo-v4-migration',
+				'rolled_back'       => $result['processed'],
+				$result['done'] ? 'rollback_complete' : 'rollback_remaining' => 1,
 			),
 			admin_url( 'admin.php' )
 		);

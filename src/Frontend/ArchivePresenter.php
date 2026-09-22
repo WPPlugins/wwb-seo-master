@@ -70,6 +70,51 @@ final class ArchivePresenter {
 		echo "<!-- /WWB SEO Master Archive -->\n";
 	}
 
+	public function redirectDisabledAuthorArchive(): void {
+		if ( ! is_author() || $this->options->get( 'author_archives', 'index' ) !== 'disable' ) {
+			return;
+		}
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+
+	public function redirectDisabledDateArchive(): void {
+		if ( ! is_date() || $this->options->get( 'date_archives', 'index' ) !== 'disable' ) {
+			return;
+		}
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+
+	public function redirectAttachmentPage(): void {
+		if ( ! is_attachment() || $this->options->get( 'attachment_pages', 'keep' ) !== 'redirect' ) {
+			return;
+		}
+		$attachment = get_queried_object();
+		if ( ! $attachment instanceof \WP_Post ) {
+			return;
+		}
+		$target = '';
+		if ( $attachment->post_parent > 0 && get_post_status( $attachment->post_parent ) === 'publish' ) {
+			$target = (string) get_permalink( $attachment->post_parent );
+		}
+		if ( $target === '' ) {
+			$target = (string) wp_get_attachment_url( $attachment->ID );
+		}
+		if ( $target === '' ) {
+			return;
+		}
+		wp_safe_redirect( $target, 301 );
+		exit;
+	}
+
+	public function filterSitemapProvider( mixed $provider, string $name ): mixed {
+		if ( $name === 'users' && $this->options->get( 'author_archives', 'index' ) !== 'index' ) {
+			return false;
+		}
+		return $provider;
+	}
+
 	private function context(): ?array {
 		if ( is_singular() || is_404() ) {
 			return null; }
@@ -94,10 +139,17 @@ final class ArchivePresenter {
 			$author      = get_queried_object();
 			$title       = $author instanceof \WP_User ? $author->display_name : $title;
 			$description = $author instanceof \WP_User ? (string) get_the_author_meta( 'description', $author->ID ) : '';
+			if ( $this->options->get( 'author_archives', 'index' ) === 'noindex' ) {
+				$robots = 'noindex,follow';
+			}
 		} elseif ( is_home() ) {
 			$postsPage = (int) get_option( 'page_for_posts' );
 			$title     = $postsPage ? get_the_title( $postsPage ) : get_bloginfo( 'name' );
-		} elseif ( ! ( is_post_type_archive() || is_date() ) ) {
+		} elseif ( is_date() ) {
+			if ( $this->options->get( 'date_archives', 'index' ) === 'noindex' ) {
+				$robots = 'noindex,follow';
+			}
+		} elseif ( ! is_post_type_archive() ) {
 			return null; }
 		return compact( 'title', 'description', 'canonical', 'robots' );
 	}

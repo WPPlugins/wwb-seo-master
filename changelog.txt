@@ -1,5 +1,28 @@
 WWB SEO Master release history
 
+= 5.7.1 =
+* Added simple Index, Noindex, and Disable controls for author archives.
+* Removed noindexed or disabled author archives from the WordPress XML sitemap.
+* Added an optional permanent homepage redirect when author archives are disabled.
+* Added Index, Noindex, and Disable controls for date archives.
+* Added options to keep, noindex, or redirect thin media attachment pages.
+* Completed sitemap exclusion scans for sites with more than 500 matching posts or terms.
+* Made migration rollback resumable until every backup has been restored.
+* Restricted use of the site-wide AI provider and quota to administrators by default, with a filterable capability.
+
+= 5.7.0 =
+* Rewrote the WordPress.org description in plain language and improved discovery for SEO, metadata, schema, AEO, GEO and AI-search topics.
+* Fixed migration detection and explained supported fields, zero results and unchanged imports.
+* Prevented unresolved title-template variables from being copied as literal page metadata.
+* Added clear indexability explanations and direct links to each page's SEO panel.
+* Made title length, content depth and link suggestions optional guidance outside the core score.
+* Removed rigid 60/160-character storage limits while retaining practical display guidance.
+* Replaced harsh audit wording with Needs attention, Review and Optional statuses.
+* Made technical scans continue automatically and grouped results by type and affected pages.
+* Listed missing schema fields, added direct edit links and reduced false Article schema findings.
+* Completed uninstall cleanup for legacy WWB option keys and enabled clean removal by default for new installations.
+* Clarified that llms.txt is experimental and is ignored by Google Search.
+
 = 5.6.2 =
 * Moved settings-page CSS to a local stylesheet loaded with admin_enqueue_scripts.
 * Passed Smart Finisher data through wp_add_inline_script() instead of printing a script element in admin markup.

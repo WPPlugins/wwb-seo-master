@@ -10,10 +10,15 @@ use WildWebBuilder\SEOMaster\Core\Meta;
 final class Assistant {
 	public function __construct( private OpenAIClient $client, private Meta $meta ) {}
 
+	public static function capability(): string {
+		/** This capability controls access to requests billed to the site's configured AI provider. */
+		return (string) apply_filters( 'wwb_seo_ai_capability', 'manage_options' );
+	}
+
 	public function ajaxAnalyze(): void {
 		check_ajax_referer( 'wwb_seo_ai', 'nonce' );
 		$postId = absint( $_POST['post_id'] ?? 0 );
-		if ( ! $postId || ! current_user_can( 'edit_post', $postId ) ) {
+		if ( ! $postId || ! current_user_can( self::capability() ) || ! current_user_can( 'edit_post', $postId ) ) {
 			wp_send_json_error( array( 'message' => __( 'You cannot analyze this page.', 'wwb-seo-master' ) ), 403 );}
 		$post = get_post( $postId );
 		if ( ! $post instanceof \WP_Post ) {

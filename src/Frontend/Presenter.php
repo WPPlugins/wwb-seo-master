@@ -48,6 +48,9 @@ final class Presenter {
 		$description = $this->meta->get( $id, 'description', wp_trim_words( wp_strip_all_tags( $post->post_content ), 28 ) );
 		$canonical   = $this->meta->get( $id, 'canonical', get_permalink( $id ) );
 		$robots      = $this->meta->get( $id, 'robots', 'index,follow,max-image-preview:large' );
+		if ( is_attachment() && $this->options->get( 'attachment_pages', 'keep' ) === 'noindex' ) {
+			$robots = 'noindex,follow';
+		}
 		echo "\n<!-- WWB SEO Master -->\n";
 		echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
 		echo '<link rel="canonical" href="' . esc_url( $canonical ) . '">' . "\n";

@@ -40,6 +40,9 @@ final class Options {
 			'search_console'           => 0,
 			'site_kit_mode'            => 0,
 			'conflict_protection'      => 1,
+			'author_archives'          => 'index',
+			'date_archives'            => 'index',
+			'attachment_pages'         => 'keep',
 			'setup_complete'           => 0,
 			'site_type'                => 'organization',
 			'organization_name'        => '',
@@ -89,6 +92,12 @@ final class Options {
 			$value             = (string) ( $input[ $policy ] ?? 'allow' );
 			$output[ $policy ] = in_array( $value, array( 'allow', 'block' ), true ) ? $value : 'allow';
 		}
+		$authorArchives            = (string) ( $input['author_archives'] ?? 'index' );
+		$output['author_archives'] = in_array( $authorArchives, array( 'index', 'noindex', 'disable' ), true ) ? $authorArchives : 'index';
+		$dateArchives            = (string) ( $input['date_archives'] ?? 'index' );
+		$output['date_archives'] = in_array( $dateArchives, array( 'index', 'noindex', 'disable' ), true ) ? $dateArchives : 'index';
+		$attachmentPages            = (string) ( $input['attachment_pages'] ?? 'keep' );
+		$output['attachment_pages'] = in_array( $attachmentPages, array( 'keep', 'noindex', 'redirect' ), true ) ? $attachmentPages : 'keep';
 		$siteType            = (string) ( $input['site_type'] ?? 'organization' );
 		$output['site_type'] = in_array( $siteType, array( 'organization', 'person' ), true ) ? $siteType : 'organization';
 		$this->cache         = $output;

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master 5.7.0\n"
+"Project-Id-Version: WWB SEO Master 5.7.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wwb-seo-master/\n"
-"POT-Creation-Date: 2026-09-20 11:30+0200\n"
+"POT-Creation-Date: 2026-09-22 12:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,70 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/Admin/Settings.php:86
+msgid "Archive indexing"
+msgstr ""
+
+#: src/Admin/Settings.php:87
+msgid "Author archives"
+msgstr ""
+
+#: src/Admin/Settings.php:89
+msgid "Index author archives"
+msgstr ""
+
+#: src/Admin/Settings.php:90
+msgid "Noindex author archives"
+msgstr ""
+
+#: src/Admin/Settings.php:91
+msgid "Disable and redirect to homepage"
+msgstr ""
+
+#: src/Admin/Settings.php:92
+msgid "Choose Noindex for thin or duplicate author pages. Disable redirects author archives to the homepage. Noindex and disabled author archives are removed from the XML sitemap."
+msgstr ""
+
+#: src/Admin/Settings.php:95
+msgid "Date archives"
+msgstr ""
+
+#: src/Admin/Settings.php:97
+msgid "Index date archives"
+msgstr ""
+
+#: src/Admin/Settings.php:98
+msgid "Noindex date archives"
+msgstr ""
+
+#: src/Admin/Settings.php:100
+msgid "Date archives often repeat posts already available elsewhere. Noindex keeps them usable for visitors; Disable redirects them to the homepage."
+msgstr ""
+
+#: src/Admin/Settings.php:101
+msgid "Media attachment pages"
+msgstr ""
+
+#: src/Admin/Settings.php:103
+msgid "Keep and index attachment pages"
+msgstr ""
+
+#: src/Admin/Settings.php:104
+msgid "Keep attachment pages but noindex them"
+msgstr ""
+
+#: src/Admin/Settings.php:105
+msgid "Redirect to the attached post or media file"
+msgstr ""
+
+#: src/Admin/Settings.php:106
+msgid "Redirect prevents thin standalone media pages. An attachment with a published parent goes to that post; otherwise it goes directly to its media file."
+msgstr ""
+
+#: src/Admin/Settings.php:56
+msgid "Version 5.7.1 — archive controls"
+msgstr ""
 
 #: src/Admin/Editor.php:318
 msgid ""
@@ -2377,8 +2441,16 @@ msgstr ""
 msgid "Verdict"
 msgstr ""
 
-#: src/Admin/Settings.php:56
-msgid "Version 5.7.0 — clarity and cleanup"
+#: src/Admin/Settings.php:222
+msgid "Restored %d posts in this rollback batch. More rollback backups remain."
+msgstr ""
+
+#: src/Admin/Settings.php:225
+msgid "Continue rollback"
+msgstr ""
+
+#: src/Admin/Settings.php:230
+msgid "Rollback complete. Restored %d posts in the final batch."
 msgstr ""
 
 #: src/Admin/Editor.php:365
