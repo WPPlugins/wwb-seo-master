@@ -1,5 +1,91 @@
 WWB SEO Master release history
 
+= 5.37.1 =
+* Improved Topical Authority language, mobile tap targets, keyboard focus and long-name handling.
+* Added filter-aware pagination and a clearer no-results recovery state for large sites.
+* Added large-site and responsive UI regression coverage.
+
+= 5.37.0 =
+* Added Entity & Topical Authority Center with transparent ecosystem scores and prioritized actions.
+* Combined topic plans, pillar coverage, internal links, AI readiness and entity foundations without external data sharing.
+* Added a polished responsive interface with component scores and expandable mapped-page details.
+
+= 5.36.0 =
+* Added AI Search Readiness Center with transparent site-wide and per-page scoring.
+* Added local checks for entity clarity, crawler policy, answer structure, evidence, internal links, schema and freshness.
+* Added a prioritized improvement queue for up to 500 published pages with a responsive, review-first interface.
+
+= 5.35.0 =
+* Added Rendered SEO Inspector with final-HTML heading, metadata, canonical, robots, schema and duplicate-ID checks.
+* Added source-aware hidden and multiple H1 guidance with same-site-only private inspection.
+* Added rendered coverage metrics and a redesigned responsive Technical SEO interface.
+
+= 5.34.1 =
+* Fixed the Search Console setup link in Index Intelligence so it opens the registered admin page instead of showing an access error.
+
+= 5.34.0 =
+* Rebuilt Growth Center as Content Refresh Center with a prioritized, evidence-based action queue.
+* Added Refresh Opportunity Score, suggested decisions and trackable workflow states.
+* Expanded Search Console page comparisons to 1,000 URLs per period for larger sites.
+* Added a responsive planning interface and local workflow history.
+
+= 5.33.0 =
+* Added SEO Release Guard inside the editor with live regression checks before Update or Publish.
+* Added before-save protection for new noindex, canonical changes and removed title, description or schema.
+* Added administrator-selectable rules requiring explicit approval while keeping normal recommendations non-blocking.
+* Added an override audit log and preserved autosave and revision behavior.
+* Added a responsive guard panel with clear ready, warning and approval-required states.
+
+= 5.32.0 =
+* Added Internal Link Graph with cluster-aware visual and accessible table views.
+* Added transparent Internal Authority Scores based on relevant link and content-role signals.
+* Added orphan detection and missing supporting-to-pillar link recommendations.
+* Added a review-first Link Action Queue with anchors, copy actions and direct source editing.
+* Added cluster and action-status filters with persistent done, snoozed and reopened states.
+
+= 5.31.0 =
+* Added Keyword & Search Intent Map across all published public content.
+* Added explainable suggestions for primary topic, search intent, content role and cluster.
+* Added topic-conflict detection, missing-pillar gaps and transparent Opportunity Scores.
+* Added manual approval per page without rewriting page content.
+* Added responsive filters, search and pagination for large content maps.
+
+= 5.30.1 =
+* Replaced the 100-page Autopilot limit with full-site background scanning in batches of 50.
+* Added live coverage progress with analyzed and total page counts.
+* Added pause, continue, stop and restart controls without losing the previous completed queue.
+* Added WP-Cron continuation so scans can progress after leaving the Autopilot screen.
+* Added concurrency locking and cleanup for safe operation on large websites.
+
+= 5.30.0 =
+* Added a review-first SEO Autopilot with a prioritized recommendation queue.
+* Added field-level before-and-after previews and explicit approval for every change.
+* Added safe metadata-gap detection across recently modified public content.
+* Added capability, nonce and per-post permission checks for all Autopilot actions.
+* Added reversible Autopilot changes to SEO change history.
+
+= 5.29.0 =
+* Added Editor Experience 2.0 with a clear publishing-readiness overview.
+* Grouped search, social, schema, link and advanced tools into accessible keyboard-friendly tabs.
+* Added live area statuses and direct navigation to the part of the page that needs attention.
+* Preserved the existing live preview, audits, AI review, schema validation, revisions and safe WordPress save workflow.
+* Added a responsive, WordPress-native workspace for desktop, tablet and mobile editors.
+
+= 5.28.0 =
+* Replaced the basic Indexability inspector with a responsive Index Intelligence Center.
+* Added a bounded site-wide scan for conflicting robots, canonical and XML sitemap signals.
+* Added an explainable four-step indexability chain from publication to optional Google evidence.
+* Added per-URL read-only Google inspection with coverage, crawl date and canonical comparison.
+* Added direct repair actions, evidence states and clear separation between “indexable” and “indexed”.
+
+= 5.27.0 =
+* Added Content Growth Center with 28-day content-decay detection and prioritized refresh recommendations.
+* Added review-first SEO Growth Experiments for changes recorded by the editor, bulk tools, AI assistant and migration.
+* Added equal before-and-after Search Console comparisons for clicks, impressions, CTR and average position.
+* Added 7, 28 and 90-day measurement windows, evidence thresholds and explicit confidence labels.
+* Added safe rollback to pre-change SEO fields while retaining the replaced values in change history.
+* Added a responsive Growth Center interface with clear empty, waiting, unavailable, positive and negative states.
+
 = 5.26.5 =
 * Release preparation: completed WordPress.org translation annotations and Plugin Check cleanup.
 

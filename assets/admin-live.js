@@ -291,6 +291,33 @@
         return [wwbSeoLive.labels.poor, '#c62828'];
     }
 
+	function setAreaStatus(area, label, state) {
+		var status = root.querySelector('[data-wwb-area-status="' + area + '"]');
+		if (!status) return;
+		status.textContent = label;
+		var card = status.closest('.wwb-editor-status');
+		card.dataset.state = state;
+	}
+
+	function updateReadiness(result, value, style) {
+		var readinessScore = root.querySelector('[data-wwb-readiness-score]');
+		var readinessLabel = root.querySelector('[data-wwb-readiness-label]');
+		var readinessCard = root.querySelector('.wwb-readiness-score');
+		if (readinessScore) readinessScore.textContent = value;
+		if (readinessLabel) readinessLabel.textContent = style[0];
+		if (readinessCard) readinessCard.style.setProperty('--wwb-score-color', style[1]);
+
+		var searchReady = result.title.length > 0 && result.description.length > 0;
+		var socialReady = text(field('og_image') && field('og_image').value) !== '';
+		var schemaType = field('schema_type');
+		var schemaReady = Boolean(schemaType && schemaType.value && !root.querySelector('.wwb-schema-status.is-incomplete'));
+		var linkCount = parseInt(text(root.querySelector('.wwb-link-count') && root.querySelector('.wwb-link-count').textContent), 10) || 0;
+		setAreaStatus('search', searchReady ? wwbSeoLive.labels.ready : wwbSeoLive.labels.incomplete, searchReady ? 'ready' : 'attention');
+		setAreaStatus('social', socialReady ? wwbSeoLive.labels.ready : wwbSeoLive.labels.optional, socialReady ? 'ready' : 'optional');
+		setAreaStatus('schema', schemaReady ? wwbSeoLive.labels.ready : wwbSeoLive.labels.incomplete, schemaReady ? 'ready' : 'attention');
+		setAreaStatus('links', linkCount > 0 ? linkCount + ' ' + wwbSeoLive.labels.suggestions : wwbSeoLive.labels.noSuggestions, linkCount > 0 ? 'opportunity' : 'ready');
+	}
+
     function updateCounters() {
         root.querySelectorAll('.wwb-field').forEach(function (wrapper) {
             var control = wrapper.querySelector('input,textarea');
@@ -325,6 +352,7 @@
         root.querySelector('.wwb-score-value').textContent = value;
         root.querySelector('.wwb-score-label').textContent = style[0];
         ring.style.setProperty('--wwb-score-color', style[1]);
+		updateReadiness(result, value, style);
 
         Object.keys(result.checks).forEach(function (id) {
             var row = root.querySelector('[data-check-id="' + id + '"]');
@@ -424,6 +452,39 @@
             root.querySelector('.wwb-serp-preview').dataset.device = button.dataset.wwbDevice;
         });
     });
+	function activatePanel(panelName, moveFocus) {
+		var requested = root.querySelector('[data-wwb-panel="' + panelName + '"]');
+		if (!requested) return;
+		root.querySelectorAll('[data-wwb-panel]').forEach(function (panel) {
+			panel.hidden = panel !== requested;
+		});
+		root.querySelectorAll('[data-wwb-tab]').forEach(function (tab) {
+			var active = tab.dataset.wwbTab === panelName;
+			tab.setAttribute('aria-selected', active ? 'true' : 'false');
+			tab.tabIndex = active ? 0 : -1;
+			if (active && moveFocus) tab.focus();
+		});
+		try { window.sessionStorage.setItem('wwbSeoEditorPanel', panelName); } catch (error) {}
+	}
+	root.querySelectorAll('[data-wwb-tab]').forEach(function (tab, index, tabs) {
+		tab.addEventListener('click', function () { activatePanel(tab.dataset.wwbTab, false); });
+		tab.addEventListener('keydown', function (event) {
+			if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
+			event.preventDefault();
+			var next = event.key === 'Home' ? 0 : (event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length);
+			activatePanel(tabs[next].dataset.wwbTab, true);
+		});
+	});
+	root.querySelectorAll('[data-wwb-open-panel]').forEach(function (button) {
+		button.addEventListener('click', function () {
+			activatePanel(button.dataset.wwbOpenPanel, false);
+			root.querySelector('.wwb-editor-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+		});
+	});
+	try {
+		var rememberedPanel = window.sessionStorage.getItem('wwbSeoEditorPanel');
+		if (rememberedPanel) activatePanel(rememberedPanel, false);
+	} catch (error) {}
 	if (window.wp && wp.data && wp.data.subscribe) {
 		wp.data.subscribe(function () {
 			var fingerprint = editorTitle() + '\n' + editorContent();

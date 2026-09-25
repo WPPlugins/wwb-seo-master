@@ -1,0 +1,80 @@
+.wwb-authority-card > header > div:nth-child(2),
+.wwb-authority-actions > a > div,
+.wwb-authority-members > a > div {
+	min-width: 0;
+}
+
+.wwb-authority-card h3,
+.wwb-authority-card header p,
+.wwb-authority-actions strong,
+.wwb-authority-actions p,
+.wwb-authority-members strong,
+.wwb-authority-members span {
+	overflow-wrap: anywhere;
+}
+
+.wwb-authority :is(a, button, input, select, summary):focus-visible {
+	box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.28);
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.wwb-authority-pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: center;
+	margin: 22px 0;
+}
+
+.wwb-authority-pages a {
+	align-items: center;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 7px;
+	display: inline-flex;
+	justify-content: center;
+	min-height: 40px;
+	min-width: 40px;
+	padding: 7px;
+	text-decoration: none;
+}
+
+.wwb-authority-pages a.is-current {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
+
+@media (min-width: 783px) {
+	.wwb-authority-filters {
+		position: sticky;
+		top: 42px;
+		z-index: 8;
+	}
+}
+
+@media (max-width: 782px) {
+	.wwb-authority .button,
+	.wwb-authority button,
+	.wwb-authority input,
+	.wwb-authority select,
+	.wwb-authority-card summary,
+	.wwb-authority-pages a {
+		min-height: 44px;
+	}
+
+	.wwb-authority-actions > a {
+		min-height: 52px;
+	}
+
+	.wwb-authority-filters {
+		position: static;
+	}
+
+	.wwb-authority-empty.compact .button {
+		display: inline-flex;
+		justify-content: center;
+		width: 100%;
+	}
+}

@@ -16,7 +16,7 @@
 /**
  * Plugin Name: WWB SEO Master
  * Description: Easy WordPress SEO with metadata, schema, sitemaps, redirects, content checks and optional AI tools.
- * Version: 5.26.5
+ * Version: 5.37.1
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -33,7 +33,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.26.5' );
+define( 'WWBSEOMA_VERSION', '5.37.1' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -41,6 +41,7 @@ require_once WWBSEOMA_DIR . 'src/Core/Meta.php';
 require_once WWBSEOMA_DIR . 'src/Core/Capabilities.php';
 require_once WWBSEOMA_DIR . 'src/Core/Templates.php';
 require_once WWBSEOMA_DIR . 'src/Core/SEORevisions.php';
+require_once WWBSEOMA_DIR . 'src/Core/ReleaseGuard.php';
 require_once WWBSEOMA_DIR . 'src/Core/Environment.php';
 require_once WWBSEOMA_DIR . 'src/Core/TermMeta.php';
 require_once WWBSEOMA_DIR . 'src/Core/Options.php';
@@ -63,12 +64,20 @@ require_once WWBSEOMA_DIR . 'src/Core/BacklinkCenter.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/LanguageRegistry.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/ContentDocument.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/Analyzer.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/RenderedInspector.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/TechnicalScanner.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/InternalLinks.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/ContentPortfolio.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/OpportunityCenter.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/CannibalizationCenter.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/GrowthCenter.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/IndexIntelligence.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/SmartFinisher.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/Autopilot.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/KeywordMap.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/InternalLinkGraph.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/AISearchReadiness.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/TopicalAuthority.php';
 require_once WWBSEOMA_DIR . 'src/AI/OpenAIClient.php';
 require_once WWBSEOMA_DIR . 'src/AI/Assistant.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/SchemaGraph.php';
@@ -94,6 +103,14 @@ require_once WWBSEOMA_DIR . 'src/Admin/SchemaHealthPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/OpportunityCenterPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/VersionStatus.php';
 require_once WWBSEOMA_DIR . 'src/Admin/CannibalizationPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/GrowthCenterPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/IndexIntelligencePage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/AutopilotPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/KeywordMapPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/InternalLinkGraphPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/ReleaseGuardPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/AISearchReadinessPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/TopicalAuthorityPage.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/Multilingual.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/PageBuilders.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/WooCommerce.php';

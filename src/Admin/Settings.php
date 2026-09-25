@@ -66,7 +66,7 @@ final class Settings {
 		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			return; }
 		$values = $this->options->all();
-		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html__( 'Version 5.26.5 — Release', 'wwb-seo-master' ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
+		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html( sprintf( /* translators: %s: Installed plugin version. */ __( 'Version %s — Release', 'wwb-seo-master' ), WWBSEOMA_VERSION ) ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
 		settings_fields( 'wwb_seo_v4' );
 		$key = Options::KEY;
 		echo '<input type="hidden" name="' . esc_attr( $key ) . '[setup_complete]" value="1"><div class="wwb-grid">';

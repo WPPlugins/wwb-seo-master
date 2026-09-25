@@ -17,7 +17,7 @@ namespace WildWebBuilder\SEOMaster\Core;
 
 final class Meta {
 	public const PREFIX = '_wwb_seo_';
-	public const FIELDS = array( 'title', 'description', 'focus_keyword', 'canonical', 'robots', 'og_title', 'og_description', 'og_image', 'schema_type', 'schema_data', 'schema_json', 'cornerstone' );
+	public const FIELDS = array( 'title', 'description', 'focus_keyword', 'canonical', 'robots', 'og_title', 'og_description', 'og_image', 'schema_type', 'schema_data', 'schema_json', 'cornerstone', 'primary_topic', 'search_intent', 'content_role', 'content_cluster' );
 
 	public function register(): void {
 		foreach ( self::FIELDS as $field ) {
@@ -56,6 +56,8 @@ final class Meta {
 				'focus_keyword'  => 80,
 				'og_title'       => 120,
 				'og_description' => 320,
+				'primary_topic'   => 120,
+				'content_cluster' => 120,
 			);
 			if ( isset( $limits[ $field ] ) ) {
 				$value = $this->limit( (string) $value, $limits[ $field ] );}

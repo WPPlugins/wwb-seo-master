@@ -23,6 +23,7 @@ use WildWebBuilder\SEOMaster\Core\Capabilities;
 use WildWebBuilder\SEOMaster\Core\SEORevisions;
 use WildWebBuilder\SEOMaster\Core\SchemaBuilder;
 use WildWebBuilder\SEOMaster\Core\SchemaDefaults;
+use WildWebBuilder\SEOMaster\Core\ReleaseGuard;
 use WildWebBuilder\SEOMaster\Analysis\InternalLinks;
 use WildWebBuilder\SEOMaster\Analysis\ContentDocument;
 use WildWebBuilder\SEOMaster\Analysis\SmartFinisher;
@@ -30,12 +31,13 @@ use WildWebBuilder\SEOMaster\AI\OpenAIClient;
 use WildWebBuilder\SEOMaster\AI\Assistant;
 
 final class Editor {
-	public function __construct( private Meta $meta, private Analyzer $analyzer, private ?SchemaBuilder $schemaBuilder = null, private ?InternalLinks $internalLinks = null, private ?SmartFinisher $finisher = null, private ?OpenAIClient $aiClient = null, private ?SEORevisions $revisions = null, private ?SchemaDefaults $schemaDefaults = null ) {
+	public function __construct( private Meta $meta, private Analyzer $analyzer, private ?SchemaBuilder $schemaBuilder = null, private ?InternalLinks $internalLinks = null, private ?SmartFinisher $finisher = null, private ?OpenAIClient $aiClient = null, private ?SEORevisions $revisions = null, private ?SchemaDefaults $schemaDefaults = null, private ?ReleaseGuard $releaseGuard = null ) {
 		$this->schemaBuilder ??= new SchemaBuilder();
 		$this->internalLinks ??= new InternalLinks( $meta );
 		$this->finisher      ??= new SmartFinisher( $meta, $analyzer, new ContentDocument() );
 		$this->revisions     ??= new SEORevisions( $meta );
 		$this->schemaDefaults ??= new SchemaDefaults( $this->schemaBuilder );
+		$this->releaseGuard ??= new ReleaseGuard( $meta );
 	}
 
 	public function assets( string $hook ): void {
@@ -48,10 +50,12 @@ final class Editor {
 		if ( ! $screen || ! post_type_exists( $screen->post_type ) || ! is_post_type_viewable( $screen->post_type ) ) {
 			return;}
 		wp_enqueue_style( 'wwb-seo-live', plugins_url( 'assets/admin-live.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
+		wp_enqueue_style( 'wwb-seo-release-guard', plugins_url( 'assets/admin-release-guard.css', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION );
 		wp_enqueue_script( 'wwb-seo-live', plugins_url( 'assets/admin-live.js', WWBSEOMA_FILE ), array( 'wp-data' ), WWBSEOMA_VERSION, true );
 		wp_enqueue_script( 'wwb-seo-schema', plugins_url( 'assets/admin-schema.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION, true );
 		wp_enqueue_script( 'wwb-seo-finisher', plugins_url( 'assets/admin-finisher.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION, true );
 		wp_enqueue_script( 'wwb-seo-revisions', plugins_url( 'assets/admin-revisions.js', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION, true );
+		wp_enqueue_script( 'wwb-seo-release-guard', plugins_url( 'assets/admin-release-guard.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION, true );
 		$canUseAi = current_user_can( Assistant::capability() );
 		if ( $canUseAi ) {
 			wp_enqueue_script( 'wwb-seo-ai', plugins_url( 'assets/admin-ai.js', WWBSEOMA_FILE ), array( 'wwb-seo-live', 'wp-data' ), WWBSEOMA_VERSION, true );}
@@ -91,7 +95,25 @@ final class Editor {
 					'appliedPending'         => __( 'Applied — update page to save', 'wwb-seo-master' ),
 					'aiPending'              => __( 'Selected AI improvements are in the editor, but are not saved yet. Review them, then update the page.', 'wwb-seo-master' ),
 					'aiSaved'                => __( 'The selected AI improvements were saved with the page.', 'wwb-seo-master' ),
+					'ready'                  => __( 'Ready', 'wwb-seo-master' ),
+					'incomplete'             => __( 'Needs attention', 'wwb-seo-master' ),
+					'optional'               => __( 'Optional', 'wwb-seo-master' ),
+					'suggestions'            => __( 'suggestions', 'wwb-seo-master' ),
+					'noSuggestions'          => __( 'No open suggestions', 'wwb-seo-master' ),
 				),
+			)
+		);
+		wp_localize_script(
+			'wwb-seo-release-guard',
+			'wwbSeoReleaseGuard',
+			array(
+				'baseline' => $this->releaseGuard->baseline( get_the_ID() ),
+				'blocking' => $this->releaseGuard->settings()['blocking'],
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce' => wp_create_nonce( 'wwb_seo_release_guard_override' ),
+				'postId' => get_the_ID(),
+				'confirm' => __( 'Release Guard found serious SEO changes. Publish or update anyway?', 'wwb-seo-master' ),
+				'approved' => __( 'Approved for the next save attempt.', 'wwb-seo-master' ),
 			)
 		);
 		wp_localize_script(
@@ -148,10 +170,54 @@ final class Editor {
 		wp_nonce_field( 'wwb_seo_v4_save', 'wwb_seo_v4_nonce' );
 		echo '<input type="hidden" name="wwb_seo_change_source" value="manual">';
 		$just_saved = $this->request_shows_successful_save( $post );
+		$checks     = $this->analyzer->analyze( $post );
+		$score      = $this->analyzer->score( $checks );
+		[$scoreLabel, $scoreColor] = $this->scorePresentation( $score );
 		echo '<div class="wwb-seo-v4-editor" data-post-url="' . esc_url( get_permalink( $post ) ) . '" data-just-saved="' . ( $just_saved ? '1' : '0' ) . '">';
+		echo '<header class="wwb-editor-hero"><div><span class="wwb-editor-eyebrow">' . esc_html__( 'Editor Experience 2.0', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'SEO publishing readiness', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Prepare search, social, structured data and internal links in one focused workflow.', 'wwb-seo-master' ) . '</p></div><div class="wwb-readiness-score" style="--wwb-score-color:' . esc_attr( $scoreColor ) . '"><strong><span data-wwb-readiness-score>' . esc_html( (string) $score ) . '</span><small>/100</small></strong><span data-wwb-readiness-label>' . esc_html( $scoreLabel ) . '</span></div></header>';
 		$this->render_save_state( $post, $just_saved );
+		echo '<div class="wwb-editor-status-grid" aria-label="' . esc_attr__( 'Publishing readiness by area', 'wwb-seo-master' ) . '">';
+		foreach ( array(
+			'search' => array( 'search', __( 'Search', 'wwb-seo-master' ) ),
+			'social' => array( 'share', __( 'Social', 'wwb-seo-master' ) ),
+			'schema' => array( 'editor-code', __( 'Schema', 'wwb-seo-master' ) ),
+			'links'  => array( 'admin-links', __( 'Links', 'wwb-seo-master' ) ),
+		) as $area => $status ) {
+			echo '<button type="button" class="wwb-editor-status" data-wwb-open-panel="' . esc_attr( $area ) . '"><span class="dashicons dashicons-' . esc_attr( $status[0] ) . '"></span><span><strong>' . esc_html( $status[1] ) . '</strong><small data-wwb-area-status="' . esc_attr( $area ) . '">' . esc_html__( 'Review', 'wwb-seo-master' ) . '</small></span><span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span></button>';
+		}
+		echo '</div>';
+		echo '<nav class="wwb-editor-tabs" role="tablist" aria-label="' . esc_attr__( 'SEO editor sections', 'wwb-seo-master' ) . '">';
+		foreach ( array(
+			'overview' => __( 'Overview', 'wwb-seo-master' ),
+			'search'   => __( 'Search', 'wwb-seo-master' ),
+			'social'   => __( 'Social', 'wwb-seo-master' ),
+			'schema'   => __( 'Schema', 'wwb-seo-master' ),
+			'links'    => __( 'Links', 'wwb-seo-master' ),
+			'advanced' => __( 'Advanced', 'wwb-seo-master' ),
+		) as $panel => $label ) {
+			$active = $panel === 'overview';
+			echo '<button type="button" role="tab" id="wwb-tab-' . esc_attr( $panel ) . '" aria-controls="wwb-panel-' . esc_attr( $panel ) . '" aria-selected="' . ( $active ? 'true' : 'false' ) . '" tabindex="' . ( $active ? '0' : '-1' ) . '" data-wwb-tab="' . esc_attr( $panel ) . '">' . esc_html( $label ) . '</button>';
+		}
+		echo '</nav><div class="wwb-editor-panels">';
+
+		echo '<section class="wwb-editor-panel" id="wwb-panel-overview" role="tabpanel" aria-labelledby="wwb-tab-overview" data-wwb-panel="overview">';
+		echo '<div class="wwb-panel-heading"><div><span>' . esc_html__( 'Start here', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Your page at a glance', 'wwb-seo-master' ) . '</h3></div><p>' . esc_html__( 'Resolve the essentials first, then use the specialist sections only when you need them.', 'wwb-seo-master' ) . '</p></div>';
+		echo '<div class="wwb-score-card"><div class="wwb-score-ring" style="--wwb-score-color:' . esc_attr( $scoreColor ) . '"><span class="wwb-score-value">' . esc_html( (string) $score ) . '</span><small>/100</small></div><div><strong class="wwb-score-label">' . esc_html( $scoreLabel ) . '</strong><p>' . esc_html__( 'The score summarizes core technical checks. Blue recommendations such as title length, content depth and link opportunities are advisory and do not reduce the score.', 'wwb-seo-master' ) . '</p></div></div>';
+		$this->renderReleaseGuard();
+		echo '<details class="wwb-audit-details"><summary><strong>' . esc_html__( 'Explainable audit', 'wwb-seo-master' ) . '</strong><span>' . esc_html__( 'View all checks', 'wwb-seo-master' ) . '</span></summary><ul>';
+		foreach ( $checks as $check ) {
+			$symbol = $check['passed'] ? '✓' : '•';
+			echo '<li data-check-id="' . esc_attr( $check['id'] ) . '" data-severity="' . esc_attr( $check['severity'] ) . '" data-recommendation="' . esc_attr( $check['recommendation'] ) . '"><strong><span class="wwb-check-symbol">' . esc_html( $symbol ) . '</span> ' . esc_html( $check['label'] ?? $check['id'] ) . '</strong>: <span class="wwb-check-message">' . esc_html( $check['passed'] ? __( 'Looks good', 'wwb-seo-master' ) : $check['recommendation'] ) . '</span> <small>(<span class="wwb-check-observed">' . esc_html( (string) $check['observed'] ) . '</span>)</small></li>';
+		}
+		echo '</ul><p><small>' . esc_html__( 'The live result is advisory. The saved audit is recalculated on the server when the page is saved.', 'wwb-seo-master' ) . '</small></p></details>';
+		$this->renderFinisher( $post );
+		if ( current_user_can( Assistant::capability() ) ) {
+			$this->renderAiAssistant( $post );
+		}
 		$this->renderRevisions( $post );
-		echo '<h3>' . esc_html__( 'Search appearance', 'wwb-seo-master' ) . '</h3>';
+		echo '</section>';
+
+		echo '<section class="wwb-editor-panel" id="wwb-panel-search" role="tabpanel" aria-labelledby="wwb-tab-search" data-wwb-panel="search" hidden><div class="wwb-panel-heading"><div><span>' . esc_html__( 'Search result', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Search appearance', 'wwb-seo-master' ) . '</h3></div><p>' . esc_html__( 'Write a clear promise for searchers and preview it while you work.', 'wwb-seo-master' ) . '</p></div>';
 		$cornerstone = $this->meta->get( $post->ID, 'cornerstone' ) === '1';
 		echo '<div class="wwb-important-content"><label><input type="checkbox" name="wwb_seo[cornerstone]" value="1" ' . checked( $cornerstone, true, false ) . '><span><strong>' . esc_html__( 'Important content', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'Mark this as one of the pages you most want visitors and search engines to find. WWB will prioritize it in content and internal-link reviews.', 'wwb-seo-master' ) . '</small></span></label></div>';
 		$this->input( $post, 'focus_keyword', __( 'Focus phrase', 'wwb-seo-master' ), array(), __( 'Choose one natural phrase that describes the page’s main search intent. Do not force it into every paragraph.', 'wwb-seo-master' ) );
@@ -159,37 +225,35 @@ final class Editor {
 		$this->textarea( $post, 'description', __( 'Meta description', 'wwb-seo-master' ), array( 'maxlength' => '320' ), __( 'Summarize the page accurately and explain its value. Roughly 120–160 characters often fit common snippets, but search engines may show more, less or different text.', 'wwb-seo-master' ) );
 		echo '<div class="wwb-preview-toolbar"><strong>' . esc_html__( 'Google preview', 'wwb-seo-master' ) . '</strong><div role="group" aria-label="' . esc_attr__( 'Preview device', 'wwb-seo-master' ) . '"><button type="button" class="button button-small is-active" data-wwb-device="desktop">' . esc_html__( 'Desktop', 'wwb-seo-master' ) . '</button><button type="button" class="button button-small" data-wwb-device="mobile">' . esc_html__( 'Mobile', 'wwb-seo-master' ) . '</button></div></div>';
 		echo '<div class="wwb-serp-preview" data-device="desktop"><div class="wwb-serp-site"><span class="wwb-serp-favicon">W</span><span><strong>' . esc_html( get_bloginfo( 'name' ) ) . '</strong><small class="wwb-preview-url">' . esc_html( get_permalink( $post ) ) . '</small></span></div><div class="wwb-preview-title">' . esc_html( $this->meta->get( $post->ID, 'title', get_the_title( $post ) ) ) . '</div><div class="wwb-preview-description" title="' . esc_attr( $this->meta->get( $post->ID, 'description' ) ) . '">' . esc_html( $this->meta->get( $post->ID, 'description', __( 'Add a meta description to preview it here.', 'wwb-seo-master' ) ) ) . '</div></div><p class="description wwb-preview-note">' . esc_html__( 'The preview may show only two lines, like a search result. The complete metadata remains visible and editable in the field above.', 'wwb-seo-master' ) . '</p>';
-		echo '<h3>' . esc_html__( 'Social sharing', 'wwb-seo-master' ) . '</h3>';
+		echo '</section>';
+
+		echo '<section class="wwb-editor-panel" id="wwb-panel-social" role="tabpanel" aria-labelledby="wwb-tab-social" data-wwb-panel="social" hidden><div class="wwb-panel-heading"><div><span>' . esc_html__( 'Social preview', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Social sharing', 'wwb-seo-master' ) . '</h3></div><p>' . esc_html__( 'Control how the page looks when people share it. Empty fields safely reuse your search metadata.', 'wwb-seo-master' ) . '</p></div>';
 		$this->input( $post, 'og_title', __( 'Open Graph title', 'wwb-seo-master' ), array( 'maxlength' => '120' ), __( 'Use a clear social title, or leave this empty to reuse the SEO title.', 'wwb-seo-master' ) );
 		$this->textarea( $post, 'og_description', __( 'Open Graph description', 'wwb-seo-master' ), array( 'maxlength' => '320' ), __( 'Use an accurate social summary, or leave this empty to reuse the meta description.', 'wwb-seo-master' ) );
 		$this->input( $post, 'og_image', __( 'Open Graph image URL', 'wwb-seo-master' ), array( 'type' => 'url' ), __( 'Recommended image: 1200 × 630 pixels, crawlable and representative of the page.', 'wwb-seo-master' ) );
 		echo '<div class="wwb-social-preview"><img class="wwb-social-image" alt="" hidden><div><small class="wwb-social-domain">' . esc_html( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) . '</small><strong class="wwb-social-title">' . esc_html( $this->meta->get( $post->ID, 'og_title', $this->meta->get( $post->ID, 'title', get_the_title( $post ) ) ) ) . '</strong><p class="wwb-social-description">' . esc_html( $this->meta->get( $post->ID, 'og_description', $this->meta->get( $post->ID, 'description' ) ) ) . '</p></div></div>';
-		$this->renderFinisher( $post );
-		if ( current_user_can( Assistant::capability() ) ) {
-			$this->renderAiAssistant( $post );
-		}
+		echo '</section>';
+
+		echo '<section class="wwb-editor-panel" id="wwb-panel-schema" role="tabpanel" aria-labelledby="wwb-tab-schema" data-wwb-panel="schema" hidden>';
 		$this->renderSchemaBuilder( $post );
-		echo '<h3>' . esc_html__( 'Advanced', 'wwb-seo-master' ) . '</h3>';
+		echo '<details><summary><strong>' . esc_html__( 'Citation-ready content helpers', 'wwb-seo-master' ) . '</strong></summary><p>' . esc_html__( 'These shortcodes always produce visible HTML. FAQ and how-to markup is added only when the matching visible content is present.', 'wwb-seo-master' ) . '</p><p><code>[wwbseo_answer title="Short answer"]...[/wwbseo_answer]</code></p><p><code>[wwbseo_faq question="A real question?"]A factual answer.[/wwbseo_faq]</code></p><p><code>[wwbseo_howto title="How to do it"]' . esc_html__( "First step\nSecond step\nThird step", 'wwb-seo-master' ) . '[/wwbseo_howto]</code></p></details></section>';
+
+		echo '<section class="wwb-editor-panel" id="wwb-panel-links" role="tabpanel" aria-labelledby="wwb-tab-links" data-wwb-panel="links" hidden>';
+		$this->renderLinkSuggestions( $post );
+		echo '</section>';
+
+		echo '<section class="wwb-editor-panel" id="wwb-panel-advanced" role="tabpanel" aria-labelledby="wwb-tab-advanced" data-wwb-panel="advanced" hidden><div class="wwb-panel-heading"><div><span>' . esc_html__( 'Expert controls', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Advanced', 'wwb-seo-master' ) . '</h3></div><p>' . esc_html__( 'Use these controls only when the page needs a different canonical or indexing directive.', 'wwb-seo-master' ) . '</p></div>';
 		$this->input( $post, 'canonical', __( 'Canonical URL', 'wwb-seo-master' ), array( 'type' => 'url' ), __( 'Leave empty to use the page URL. Set this only when another URL is the preferred version of substantially duplicate content.', 'wwb-seo-master' ) );
 		echo '<p><label><strong>' . esc_html__( 'Robots', 'wwb-seo-master' ) . '</strong><br><select name="wwb_seo[robots]"><option value="">' . esc_html__( 'Site default', 'wwb-seo-master' ) . '</option>';
 		$robots = $this->meta->get( $post->ID, 'robots' );
 		foreach ( array( 'index,follow', 'noindex,follow', 'index,nofollow', 'noindex,nofollow' ) as $value ) {
 			echo '<option value="' . esc_attr( $value ) . '" ' . selected( $robots, $value, false ) . '>' . esc_html( $value ) . '</option>';
 		}
-		$checks                    = $this->analyzer->analyze( $post );
-		$score                     = $this->analyzer->score( $checks );
-		[$scoreLabel, $scoreColor] = $this->scorePresentation( $score );
-		echo '</select></label></p><h3>' . esc_html__( 'SEO score', 'wwb-seo-master' ) . '</h3>';
-		echo '<div class="wwb-score-card"><div class="wwb-score-ring" style="--wwb-score-color:' . esc_attr( $scoreColor ) . '"><span class="wwb-score-value">' . esc_html( (string) $score ) . '</span><small>/100</small></div><div><strong class="wwb-score-label">' . esc_html( $scoreLabel ) . '</strong><p>' . esc_html__( 'The score summarizes core technical checks. Blue recommendations such as title length, content depth and link opportunities are advisory and do not reduce the score.', 'wwb-seo-master' ) . '</p></div></div>';
-		echo '<details class="wwb-audit-details"><summary><strong>' . esc_html__( 'Explainable audit', 'wwb-seo-master' ) . '</strong><span>' . esc_html__( 'View all checks', 'wwb-seo-master' ) . '</span></summary><ul>';
-		foreach ( $checks as $check ) {
-			$symbol = $check['passed'] ? '✓' : '•';
-			echo '<li data-check-id="' . esc_attr( $check['id'] ) . '" data-severity="' . esc_attr( $check['severity'] ) . '" data-recommendation="' . esc_attr( $check['recommendation'] ) . '"><strong><span class="wwb-check-symbol">' . esc_html( $symbol ) . '</span> ' . esc_html( $check['label'] ?? $check['id'] ) . '</strong>: <span class="wwb-check-message">' . esc_html( $check['passed'] ? __( 'Looks good', 'wwb-seo-master' ) : $check['recommendation'] ) . '</span> <small>(<span class="wwb-check-observed">' . esc_html( (string) $check['observed'] ) . '</span>)</small></li>';
-		}
-		echo '</ul><p><small>' . esc_html__( 'The live result is advisory. The saved audit is recalculated on the server when the page is saved.', 'wwb-seo-master' ) . '</small></p></details>';
-		echo '<details><summary><strong>' . esc_html__( 'Citation-ready content helpers', 'wwb-seo-master' ) . '</strong></summary><p>' . esc_html__( 'These shortcodes always produce visible HTML. FAQ and how-to markup is added only when the matching visible content is present.', 'wwb-seo-master' ) . '</p><p><code>[wwbseo_answer title="Short answer"]...[/wwbseo_answer]</code></p><p><code>[wwbseo_faq question="A real question?"]A factual answer.[/wwbseo_faq]</code></p><p><code>[wwbseo_howto title="How to do it"]' . esc_html__( "First step\nSecond step\nThird step", 'wwb-seo-master' ) . '[/wwbseo_howto]</code></p></details>';
-		$this->renderLinkSuggestions( $post );
-		echo '</div>';
+		echo '</select></label></p></section></div></div>';
+	}
+
+	private function renderReleaseGuard(): void {
+		echo '<section class="wwb-release-guard" data-wwb-release-guard><header><div><span class="dashicons dashicons-shield"></span><div><strong>' . esc_html__( 'SEO Release Guard', 'wwb-seo-master' ) . '</strong><small data-wwb-guard-summary>' . esc_html__( 'Watching for SEO regressions before Update or Publish.', 'wwb-seo-master' ) . '</small></div></div><span class="wwb-guard-state is-ready" data-wwb-guard-state>' . esc_html__( 'Ready', 'wwb-seo-master' ) . '</span></header><div class="wwb-guard-issues" data-wwb-guard-issues hidden></div><div class="wwb-guard-block" data-wwb-guard-block hidden><p><strong>' . esc_html__( 'Explicit approval required', 'wwb-seo-master' ) . '</strong> ' . esc_html__( 'An administrator selected one or more triggered rules for additional protection.', 'wwb-seo-master' ) . '</p><button type="button" class="button button-primary" data-wwb-guard-approve>' . esc_html__( 'I understand — allow next save', 'wwb-seo-master' ) . '</button></div></section>';
 	}
 
 	public function save( int $postId ): void {

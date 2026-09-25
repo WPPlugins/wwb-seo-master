@@ -26,16 +26,21 @@ final class TechnicalAuditPage {
 		add_submenu_page( 'wwb-seo-v4', __( 'Technical SEO', 'wwb-seo-master' ), __( 'Technical SEO', 'wwb-seo-master' ), Capabilities::VIEW_REPORTS, 'wwb-seo-v4-technical', array( $this, 'page' ) );
 	}
 
+	public function assets( string $hook ): void {
+		if ( $hook === 'wwb-seo_page_wwb-seo-v4-technical' ) {
+			wp_enqueue_style( 'wwb-seo-rendered-inspector', plugins_url( 'assets/admin-rendered-inspector.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
+		}
+	}
+
 	public function page(): void {
 		if ( ! current_user_can( Capabilities::VIEW_REPORTS ) ) {
 			return;}
 		$report = $this->scanner->report();
-		echo '<div class="wrap"><h1>' . esc_html__( 'Technical SEO scan', 'wwb-seo-master' ) . '</h1>';
-		echo '<p>' . esc_html__( 'Scan published content for metadata, indexing, schema, images, duplicate values and internal-link issues. The scan runs locally in small batches and does not send content to an external service.', 'wwb-seo-master' ) . '</p>';
+		echo '<div class="wrap wwb-technical"><section class="wwb-technical-hero"><div><span class="wwb-technical-eyebrow">WWB SEO MASTER · ' . esc_html( WWBSEOMA_VERSION ) . '</span><h1>' . esc_html__( 'Technical SEO & Rendered Inspector', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Inspect what visitors and crawlers actually receive—not only what is stored in the editor. Find hidden headings, duplicate output and template-level conflicts with clear source hints.', 'wwb-seo-master' ) . '</p></div>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_technical_scan"><input type="hidden" name="offset" value="0">';
 		wp_nonce_field( 'wwb_seo_technical_scan' );
-		submit_button( __( 'Start new scan', 'wwb-seo-master' ), 'primary', 'submit', false );
-		echo '</form>';
+		submit_button( __( 'Inspect published pages', 'wwb-seo-master' ), 'primary', 'submit', false );
+		echo '</form></section><section class="wwb-rendered-trust"><div><span class="dashicons dashicons-visibility"></span><strong>' . esc_html__( 'Final HTML', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'Sees theme and plugin output missed by editor-only checks.', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-admin-site-alt3"></span><strong>' . esc_html__( 'Same-site only', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'Only published URLs belonging to this WordPress site are requested.', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-shield-alt"></span><strong>' . esc_html__( 'Private by design', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'HTML stays inside WordPress and is never sent to WWB.', 'wwb-seo-master' ) . '</small></div></section>';
 		if ( ( $report['status'] ?? '' ) === 'running' ) {
 			$processed = absint( $report['processed'] ?? 0 );
 			$total     = absint( $report['total'] ?? 0 );
@@ -64,7 +69,7 @@ final class TechnicalAuditPage {
 			wp_die( esc_html__( 'Forbidden', 'wwb-seo-master' ), esc_html__( 'Forbidden', 'wwb-seo-master' ), array( 'response' => 403 ) );}
 		check_admin_referer( 'wwb_seo_technical_scan' );
 		$offset = absint( $_POST['offset'] ?? 0 );
-		$result = $this->scanner->scanBatch( $offset, 25 );
+		$result = $this->scanner->scanBatch( $offset, 5 );
 		$url    = admin_url( 'admin.php?page=wwb-seo-v4-technical' );
 		if ( ! $result['done'] ) {
 			$url = add_query_arg( 'wwb_scan_continue', wp_create_nonce( 'wwb_seo_scan_continue' ), $url );}
@@ -83,7 +88,7 @@ final class TechnicalAuditPage {
 		);
 		/* translators: 1: Scan completion date/time, 2: Number of published pages scanned. */
 		$completionLabel = sprintf( __( 'Completed %1$s — %2$d published pages scanned.', 'wwb-seo-master' ), (string) ( $report['completed'] ?? '' ), absint( $report['processed'] ?? 0 ) );
-		echo '<hr><h2>' . esc_html__( 'Scan results', 'wwb-seo-master' ) . '</h2><p>' . esc_html( $completionLabel ) . '</p>';
+		echo '<section class="wwb-technical-results"><h2>' . esc_html__( 'Scan results', 'wwb-seo-master' ) . '</h2><p>' . esc_html( $completionLabel ) . '</p>';
 		echo '<p>' . esc_html__( 'Counts are individual signals, not a count of broken pages. Start with red errors, then amber warnings. Blue opportunities are optional and may be valid as-is.', 'wwb-seo-master' ) . '</p>';
 		echo '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0">';
 		foreach ( array(
@@ -93,6 +98,8 @@ final class TechnicalAuditPage {
 		) as $label => $config ) {
 			echo '<div class="postbox" style="min-width:150px;padding:16px;border-left:5px solid ' . esc_attr( $config[1] ) . '"><small>' . esc_html( $label ) . '</small><strong style="display:block;font-size:26px">' . esc_html( (string) absint( $counts[ $config[0] ] ?? 0 ) ) . '</strong></div>';}
 		echo '</div>';
+		$rendered = wp_parse_args( $report['rendered_summary'] ?? array(), array( 'inspected' => 0, 'failed' => 0, 'multiple_h1' => 0, 'hidden_h1' => 0, 'conflicts' => 0 ) );
+		echo '<section class="wwb-rendered-summary"><header><h2>' . esc_html__( 'Rendered HTML coverage', 'wwb-seo-master' ) . '</h2><span>' . esc_html__( 'Local inspection', 'wwb-seo-master' ) . '</span></header><div class="wwb-rendered-metrics"><div><strong>' . esc_html( (string) absint( $rendered['inspected'] ) ) . '</strong><small>' . esc_html__( 'pages inspected', 'wwb-seo-master' ) . '</small></div><div><strong>' . esc_html( (string) absint( $rendered['multiple_h1'] ) ) . '</strong><small>' . esc_html__( 'multiple H1 pages', 'wwb-seo-master' ) . '</small></div><div><strong>' . esc_html( (string) absint( $rendered['hidden_h1'] ) ) . '</strong><small>' . esc_html__( 'hidden H1 pages', 'wwb-seo-master' ) . '</small></div><div><strong>' . esc_html( (string) absint( $rendered['conflicts'] ) ) . '</strong><small>' . esc_html__( 'output conflicts', 'wwb-seo-master' ) . '</small></div><div><strong>' . esc_html( (string) absint( $rendered['failed'] ) ) . '</strong><small>' . esc_html__( 'unavailable pages', 'wwb-seo-master' ) . '</small></div></div></section>';
 		$issues = array_values( is_array( $report['issues'] ?? null ) ? $report['issues'] : array() );
 		$groups = array();
 		foreach ( $issues as $issue ) {
@@ -141,6 +148,6 @@ final class TechnicalAuditPage {
 			echo '</ul></details></td></tr>';
 		}
 		echo '</tbody></table>';
-		echo '<p class="description">' . esc_html__( '“Potential broken link” and “No contextual inbound link found” are advisory checks. Verify them before changing content because menus, custom routes and external links are not fully represented in post content.', 'wwb-seo-master' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Rendered findings describe the final HTML response. CSS loaded after the document, scripts and consent-dependent content can still change what a browser displays, so verify recommendations before editing templates.', 'wwb-seo-master' ) . '</p></section>';
 	}
 }

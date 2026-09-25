@@ -122,7 +122,9 @@ final class ContentPortfolio {
 				continue;
 			}
 			$absolute = $host === '' ? home_url( '/' . ltrim( $url, '/' ) ) : $url;
-			$targetId = url_to_postid( strtok( $absolute, '#?' ) );
+			// Preserve query parameters for WordPress plain permalinks such as ?page_id=123; remove only the fragment.
+			$lookupUrl = preg_replace( '/#.*$/', '', $absolute ) ?? $absolute;
+			$targetId  = url_to_postid( $lookupUrl );
 			if ( $targetId > 0 && $targetId !== $sourceId && get_post_status( $targetId ) === 'publish' ) {
 				$ids[] = $targetId;
 			}

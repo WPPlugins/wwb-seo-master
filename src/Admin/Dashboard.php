@@ -24,15 +24,15 @@ use WildWebBuilder\SEOMaster\Core\Capabilities;
 use WildWebBuilder\SEOMaster\Core\NotFoundMonitor;
 use WildWebBuilder\SEOMaster\Analysis\OpportunityCenter;
 use WildWebBuilder\SEOMaster\Analysis\CannibalizationCenter;
+use WildWebBuilder\SEOMaster\Analysis\GrowthCenter;
 use WildWebBuilder\SEOMaster\Analysis\TechnicalScanner;
 
 final class Dashboard {
-	public function __construct( private Options $options, private Environment $environment, private Meta $meta, private OpportunityCenter $opportunities, private CannibalizationCenter $cannibalization, private TechnicalScanner $scanner, private NotFoundMonitor $monitor ) {}
+	public function __construct( private Options $options, private Environment $environment, private Meta $meta, private OpportunityCenter $opportunities, private CannibalizationCenter $cannibalization, private GrowthCenter $growth, private TechnicalScanner $scanner, private NotFoundMonitor $monitor ) {}
 
 	public function menu(): void {
 		remove_submenu_page( 'wwb-seo-v4', 'wwb-seo-v4' );
 		add_submenu_page( 'wwb-seo-v4', __( 'SEO Command Center', 'wwb-seo-master' ), __( 'Command Center', 'wwb-seo-master' ), Capabilities::VIEW_REPORTS, 'wwb-seo-v4-overview', array( $this, 'page' ) );
-		add_submenu_page( 'wwb-seo-v4', __( 'Indexability', 'wwb-seo-master' ), __( 'Indexability', 'wwb-seo-master' ), Capabilities::VIEW_REPORTS, 'wwb-seo-v4-indexability', array( $this, 'indexability' ) );
 	}
 
 	public function assets( string $hook ): void {
@@ -173,10 +173,19 @@ final class Dashboard {
 		$technicalReady = ( $technical['status'] ?? '' ) === 'complete';
 		$cannibalData = $this->cannibalization->report();
 		$opportunityData = $this->opportunities->data();
+		$growthData = $this->growth->report();
+		foreach ( array_slice( $growthData['decay'], 0, 3 ) as $decay ) {
+			$score  = max( 55, min( 92, absint( $decay['priority'] ?? 55 ) ) );
+			$impact = $score >= 75 ? 'high' : 'medium';
+			if ( $impact === 'high' ) { ++$urgent; $deductions += 3; }
+			/* translators: %s: Title of a page with declining organic clicks. */
+			$tasks[] = $this->commandItem( $score, $impact, __( 'Needs review', 'wwb-seo-master' ), __( 'Content growth', 'wwb-seo-master' ), sprintf( __( 'Refresh “%s”', 'wwb-seo-master' ), (string) ( $decay['title'] ?? '' ) ), sprintf( __( 'Organic clicks declined by %s compared with the preceding equal period.', 'wwb-seo-master' ), number_format_i18n( (float) ( $decay['drop'] ?? 0 ) * 100, 0 ) . '%' ), __( 'Check accuracy, search intent and relevant internal links before changing content that still works.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-growth' ), __( 'Review evidence', 'wwb-seo-master' ) );
+		}
 		if ( ! $technicalReady ) { $tasks[] = $this->commandItem( 72, 'medium', __( 'About 1 minute', 'wwb-seo-master' ), __( 'Technical SEO', 'wwb-seo-master' ), __( 'Build your technical baseline', 'wwb-seo-master' ), __( 'No completed technical scan is available yet.', 'wwb-seo-master' ), __( 'Run the local scan so Command Center can prioritize page-level issues.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-v4-technical' ), __( 'Run scan', 'wwb-seo-master' ) ); }
 		usort( $tasks, static fn( $a, $b ) => ( $b['score'] <=> $a['score'] ) ?: strcmp( $a['title'], $b['title'] ) );
 		$deductions += min( 25, count( array_filter( $opportunityTasks, static fn( $task ) => ( $task['priority'] ?? '' ) === 'high' ) ) * 2 );
 		$deductions += min( 15, count( $cannibalCases ) * 2 );
+		$deductions += min( 12, count( $growthData['decay'] ) * 2 );
 		return array(
 			'score' => max( 0, 100 - min( 100, $deductions ) ), 'urgent' => $urgent,
 			'opportunities' => count( $opportunityTasks ), 'cannibalization' => count( $cannibalCases ), 'not_found' => $notFoundHits, 'tasks' => $tasks,
@@ -185,6 +194,7 @@ final class Dashboard {
 				array( 'label' => __( 'Technical scan', 'wwb-seo-master' ), 'status' => $technicalReady ? sprintf( __( '%d pages checked', 'wwb-seo-master' ), absint( $technical['processed'] ?? 0 ) ) : __( 'Run your first scan', 'wwb-seo-master' ), 'ready' => $technicalReady, 'icon' => 'dashicons-admin-tools', 'url' => admin_url( 'admin.php?page=wwb-seo-v4-technical' ) ),
 				array( 'label' => __( 'Opportunity Center', 'wwb-seo-master' ), 'status' => ! empty( $opportunityData['generated'] ) ? __( 'Action list available', 'wwb-seo-master' ) : __( 'Needs analysis', 'wwb-seo-master' ), 'ready' => ! empty( $opportunityData['generated'] ), 'icon' => 'dashicons-chart-area', 'url' => admin_url( 'admin.php?page=wwb-seo-opportunities' ) ),
 				array( 'label' => __( 'Cannibalization', 'wwb-seo-master' ), 'status' => ! empty( $cannibalData['generated'] ) ? __( 'Conflicts reviewed locally', 'wwb-seo-master' ) : __( 'Needs analysis', 'wwb-seo-master' ), 'ready' => ! empty( $cannibalData['generated'] ), 'icon' => 'dashicons-randomize', 'url' => admin_url( 'admin.php?page=wwb-seo-cannibalization' ) ),
+				array( 'label' => __( 'Content Refresh', 'wwb-seo-master' ), 'status' => ! empty( $growthData['generated'] ) ? __( 'Refresh opportunities prioritized', 'wwb-seo-master' ) : __( 'Needs Search Console data', 'wwb-seo-master' ), 'ready' => ! empty( $growthData['generated'] ), 'icon' => 'dashicons-chart-line', 'url' => admin_url( 'admin.php?page=wwb-seo-growth' ) ),
 			),
 		);
 	}

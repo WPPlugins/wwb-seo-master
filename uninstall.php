@@ -23,6 +23,7 @@ function wwb_seo_v4_uninstall_site(): void {
 	$options = get_option( 'wwb_seo_v4_options', array() );
 	if ( empty( $options['delete_data_on_uninstall'] ) ) {
 		return;}
+	wp_clear_scheduled_hook( 'wwb_seo_autopilot_batch' );
 	foreach ( array(
 		'wwb_seo_v4_options',
 		'wwb_seo_master_options',
@@ -52,6 +53,19 @@ function wwb_seo_v4_uninstall_site(): void {
 		'wwb_seo_opportunity_states',
 		'wwb_seo_cannibalization_report',
 		'wwb_seo_cannibalization_states',
+		'wwb_seo_growth_report',
+		'wwb_seo_index_intelligence',
+		'wwb_seo_autopilot_report',
+		'wwb_seo_autopilot_state',
+		'wwb_seo_autopilot_build',
+		'wwb_seo_keyword_map',
+		'wwb_seo_internal_link_graph',
+		'wwb_seo_internal_link_actions',
+		'wwb_seo_release_guard',
+		'wwb_seo_release_guard_log',
+		'wwb_seo_refresh_workflow',
+		'wwb_seo_ai_readiness',
+		'wwb_seo_topical_authority',
 	) as $option ) {
 		delete_option( $option );}
 	$postKeys = array(
@@ -70,7 +84,12 @@ function wwb_seo_v4_uninstall_site(): void {
 		'_wwb_seo_v4_migration_backup',
 		'_wwb_seo_finisher_snapshot',
 		'_wwb_seo_revisions',
+		'_wwb_seo_release_baseline',
 		'_wwb_seo_cornerstone',
+		'_wwb_seo_primary_topic',
+		'_wwb_seo_search_intent',
+		'_wwb_seo_content_role',
+		'_wwb_seo_content_cluster',
 		'_wwb_seo_outgoing_ids',
 		'_wwb_seo_incoming_count',
 		'_wwb_seo_link_issues',

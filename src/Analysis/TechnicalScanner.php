@@ -22,8 +22,9 @@ use WildWebBuilder\SEOMaster\Core\SchemaDefaults;
 final class TechnicalScanner {
 	public const KEY = 'wwb_seo_technical_audit';
 
-	public function __construct( private Meta $meta, private SchemaBuilder $schemaBuilder, private ?SchemaDefaults $schemaDefaults = null ) {
+	public function __construct( private Meta $meta, private SchemaBuilder $schemaBuilder, private ?SchemaDefaults $schemaDefaults = null, private ?RenderedInspector $renderedInspector = null ) {
 		$this->schemaDefaults ??= new SchemaDefaults( $schemaBuilder );
+		$this->renderedInspector ??= new RenderedInspector();
 	}
 
 	public function reset(): void {
@@ -39,6 +40,7 @@ final class TechnicalScanner {
 				'titles'       => array(),
 				'descriptions' => array(),
 				'schema_summary' => array( 'valid' => 0, 'incomplete' => 0, 'basic' => 0, 'custom' => 0 ),
+				'rendered_summary' => array( 'inspected' => 0, 'failed' => 0, 'multiple_h1' => 0, 'hidden_h1' => 0, 'conflicts' => 0 ),
 				'started'      => current_time( 'mysql' ),
 			),
 			false
@@ -134,6 +136,7 @@ final class TechnicalScanner {
 				$this->issue( $state, $postId, 'warning', 'Incomplete guided schema', $message, 'Open WWB SEO Master on this page, find Guided schema, and complete the named fields. If this schema type does not describe the page, select a more appropriate type.', $url );
 			}
 		}
+		$this->scanRendered( $postId, is_string( $url ) ? $url : '', $state );
 		$html = apply_filters( 'wwb_seo_analysis_html', $post->post_content, $post );
 		if ( ! class_exists( '\DOMDocument' ) ) {
 			return;}
@@ -165,6 +168,31 @@ final class TechnicalScanner {
 				$state['linked'][ (string) $target ] = true;
 			} elseif ( ! str_contains( $path, '/category/' ) && ! str_contains( $path, '/tag/' ) ) {
 				$this->issue( $state, $postId, 'info', 'Potential broken internal link', 'An internal link could not be matched to published content: ' . $absolute, 'Check the link in a browser. Update or remove it if it returns an error.', $url );}
+		}
+	}
+
+	private function scanRendered( int $postId, string $url, array &$state ): void {
+		if ( $url === '' ) { return; }
+		$result = $this->renderedInspector->inspectUrl( $url );
+		if ( is_wp_error( $result ) ) {
+			++$state['rendered_summary']['failed'];
+			$this->issue( $state, $postId, 'info', 'Rendered page could not be inspected', $result->get_error_message(), 'Open the page to confirm it is reachable, then run the scan again.', $url );
+			return;
+		}
+		++$state['rendered_summary']['inspected'];
+		if ( (int) ( $result['summary']['h1'] ?? 0 ) > 1 ) { ++$state['rendered_summary']['multiple_h1']; }
+		if ( (int) ( $result['summary']['hidden_h1'] ?? 0 ) > 0 ) { ++$state['rendered_summary']['hidden_h1']; }
+		foreach ( $result['issues'] as $renderedIssue ) {
+			if ( in_array( (string) ( $renderedIssue['type'] ?? '' ), array( 'Rendered SEO title conflict', 'Multiple rendered canonicals', 'Multiple rendered robots directives', 'Invalid rendered JSON-LD' ), true ) ) { ++$state['rendered_summary']['conflicts']; }
+			$this->issue(
+				$state,
+				$postId,
+				(string) ( $renderedIssue['severity'] ?? 'info' ),
+				(string) ( $renderedIssue['type'] ?? 'Rendered page finding' ),
+				(string) ( $renderedIssue['message'] ?? '' ),
+				(string) ( $renderedIssue['recommendation'] ?? '' ),
+				$url
+			);
 		}
 	}
 

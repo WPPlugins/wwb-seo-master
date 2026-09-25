@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, redirects
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.26.5
+Stable tag: 5.37.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,10 @@ enabled separately, so you stay in control of what runs on your site.
 * Control which public content types and taxonomies appear in the WordPress XML sitemap.
 * Set validated default schema types per public content type while retaining page-level overrides.
 * Review schema completeness across published content with direct repair actions.
+* Find pages with meaningful organic click decline and prioritize content refreshes.
+* Measure SEO metadata changes against equal Search Console periods with transparent confidence labels.
+* Restore the SEO fields from before a negative experiment while preserving a new history entry.
+* Follow published URLs through robots, canonical, sitemap and optional Google inspection evidence in one Index Intelligence Center.
 
 = AEO, GEO and AI search tools =
 
@@ -185,6 +189,101 @@ It controls and extends the sitemap system built into WordPress. The sitemap
 index remains available at `/wp-sitemap.xml`.
 
 == Changelog ==
+
+= 5.37.1 =
+* Polished Topical Authority wording with correct singular and plural page and link labels.
+* Added 12-cluster pagination, preserved filters and improved no-results recovery for large sites.
+* Added 44-pixel mobile controls, stronger keyboard focus, long-name wrapping and a sticky desktop filter bar.
+* Expanded UI regression coverage for filtering, pagination, accessibility and large content sets.
+
+= 5.37.0 =
+* Added Entity & Topical Authority Center to turn mapped pages into understandable topic ecosystems.
+* Added transparent scores for topic planning, pillar clarity, coverage depth, internal structure and page readiness.
+* Added prioritized actions for missing or competing pillars, topic overlap, inferred plans, orphan pages and shallow coverage.
+* Connected Keyword Map, Internal Link Graph, AI Readiness and site identity signals in one review-first workflow.
+* Added responsive cluster cards, component-level score bars, expandable page lists and direct links to the right workspace.
+
+= 5.36.0 =
+* Added AI Search Readiness Center with an explainable site and page score.
+* Reviews identity, connected schema, optional AI discovery settings, answer passages, question coverage, source links, internal links and freshness.
+* Prioritizes the weakest published pages with concrete, review-first improvements and direct editing links.
+* Processes up to 500 recently modified pages locally without sending content to external AI services.
+* Added a polished responsive interface with honest readiness guidance and no visibility guarantees.
+
+= 5.35.0 =
+* Added Rendered SEO Inspector to analyze the final front-end HTML instead of editor content alone.
+* Detects multiple or hidden H1 headings with source hints for theme templates, WordPress blocks and page content.
+* Detects heading-level skips, duplicate title/description/canonical/robots output, invalid JSON-LD and duplicate HTML IDs.
+* Added same-site request validation, strict response limits and private local processing.
+* Integrated rendered findings and coverage metrics into the responsive Technical SEO workflow.
+
+= 5.34.1 =
+* Fixed the Search Console setup link in Index Intelligence so it opens the registered admin page instead of showing an access error.
+
+= 5.34.0 =
+* Rebuilt Growth Center as Content Refresh Center with a prioritized, evidence-based action queue.
+* Added Refresh Opportunity Score using click loss, visibility, ranking range and content age.
+* Added review-first decisions for refresh, merge, redirect, keep and noindex.
+* Added workflow states, filters and a private local activity record for up to 500 content plans.
+* Expanded Search Console page comparisons from 100 to 1,000 URLs per period for larger sites.
+* Added responsive UI for planning and tracking content refresh work.
+
+= 5.33.0 =
+* Added SEO Release Guard inside the editor with live regression checks before Update or Publish.
+* Added before-save protection for new noindex, canonical changes and removed title, description or schema.
+* Added administrator-selectable rules requiring explicit approval while keeping normal recommendations non-blocking.
+* Added an override audit log and preserved autosave and revision behavior.
+* Added a responsive guard panel with clear ready, warning and approval-required states.
+
+= 5.32.0 =
+* Added Internal Link Graph with cluster-aware visual and accessible table views.
+* Added transparent Internal Authority Scores based on relevant link and content-role signals.
+* Added orphan detection and missing supporting-to-pillar link recommendations.
+* Added a review-first Link Action Queue with anchors, copy actions and direct source editing.
+* Added cluster and action-status filters with persistent done, snoozed and reopened states.
+
+= 5.31.0 =
+* Added Keyword & Search Intent Map across all published public content.
+* Added explainable suggestions for primary topic, search intent, content role and cluster.
+* Added topic-conflict detection, missing-pillar gaps and transparent Opportunity Scores.
+* Added manual approval per page without rewriting page content.
+* Added responsive filters, search and pagination for large content maps.
+
+= 5.30.1 =
+* Replaced the 100-page Autopilot limit with full-site background scanning in batches of 50.
+* Added live coverage progress with analyzed and total page counts.
+* Added pause, continue, stop and restart controls without losing the previous completed queue.
+* Added WP-Cron continuation so scans can progress after leaving the Autopilot screen.
+* Added concurrency locking and cleanup for safe operation on large websites.
+
+= 5.30.0 =
+* Added a review-first SEO Autopilot with a prioritized recommendation queue.
+* Added field-level before-and-after previews and explicit approval for every change.
+* Added safe metadata-gap detection across recently modified public content.
+* Added capability, nonce and per-post permission checks for all Autopilot actions.
+* Added reversible Autopilot changes to SEO change history.
+
+= 5.29.0 =
+* Added Editor Experience 2.0 with a clear publishing-readiness overview.
+* Grouped search, social, schema, link and advanced tools into accessible keyboard-friendly tabs.
+* Added live area statuses and direct navigation to the part of the page that needs attention.
+* Preserved the existing live preview, audits, AI review, schema validation, revisions and safe WordPress save workflow.
+* Added a responsive, WordPress-native workspace for desktop, tablet and mobile editors.
+
+= 5.28.0 =
+* Replaced the basic Indexability inspector with a responsive Index Intelligence Center.
+* Added a bounded site-wide scan for conflicting robots, canonical and XML sitemap signals.
+* Added an explainable four-step indexability chain from publication to optional Google evidence.
+* Added per-URL read-only Google inspection with coverage, crawl date and canonical comparison.
+* Added direct repair actions, evidence states and clear separation between “indexable” and “indexed”.
+
+= 5.27.0 =
+* Added Content Growth Center with 28-day content-decay detection and prioritized refresh recommendations.
+* Added review-first SEO Growth Experiments for changes recorded by the editor, bulk tools, AI assistant and migration.
+* Added equal before-and-after Search Console comparisons for clicks, impressions, CTR and average position.
+* Added 7, 28 and 90-day measurement windows, evidence thresholds and explicit confidence labels.
+* Added safe rollback to pre-change SEO fields while retaining the replaced values in change history.
+* Added a responsive Growth Center interface with clear empty, waiting, unavailable, positive and negative states.
 
 = 5.26.5 =
 * Release preparation: completed WordPress.org translation annotations and Plugin Check cleanup.

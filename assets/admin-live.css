@@ -1041,3 +1041,66 @@
 	color: #50575e;
 	margin-top: 3px;
 }
+
+/* Editor Experience 2.0 */
+.wwb-editor-hero {
+	align-items: center;
+	background: linear-gradient(135deg, #12396b 0%, #2459a7 58%, #326fe0 100%);
+	border-radius: 14px;
+	color: #fff;
+	display: flex;
+	justify-content: space-between;
+	margin: 0 0 14px;
+	min-height: 118px;
+	overflow: hidden;
+	padding: 24px 28px;
+	position: relative;
+}
+.wwb-editor-hero::after {
+	background: rgba(255,255,255,.08);
+	border-radius: 999px;
+	content: "";
+	height: 180px;
+	position: absolute;
+	right: -55px;
+	top: -72px;
+	width: 180px;
+}
+.wwb-editor-hero h2 { color: #fff; font-size: 24px; line-height: 1.2; margin: 5px 0 7px; }
+.wwb-editor-hero p { color: #dce9ff; margin: 0; max-width: 650px; }
+.wwb-editor-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.wwb-readiness-score { align-items: center; background: #fff; border-radius: 12px; color: #1d2327; display: flex; flex-direction: column; min-width: 105px; padding: 13px; position: relative; z-index: 1; }
+.wwb-readiness-score strong { color: var(--wwb-score-color); font-size: 27px; line-height: 1; }
+.wwb-readiness-score strong small { font-size: 12px; }
+.wwb-readiness-score > span { font-size: 11px; font-weight: 700; margin-top: 5px; }
+.wwb-editor-status-grid { display: grid; gap: 10px; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 14px 0; }
+.wwb-editor-status { align-items: center; background: #fff; border: 1px solid #dcdcde; border-radius: 10px; cursor: pointer; display: grid; gap: 9px; grid-template-columns: auto 1fr auto; min-height: 64px; padding: 10px 12px; text-align: left; }
+.wwb-editor-status:hover { border-color: #2271b1; box-shadow: 0 3px 12px rgba(0,0,0,.08); }
+.wwb-editor-status > .dashicons:first-child { align-items: center; background: #edf4ff; border-radius: 8px; color: #1759a7; display: flex; height: 34px; justify-content: center; width: 34px; }
+.wwb-editor-status strong,.wwb-editor-status small { display: block; }
+.wwb-editor-status small { color: #646970; margin-top: 2px; }
+.wwb-editor-status[data-state="ready"] small { color: #16833b; }
+.wwb-editor-status[data-state="attention"] small { color: #b26200; }
+.wwb-editor-status[data-state="opportunity"] small { color: #1759a7; }
+.wwb-editor-tabs { background: #f0f3f7; border: 1px solid #dcdcde; border-radius: 11px; display: flex; gap: 4px; margin: 16px 0 12px; overflow-x: auto; padding: 5px; position: sticky; top: 32px; z-index: 20; }
+.wwb-editor-tabs button { background: transparent; border: 0; border-radius: 7px; color: #3c434a; cursor: pointer; font-weight: 600; padding: 9px 15px; white-space: nowrap; }
+.wwb-editor-tabs button:hover { background: rgba(255,255,255,.7); color: #135e96; }
+.wwb-editor-tabs button[aria-selected="true"] { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); color: #135e96; }
+.wwb-editor-tabs button:focus-visible { box-shadow: 0 0 0 2px #2271b1; outline: 0; }
+.wwb-editor-panel { animation: wwb-panel-in .18s ease-out; background: #fff; border: 1px solid #dcdcde; border-radius: 12px; padding: 22px; }
+.wwb-editor-panel[hidden] { display: none !important; }
+.wwb-panel-heading { align-items: start; border-bottom: 1px solid #e9eaec; display: flex; justify-content: space-between; margin: -4px 0 20px; padding-bottom: 15px; }
+.wwb-panel-heading h3 { font-size: 19px; margin: 3px 0 0; }
+.wwb-panel-heading span { color: #1d5da8; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.wwb-panel-heading > p { color: #646970; margin: 5px 0 0 20px; max-width: 460px; }
+@keyframes wwb-panel-in { from { opacity: .3; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (max-width: 960px) { .wwb-editor-status-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 782px) {
+	.wwb-editor-hero { align-items: flex-start; flex-direction: column; gap: 18px; padding: 20px; }
+	.wwb-readiness-score { align-items: baseline; flex-direction: row; gap: 8px; }
+	.wwb-editor-status-grid { grid-template-columns: 1fr; }
+	.wwb-editor-tabs { top: 46px; }
+	.wwb-editor-panel { padding: 16px; }
+	.wwb-panel-heading { flex-direction: column; }
+	.wwb-panel-heading > p { margin-left: 0; }
+}

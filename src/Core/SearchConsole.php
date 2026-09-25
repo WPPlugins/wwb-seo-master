@@ -173,7 +173,7 @@ final class SearchConsole {
 			return new \WP_Error( 'missing_property', __( 'Choose a Search Console property first.', 'wwb-seo-master' ) );}
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $start ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $end ) || $start > $end ) {
 			return new \WP_Error( 'invalid_dates', __( 'Use a valid Search Console date range.', 'wwb-seo-master' ) );}
-		$limit    = max( 1, min( 100, $limit ) );
+		$limit    = max( 1, min( 1000, $limit ) );
 		$cacheKey = 'wwb_seo_sc_' . md5( $property . '|' . $dimension . '|' . $start . '|' . $end . '|' . $limit );
 		$cached   = get_transient( $cacheKey );
 		if ( is_array( $cached ) ) {
@@ -260,8 +260,8 @@ final class SearchConsole {
 		$currentStart = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 1 ) . ' days' ) );
 		$previousEnd = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 2 ) . ' days' ) );
 		$previousStart = gmdate( 'Y-m-d', strtotime( '-' . ( ( $days * 2 ) + 1 ) . ' days' ) );
-		$current = $this->analyticsRange( 'page', $currentStart, $currentEnd, 100 );
-		$previous = $this->analyticsRange( 'page', $previousStart, $previousEnd, 100 );
+		$current = $this->analyticsRange( 'page', $currentStart, $currentEnd, 1000 );
+		$previous = $this->analyticsRange( 'page', $previousStart, $previousEnd, 1000 );
 		if ( is_wp_error( $current ) ) { return $current; }
 		if ( is_wp_error( $previous ) ) { return $previous; }
 		return array_slice( $this->contentDecayFromRows( $current, $previous ), 0, max( 1, min( 25, $limit ) ) );
@@ -277,10 +277,73 @@ final class SearchConsole {
 			$newClicks = (float) ( $new['clicks'] ?? 0 );
 			$drop = $oldClicks > 0 ? ( $oldClicks - $newClicks ) / $oldClicks : 0;
 			if ( $drop < 0.30 || ( $oldClicks < 5 && (float) ( $old['impressions'] ?? 0 ) < 100 ) ) { continue; }
-			$items[] = array( 'key' => $key, 'previous_clicks' => $oldClicks, 'clicks' => $newClicks, 'drop' => $drop, 'position' => (float) ( $new['position'] ?? 0 ) );
+			$items[] = array(
+				'key'                  => $key,
+				'previous_clicks'      => $oldClicks,
+				'clicks'               => $newClicks,
+				'previous_impressions' => (float) ( $old['impressions'] ?? 0 ),
+				'impressions'          => (float) ( $new['impressions'] ?? 0 ),
+				'previous_ctr'         => (float) ( $old['ctr'] ?? 0 ),
+				'ctr'                  => (float) ( $new['ctr'] ?? 0 ),
+				'previous_position'    => (float) ( $old['position'] ?? 0 ),
+				'position'             => (float) ( $new['position'] ?? 0 ),
+			);
 		}
 		usort( $items, static fn( $a, $b ) => ( $b['previous_clicks'] - $b['clicks'] ) <=> ( $a['previous_clicks'] - $a['clicks'] ) );
 		return $items;
+	}
+
+	public function pageMetrics( string $url, string $start, string $end ): array|\WP_Error {
+		$property = $this->property();
+		$url      = esc_url_raw( $url, array( 'http', 'https' ) );
+		if ( $property === '' || $url === '' ) {
+			return new \WP_Error( 'missing_page', __( 'Choose a Search Console property and a valid page.', 'wwb-seo-master' ) );
+		}
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $start ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $end ) || $start > $end ) {
+			return new \WP_Error( 'invalid_dates', __( 'Use a valid Search Console date range.', 'wwb-seo-master' ) );
+		}
+		$cacheKey = 'wwb_seo_sc_' . md5( $property . '|page-metrics|' . $url . '|' . $start . '|' . $end );
+		$cached   = get_transient( $cacheKey );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		$data = $this->request(
+			'POST',
+			'https://www.googleapis.com/webmasters/v3/sites/' . rawurlencode( $property ) . '/searchAnalytics/query',
+			array(
+				'startDate'             => $start,
+				'endDate'               => $end,
+				'dimensions'            => array( 'date' ),
+				'type'                  => 'web',
+				'aggregationType'       => 'byPage',
+				'rowLimit'              => 100,
+				'dataState'             => 'final',
+				'dimensionFilterGroups' => array(
+					array(
+						'groupType' => 'and',
+						'filters'   => array(
+							array( 'dimension' => 'page', 'operator' => 'equals', 'expression' => $url ),
+						),
+					),
+				),
+			)
+		);
+		if ( is_wp_error( $data ) ) {
+			return $data;
+		}
+		$rows    = array();
+		$rawRows = is_array( $data['rows'] ?? null ) ? $data['rows'] : array();
+		foreach ( $rawRows as $row ) {
+			$rows[] = array(
+				'clicks'      => (float) ( $row['clicks'] ?? 0 ),
+				'impressions' => (float) ( $row['impressions'] ?? 0 ),
+				'ctr'         => (float) ( $row['ctr'] ?? 0 ),
+				'position'    => (float) ( $row['position'] ?? 0 ),
+			);
+		}
+		$result = $this->sumRows( $rows );
+		set_transient( $cacheKey, $result, HOUR_IN_SECONDS );
+		return $result;
 	}
 
 	public function cannibalization( int $days = 28, int $limit = 10 ): array|\WP_Error {
