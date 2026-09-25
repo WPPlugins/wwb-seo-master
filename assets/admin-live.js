@@ -44,6 +44,11 @@
 	var baselineFingerprint = null;
 	var controlBaseline = new WeakMap();
 	var currentSaveState = 'saved';
+	var baselineTimer = null;
+	var baselineCandidate = null;
+	var baselineStableReads = 0;
+	var baselineStartedAt = Date.now();
+	var interactionStarted = false;
 	var wasSaving = false;
 	var saveState = root.querySelector('.wwb-save-state');
 	var saveStateIcon = saveState ? saveState.querySelector('.wwb-save-state-icon') : null;
@@ -169,7 +174,7 @@
 	}
 
 	function refreshSaveState() {
-		if (baselineFingerprint === null || currentSaveState === 'saving') return;
+		if (!interactionStarted || baselineFingerprint === null || currentSaveState === 'saving') return;
 		announceSaveState(isDirty() ? 'unsaved' : 'saved', false);
 	}
 
@@ -185,6 +190,7 @@
 		root.querySelectorAll('.is-modified').forEach(function (wrapper) {
 			wrapper.classList.remove('is-modified');
 		});
+		interactionStarted = false;
 		announceSaveState('saved', true);
 	}
 
@@ -196,9 +202,26 @@
 		announceSaveState('saved', root.dataset.justSaved === '1');
 	}
 
+	function initializeSaveStateWhenReady() {
+		var fingerprint = pageFingerprint();
+		if (fingerprint === baselineCandidate) {
+			baselineStableReads++;
+		} else {
+			baselineCandidate = fingerprint;
+			baselineStableReads = 0;
+		}
+		if (Date.now() - baselineStartedAt >= 1500 && baselineStableReads >= 3) {
+			window.clearInterval(baselineTimer);
+			initializeSaveState();
+		}
+	}
+
 	window.wwbSeoSaveState = {
 		isDirty: isDirty,
-		refresh: queueSaveStateRefresh,
+		refresh: function () {
+			interactionStarted = true;
+			queueSaveStateRefresh();
+		},
 		confirmSaved: confirmSaved
 	};
 
@@ -344,22 +367,28 @@
 		schedule();
 		if (event.target.matches('[name^="wwb_seo["], [name^="wwb_schema["]')) {
 			markModifiedControl(event.target);
-			queueSaveStateRefresh();
+			if (event.isTrusted) {
+				interactionStarted = true;
+				queueSaveStateRefresh();
+			}
 		}
 	});
 	root.addEventListener('change', function (event) {
 		schedule();
 		if (event.target.matches('[name^="wwb_seo["], [name^="wwb_schema["]')) {
 			markModifiedControl(event.target);
-			queueSaveStateRefresh();
+			if (event.isTrusted) {
+				interactionStarted = true;
+				queueSaveStateRefresh();
+			}
 		}
 	});
     root.addEventListener('click', function (event) {
-        var button = event.target.closest('[data-wwb-copy-url]');
+        var button = event.target.closest('[data-wwb-copy-url], [data-wwb-copy-text]');
         if (!button) return;
-        var url = button.dataset.wwbCopyUrl;
+		var text = button.dataset.wwbCopyText || button.dataset.wwbCopyUrl;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).then(function () {
+            navigator.clipboard.writeText(text).then(function () {
                 var original = button.textContent;
                 button.textContent = wwbSeoLive.labels.copied;
                 window.setTimeout(function () { button.textContent = original; }, 1400);
@@ -367,7 +396,8 @@
         }
     });
 	document.addEventListener('input', function (event) {
-		if (event.target && ['title', 'content'].indexOf(event.target.id) !== -1) {
+		if (event.isTrusted && event.target && ['title', 'content'].indexOf(event.target.id) !== -1) {
+			interactionStarted = true;
 			schedule();
 			queueSaveStateRefresh();
 		}
@@ -400,7 +430,6 @@
 			if (fingerprint !== lastEditorFingerprint) {
 				lastEditorFingerprint = fingerprint;
 				schedule();
-				queueSaveStateRefresh();
 			}
 			try {
 				var editor = wp.data.select('core/editor');
@@ -430,5 +459,6 @@
 		});
 	}
 	render();
-	initializeSaveState();
+	baselineTimer = window.setInterval(initializeSaveStateWhenReady, 250);
+	initializeSaveStateWhenReady();
 }());

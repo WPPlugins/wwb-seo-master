@@ -254,6 +254,78 @@ final class SearchConsole {
 		return array_slice( $opportunities, 0, max( 1, min( 25, $limit ) ) );
 	}
 
+	public function contentDecay( int $days = 28, int $limit = 10 ): array|\WP_Error {
+		$days = max( 7, min( 90, $days ) );
+		$currentEnd = gmdate( 'Y-m-d', strtotime( '-2 days' ) );
+		$currentStart = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 1 ) . ' days' ) );
+		$previousEnd = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 2 ) . ' days' ) );
+		$previousStart = gmdate( 'Y-m-d', strtotime( '-' . ( ( $days * 2 ) + 1 ) . ' days' ) );
+		$current = $this->analyticsRange( 'page', $currentStart, $currentEnd, 100 );
+		$previous = $this->analyticsRange( 'page', $previousStart, $previousEnd, 100 );
+		if ( is_wp_error( $current ) ) { return $current; }
+		if ( is_wp_error( $previous ) ) { return $previous; }
+		return array_slice( $this->contentDecayFromRows( $current, $previous ), 0, max( 1, min( 25, $limit ) ) );
+	}
+
+	public function contentDecayFromRows( array $current, array $previous ): array {
+		$now = array_column( $current, null, 'key' );
+		$items = array();
+		foreach ( $previous as $old ) {
+			$key = (string) ( $old['key'] ?? '' );
+			$new = $now[ $key ] ?? array( 'clicks' => 0, 'impressions' => 0, 'position' => 0 );
+			$oldClicks = (float) ( $old['clicks'] ?? 0 );
+			$newClicks = (float) ( $new['clicks'] ?? 0 );
+			$drop = $oldClicks > 0 ? ( $oldClicks - $newClicks ) / $oldClicks : 0;
+			if ( $drop < 0.30 || ( $oldClicks < 5 && (float) ( $old['impressions'] ?? 0 ) < 100 ) ) { continue; }
+			$items[] = array( 'key' => $key, 'previous_clicks' => $oldClicks, 'clicks' => $newClicks, 'drop' => $drop, 'position' => (float) ( $new['position'] ?? 0 ) );
+		}
+		usort( $items, static fn( $a, $b ) => ( $b['previous_clicks'] - $b['clicks'] ) <=> ( $a['previous_clicks'] - $a['clicks'] ) );
+		return $items;
+	}
+
+	public function cannibalization( int $days = 28, int $limit = 10 ): array|\WP_Error {
+		$rows = $this->analyticsDimensions( array( 'query', 'page' ), $days, 500 );
+		if ( is_wp_error( $rows ) ) { return $rows; }
+		return array_slice( $this->cannibalizationFromRows( $rows ), 0, max( 1, min( 25, $limit ) ) );
+	}
+
+	public function cannibalizationFromRows( array $rows ): array {
+		$groups = array();
+		foreach ( $rows as $row ) {
+			$query = (string) ( $row['keys'][0] ?? '' );
+			$page = (string) ( $row['keys'][1] ?? '' );
+			if ( $query === '' || $page === '' ) { continue; }
+			$groups[ $query ][ $page ] = ( $groups[ $query ][ $page ] ?? 0 ) + (float) ( $row['impressions'] ?? 0 );
+		}
+		$items = array();
+		foreach ( $groups as $query => $pages ) {
+			arsort( $pages );
+			$total = array_sum( $pages );
+			if ( count( $pages ) < 2 || $total < 50 ) { continue; }
+			$items[] = array( 'query' => $query, 'pages' => array_slice( $pages, 0, 3, true ), 'impressions' => $total );
+		}
+		usort( $items, static fn( $a, $b ) => $b['impressions'] <=> $a['impressions'] );
+		return $items;
+	}
+
+	private function analyticsDimensions( array $dimensions, int $days, int $limit ): array|\WP_Error {
+		$property = $this->property();
+		if ( $property === '' ) { return new \WP_Error( 'missing_property', __( 'Choose a Search Console property first.', 'wwb-seo-master' ) ); }
+		$end = gmdate( 'Y-m-d', strtotime( '-2 days' ) );
+		$start = gmdate( 'Y-m-d', strtotime( '-' . ( max( 2, min( 90, $days ) ) + 1 ) . ' days' ) );
+		$cacheKey = 'wwb_seo_sc_' . md5( $property . '|' . implode( ',', $dimensions ) . '|' . $start . '|' . $end . '|' . $limit );
+		$cached = get_transient( $cacheKey );
+		if ( is_array( $cached ) ) { return $cached; }
+		$data = $this->request( 'POST', 'https://www.googleapis.com/webmasters/v3/sites/' . rawurlencode( $property ) . '/searchAnalytics/query', array( 'startDate' => $start, 'endDate' => $end, 'dimensions' => $dimensions, 'type' => 'web', 'aggregationType' => 'auto', 'rowLimit' => max( 1, min( 500, $limit ) ), 'dataState' => 'final' ) );
+		if ( is_wp_error( $data ) ) { return $data; }
+		$rows = array();
+		foreach ( is_array( $data['rows'] ?? null ) ? $data['rows'] : array() as $row ) {
+			$rows[] = array( 'keys' => array_map( 'sanitize_text_field', (array) ( $row['keys'] ?? array() ) ), 'clicks' => (float) ( $row['clicks'] ?? 0 ), 'impressions' => (float) ( $row['impressions'] ?? 0 ), 'ctr' => (float) ( $row['ctr'] ?? 0 ), 'position' => (float) ( $row['position'] ?? 0 ) );
+		}
+		set_transient( $cacheKey, $rows, HOUR_IN_SECONDS );
+		return $rows;
+	}
+
 	private function sumRows( array $rows ): array {
 		$totals         = array(
 			'clicks'      => 0.0,
@@ -333,7 +405,14 @@ final class SearchConsole {
 		global $wpdb;
 		$like        = $wpdb->esc_like( '_transient_wwb_seo_sc_' ) . '%';
 		$timeoutLike = $wpdb->esc_like( '_transient_timeout_wwb_seo_sc_' ) . '%';
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $like, $timeoutLike ) );
+		$optionNames = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $like, $timeoutLike ) );
+		$transients  = array();
+		foreach ( $optionNames as $optionName ) {
+			$prefix = str_starts_with( $optionName, '_transient_timeout_' ) ? '_transient_timeout_' : '_transient_';
+			$transients[ substr( $optionName, strlen( $prefix ) ) ] = true;
+		}
+		foreach ( array_keys( $transients ) as $transient ) {
+			delete_transient( $transient );}
 	}
 
 	private function request( string $method, string $url, array $body = array() ): array|\WP_Error {
@@ -383,9 +462,11 @@ final class SearchConsole {
 		$data        = $this->responseData( $response );
 		if ( is_wp_error( $data ) ) {
 			return $data;}
+		if ( empty( $data['access_token'] ) ) {
+			return new \WP_Error( 'oauth_token', __( 'Google did not return an access token.', 'wwb-seo-master' ) );}
 		$data['refresh_token'] = $tokens['refresh_token'];
 		$this->storeTokens( $data );
-		return (string) ( $data['access_token'] ?? '' );
+		return (string) $data['access_token'];
 	}
 
 	private function responseData( mixed $response ): array|\WP_Error {

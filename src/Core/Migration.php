@@ -51,7 +51,9 @@ final class Migration {
 		),
 	);
 
-	public function __construct( private Meta $meta ) {}
+	public function __construct( private Meta $meta, private ?SEORevisions $revisions = null ) {
+		$this->revisions ??= new SEORevisions( $meta );
+	}
 
 	public function sources(): array {
 		return array_keys( $this->sources ); }
@@ -171,6 +173,7 @@ final class Migration {
 	public function importPost( int $postId, string $source ): int {
 		if ( ! isset( $this->sources[ $source ] ) ) {
 			return 0; }
+		$before = $this->revisions->snapshot( $postId );
 		$backup = array();
 		foreach ( Meta::FIELDS as $field ) {
 			$backup[ $field ] = get_post_meta( $postId, Meta::PREFIX . $field, true );}
@@ -193,6 +196,10 @@ final class Migration {
 					'created' => current_time( 'mysql' ),
 				)
 			);}
+		if ( $changes > 0 ) {
+			/* translators: %s: Name of the source SEO plugin. */
+			$note = sprintf( __( 'Imported from %s.', 'wwb-seo-master' ), $this->label( $source ) );
+			$this->revisions->record( $postId, $before, $this->revisions->snapshot( $postId ), 'migration', $note );}
 		return $changes;
 	}
 
@@ -243,6 +250,7 @@ final class Migration {
 	}
 
 	private function importValues( int $postId, string $source, array $values ): int {
+		$before = $this->revisions->snapshot( $postId );
 		$backup = array();
 		foreach ( Meta::FIELDS as $field ) {
 			$backup[ $field ] = get_post_meta( $postId, Meta::PREFIX . $field, true );}
@@ -264,6 +272,10 @@ final class Migration {
 					'created' => current_time( 'mysql' ),
 				)
 			);}
+		if ( $changes > 0 ) {
+			/* translators: %s: Name of the source SEO plugin. */
+			$note = sprintf( __( 'Imported from %s.', 'wwb-seo-master' ), $this->label( $source ) );
+			$this->revisions->record( $postId, $before, $this->revisions->snapshot( $postId ), 'migration', $note );}
 		return $changes;
 	}
 
@@ -303,8 +315,10 @@ final class Migration {
 			$backup = get_post_meta( $postId, self::BACKUP, true );
 			if ( ! is_array( $backup ) || ! is_array( $backup['values'] ?? null ) ) {
 				continue;}
+			$before = $this->revisions->snapshot( (int) $postId );
 			foreach ( Meta::FIELDS as $field ) {
 				$this->meta->set( (int) $postId, $field, $backup['values'][ $field ] ?? '' );}
+			$this->revisions->record( (int) $postId, $before, $this->revisions->snapshot( (int) $postId ), 'restore', __( 'Restored by migration rollback.', 'wwb-seo-master' ) );
 			delete_post_meta( $postId, self::BACKUP );
 		}
 		return array(

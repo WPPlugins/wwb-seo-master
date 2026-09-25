@@ -5,6 +5,8 @@
 
 namespace WildWebBuilder\SEOMaster\AI;
 
+use WildWebBuilder\SEOMaster\Core\Capabilities;
+
 use WildWebBuilder\SEOMaster\Core\Meta;
 
 final class Assistant {
@@ -12,7 +14,7 @@ final class Assistant {
 
 	public static function capability(): string {
 		/** This capability controls access to requests billed to the site's configured AI provider. */
-		return (string) apply_filters( 'wwb_seo_ai_capability', 'manage_options' );
+		return (string) apply_filters( 'wwb_seo_ai_capability', Capabilities::USE_AI );
 	}
 
 	public function ajaxAnalyze(): void {

@@ -239,6 +239,8 @@
 			status.textContent=skipped?'No fields were changed. '+skipped+' changed or invalid field(s) were protected from overwrite.':'No new changes were available to add.';
 			return;
 		}
+		const changeSource=document.querySelector('[name="wwb_seo_change_source"]');
+		if(changeSource){changeSource.value='ai';}
 		pendingSave=true;
 		undoButton.hidden=false;
 		applyButton.textContent=wwbSeoLive.labels.appliedPending;
@@ -259,6 +261,8 @@
             setField(fieldMap[key].selector,value);
         });
 		setContent(snapshot.content);
+		const changeSource=document.querySelector('[name="wwb_seo_change_source"]');
+		if(changeSource){changeSource.value='manual';}
 		snapshot=null;
 		pendingSave=false;
 		undoButton.hidden=true;

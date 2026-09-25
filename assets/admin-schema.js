@@ -97,6 +97,7 @@
             var attachment = frame.state().get('selection').first().toJSON();
             input.value = attachment.url || '';
             input.dispatchEvent(new Event('input', { bubbles: true }));
+			if (window.wwbSeoSaveState) window.wwbSeoSaveState.refresh();
         });
         frame.open();
     });

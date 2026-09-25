@@ -5,6 +5,8 @@
 
 namespace WildWebBuilder\SEOMaster\Admin;
 
+use WildWebBuilder\SEOMaster\Core\Capabilities;
+
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Query arguments only display post-redirect admin notices; writes verify capability and nonce in save().
 
 use WildWebBuilder\SEOMaster\AI\OpenAIClient;
@@ -13,11 +15,11 @@ final class AISettingsPage {
 	public function __construct( private OpenAIClient $client ) {}
 
 	public function menu(): void {
-		add_submenu_page( 'wwb-seo-v4', __( 'AI Assistant', 'wwb-seo-master' ), __( 'AI Assistant', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-ai', array( $this, 'page' ) );
+		add_submenu_page( 'wwb-seo-v4', __( 'AI Assistant', 'wwb-seo-master' ), __( 'AI Assistant', 'wwb-seo-master' ), Capabilities::MANAGE_SETTINGS, 'wwb-seo-ai', array( $this, 'page' ) );
 	}
 
 	public function page(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			return;}
 		$settings        = $this->client->settings();
 		$saved           = isset( $_GET['saved'] );
@@ -51,7 +53,7 @@ final class AISettingsPage {
 	}
 
 	public function save(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			wp_die( esc_html__( 'Forbidden', 'wwb-seo-master' ), '', array( 'response' => 403 ) );}
 		check_admin_referer( 'wwb_seo_ai_settings' );
 		$ok = $this->client->saveSettings( is_array( $_POST ) ? wp_unslash( $_POST ) : array() );

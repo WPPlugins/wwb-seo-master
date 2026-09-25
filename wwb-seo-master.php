@@ -16,7 +16,7 @@
 /**
  * Plugin Name: WWB SEO Master
  * Description: Easy WordPress SEO with metadata, schema, sitemaps, redirects, content checks and optional AI tools.
- * Version: 5.7.1
+ * Version: 5.26.5
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -33,23 +33,30 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.7.1' );
+define( 'WWBSEOMA_VERSION', '5.26.5' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once WWBSEOMA_DIR . 'src/Core/Meta.php';
+require_once WWBSEOMA_DIR . 'src/Core/Capabilities.php';
+require_once WWBSEOMA_DIR . 'src/Core/Templates.php';
+require_once WWBSEOMA_DIR . 'src/Core/SEORevisions.php';
 require_once WWBSEOMA_DIR . 'src/Core/Environment.php';
 require_once WWBSEOMA_DIR . 'src/Core/TermMeta.php';
 require_once WWBSEOMA_DIR . 'src/Core/Options.php';
 require_once WWBSEOMA_DIR . 'src/Core/SecretStore.php';
 require_once WWBSEOMA_DIR . 'src/Core/Redirects.php';
+require_once WWBSEOMA_DIR . 'src/Core/RedirectCsv.php';
 require_once WWBSEOMA_DIR . 'src/Core/NotFoundMonitor.php';
 require_once WWBSEOMA_DIR . 'src/Core/Migration.php';
 require_once WWBSEOMA_DIR . 'src/Core/Transfer.php';
 require_once WWBSEOMA_DIR . 'src/Core/SearchConsole.php';
 require_once WWBSEOMA_DIR . 'src/Core/SchemaBuilder.php';
+require_once WWBSEOMA_DIR . 'src/Core/SchemaDefaults.php';
 require_once WWBSEOMA_DIR . 'src/Core/Sitemap.php';
+require_once WWBSEOMA_DIR . 'src/Core/SitemapControls.php';
 require_once WWBSEOMA_DIR . 'src/Core/Indexability.php';
+require_once WWBSEOMA_DIR . 'src/Core/IndexNow.php';
 require_once WWBSEOMA_DIR . 'src/Core/LlmsTxt.php';
 require_once WWBSEOMA_DIR . 'src/Core/CrawlerPolicy.php';
 require_once WWBSEOMA_DIR . 'src/Core/BacklinkCenter.php';
@@ -58,6 +65,9 @@ require_once WWBSEOMA_DIR . 'src/Analysis/ContentDocument.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/Analyzer.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/TechnicalScanner.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/InternalLinks.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/ContentPortfolio.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/OpportunityCenter.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/CannibalizationCenter.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/SmartFinisher.php';
 require_once WWBSEOMA_DIR . 'src/AI/OpenAIClient.php';
 require_once WWBSEOMA_DIR . 'src/AI/Assistant.php';
@@ -66,6 +76,7 @@ require_once WWBSEOMA_DIR . 'src/Frontend/Breadcrumbs.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/Presenter.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/ArchivePresenter.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/AnswerBlocks.php';
+require_once WWBSEOMA_DIR . 'src/Frontend/SiteVerification.php';
 require_once WWBSEOMA_DIR . 'src/Admin/Editor.php';
 require_once WWBSEOMA_DIR . 'src/Admin/Dashboard.php';
 require_once WWBSEOMA_DIR . 'src/Admin/Settings.php';
@@ -74,6 +85,15 @@ require_once WWBSEOMA_DIR . 'src/Admin/SearchConsolePage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/TechnicalAuditPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/AISettingsPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/BacklinkCenterPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/ContentPortfolioPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/AccessPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/TemplatesPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/SitemapPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/SchemaDefaultsPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/SchemaHealthPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/OpportunityCenterPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/VersionStatus.php';
+require_once WWBSEOMA_DIR . 'src/Admin/CannibalizationPage.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/Multilingual.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/PageBuilders.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/WooCommerce.php';

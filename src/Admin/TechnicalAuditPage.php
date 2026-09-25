@@ -15,17 +15,19 @@
 
 namespace WildWebBuilder\SEOMaster\Admin;
 
+use WildWebBuilder\SEOMaster\Core\Capabilities;
+
 use WildWebBuilder\SEOMaster\Analysis\TechnicalScanner;
 
 final class TechnicalAuditPage {
 	public function __construct( private TechnicalScanner $scanner ) {}
 
 	public function menu(): void {
-		add_submenu_page( 'wwb-seo-v4', __( 'Technical SEO', 'wwb-seo-master' ), __( 'Technical SEO', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-v4-technical', array( $this, 'page' ) );
+		add_submenu_page( 'wwb-seo-v4', __( 'Technical SEO', 'wwb-seo-master' ), __( 'Technical SEO', 'wwb-seo-master' ), Capabilities::VIEW_REPORTS, 'wwb-seo-v4-technical', array( $this, 'page' ) );
 	}
 
 	public function page(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::VIEW_REPORTS ) ) {
 			return;}
 		$report = $this->scanner->report();
 		echo '<div class="wrap"><h1>' . esc_html__( 'Technical SEO scan', 'wwb-seo-master' ) . '</h1>';
@@ -58,7 +60,7 @@ final class TechnicalAuditPage {
 	}
 
 	public function scan(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::VIEW_REPORTS ) ) {
 			wp_die( esc_html__( 'Forbidden', 'wwb-seo-master' ), esc_html__( 'Forbidden', 'wwb-seo-master' ), array( 'response' => 403 ) );}
 		check_admin_referer( 'wwb_seo_technical_scan' );
 		$offset = absint( $_POST['offset'] ?? 0 );

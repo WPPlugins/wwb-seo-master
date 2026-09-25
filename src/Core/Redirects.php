@@ -139,6 +139,25 @@ final class Redirects {
 		return is_array( $stats ) ? $stats : array();
 	}
 
+	public function health(): array {
+		$items  = $this->all();
+		$health = array();
+		foreach ( $items as $path => $item ) {
+			$targetPath = $this->path( (string) wp_parse_url( (string) ( $item['to'] ?? '' ), PHP_URL_PATH ) );
+			$status     = 'healthy';
+			$detail     = '';
+			if ( isset( $items[ $targetPath ] ) ) {
+				$status = 'chain';
+				$detail = __( 'Target redirects again', 'wwb-seo-master' );
+			} elseif ( ! empty( $item['post_id'] ) && get_post_status( (int) $item['post_id'] ) !== 'publish' ) {
+				$status = 'missing';
+				$detail = __( 'Original target is no longer published', 'wwb-seo-master' );
+			}
+			$health[ $path ] = compact( 'status', 'detail' );
+		}
+		return $health;
+	}
+
 	public function migrateV3(): void {
 		if ( get_option( self::KEY, null ) !== null ) {
 			return; }

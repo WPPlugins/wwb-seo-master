@@ -20,37 +20,43 @@ namespace WildWebBuilder\SEOMaster\Admin;
 use WildWebBuilder\SEOMaster\Core\Environment;
 use WildWebBuilder\SEOMaster\Core\Meta;
 use WildWebBuilder\SEOMaster\Core\Options;
+use WildWebBuilder\SEOMaster\Core\Capabilities;
+use WildWebBuilder\SEOMaster\Core\NotFoundMonitor;
+use WildWebBuilder\SEOMaster\Analysis\OpportunityCenter;
+use WildWebBuilder\SEOMaster\Analysis\CannibalizationCenter;
+use WildWebBuilder\SEOMaster\Analysis\TechnicalScanner;
 
 final class Dashboard {
-	public function __construct( private Options $options, private Environment $environment, private Meta $meta ) {}
+	public function __construct( private Options $options, private Environment $environment, private Meta $meta, private OpportunityCenter $opportunities, private CannibalizationCenter $cannibalization, private TechnicalScanner $scanner, private NotFoundMonitor $monitor ) {}
 
 	public function menu(): void {
-		add_submenu_page( 'wwb-seo-v4', __( 'SEO Overview', 'wwb-seo-master' ), __( 'Overview', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-v4-overview', array( $this, 'page' ) );
-		add_submenu_page( 'wwb-seo-v4', __( 'Indexability', 'wwb-seo-master' ), __( 'Indexability', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-v4-indexability', array( $this, 'indexability' ) );
+		remove_submenu_page( 'wwb-seo-v4', 'wwb-seo-v4' );
+		add_submenu_page( 'wwb-seo-v4', __( 'SEO Command Center', 'wwb-seo-master' ), __( 'Command Center', 'wwb-seo-master' ), Capabilities::VIEW_REPORTS, 'wwb-seo-v4-overview', array( $this, 'page' ) );
+		add_submenu_page( 'wwb-seo-v4', __( 'Indexability', 'wwb-seo-master' ), __( 'Indexability', 'wwb-seo-master' ), Capabilities::VIEW_REPORTS, 'wwb-seo-v4-indexability', array( $this, 'indexability' ) );
+	}
+
+	public function assets( string $hook ): void {
+		if ( in_array( $hook, array( 'toplevel_page_wwb-seo-v4', 'wwb-seo_page_wwb-seo-v4-overview' ), true ) ) {
+			wp_enqueue_style( 'wwb-seo-command-center', plugins_url( 'assets/admin-command-center.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
+		}
 	}
 
 	public function page(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::VIEW_REPORTS ) && ! current_user_can( 'manage_options' ) ) {
 			return;}
 		$values = $this->options->all();
-		echo '<div class="wrap"><h1>' . esc_html__( 'WWB SEO Overview', 'wwb-seo-master' ) . '</h1>';
+		echo '<div class="wrap">';
 		if ( empty( $values['setup_complete'] ) ) {
+			echo '<h1>' . esc_html__( 'WWB SEO setup', 'wwb-seo-master' ) . '</h1>';
 			$this->wizard( $values );
 			echo '</div>';
 			return;}
-		$actions = $this->actions();
-		echo '<p>' . esc_html__( 'A short, prioritized list of the most useful things to do next. WWB SEO intentionally shows no more than five actions.', 'wwb-seo-master' ) . '</p>';
-		echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:1100px;margin:18px 0">';
-		foreach ( array_slice( $actions, 0, 5 ) as $action ) {
-			echo '<div class="postbox" style="padding:18px;border-left:5px solid ' . esc_attr( $action['color'] ) . '"><small>' . esc_html( $action['priority'] ) . '</small><h2 style="margin:6px 0">' . esc_html( $action['title'] ) . '</h2><p>' . esc_html( $action['help'] ) . '</p><a class="button ' . ( $action['priority'] === 'Fix first' ? 'button-primary' : '' ) . '" href="' . esc_url( $action['url'] ) . '">' . esc_html( $action['button'] ) . '</a></div>';
-		}
-		echo '</div>';
-		$this->health();
+		$this->commandCenter();
 		echo '</div>';
 	}
 
 	public function saveSetup(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			wp_die( esc_html__( 'Forbidden', 'wwb-seo-master' ), esc_html__( 'Forbidden', 'wwb-seo-master' ), array( 'response' => 403 ) );}
 		check_admin_referer( 'wwb_seo_setup' );
 		$current                      = $this->options->all();
@@ -66,7 +72,7 @@ final class Dashboard {
 	}
 
 	public function indexability(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::VIEW_REPORTS ) ) {
 			return;}
 		$postId = absint( $_GET['post_id'] ?? 0 );
 		echo '<div class="wrap"><h1>' . esc_html__( 'Indexability inspector', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Check whether WWB SEO is giving search engines consistent permission, canonical and sitemap signals for a published page. Use this before requesting indexing or when a page is missing from search results.', 'wwb-seo-master' ) . '</p>';
@@ -107,9 +113,93 @@ final class Dashboard {
 		echo '</form></div>';
 	}
 
+	private function commandCenter(): void {
+		$data  = $this->commandData();
+		$score = $data['score'];
+		echo '<div class="wwb-command"><section class="wwb-command-hero"><div><span class="wwb-command-eyebrow">WWB SEO MASTER · ' . esc_html( WWBSEOMA_VERSION ) . '</span><h1>' . esc_html__( 'SEO Command Center', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'One focused workspace that shows what matters, why it matters and where to act next.', 'wwb-seo-master' ) . '</p></div><div class="wwb-health" style="--score:' . esc_attr( (string) $score ) . '"><div><strong>' . esc_html( (string) $score ) . '</strong><small>' . esc_html__( 'SEO health', 'wwb-seo-master' ) . '</small></div></div></section>';
+		echo '<section class="wwb-command-summary"><div><span class="dashicons dashicons-warning"></span><strong>' . esc_html( (string) $data['urgent'] ) . '</strong><small>' . esc_html__( 'urgent', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-chart-line"></span><strong>' . esc_html( (string) $data['opportunities'] ) . '</strong><small>' . esc_html__( 'open opportunities', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-randomize"></span><strong>' . esc_html( (string) $data['cannibalization'] ) . '</strong><small>' . esc_html__( 'content conflicts', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-admin-links"></span><strong>' . esc_html( (string) $data['not_found'] ) . '</strong><small>' . esc_html__( '404 requests', 'wwb-seo-master' ) . '</small></div></section>';
+		echo '<div class="wwb-command-layout"><main><div class="wwb-command-heading"><div><span>' . esc_html__( 'Priority queue', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Your best next actions', 'wwb-seo-master' ) . '</h2></div><p>' . esc_html__( 'Ranked by likely impact and effort. WWB shows a focused list instead of overwhelming you with every possible warning.', 'wwb-seo-master' ) . '</p></div><div class="wwb-command-tasks">';
+		if ( $data['tasks'] === array() ) {
+			echo '<div class="wwb-command-empty"><span class="dashicons dashicons-yes-alt"></span><h3>' . esc_html__( 'Nothing urgent is waiting', 'wwb-seo-master' ) . '</h3><p>' . esc_html__( 'Run the source analyses from the coverage panel to look for new opportunities.', 'wwb-seo-master' ) . '</p></div>';
+		}
+		foreach ( array_slice( $data['tasks'], 0, 8 ) as $index => $task ) { $this->commandTask( $task, $index + 1 ); }
+		echo '</div></main><aside><section class="wwb-command-panel"><span class="wwb-panel-label">' . esc_html__( 'Coverage', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Keep insights current', 'wwb-seo-master' ) . '</h2>';
+		foreach ( $data['coverage'] as $item ) {
+			echo '<a class="wwb-coverage ' . esc_attr( $item['ready'] ? 'is-ready' : 'needs-run' ) . '" href="' . esc_url( $item['url'] ) . '"><span class="dashicons ' . esc_attr( $item['icon'] ) . '"></span><span><strong>' . esc_html( $item['label'] ) . '</strong><small>' . esc_html( $item['status'] ) . '</small></span><span class="dashicons dashicons-arrow-right-alt2"></span></a>';
+		}
+		echo '</section><section class="wwb-command-panel"><span class="wwb-panel-label">' . esc_html__( 'How the score works', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Transparent, not mysterious', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'The score starts at 100 and falls only for evidence WWB can verify locally or through connected Search Console data.', 'wwb-seo-master' ) . '</p><ul><li>' . esc_html__( 'Technical and environment issues', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Open high-impact opportunities', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Unreviewed content conflicts', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Recorded 404 demand', 'wwb-seo-master' ) . '</li></ul></section></aside></div></div>';
+	}
+
+	private function commandTask( array $task, int $position ): void {
+		$impact = in_array( $task['impact'], array( 'high', 'medium', 'low' ), true ) ? $task['impact'] : 'low';
+		echo '<article class="wwb-command-task impact-' . esc_attr( $impact ) . '"><div class="wwb-task-rank">' . esc_html( (string) $position ) . '</div><div class="wwb-task-body"><div class="wwb-task-tags"><span>' . esc_html( ucfirst( $impact ) . ' ' . __( 'impact', 'wwb-seo-master' ) ) . '</span><span>' . esc_html( $task['effort'] ) . '</span><span>' . esc_html( $task['category'] ) . '</span></div><h3>' . esc_html( $task['title'] ) . '</h3><p>' . esc_html( $task['reason'] ) . '</p><small><strong>' . esc_html__( 'Recommended:', 'wwb-seo-master' ) . '</strong> ' . esc_html( $task['recommendation'] ) . '</small></div><div class="wwb-task-action"><b>' . esc_html( (string) $task['score'] ) . '</b><small>' . esc_html__( 'priority', 'wwb-seo-master' ) . '</small><a class="button ' . ( $impact === 'high' ? 'button-primary' : '' ) . '" href="' . esc_url( $task['url'] ) . '">' . esc_html( $task['button'] ) . '</a></div></article>';
+	}
+
+	private function commandData(): array {
+		$tasks       = array();
+		$urgent      = 0;
+		$deductions  = 0;
+		foreach ( $this->environment->checks() as $check ) {
+			if ( ! empty( $check['ok'] ) ) { continue; }
+			++$urgent;
+			$deductions += 8;
+			$tasks[] = $this->commandItem( 96, 'high', __( 'Quick check', 'wwb-seo-master' ), __( 'Technical setup', 'wwb-seo-master' ), (string) $check['label'], (string) $check['help'], __( 'Review this system requirement before relying on SEO output.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-settings' ), __( 'Review settings', 'wwb-seo-master' ) );
+		}
+		$opportunityTasks = array_values( array_filter( $this->opportunities->tasks(), static fn( $task ) => ( $task['status'] ?? 'open' ) === 'open' ) );
+		foreach ( $opportunityTasks as $task ) {
+			$impact = (string) ( $task['priority'] ?? 'low' );
+			if ( $impact === 'high' ) { ++$urgent; $deductions += 3; }
+			$tasks[] = $this->commandItem( $impact === 'high' ? 85 : ( $impact === 'medium' ? 65 : 45 ), $impact, $impact === 'high' ? __( 'Medium effort', 'wwb-seo-master' ) : __( 'Quick win', 'wwb-seo-master' ), $this->categoryLabel( (string) ( $task['category'] ?? '' ) ), (string) ( $task['title'] ?? '' ), (string) ( $task['reason'] ?? '' ), (string) ( $task['recommendation'] ?? '' ), (string) ( $task['url'] ?? '' ), (string) ( $task['action_label'] ?? __( 'Open', 'wwb-seo-master' ) ) );
+		}
+		$cannibalCases = array_values( array_filter( $this->cannibalization->cases(), static fn( $case ) => ( $case['status'] ?? 'open' ) === 'open' ) );
+		foreach ( $cannibalCases as $case ) {
+			$score = min( 94, max( 55, (int) ( $case['opportunity_score'] ?? 55 ) ) );
+			if ( $score >= 75 ) { ++$urgent; $deductions += 4; }
+			/* translators: %s: Search query with competing pages. */
+			$tasks[] = $this->commandItem( $score, $score >= 75 ? 'high' : 'medium', __( 'Needs review', 'wwb-seo-master' ), __( 'Cannibalization', 'wwb-seo-master' ), sprintf( __( 'Review “%s”', 'wwb-seo-master' ), (string) ( $case['query'] ?? '' ) ), (string) ( $case['reason'] ?? '' ), (string) ( $case['decision']['label'] ?? __( 'Compare the competing pages and choose a primary page.', 'wwb-seo-master' ) ), admin_url( 'admin.php?page=wwb-seo-cannibalization' ), __( 'Open decision', 'wwb-seo-master' ) );
+		}
+		$notFound = $this->monitor->all();
+		$notFoundHits = array_sum( array_map( static fn( $item ) => absint( $item['hits'] ?? 0 ), $notFound ) );
+		if ( $notFoundHits > 0 ) {
+			$deductions += min( 10, count( $notFound ) );
+			/* translators: %d: Number of recorded requests for missing URLs. */
+			$tasks[] = $this->commandItem( min( 82, 55 + count( $notFound ) ), count( $notFound ) >= 5 ? 'high' : 'medium', __( 'Quick win', 'wwb-seo-master' ), __( '404 recovery', 'wwb-seo-master' ), __( 'Recover requested missing URLs', 'wwb-seo-master' ), sprintf( _n( '%d recorded request points to a missing URL.', '%d recorded requests point to missing URLs.', $notFoundHits, 'wwb-seo-master' ), $notFoundHits ), __( 'Redirect valuable requests to the closest relevant destination and dismiss harmless noise.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-v4-404' ), __( 'Review 404s', 'wwb-seo-master' ) );
+		}
+		if ( $this->options->get( 'organization_name', '' ) === '' ) {
+			$deductions += 4;
+			$tasks[] = $this->commandItem( 58, 'medium', __( 'Quick win', 'wwb-seo-master' ), __( 'Knowledge graph', 'wwb-seo-master' ), __( 'Complete your public identity', 'wwb-seo-master' ), __( 'The site-wide schema graph is missing a recognizable organization or person name.', 'wwb-seo-master' ), __( 'Add the public name and logo visitors associate with this website.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-settings' ), __( 'Add identity', 'wwb-seo-master' ) );
+		}
+		$technical = $this->scanner->report();
+		$technicalReady = ( $technical['status'] ?? '' ) === 'complete';
+		$cannibalData = $this->cannibalization->report();
+		$opportunityData = $this->opportunities->data();
+		if ( ! $technicalReady ) { $tasks[] = $this->commandItem( 72, 'medium', __( 'About 1 minute', 'wwb-seo-master' ), __( 'Technical SEO', 'wwb-seo-master' ), __( 'Build your technical baseline', 'wwb-seo-master' ), __( 'No completed technical scan is available yet.', 'wwb-seo-master' ), __( 'Run the local scan so Command Center can prioritize page-level issues.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-v4-technical' ), __( 'Run scan', 'wwb-seo-master' ) ); }
+		usort( $tasks, static fn( $a, $b ) => ( $b['score'] <=> $a['score'] ) ?: strcmp( $a['title'], $b['title'] ) );
+		$deductions += min( 25, count( array_filter( $opportunityTasks, static fn( $task ) => ( $task['priority'] ?? '' ) === 'high' ) ) * 2 );
+		$deductions += min( 15, count( $cannibalCases ) * 2 );
+		return array(
+			'score' => max( 0, 100 - min( 100, $deductions ) ), 'urgent' => $urgent,
+			'opportunities' => count( $opportunityTasks ), 'cannibalization' => count( $cannibalCases ), 'not_found' => $notFoundHits, 'tasks' => $tasks,
+			'coverage' => array(
+				/* translators: %d: Number of pages included in the latest technical scan. */
+				array( 'label' => __( 'Technical scan', 'wwb-seo-master' ), 'status' => $technicalReady ? sprintf( __( '%d pages checked', 'wwb-seo-master' ), absint( $technical['processed'] ?? 0 ) ) : __( 'Run your first scan', 'wwb-seo-master' ), 'ready' => $technicalReady, 'icon' => 'dashicons-admin-tools', 'url' => admin_url( 'admin.php?page=wwb-seo-v4-technical' ) ),
+				array( 'label' => __( 'Opportunity Center', 'wwb-seo-master' ), 'status' => ! empty( $opportunityData['generated'] ) ? __( 'Action list available', 'wwb-seo-master' ) : __( 'Needs analysis', 'wwb-seo-master' ), 'ready' => ! empty( $opportunityData['generated'] ), 'icon' => 'dashicons-chart-area', 'url' => admin_url( 'admin.php?page=wwb-seo-opportunities' ) ),
+				array( 'label' => __( 'Cannibalization', 'wwb-seo-master' ), 'status' => ! empty( $cannibalData['generated'] ) ? __( 'Conflicts reviewed locally', 'wwb-seo-master' ) : __( 'Needs analysis', 'wwb-seo-master' ), 'ready' => ! empty( $cannibalData['generated'] ), 'icon' => 'dashicons-randomize', 'url' => admin_url( 'admin.php?page=wwb-seo-cannibalization' ) ),
+			),
+		);
+	}
+
+	private function commandItem( int $score, string $impact, string $effort, string $category, string $title, string $reason, string $recommendation, string $url, string $button ): array {
+		return compact( 'score', 'impact', 'effort', 'category', 'title', 'reason', 'recommendation', 'url', 'button' );
+	}
+
+	private function categoryLabel( string $category ): string {
+		return array( 'technical' => __( 'Technical SEO', 'wwb-seo-master' ), 'links' => __( 'Internal links', 'wwb-seo-master' ), 'content' => __( 'Content', 'wwb-seo-master' ), 'search' => __( 'Search performance', 'wwb-seo-master' ) )[ $category ] ?? __( 'SEO improvement', 'wwb-seo-master' );
+	}
+
 	private function actions(): array {
 		$items     = array();
-		$settings  = admin_url( 'admin.php?page=wwb-seo-v4' );
+		$settings  = admin_url( 'admin.php?page=wwb-seo-settings' );
 		$siteKit   = $this->environment->siteKit();
 		$conflicts = $this->environment->conflicts();
 		foreach ( $this->environment->checks() as $check ) {

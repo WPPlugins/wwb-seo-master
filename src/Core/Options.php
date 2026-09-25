@@ -38,6 +38,10 @@ final class Options {
 			'breadcrumbs'              => 1,
 			'monitor_404'              => 0,
 			'search_console'           => 0,
+			'indexnow'                 => 0,
+			'google_verification'      => '',
+			'bing_verification'        => '',
+			'pinterest_verification'   => '',
 			'site_kit_mode'            => 0,
 			'conflict_protection'      => 1,
 			'author_archives'          => 'index',
@@ -77,13 +81,17 @@ final class Options {
 	public function sanitize( mixed $input ): array {
 		$input  = is_array( $input ) ? $input : array();
 		$output = $this->defaults();
-		foreach ( array( 'enabled', 'metadata', 'schema', 'social', 'sitemap', 'llms_txt', 'crawler_controls', 'redirects', 'auto_redirects', 'breadcrumbs', 'monitor_404', 'search_console', 'site_kit_mode', 'conflict_protection', 'setup_complete', 'delete_data_on_uninstall' ) as $key ) {
+		foreach ( array( 'enabled', 'metadata', 'schema', 'social', 'sitemap', 'llms_txt', 'crawler_controls', 'redirects', 'auto_redirects', 'breadcrumbs', 'monitor_404', 'search_console', 'indexnow', 'site_kit_mode', 'conflict_protection', 'setup_complete', 'delete_data_on_uninstall' ) as $key ) {
 			$output[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 		}
 		$output['organization_name']      = sanitize_text_field( (string) ( $input['organization_name'] ?? '' ) );
 		$output['organization_logo']      = esc_url_raw( (string) ( $input['organization_logo'] ?? '' ) );
 		$output['organization_email']     = sanitize_email( (string) ( $input['organization_email'] ?? '' ) );
 		$output['organization_telephone'] = sanitize_text_field( (string) ( $input['organization_telephone'] ?? '' ) );
+		foreach ( array( 'google_verification', 'bing_verification', 'pinterest_verification' ) as $verification ) {
+			$value = sanitize_text_field( (string) ( $input[ $verification ] ?? '' ) );
+			$output[ $verification ] = preg_match( '/^[A-Za-z0-9._-]{0,200}$/', $value ) ? $value : '';
+		}
 		$sameAs                           = is_array( $input['organization_same_as'] ?? null ) ? $input['organization_same_as'] : preg_split( '/\R/u', (string) ( $input['organization_same_as'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
 		$output['organization_same_as']   = array_values( array_filter( array_map( 'esc_url_raw', is_array( $sameAs ) ? $sameAs : array() ) ) );
 		$output['llms_limit']             = max( 5, min( 50, absint( $input['llms_limit'] ?? 20 ) ) );

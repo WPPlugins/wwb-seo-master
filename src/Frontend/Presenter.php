@@ -17,14 +17,22 @@ namespace WildWebBuilder\SEOMaster\Frontend;
 
 use WildWebBuilder\SEOMaster\Core\Meta;
 use WildWebBuilder\SEOMaster\Core\Options;
+use WildWebBuilder\SEOMaster\Core\Templates;
 
 final class Presenter {
-	public function __construct( private Meta $meta, private Options $options, private SchemaGraph $schema ) {}
+	public function __construct( private Meta $meta, private Options $options, private SchemaGraph $schema, private ?Templates $templates = null ) {
+		$this->templates ??= new Templates();
+	}
 
 	public function title( array $parts ): array {
 		if ( ! $this->options->enabled( 'metadata' ) || ! is_singular() || $this->conflict() ) {
 			return $parts; }
-		$title = $this->meta->get( get_queried_object_id(), 'title' );
+		$id    = get_queried_object_id();
+		$post  = get_post( $id );
+		$title = $this->meta->get( $id, 'title' );
+		if ( $title === '' && $post instanceof \WP_Post ) {
+			$title = $this->templates->title( $post, '' );
+		}
 		if ( $title !== '' ) {
 			$parts['title'] = $title; }
 		return $parts;
@@ -44,12 +52,17 @@ final class Presenter {
 		$post = get_post( $id );
 		if ( ! $post ) {
 			return; }
-		$title       = $this->meta->get( $id, 'title', wp_get_document_title() );
-		$description = $this->meta->get( $id, 'description', wp_trim_words( wp_strip_all_tags( $post->post_content ), 28 ) );
+		$titleFallback       = $this->templates->title( $post, wp_get_document_title() );
+		$descriptionFallback = $this->templates->description( $post, wp_trim_words( wp_strip_all_tags( $post->post_content ), 28 ) );
+		$title               = $this->meta->get( $id, 'title', $titleFallback );
+		$description         = $this->meta->get( $id, 'description', $descriptionFallback );
 		$canonical   = $this->meta->get( $id, 'canonical', get_permalink( $id ) );
 		$robots      = $this->meta->get( $id, 'robots', 'index,follow,max-image-preview:large' );
 		if ( is_attachment() && $this->options->get( 'attachment_pages', 'keep' ) === 'noindex' ) {
 			$robots = 'noindex,follow';
+		}
+		if ( ! get_option( 'blog_public' ) ) {
+			$robots = 'noindex,nofollow';
 		}
 		echo "\n<!-- WWB SEO Master -->\n";
 		echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";

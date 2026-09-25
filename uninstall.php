@@ -40,6 +40,18 @@ function wwb_seo_v4_uninstall_site(): void {
 		'wwb_seo_ai_api_key',
 		'wwb_seo_ai_usage',
 		'wwb_seo_backlink_center',
+		'wwb_seo_content_index',
+		'wwb_seo_indexnow_queue',
+		'wwb_seo_indexnow_status',
+		'wwb_seo_indexnow_key',
+		'wwb_seo_capabilities_version',
+		'wwb_seo_templates',
+		'wwb_seo_sitemap_controls',
+		'wwb_seo_schema_defaults',
+		'wwb_seo_opportunity_tasks',
+		'wwb_seo_opportunity_states',
+		'wwb_seo_cannibalization_report',
+		'wwb_seo_cannibalization_states',
 	) as $option ) {
 		delete_option( $option );}
 	$postKeys = array(
@@ -57,6 +69,11 @@ function wwb_seo_v4_uninstall_site(): void {
 		'_wwb_seo_v4_audit',
 		'_wwb_seo_v4_migration_backup',
 		'_wwb_seo_finisher_snapshot',
+		'_wwb_seo_revisions',
+		'_wwb_seo_cornerstone',
+		'_wwb_seo_outgoing_ids',
+		'_wwb_seo_incoming_count',
+		'_wwb_seo_link_issues',
 	);
 	foreach ( $postKeys as $key ) {
 		$wpdb->delete( $wpdb->postmeta, array( 'meta_key' => $key ), array( '%s' ) );}
@@ -71,6 +88,15 @@ function wwb_seo_v4_uninstall_site(): void {
 	$allLike        = $wpdb->esc_like( '_transient_wwb_seo_' ) . '%';
 	$allTimeoutLike = $wpdb->esc_like( '_transient_timeout_wwb_seo_' ) . '%';
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $allLike, $allTimeoutLike ) );
+	foreach ( wp_roles()->roles as $roleName => $details ) {
+		$role = get_role( $roleName );
+		if ( ! $role ) {
+			continue;
+		}
+		foreach ( array( 'wwb_seo_access_menu', 'wwb_seo_view_reports', 'wwb_seo_edit_content', 'wwb_seo_manage_redirects', 'wwb_seo_use_ai', 'wwb_seo_manage_settings' ) as $capability ) {
+			$role->remove_cap( $capability );
+		}
+	}
 }
 
 if ( is_multisite() ) {

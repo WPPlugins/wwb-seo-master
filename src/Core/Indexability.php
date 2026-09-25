@@ -54,28 +54,28 @@ final class Indexability {
 			do {
 				$candidates = get_posts(
 					array(
-						'post_type'              => $postType,
-						'post_status'            => 'publish',
-						'fields'                 => 'ids',
-						'posts_per_page'         => 500,
-						'paged'                  => $page,
-						'orderby'                => 'ID',
-						'order'                  => 'ASC',
-						'no_found_rows'          => true,
-						'update_post_meta_cache' => true,
-						'update_post_term_cache' => false,
-						'meta_query'             => array(
-							'relation' => 'OR',
-							array(
-								'key'     => Meta::PREFIX . 'robots',
-								'value'   => 'noindex',
-								'compare' => 'LIKE',
-							),
-							array(
-								'key'     => Meta::PREFIX . 'canonical',
-								'compare' => 'EXISTS',
-							),
+					'post_type'              => $postType,
+					'post_status'            => 'publish',
+					'fields'                 => 'ids',
+					'posts_per_page'         => 500,
+					'paged'                  => $page,
+					'orderby'                => 'ID',
+					'order'                  => 'ASC',
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => true,
+					'update_post_term_cache' => false,
+					'meta_query'             => array(
+						'relation' => 'OR',
+						array(
+							'key'     => Meta::PREFIX . 'robots',
+							'value'   => 'noindex',
+							'compare' => 'LIKE',
 						),
+						array(
+							'key'     => Meta::PREFIX . 'canonical',
+							'compare' => 'EXISTS',
+						),
+					),
 					)
 				);
 				foreach ( $candidates as $id ) {

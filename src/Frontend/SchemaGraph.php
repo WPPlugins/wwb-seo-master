@@ -17,9 +17,12 @@ namespace WildWebBuilder\SEOMaster\Frontend;
 
 use WildWebBuilder\SEOMaster\Core\Meta;
 use WildWebBuilder\SEOMaster\Core\Options;
+use WildWebBuilder\SEOMaster\Core\SchemaDefaults;
 
 final class SchemaGraph {
-	public function __construct( private Meta $meta, private Options $options, private ?Breadcrumbs $breadcrumbs = null, private ?\WildWebBuilder\SEOMaster\Core\SchemaBuilder $builder = null ) {}
+	public function __construct( private Meta $meta, private Options $options, private ?Breadcrumbs $breadcrumbs = null, private ?\WildWebBuilder\SEOMaster\Core\SchemaBuilder $builder = null, private ?SchemaDefaults $defaults = null ) {
+		$this->defaults ??= new SchemaDefaults( $this->builder );
+	}
 
 	public function build( int $postId, string $title, string $description, string $canonical ): array {
 		$custom = json_decode( $this->meta->get( $postId, 'schema_json' ), true );
@@ -88,7 +91,7 @@ final class SchemaGraph {
 		$graph[]   = $page;
 		$pageIndex = array_key_last( $graph );
 		if ( $this->builder ) {
-			$fallback = get_post_type( $postId ) === 'post' ? 'Article' : 'WebPage';
+			$fallback = $this->defaults->typeForPost( $postId );
 			$type     = $this->meta->get( $postId, 'schema_type', $fallback );
 			$node     = $this->builder->node( $postId, $type, $this->builder->data( $postId ), $canonical, $title, $description );
 			if ( $node !== array() ) {

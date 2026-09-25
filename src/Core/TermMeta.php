@@ -32,7 +32,7 @@ final class TermMeta {
 						'single'            => true,
 						'show_in_rest'      => true,
 						'sanitize_callback' => $field === 'canonical' ? 'esc_url_raw' : 'sanitize_text_field',
-						'auth_callback'     => static fn( $allowed, $key, $objectId )=>current_user_can( 'edit_term', $objectId ),
+						'auth_callback'     => static fn( $allowed, $key, $objectId )=>current_user_can( Capabilities::EDIT_CONTENT ) && current_user_can( 'edit_term', $objectId ),
 					)
 				);
 			}
@@ -49,6 +49,9 @@ final class TermMeta {
 	}
 
 	public function addFields(): void {
+		if ( ! current_user_can( Capabilities::EDIT_CONTENT ) ) {
+			return;
+		}
 		wp_nonce_field( 'wwb_seo_term', 'wwb_seo_term_nonce' );
 		foreach ( self::FIELDS as $field ) {
 			echo '<div class="form-field"><label for="wwb-seo-' . esc_attr( $field ) . '">' . esc_html( $this->label( $field ) ) . '</label>';
@@ -57,6 +60,9 @@ final class TermMeta {
 	}
 
 	public function editFields( \WP_Term $term ): void {
+		if ( ! current_user_can( Capabilities::EDIT_CONTENT ) ) {
+			return;
+		}
 		wp_nonce_field( 'wwb_seo_term', 'wwb_seo_term_nonce' );
 		foreach ( self::FIELDS as $field ) {
 			echo '<tr class="form-field"><th><label for="wwb-seo-' . esc_attr( $field ) . '">' . esc_html( $this->label( $field ) ) . '</label></th><td>';
@@ -67,7 +73,7 @@ final class TermMeta {
 	public function save( int $termId ): void {
 		if ( ! isset( $_POST['wwb_seo_term_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wwb_seo_term_nonce'] ) ), 'wwb_seo_term' ) ) {
 			return; }
-		if ( ! current_user_can( 'edit_term', $termId ) ) {
+		if ( ! current_user_can( Capabilities::EDIT_CONTENT ) || ! current_user_can( 'edit_term', $termId ) ) {
 			return; }
 		$data = isset( $_POST['wwb_seo_term'] ) && is_array( $_POST['wwb_seo_term'] ) ? wp_unslash( $_POST['wwb_seo_term'] ) : array();
 		foreach ( self::FIELDS as $field ) {

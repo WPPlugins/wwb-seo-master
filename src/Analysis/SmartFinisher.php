@@ -84,8 +84,8 @@ final class SmartFinisher {
 			'predicted_score' => $this->predictedScore( $checks, $packages['recommended'] ),
 			'verdict'         => $verdict,
 			'confidence'      => $confidence,
-			/* translators: %d: Number of recommended SEO improvements. */
-			'summary'         => sprintf( _n( '%d improvement is recommended.', '%d improvements are recommended.', count( $failed ), 'wwb-seo-master' ), count( $failed ) ),
+			/* translators: %d: Number of SEO checks that need attention. */
+			'summary'         => sprintf( _n( '%d SEO check needs attention.', '%d SEO checks need attention.', count( $failed ), 'wwb-seo-master' ), count( $failed ) ),
 			'reasons'         => array_map( static fn( $check )=> (string) $check['recommendation'], array_slice( $failed, 0, 5 ) ),
 			'packages'        => $packages,
 		);

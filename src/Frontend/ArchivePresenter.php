@@ -121,7 +121,7 @@ final class ArchivePresenter {
 		$title       = get_the_archive_title();
 		$description = '';
 		$canonical   = $this->currentUrl();
-		$robots      = 'index,follow,max-image-preview:large';
+		$robots      = get_option( 'blog_public' ) ? 'index,follow,max-image-preview:large' : 'noindex,nofollow';
 		if ( is_category() || is_tag() || is_tax() ) {
 			$term = get_queried_object();
 			if ( ! $term instanceof \WP_Term ) {
@@ -151,6 +151,9 @@ final class ArchivePresenter {
 			}
 		} elseif ( ! is_post_type_archive() ) {
 			return null; }
+		if ( ! get_option( 'blog_public' ) ) {
+			$robots = 'noindex,nofollow';
+		}
 		return compact( 'title', 'description', 'canonical', 'robots' );
 	}
 

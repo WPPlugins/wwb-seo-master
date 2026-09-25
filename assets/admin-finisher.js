@@ -42,7 +42,16 @@
             var field = row.getAttribute('data-finisher-field');
             var value = valueFor(field);
             row.querySelector('.wwb-finisher-recommended').textContent = value || 'Not set';
+			var input = target(field);
+			var checkbox = row.querySelector('.wwb-finisher-select');
+			var unchanged = !input || String(input.value || '') === value;
+			row.classList.toggle('is-unchanged', unchanged);
+			if (checkbox) {
+				checkbox.disabled = unchanged;
+				checkbox.checked = !unchanged;
+			}
         });
+		updateSelection();
     }
 
     function target(field) {
@@ -80,6 +89,8 @@
 		if (changed > 0) {
 			var applied = panel.querySelector('[name="wwb_finisher_applied"]');
 			if (applied) applied.value = '1';
+			var source = document.querySelector('[name="wwb_seo_change_source"]');
+			if (source) source.value = 'smart_finisher';
 			showPending(message);
 			if (window.wwbSeoSaveState) window.wwbSeoSaveState.refresh();
 		}
@@ -87,7 +98,7 @@
 	}
 
 	function updateSelection() {
-		var boxes = Array.prototype.slice.call(panel.querySelectorAll('.wwb-finisher-select'));
+		var boxes = Array.prototype.slice.call(panel.querySelectorAll('.wwb-finisher-select:not(:disabled)'));
 		var checked = boxes.filter(function (checkbox) { return checkbox.checked; }).length;
 		if (selectedCount) selectedCount.textContent = checked + ' of ' + boxes.length + ' selected';
 		if (apply) apply.disabled = checked === 0;
@@ -104,7 +115,7 @@
 	var selectAll = panel.querySelector('.wwb-finisher-select-all');
 	if (selectAll) {
 		selectAll.addEventListener('change', function () {
-			panel.querySelectorAll('.wwb-finisher-select').forEach(function (checkbox) {
+			panel.querySelectorAll('.wwb-finisher-select:not(:disabled)').forEach(function (checkbox) {
 				checkbox.checked = selectAll.checked;
 			});
 			updateSelection();
@@ -121,6 +132,8 @@
 	if (restore) {
 		restore.addEventListener('click', function () {
 			fill(data.snapshot || {}, false, wwbSeoLive.labels.finisherRestored);
+			var source = document.querySelector('[name="wwb_seo_change_source"]');
+			if (source) source.value = 'restore';
 		});
 	}
 	window.addEventListener('wwb:seo-save-state', function (event) {

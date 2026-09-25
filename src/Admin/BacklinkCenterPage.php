@@ -3,6 +3,8 @@
 
 namespace WildWebBuilder\SEOMaster\Admin;
 
+use WildWebBuilder\SEOMaster\Core\Capabilities;
+
 // phpcs:disable WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- All writes call guard() before processing input; remaining query arguments are read-only notices/tabs.
 // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Unslashed array inputs are validated and sanitized by BacklinkCenter before storage.
 
@@ -13,11 +15,11 @@ final class BacklinkCenterPage {
 	public function __construct( private BacklinkCenter $center, private OpenAIClient $ai ) {}
 
 	public function menu(): void {
-		add_submenu_page( 'wwb-seo-v4', __( 'Backlink Center', 'wwb-seo-master' ), __( 'Backlink Center', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-backlinks', array( $this, 'page' ) );
+		add_submenu_page( 'wwb-seo-v4', __( 'Backlink Center', 'wwb-seo-master' ), __( 'Backlink Center', 'wwb-seo-master' ), Capabilities::EDIT_CONTENT, 'wwb-seo-backlinks', array( $this, 'page' ) );
 	}
 
 	public function page(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::EDIT_CONTENT ) ) {
 			return;}
 		$data = $this->center->all();
 		echo '<div class="wrap"><h1>' . esc_html__( 'Backlink Center', 'wwb-seo-master' ) . '</h1>';
@@ -165,7 +167,7 @@ final class BacklinkCenterPage {
 		$this->center->adoptIdea( $index );
 		$this->redirect();}
 	public function generateAICandidates(): void {
-		$this->guard( 'wwb_seo_backlink_ai' );
+		$this->guard( 'wwb_seo_backlink_ai', Capabilities::USE_AI );
 		$settings = $this->ai->settings();
 		$today    = gmdate( 'Y-m-d' );
 		$usage    = get_option( 'wwb_seo_ai_usage', array() );
@@ -192,12 +194,12 @@ final class BacklinkCenterPage {
 		$this->redirect( 'saved=1' );
 	}
 	public function adoptAICandidates(): void {
-		$this->guard( 'wwb_seo_backlink_ai_adopt' );
+		$this->guard( 'wwb_seo_backlink_ai_adopt', Capabilities::USE_AI );
 		$selected = isset( $_POST['candidates'] ) && is_array( $_POST['candidates'] ) ? wp_unslash( $_POST['candidates'] ) : array();
 		$this->center->adoptAICandidates( $selected );
 		$this->redirect( 'saved=1' );}
-	private function guard( string $nonce ): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+	private function guard( string $nonce, string $capability = Capabilities::EDIT_CONTENT ): void {
+		if ( ! current_user_can( Capabilities::EDIT_CONTENT ) || ! current_user_can( $capability ) ) {
 			wp_die( esc_html__( 'Forbidden', 'wwb-seo-master' ), '', array( 'response' => 403 ) );
 		}check_admin_referer( $nonce );}
 	private function redirect( string $query = 'saved=1' ): void {

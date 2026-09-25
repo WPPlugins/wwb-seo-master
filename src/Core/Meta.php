@@ -17,7 +17,7 @@ namespace WildWebBuilder\SEOMaster\Core;
 
 final class Meta {
 	public const PREFIX = '_wwb_seo_';
-	public const FIELDS = array( 'title', 'description', 'focus_keyword', 'canonical', 'robots', 'og_title', 'og_description', 'og_image', 'schema_type', 'schema_data', 'schema_json' );
+	public const FIELDS = array( 'title', 'description', 'focus_keyword', 'canonical', 'robots', 'og_title', 'og_description', 'og_image', 'schema_type', 'schema_data', 'schema_json', 'cornerstone' );
 
 	public function register(): void {
 		foreach ( self::FIELDS as $field ) {
@@ -32,7 +32,7 @@ final class Meta {
 					'single'            => true,
 					'show_in_rest'      => true,
 					'sanitize_callback' => $sanitize,
-					'auth_callback'     => static fn( $allowed, $key, $objectId ) => current_user_can( 'edit_post', $objectId ),
+					'auth_callback'     => static fn( $allowed, $key, $objectId ) => current_user_can( Capabilities::EDIT_CONTENT ) && current_user_can( 'edit_post', $objectId ),
 				)
 			);
 		}

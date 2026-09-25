@@ -17,11 +17,14 @@ namespace WildWebBuilder\SEOMaster\Analysis;
 
 use WildWebBuilder\SEOMaster\Core\Meta;
 use WildWebBuilder\SEOMaster\Core\SchemaBuilder;
+use WildWebBuilder\SEOMaster\Core\SchemaDefaults;
 
 final class TechnicalScanner {
 	public const KEY = 'wwb_seo_technical_audit';
 
-	public function __construct( private Meta $meta, private SchemaBuilder $schemaBuilder ) {}
+	public function __construct( private Meta $meta, private SchemaBuilder $schemaBuilder, private ?SchemaDefaults $schemaDefaults = null ) {
+		$this->schemaDefaults ??= new SchemaDefaults( $schemaBuilder );
+	}
 
 	public function reset(): void {
 		update_option(
@@ -35,6 +38,7 @@ final class TechnicalScanner {
 				'scanned'      => array(),
 				'titles'       => array(),
 				'descriptions' => array(),
+				'schema_summary' => array( 'valid' => 0, 'incomplete' => 0, 'basic' => 0, 'custom' => 0 ),
 				'started'      => current_time( 'mysql' ),
 			),
 			false
@@ -112,13 +116,24 @@ final class TechnicalScanner {
 		$canonical = $this->meta->get( $postId, 'canonical' );
 		if ( $canonical !== '' && strcasecmp( (string) wp_parse_url( $canonical, PHP_URL_HOST ), (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) !== 0 ) {
 			$this->issue( $state, $postId, 'info', 'External canonical', 'The canonical points to a different website.', 'Confirm that the external page is intentionally the preferred version.', $url );}
-		$type         = $this->meta->get( $postId, 'schema_type', $post->post_type === 'post' ? 'Article' : 'WebPage' );
-		$schemaData   = $this->schemaBuilder->resolvedData( $postId, $type, $this->schemaBuilder->data( $postId ), $title );
-		$schemaErrors = $this->schemaBuilder->validate( $type, $schemaData );
-		if ( $type !== 'WebPage' && $schemaErrors !== array() ) {
+		$customSchema = json_decode( $this->meta->get( $postId, 'schema_json' ), true );
+		if ( is_array( $customSchema ) ) {
+			++$state['schema_summary']['custom'];
+		} else {
+			$type         = $this->meta->get( $postId, 'schema_type', $this->schemaDefaults->typeForPost( $post ) );
+			$schemaData   = $this->schemaBuilder->resolvedData( $postId, $type, $this->schemaBuilder->data( $postId ), $title );
+			$schemaErrors = $this->schemaBuilder->validate( $type, $schemaData );
+			if ( $type === 'WebPage' ) {
+				++$state['schema_summary']['basic'];
+			} elseif ( $schemaErrors === array() ) {
+				++$state['schema_summary']['valid'];
+			} else {
+				++$state['schema_summary']['incomplete'];
 			/* translators: 1: Schema type, 2: Human-readable missing-field messages. */
 			$message = sprintf( __( '%1$s schema is incomplete: %2$s', 'wwb-seo-master' ), $type, implode( ' ', array_values( $schemaErrors ) ) );
-			$this->issue( $state, $postId, 'warning', 'Incomplete guided schema', $message, 'Open WWB SEO Master on this page, find Guided schema, and complete the named fields. If this schema type does not describe the page, select a more appropriate type.', $url );}
+				$this->issue( $state, $postId, 'warning', 'Incomplete guided schema', $message, 'Open WWB SEO Master on this page, find Guided schema, and complete the named fields. If this schema type does not describe the page, select a more appropriate type.', $url );
+			}
+		}
 		$html = apply_filters( 'wwb_seo_analysis_html', $post->post_content, $post );
 		if ( ! class_exists( '\DOMDocument' ) ) {
 			return;}

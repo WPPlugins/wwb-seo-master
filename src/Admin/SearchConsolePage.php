@@ -15,6 +15,8 @@
 
 namespace WildWebBuilder\SEOMaster\Admin;
 
+use WildWebBuilder\SEOMaster\Core\Capabilities;
+
 // phpcs:disable WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- Mutating handlers call authorize() or verify the OAuth state before input; remaining query arguments only display notices.
 // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- OAuth secrets are unslashed, trimmed and encrypted; other inputs are explicitly sanitized and validated.
 
@@ -25,11 +27,11 @@ final class SearchConsolePage {
 	public function __construct( private SearchConsole $service, private Options $options ) {}
 
 	public function menu(): void {
-		add_submenu_page( 'wwb-seo-v4', __( 'Search Console', 'wwb-seo-master' ), __( 'Search Console', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-v4-search-console', array( $this, 'page' ) );
+		add_submenu_page( 'wwb-seo-v4', __( 'Search Console', 'wwb-seo-master' ), __( 'Search Console', 'wwb-seo-master' ), Capabilities::MANAGE_SETTINGS, 'wwb-seo-v4-search-console', array( $this, 'page' ) );
 	}
 
 	public function page(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			return;}
 		echo '<div class="wrap"><h1>' . esc_html__( 'Google Search Console', 'wwb-seo-master' ) . '</h1>';
 		$this->notice();
@@ -97,7 +99,7 @@ final class SearchConsolePage {
 	}
 
 	public function callback(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			wp_die( esc_html__( 'Forbidden', 'wwb-seo-master' ), esc_html__( 'Forbidden', 'wwb-seo-master' ), array( 'response' => 403 ) );}
 		$state = sanitize_text_field( wp_unslash( $_GET['state'] ?? '' ) );
 		if ( ! wp_verify_nonce( $state, 'wwb_seo_search_console_oauth' ) ) {
@@ -148,6 +150,8 @@ final class SearchConsolePage {
 		$queries       = $this->service->analytics( 'query', 28, 10 );
 		$pages         = $this->service->analytics( 'page', 28, 10 );
 		$opportunities = $this->service->opportunities( 28, 10 );
+		$decay         = $this->service->contentDecay( 28, 10 );
+		$cannibal      = $this->service->cannibalization( 28, 10 );
 		if ( is_wp_error( $comparison ) ) {
 			$this->error( $comparison );
 			return;}
@@ -174,6 +178,8 @@ final class SearchConsolePage {
 			echo '<div class="postbox" style="padding:16px"><small>' . esc_html( $label ) . '</small><strong style="display:block;font-size:24px;margin-top:6px">' . esc_html( $value[0] ) . '</strong><span style="color:' . esc_attr( str_starts_with( $value[1], '+' ) ? '#16833b' : '#646970' ) . '">' . esc_html( $value[1] ) . ' ' . esc_html__( 'vs previous period', 'wwb-seo-master' ) . '</span></div>';}
 		echo '</div>';
 		$this->opportunityTable( $opportunities );
+		if ( ! is_wp_error( $decay ) ) { $this->decayTable( $decay ); }
+		if ( ! is_wp_error( $cannibal ) ) { $this->cannibalizationTable( $cannibal ); }
 		$this->table( __( 'Top search queries', 'wwb-seo-master' ), $queries );
 		$this->table( __( 'Top pages', 'wwb-seo-master' ), $pages );
 		echo '<p class="description">' . esc_html__( 'Search Console reports top rows and may omit anonymized or low-volume data. Finalized data is requested through two days ago.', 'wwb-seo-master' ) . '</p>';
@@ -225,6 +231,28 @@ final class SearchConsolePage {
 		echo '</tbody></table>';
 	}
 
+	private function decayTable( array $rows ): void {
+		echo '<h2>' . esc_html__( 'Content losing momentum', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Pages with at least a 30% click decline compared with the previous equivalent period. Seasonal changes may be normal, so review before editing.', 'wwb-seo-master' ) . '</p><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Page', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Previous clicks', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Current clicks', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Change', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Action', 'wwb-seo-master' ) . '</th></tr></thead><tbody>';
+		if ( $rows === array() ) { echo '<tr><td colspan="5">' . esc_html__( 'No meaningful content decline was found in the available data.', 'wwb-seo-master' ) . '</td></tr>'; }
+		foreach ( $rows as $row ) {
+			$postId = url_to_postid( $row['key'] );
+			$edit = $postId ? get_edit_post_link( $postId, 'raw' ) : '';
+			echo '<tr><td><a href="' . esc_url( $row['key'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( wp_html_excerpt( $row['key'], 70, '…' ) ) . '</a></td><td>' . esc_html( number_format_i18n( $row['previous_clicks'], 0 ) ) . '</td><td>' . esc_html( number_format_i18n( $row['clicks'], 0 ) ) . '</td><td><strong style="color:#b32d2e">−' . esc_html( number_format_i18n( $row['drop'] * 100, 0 ) ) . '%</strong></td><td>' . ( $edit ? '<a class="button button-small" href="' . esc_url( $edit ) . '">' . esc_html__( 'Review page', 'wwb-seo-master' ) . '</a>' : '—' ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	private function cannibalizationTable( array $rows ): void {
+		echo '<h2>' . esc_html__( 'Possible search overlap', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'More than one page appeared for the same query. This can be intentional; review whether the pages serve distinct search intents.', 'wwb-seo-master' ) . '</p><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Query', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Pages receiving impressions', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Total impressions', 'wwb-seo-master' ) . '</th></tr></thead><tbody>';
+		if ( $rows === array() ) { echo '<tr><td colspan="3">' . esc_html__( 'No strong overlap was found in the available top-query data.', 'wwb-seo-master' ) . '</td></tr>'; }
+		foreach ( $rows as $row ) {
+			echo '<tr><td><strong>' . esc_html( $row['query'] ) . '</strong></td><td><ol class="wwb-sc-overlap">';
+			foreach ( $row['pages'] as $url => $impressions ) { echo '<li><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( wp_html_excerpt( $url, 60, '…' ) ) . '</a> <small>(' . esc_html( number_format_i18n( $impressions, 0 ) ) . ')</small></li>'; }
+			echo '</ol></td><td>' . esc_html( number_format_i18n( $row['impressions'], 0 ) ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
 	private function delta( float $current, float $previous ): string {
 		if ( abs( $previous ) < 0.00001 ) {
 			return $current > 0 ? '+100%' : '0%';}
@@ -233,7 +261,7 @@ final class SearchConsolePage {
 	}
 
 	private function authorize( string $nonce ): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			wp_die( esc_html__( 'Forbidden', 'wwb-seo-master' ), esc_html__( 'Forbidden', 'wwb-seo-master' ), array( 'response' => 403 ) );}
 		check_admin_referer( $nonce );
 	}

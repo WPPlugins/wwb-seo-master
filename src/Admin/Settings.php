@@ -23,16 +23,29 @@ use WildWebBuilder\SEOMaster\Core\Redirects;
 use WildWebBuilder\SEOMaster\Core\NotFoundMonitor;
 use WildWebBuilder\SEOMaster\Core\Migration;
 use WildWebBuilder\SEOMaster\Core\Transfer;
+use WildWebBuilder\SEOMaster\Core\RedirectCsv;
+use WildWebBuilder\SEOMaster\Core\Capabilities;
 
 final class Settings {
-	public function __construct( private Options $options, private Redirects $redirects, private NotFoundMonitor $monitor, private Migration $migration, private Transfer $transfer ) {}
+	public function __construct( private Options $options, private Redirects $redirects, private NotFoundMonitor $monitor, private Migration $migration, private Transfer $transfer, private RedirectCsv $redirectCsv, private ?Dashboard $dashboard = null ) {}
 
 	public function menu(): void {
-		add_menu_page( __( 'WWB SEO Master', 'wwb-seo-master' ), 'WWB SEO', 'manage_options', 'wwb-seo-v4', array( $this, 'page' ), 'dashicons-chart-line', 58 );
-		add_submenu_page( 'wwb-seo-v4', __( 'Settings', 'wwb-seo-master' ), __( 'Settings', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-v4', array( $this, 'page' ) );
-		add_submenu_page( 'wwb-seo-v4', __( 'Redirects', 'wwb-seo-master' ), __( 'Redirects', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-v4-redirects', array( $this, 'redirectsPage' ) );
-		add_submenu_page( 'wwb-seo-v4', __( '404 Monitor', 'wwb-seo-master' ), __( '404 Monitor', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-v4-404', array( $this, 'notFoundPage' ) );
-		add_submenu_page( 'wwb-seo-v4', __( 'Migration', 'wwb-seo-master' ), __( 'Migration', 'wwb-seo-master' ), 'manage_options', 'wwb-seo-v4-migration', array( $this, 'migrationPage' ) );
+		add_menu_page( __( 'WWB SEO Master', 'wwb-seo-master' ), 'WWB SEO', Capabilities::ACCESS_MENU, 'wwb-seo-v4', array( $this, 'landing' ), 'dashicons-chart-line', 58 );
+		add_submenu_page( 'wwb-seo-v4', __( 'Settings', 'wwb-seo-master' ), __( 'Settings', 'wwb-seo-master' ), Capabilities::MANAGE_SETTINGS, 'wwb-seo-settings', array( $this, 'page' ) );
+		add_submenu_page( 'wwb-seo-v4', __( 'Redirects', 'wwb-seo-master' ), __( 'Redirects', 'wwb-seo-master' ), Capabilities::MANAGE_REDIRECTS, 'wwb-seo-v4-redirects', array( $this, 'redirectsPage' ) );
+		add_submenu_page( 'wwb-seo-v4', __( '404 Monitor', 'wwb-seo-master' ), __( '404 Monitor', 'wwb-seo-master' ), Capabilities::MANAGE_REDIRECTS, 'wwb-seo-v4-404', array( $this, 'notFoundPage' ) );
+		add_submenu_page( 'wwb-seo-v4', __( 'Migration', 'wwb-seo-master' ), __( 'Migration', 'wwb-seo-master' ), Capabilities::MANAGE_SETTINGS, 'wwb-seo-v4-migration', array( $this, 'migrationPage' ) );
+	}
+
+	public function landing(): void {
+		if ( $this->dashboard && ( current_user_can( Capabilities::VIEW_REPORTS ) || current_user_can( 'manage_options' ) ) ) {
+			Capabilities::ensureAdministrator();
+			$this->dashboard->page();
+			return;
+		}
+		$destination = current_user_can( Capabilities::VIEW_REPORTS ) ? 'wwb-seo-v4-overview' : ( current_user_can( Capabilities::MANAGE_REDIRECTS ) ? 'wwb-seo-v4-redirects' : 'wwb-seo-backlinks' );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . $destination ) );
+		exit;
 	}
 
 	/**
@@ -50,10 +63,10 @@ final class Settings {
 	}
 
 	public function page(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			return; }
 		$values = $this->options->all();
-		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html__( 'Version 5.7.1 — archive controls', 'wwb-seo-master' ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
+		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html__( 'Version 5.26.5 — Release', 'wwb-seo-master' ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
 		settings_fields( 'wwb_seo_v4' );
 		$key = Options::KEY;
 		echo '<input type="hidden" name="' . esc_attr( $key ) . '[setup_complete]" value="1"><div class="wwb-grid">';
@@ -69,6 +82,16 @@ final class Settings {
 			'conflict_protection' => __( 'Disable overlapping output when a major SEO plugin is active', 'wwb-seo-master' ),
 		) as $name => $label ) {
 			$this->toggle( $key, $values, $name, $label );}
+		$this->toggle( $key, $values, 'indexnow', __( 'Notify IndexNow when public URLs change', 'wwb-seo-master' ) );
+		echo '<p class="wwb-note">' . esc_html__( 'Optional and off by default. Eligible URLs are queued locally and submitted in batches. No page content is sent.', 'wwb-seo-master' ) . '</p>';
+		$queue  = get_option( \WildWebBuilder\SEOMaster\Core\IndexNow::QUEUE, array() );
+		$status = get_option( \WildWebBuilder\SEOMaster\Core\IndexNow::STATUS, array() );
+		echo '<p><strong>' . esc_html__( 'IndexNow queue:', 'wwb-seo-master' ) . '</strong> ' . esc_html( (string) ( is_array( $queue ) ? count( $queue ) : 0 ) );
+		if ( is_array( $status ) && ! empty( $status['time'] ) ) { echo ' · ' . esc_html( ! empty( $status['success'] ) ? __( 'Last batch succeeded', 'wwb-seo-master' ) : __( 'Last batch needs attention', 'wwb-seo-master' ) ); }
+		echo '</p><hr><h3>' . esc_html__( 'Site verification', 'wwb-seo-master' ) . '</h3><p class="wwb-note">' . esc_html__( 'Paste only the verification token, not the complete meta tag.', 'wwb-seo-master' ) . '</p>';
+		foreach ( array( 'google_verification' => __( 'Google verification token', 'wwb-seo-master' ), 'bing_verification' => __( 'Bing verification token', 'wwb-seo-master' ), 'pinterest_verification' => __( 'Pinterest verification token', 'wwb-seo-master' ) ) as $name => $label ) {
+			echo '<div class="wwb-field"><label>' . esc_html( $label ) . '</label><input type="text" maxlength="200" pattern="[A-Za-z0-9._-]*" name="' . esc_attr( $key ) . '[' . esc_attr( $name ) . ']" value="' . esc_attr( (string) $values[ $name ] ) . '"></div>';
+		}
 		echo '</section><section class="wwb-card wwb-danger"><h2>' . esc_html__( 'Data lifecycle', 'wwb-seo-master' ) . '</h2>';
 		$this->toggle( $key, $values, 'delete_data_on_uninstall', __( 'Permanently delete WWB data when the plugin is deleted', 'wwb-seo-master' ) );
 		echo '<p class="wwb-note">' . esc_html__( 'Recommended for clean removal. When enabled, deleting the plugin removes its settings, reports, cached data and WWB metadata. Deactivation never deletes anything. Turn this off only if you plan to reinstall and want to keep the data.', 'wwb-seo-master' ) . '</p></section></div>';
@@ -163,41 +186,121 @@ final class Settings {
 	}
 
 	public function redirectsPage(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_REDIRECTS ) ) {
 			return; }
 		echo '<div class="wrap"><h1>' . esc_html__( 'WWB SEO Redirects', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Redirects preserve visitors and search signals when URLs change. WWB SEO automatically creates a permanent redirect after a published permalink changes.', 'wwb-seo-master' ) . '</p>';
 		if ( isset( $_GET['wwb_error'] ) ) {
 			echo '<div class="notice notice-error"><p>' . esc_html( sanitize_text_field( wp_unslash( $_GET['wwb_error'] ) ) ) . '</p></div>'; }
+		if ( isset( $_GET['csv_imported'] ) ) {
+			/* translators: 1: Imported redirect count, 2: Skipped row count. */
+			$summary = sprintf( __( 'CSV import complete: %1$d redirects imported, %2$d rows skipped.', 'wwb-seo-master' ), absint( $_GET['csv_imported'] ), absint( $_GET['csv_skipped'] ?? 0 ) );
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $summary ) . '</p></div>';
+		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_add_redirect">';
 		wp_nonce_field( 'wwb_seo_redirect' );
 		echo '<p><input required name="from" placeholder="/old-url"> <input required name="to" placeholder="/new-url"> <select name="code"><option>301</option><option>302</option><option>307</option><option>308</option></select> ';
 		submit_button( __( 'Add redirect', 'wwb-seo-master' ), 'primary', 'submit', false );
-		echo '</p></form><table class="widefat striped"><thead><tr><th>' . esc_html__( 'From', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'To', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Code', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Source', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Hits', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Last used', 'wwb-seo-master' ) . '</th><th></th></tr></thead><tbody>';
+		echo '</p></form><table class="widefat striped"><thead><tr><th>' . esc_html__( 'From', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'To', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Code', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Health', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Source', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Hits', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Last used', 'wwb-seo-master' ) . '</th><th></th></tr></thead><tbody>';
 		$stats = $this->redirects->stats();
+		$health = $this->redirects->health();
 		foreach ( $this->redirects->all() as $item ) {
 			$delete    = wp_nonce_url( admin_url( 'admin-post.php?action=wwb_seo_delete_redirect&from=' . rawurlencode( $item['from'] ) ), 'wwb_seo_delete_redirect' );
 			$itemStats = $stats[ md5( $item['from'] ) ] ?? array();
 			$source    = match ( $item['source'] ?? 'manual' ) {
-				'automatic'=>__( 'Automatic URL change', 'wwb-seo-master' ), 'migration'=>__( 'Migration', 'wwb-seo-master' ), default=>__( 'Manual', 'wwb-seo-master' )};
-			echo '<tr><td>' . esc_html( $item['from'] ) . '</td><td>' . esc_html( $item['to'] ) . '</td><td>' . esc_html( (string) $item['code'] ) . '</td><td>' . esc_html( $source ) . '</td><td>' . esc_html( (string) absint( $itemStats['hits'] ?? 0 ) ) . '</td><td>' . esc_html( (string) ( $itemStats['last_seen'] ?? '—' ) ) . '</td><td><a href="' . esc_url( $delete ) . '">' . esc_html__( 'Delete', 'wwb-seo-master' ) . '</a></td></tr>';
+				'automatic'=>__( 'Automatic URL change', 'wwb-seo-master' ), 'migration'=>__( 'Migration', 'wwb-seo-master' ), 'smart_404'=>__( '404 Recovery', 'wwb-seo-master' ), 'csv'=>__( 'CSV import', 'wwb-seo-master' ), default=>__( 'Manual', 'wwb-seo-master' )};
+			$itemHealth = $health[ $item['from'] ] ?? array( 'status' => 'healthy', 'detail' => '' );
+			$healthLabel = $itemHealth['status'] === 'healthy' ? __( 'Healthy', 'wwb-seo-master' ) : ( $itemHealth['status'] === 'chain' ? __( 'Chain', 'wwb-seo-master' ) : __( 'Review', 'wwb-seo-master' ) );
+			echo '<tr><td>' . esc_html( $item['from'] ) . '</td><td>' . esc_html( $item['to'] ) . '</td><td>' . esc_html( (string) $item['code'] ) . '</td><td><span class="wwb-redirect-health is-' . esc_attr( $itemHealth['status'] ) . '">' . esc_html( $healthLabel ) . '</span>' . ( $itemHealth['detail'] !== '' ? '<br><small>' . esc_html( $itemHealth['detail'] ) . '</small>' : '' ) . '</td><td>' . esc_html( $source ) . '</td><td>' . esc_html( (string) absint( $itemStats['hits'] ?? 0 ) ) . '</td><td>' . esc_html( (string) ( $itemStats['last_seen'] ?? '—' ) ) . '</td><td><a href="' . esc_url( $delete ) . '">' . esc_html__( 'Delete', 'wwb-seo-master' ) . '</a></td></tr>';
+		}
+		echo '</tbody></table>';
+		$this->redirectCsvTools();
+		echo '</div>';
+	}
+
+	private function redirectCsvTools(): void {
+		echo '<div class="wwb-grid wwb-redirect-tools"><section class="wwb-card"><h2>' . esc_html__( 'Export redirects', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Download a portable UTF-8 CSV with source, target and redirect type.', 'wwb-seo-master' ) . '</p><a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wwb_seo_redirect_csv_export' ), 'wwb_seo_redirect_csv_export' ) ) . '">' . esc_html__( 'Download CSV', 'wwb-seo-master' ) . '</a></section>';
+		echo '<section class="wwb-card"><h2>' . esc_html__( 'Import redirects', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Upload up to 1,000 rows. Required headers: source and target. Optional header: type.', 'wwb-seo-master' ) . '</p><form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_redirect_csv_preview">';
+		wp_nonce_field( 'wwb_seo_redirect_csv_preview' );
+		echo '<input required type="file" name="redirect_csv" accept=".csv,text/csv">';
+		submit_button( __( 'Preview import', 'wwb-seo-master' ), 'secondary', 'submit', false );
+		echo '</form></section></div>';
+		$token = sanitize_key( wp_unslash( $_GET['csv_preview'] ?? '' ) );
+		if ( $token === '' ) {
+			return;
+		}
+		$rows = get_transient( 'wwb_seo_redirect_csv_' . get_current_user_id() . '_' . $token );
+		if ( ! is_array( $rows ) ) {
+			return;
+		}
+		$valid = count( array_filter( $rows, static fn( $row ) => empty( $row['error'] ) ) );
+		echo '<section class="wwb-card wwb-csv-preview"><h2>' . esc_html__( 'Import preview', 'wwb-seo-master' ) . '</h2><p><strong>' . esc_html( (string) $valid ) . '</strong> ' . esc_html__( 'valid rows are ready. Nothing has been imported yet.', 'wwb-seo-master' ) . '</p><div class="wwb-404-table"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Source', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Target', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Type', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Status', 'wwb-seo-master' ) . '</th></tr></thead><tbody>';
+		foreach ( array_slice( $rows, 0, 100 ) as $row ) {
+			echo '<tr><td><code>' . esc_html( $row['source'] ) . '</code></td><td>' . esc_html( $row['target'] ) . '</td><td>' . esc_html( (string) $row['type'] ) . '</td><td>' . ( $row['error'] === '' ? '<span class="wwb-csv-valid">' . esc_html__( 'Ready', 'wwb-seo-master' ) . '</span>' : '<span class="wwb-csv-error">' . esc_html( $row['error'] ) . '</span>' ) . '</td></tr>';
 		}
 		echo '</tbody></table></div>';
+		if ( count( $rows ) > 100 ) {
+			echo '<p class="description">' . esc_html__( 'The first 100 rows are shown. All validated rows will be processed.', 'wwb-seo-master' ) . '</p>';
+		}
+		if ( $valid > 0 ) {
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_redirect_csv_apply"><input type="hidden" name="token" value="' . esc_attr( $token ) . '">';
+			wp_nonce_field( 'wwb_seo_redirect_csv_apply_' . $token );
+			submit_button( __( 'Import validated redirects', 'wwb-seo-master' ), 'primary', 'submit', false );
+			echo '</form>';
+		}
+		echo '</section>';
 	}
 
 	public function notFoundPage(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_REDIRECTS ) ) {
 			return; }
-		echo '<div class="wrap"><h1>' . esc_html__( 'WWB SEO 404 Monitor', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Only URL paths are stored; query strings are discarded. Repeated hits are grouped for one minute to protect database performance.', 'wwb-seo-master' ) . '</p>';
-		echo '<p><a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wwb_seo_clear_404' ), 'wwb_seo_clear_404' ) ) . '">' . esc_html__( 'Clear log', 'wwb-seo-master' ) . '</a></p>';
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'URL', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Hits', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Last seen', 'wwb-seo-master' ) . '</th></tr></thead><tbody>';
-		foreach ( array_reverse( $this->monitor->all() ) as $item ) {
-			echo '<tr><td>' . esc_html( $item['url'] ) . '</td><td>' . esc_html( (string) $item['hits'] ) . '</td><td>' . esc_html( $item['last_seen'] ) . '</td></tr>';
+		echo '<div class="wrap"><h1>' . esc_html__( 'WWB SEO 404 Recovery', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Review missing URLs and recover useful traffic. Suggestions are calculated locally from published titles and URLs; no redirect is created until you confirm it.', 'wwb-seo-master' ) . '</p>';
+		if ( isset( $_GET['recovered'] ) ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'The 301 redirect was created and the resolved 404 was removed from the log.', 'wwb-seo-master' ) . '</p></div>';
 		}
-		echo '</tbody></table></div>';
+		echo '<p><a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wwb_seo_clear_404' ), 'wwb_seo_clear_404' ) ) . '">' . esc_html__( 'Clear log', 'wwb-seo-master' ) . '</a></p>';
+		$items = array_values( $this->monitor->all() );
+		usort( $items, static fn( $a, $b ) => ( (int) $b['hits'] <=> (int) $a['hits'] ) ?: strcmp( (string) $b['last_seen'], (string) $a['last_seen'] ) );
+		$items = array_slice( $items, 0, 100 );
+		echo '<div class="wwb-404-table"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Missing URL', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Demand', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Best local matches', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Action', 'wwb-seo-master' ) . '</th></tr></thead><tbody>';
+		if ( $items === array() ) {
+			echo '<tr><td colspan="4">' . esc_html__( 'No unresolved 404 URLs are logged.', 'wwb-seo-master' ) . '</td></tr>';
+		}
+		foreach ( $items as $item ) {
+			$url         = (string) $item['url'];
+			$suggestions = $this->monitor->suggestions( $url );
+			$nonceAction = 'wwb_seo_404_' . md5( $url );
+			echo '<tr><td><code>' . esc_html( (string) wp_parse_url( $url, PHP_URL_PATH ) ) . '</code><br><small>' . esc_html__( 'Last seen:', 'wwb-seo-master' ) . ' ' . esc_html( (string) $item['last_seen'] ) . '</small></td><td><strong>' . esc_html( (string) absint( $item['hits'] ) ) . '</strong> ' . esc_html__( 'hits', 'wwb-seo-master' ) . '</td><td>';
+			if ( $suggestions === array() ) {
+				echo '<span class="wwb-match-none">' . esc_html__( 'No confident local match', 'wwb-seo-master' ) . '</span>';
+			} else {
+				echo '<ol class="wwb-match-list">';
+				foreach ( $suggestions as $suggestion ) {
+					echo '<li><a href="' . esc_url( $suggestion['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $suggestion['title'] ) . '</a> <span>' . esc_html( $suggestion['score'] . '%' ) . '</span></li>';
+				}
+				echo '</ol>';
+			}
+			echo '</td><td>';
+			if ( $suggestions !== array() ) {
+				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_recover_404"><input type="hidden" name="source" value="' . esc_attr( $url ) . '">';
+				wp_nonce_field( $nonceAction );
+				echo '<select name="post_id" aria-label="' . esc_attr__( 'Redirect target', 'wwb-seo-master' ) . '">';
+				foreach ( $suggestions as $suggestion ) {
+					echo '<option value="' . esc_attr( (string) $suggestion['post_id'] ) . '">' . esc_html( $suggestion['title'] ) . '</option>';
+				}
+				echo '</select> ';
+				submit_button( __( 'Create 301', 'wwb-seo-master' ), 'primary small', 'submit', false );
+				echo '</form>';
+			}
+			echo '<form class="wwb-inline-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_dismiss_404"><input type="hidden" name="source" value="' . esc_attr( $url ) . '">';
+			wp_nonce_field( $nonceAction );
+			submit_button( __( 'Dismiss', 'wwb-seo-master' ), 'link-delete', 'submit', false );
+			echo '</form></td></tr>';
+		}
+		echo '</tbody></table></div><p class="description">' . esc_html__( 'Up to 100 unresolved URLs are shown, ordered by hit count. Match percentages are suggestions, not guarantees—review the destination before creating a redirect.', 'wwb-seo-master' ) . '</p></div>';
 	}
 
 	public function migrationPage(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			return; }
 		echo '<div class="wrap"><h1>' . esc_html__( 'WWB SEO Migration', 'wwb-seo-master' ) . '</h1>';
 		echo '<p>' . esc_html__( 'Copy supported SEO metadata from another plugin into WWB SEO Master. Existing WWB values are never overwritten, and every changed page receives a rollback backup.', 'wwb-seo-master' ) . '</p>';
@@ -246,7 +349,7 @@ final class Settings {
 	}
 
 	public function addRedirect(): void {
-		$this->authorize( 'wwb_seo_redirect' );
+		$this->authorize( 'wwb_seo_redirect', Capabilities::MANAGE_REDIRECTS );
 		$result = $this->redirects->add(
 			sanitize_text_field( wp_unslash( $_POST['from'] ?? '' ) ),
 			esc_url_raw( wp_unslash( $_POST['to'] ?? '' ) ),
@@ -260,9 +363,50 @@ final class Settings {
 	}
 
 	public function deleteRedirect(): void {
-		$this->authorize( 'wwb_seo_delete_redirect' );
+		$this->authorize( 'wwb_seo_delete_redirect', Capabilities::MANAGE_REDIRECTS );
 		$this->redirects->delete( sanitize_text_field( wp_unslash( $_GET['from'] ?? '' ) ) );
 		wp_safe_redirect( admin_url( 'admin.php?page=wwb-seo-v4-redirects' ) );
+		exit;
+	}
+
+	public function exportRedirectsCsv(): void {
+		$this->authorize( 'wwb_seo_redirect_csv_export', Capabilities::MANAGE_REDIRECTS );
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="wwb-seo-redirects.csv"' );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Purpose-built CSV download containing sanitized redirect records.
+		echo $this->redirectCsv->export();
+		exit;
+	}
+
+	public function previewRedirectsCsv(): void {
+		$this->authorize( 'wwb_seo_redirect_csv_preview', Capabilities::MANAGE_REDIRECTS );
+		if ( ! isset( $_FILES['redirect_csv']['tmp_name'] ) || ! is_uploaded_file( $_FILES['redirect_csv']['tmp_name'] ) || (int) ( $_FILES['redirect_csv']['size'] ?? 0 ) > 1048576 ) {
+			wp_die( esc_html__( 'Choose a CSV file smaller than 1 MB.', 'wwb-seo-master' ), '', array( 'response' => 400 ) );
+		}
+		$csv    = file_get_contents( $_FILES['redirect_csv']['tmp_name'] );
+		$rows   = $this->redirectCsv->preview( is_string( $csv ) ? $csv : '' );
+		if ( is_wp_error( $rows ) ) {
+			wp_die( esc_html( $rows->get_error_message() ), '', array( 'response' => 400 ) );
+		}
+		$token = strtolower( wp_generate_password( 20, false, false ) );
+		set_transient( 'wwb_seo_redirect_csv_' . get_current_user_id() . '_' . $token, $rows, 15 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=wwb-seo-v4-redirects&csv_preview=' . rawurlencode( $token ) ) );
+		exit;
+	}
+
+	public function applyRedirectsCsv(): void {
+		$token = sanitize_key( wp_unslash( $_POST['token'] ?? '' ) );
+		$this->authorize( 'wwb_seo_redirect_csv_apply_' . $token, Capabilities::MANAGE_REDIRECTS );
+		$key  = 'wwb_seo_redirect_csv_' . get_current_user_id() . '_' . $token;
+		$rows = get_transient( $key );
+		if ( ! is_array( $rows ) ) {
+			wp_die( esc_html__( 'This import preview expired. Upload the CSV again.', 'wwb-seo-master' ), '', array( 'response' => 400 ) );
+		}
+		delete_transient( $key );
+		$result = $this->redirectCsv->apply( $rows );
+		$url    = add_query_arg( array( 'page' => 'wwb-seo-v4-redirects', 'csv_imported' => $result['imported'], 'csv_skipped' => $result['skipped'] ), admin_url( 'admin.php' ) );
+		wp_safe_redirect( $url );
 		exit;
 	}
 
@@ -307,8 +451,33 @@ final class Settings {
 	}
 
 	public function clearNotFound(): void {
-		$this->authorize( 'wwb_seo_clear_404' );
+		$this->authorize( 'wwb_seo_clear_404', Capabilities::MANAGE_REDIRECTS );
 		$this->monitor->clear();
+		wp_safe_redirect( admin_url( 'admin.php?page=wwb-seo-v4-404' ) );
+		exit;
+	}
+
+	public function recoverNotFound(): void {
+		$source = esc_url_raw( wp_unslash( $_POST['source'] ?? '' ) );
+		$this->authorize( 'wwb_seo_404_' . md5( $source ), Capabilities::MANAGE_REDIRECTS );
+		$postId = absint( $_POST['post_id'] ?? 0 );
+		$post   = get_post( $postId );
+		if ( ! $post instanceof \WP_Post || $post->post_status !== 'publish' || ! is_post_type_viewable( $post->post_type ) ) {
+			wp_die( esc_html__( 'Invalid redirect target.', 'wwb-seo-master' ), '', array( 'response' => 400 ) );
+		}
+		$result = $this->redirects->add( $source, (string) get_permalink( $post ), 301, array( 'source' => 'smart_404', 'post_id' => $postId ) );
+		if ( is_wp_error( $result ) ) {
+			wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 400 ) );
+		}
+		$this->monitor->remove( $source );
+		wp_safe_redirect( admin_url( 'admin.php?page=wwb-seo-v4-404&recovered=1' ) );
+		exit;
+	}
+
+	public function dismissNotFound(): void {
+		$source = esc_url_raw( wp_unslash( $_POST['source'] ?? '' ) );
+		$this->authorize( 'wwb_seo_404_' . md5( $source ), Capabilities::MANAGE_REDIRECTS );
+		$this->monitor->remove( $source );
 		wp_safe_redirect( admin_url( 'admin.php?page=wwb-seo-v4-404' ) );
 		exit;
 	}
@@ -333,12 +502,12 @@ final class Settings {
 		$result = $this->transfer->import( is_string( $json ) ? $json : '' );
 		if ( is_wp_error( $result ) ) {
 			wp_die( esc_html( $result->get_error_message() ), esc_html__( 'Import failed', 'wwb-seo-master' ), array( 'response' => 400 ) );}
-		wp_safe_redirect( admin_url( 'admin.php?page=wwb-seo-v4' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=wwb-seo-settings' ) );
 		exit;
 	}
 
-	private function authorize( string $nonce ): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+	private function authorize( string $nonce, string $capability = Capabilities::MANAGE_SETTINGS ): void {
+		if ( ! current_user_can( $capability ) ) {
 			wp_die( esc_html__( 'Forbidden', 'wwb-seo-master' ), esc_html__( 'Forbidden', 'wwb-seo-master' ), array( 'response' => 403 ) ); }
 		check_admin_referer( $nonce );
 	}

@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, redirects
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.7.1
+Stable tag: 5.26.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,14 @@ enabled separately, so you stay in control of what runs on your site.
 * Import supported metadata from Yoast SEO, Rank Math, SEOPress and All in One SEO.
 * View optional read-only Google Search Console reports and inspect individual URLs.
 * Use multilingual checks and integrations for common WordPress content workflows.
+* Review a bounded SEO change history with before/after values and restore earlier versions safely.
+* Assign separate access for SEO reports, content metadata, redirects, AI tools and global settings by WordPress role.
+* Build reusable SEO title and description templates per public content type with live previews and safe variables.
+* Recover high-value 404 URLs with local destination suggestions and reviewed one-click 301 redirects.
+* Review redirect health and move redirect lists safely with preview-first CSV import and export.
+* Control which public content types and taxonomies appear in the WordPress XML sitemap.
+* Set validated default schema types per public content type while retaining page-level overrides.
+* Review schema completeness across published content with direct repair actions.
 
 = AEO, GEO and AI search tools =
 
@@ -90,7 +98,7 @@ WordPress AI Client selects a compatible AI provider from connectors installed
 and configured by the site owner. WWB SEO does not install a connector and does
 not control which provider the owner selects.
 
-When an authorized administrator manually requests page optimization, the prompt may
+When an authorized editor manually requests page optimization, the prompt may
 contain the site name, locale, saved page title, saved SEO/social metadata,
 schema type and a bounded plain-text copy of the saved page content. When an
 administrator manually requests backlink candidates, it may contain the site
@@ -178,15 +186,149 @@ index remains available at `/wp-sitemap.xml`.
 
 == Changelog ==
 
+= 5.26.5 =
+* Release preparation: completed WordPress.org translation annotations and Plugin Check cleanup.
+
+= 5.26.4 =
+* Added the missing red, amber and blue visual severity system to SEO Audit.
+* Improved audit readability with status badges, score states, responsive layout and an accessible legend.
+
+= 5.26.3 =
+* Fixed Command Center styling when opened from the top-level WWB SEO menu.
+
+= 5.26.2 =
+* Restores missing administrator SEO capabilities on every load, preventing a blank Command Center after upgrades.
+* Removed the redundant automatic WWB SEO submenu entry.
+
+= 5.26.1 =
+* Fixed the top-level WWB SEO menu so it renders Command Center directly instead of showing a blank page.
+
+= 5.26.0 =
+* Added SEO Command Center with a transparent health score, cross-module priority queue and analysis coverage panel.
+* The main WWB SEO menu now opens the action-focused dashboard, with Settings available as its own submenu.
+
+= 5.25.0 =
+* Added Cannibalization Decision Assistant with safe, evidence-led next-step recommendations.
+* Added a transparent 0-100 Opportunity Score and priority sorting.
+
+= 5.24.0 =
+* Added Cannibalization Center with Search Console evidence and local duplicate-focus detection.
+* Added primary-page planning, risk guidance and review workflow without automatic destructive changes.
+
+= 5.23.0 =
+* Added a prominent WordPress Dashboard card showing the installed WWB SEO Master version.
+* Added native update availability status, manual recheck and a secure Upgrade now action.
+
+= 5.22.0 =
+* Added bidirectional smart internal-link suggestions directly in the content editor.
+* Added relevance scoring, important/orphaned-content priority and safe target filtering.
+* Added copy-ready URLs and HTML links plus direct editing of suggested source pages.
+
+= 5.21.0 =
+* Added SEO Opportunity Center with prioritized local tasks from technical scans, content links and Search Console.
+* Added task workflow states for completed, snoozed, ignored and reopened opportunities.
+
+= 5.20.2 =
+* Fixed the main settings screen being rendered twice by duplicate callbacks for the shared menu slug.
+
+= 5.20.1 =
+* Prevented the Schema health admin menu entry from appearing more than once.
+
+= 5.20.0 =
+* Added Schema Health Center with complete, incomplete, basic and custom markup totals.
+* Added direct repair links for pages missing required guided-schema fields.
+* Fixed technical scans to respect custom JSON-LD, individual choices and global schema defaults.
+
+= 5.19.0 =
+* Added global schema defaults for each public content type.
+* Added guidance for rich-result-capable types and retained required-field validation.
+* Kept individual page schema and custom JSON-LD at the highest priority.
+
+= 5.18.0 =
+* Added a dedicated XML sitemap control screen for public content types and taxonomies.
+* Preserved existing sitemap output by default and combined group controls with item-level indexability rules.
+* Added permission-protected settings and clean uninstall support for sitemap controls.
+
+= 5.17.0 =
+* Added redirect health labels for chains and unpublished stored targets.
+* Added UTF-8 CSV export and bounded, preview-first CSV import.
+* Added per-user expiring import previews, row validation and confirmation before writes.
+
+= 5.16.0 =
+* Added privacy-friendly local destination suggestions to the 404 monitor.
+* Added reviewed one-click 301 recovery and dismissal for unresolved URLs.
+* Prioritized the 404 workspace by demand and limited rendering for predictable performance.
+
+= 5.15.0 =
+* Added per-content-type SEO title and meta-description templates with live previews.
+* Added safe variables for titles, site name, excerpts, dates, authors and separators.
+* Kept individual metadata as the highest priority and preserved existing fallbacks when templates are empty.
+
+= 5.14.0 =
+* Added role-based access controls for reports, content SEO, redirects, AI tools and global settings.
+* Added an administrator-only access matrix with safe defaults for administrators and editors.
+* Enforced the same permissions in menus, metadata writes, AJAX handlers and administrative actions.
+
+= 5.13.0 =
+* Added an opt-in, local IndexNow queue with background batching and retry status.
+* Excluded drafts, private content, noindex URLs, external canonicals and private websites from IndexNow submissions.
+* Added token-only Google, Bing and Pinterest site verification metadata.
+
+= 5.12.0 =
+* Added capability- and nonce-protected bulk editing to Content Portfolio.
+* Added a required preview and confirmation step before any bulk change is stored.
+* Added bulk controls for indexing, important content, canonical URLs and common schema types.
+* Recorded each changed page in SEO Change Intelligence and skipped unchanged pages.
+
+= 5.11.1 =
+* Kept the Content Portfolio action column and buttons inside the table container.
+* Improved table column distribution and narrow-screen overflow handling.
+
+= 5.11.0 =
+* Added page-level content decay detection by comparing clicks with the previous equivalent period.
+* Added query-to-page overlap analysis to identify possible search cannibalization.
+* Added direct review actions and cautious explanations that distinguish opportunities from guaranteed problems.
+
+= 5.10.0 =
+* Added local link-health checks for broken internal links and links that pass through WWB redirects.
+* Added a dedicated Link issues filter and clear page-level issue badges to the Content Portfolio.
+* Limited checks to same-site links and bounded stored results for predictable resource use.
+
+= 5.9.0 =
+* Added a responsive Content Portfolio with clear filters for important, orphaned and stale content.
+* Added an Important content setting to the post editor and SEO revision history.
+* Added local incoming and outgoing internal-link counts that update when content is saved.
+* Added a privacy-friendly website analysis that builds the link index locally and sends no content externally.
+* Ensured WordPress' global search-engine visibility setting always overrides page and archive robots metadata.
+
+= 5.8.1 =
+* Moved the primary search and social fields ahead of optional optimization tools.
+* Collapsed Smart SEO Finisher and an unconfigured AI assistant into compact, accessible summaries.
+* Excluded unchanged Smart Finisher rows from the selected recommendation count.
+* Clarified the difference between SEO checks needing attention and metadata recommendations.
+* Prevented editor initialization events from showing a false unsaved-changes warning.
+* Improved responsive spacing and scanning in the SEO editor.
+
+= 5.8.0 =
+* Added SEO Change Intelligence with page-level before/after history for metadata, social fields, robots, canonicals and schema.
+* Recorded the responsible user, time, source and optional change note for manual, Smart Finisher, AI and migration changes.
+* Added capability- and nonce-protected one-click restoration that preserves the replaced values as a new revision.
+* Bounded history to the latest 20 meaningful changes per page and skipped no-op saves.
+* Included revision data in permanent uninstall cleanup.
+
+= 5.7.2 =
+* Completed sitemap exclusion scans for sites with more than 500 matching posts or terms.
+* Made migration rollback resumable until every backup has been restored.
+* Restricted use of the site-wide AI provider and quota to administrators by default, with a filterable capability.
+* Hardened Google token refresh responses and made Search Console cache clearing invalidate WordPress object-cache entries.
+* Reconciled the standalone changelog and removed an obsolete translation-template entry.
+
 = 5.7.1 =
 * Added simple Index, Noindex, and Disable controls for author archives.
 * Removed noindexed or disabled author archives from the WordPress XML sitemap.
 * Added an optional permanent homepage redirect when author archives are disabled.
 * Added Index, Noindex, and Disable controls for date archives.
 * Added options to keep, noindex, or redirect thin media attachment pages.
-* Completed sitemap exclusion scans for sites with more than 500 matching posts or terms.
-* Made migration rollback resumable until every backup has been restored.
-* Restricted use of the site-wide AI provider and quota to administrators by default, with a filterable capability.
 
 = 5.7.0 =
 * Rewrote the WordPress.org description in plain language and improved discovery for SEO, metadata, schema, AEO, GEO and AI-search topics.

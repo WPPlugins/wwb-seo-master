@@ -1,4 +1,4 @@
-# WWB SEO Master 5.7.1
+# WWB SEO Master 5.26.5
 
 WWB SEO Master is a privacy-first WordPress SEO toolkit requiring WordPress
 6.0+ and PHP 8.0+. It has no license check, advertising or telemetry.
@@ -25,9 +25,64 @@ completes legacy-data removal, continues long technical scans automatically,
 groups repeated findings, names missing schema fields, and separates genuine
 problems from optional SEO guidance.
 
-The release package also completes sitemap exclusion scans on large sites,
-makes migration rollback resumable, and restricts use of the configured AI
-provider to administrators by default through a filterable capability.
+Version 5.7.2 completes sitemap exclusion scans beyond 500 candidates, makes
+migration rollback resumable, and limits use of the shared AI provider to
+administrators by default through a filterable capability. It also validates
+Google token-refresh responses and clears Search Console transients through
+WordPress so runtime object caches are invalidated correctly.
+
+Version 5.8.0 adds SEO Change Intelligence. Meaningful metadata, social,
+canonical, robots and schema changes are stored as a bounded page-level history
+with before/after values, actor, time, source and an optional note. Authorized
+editors can restore an earlier version without losing the values it replaces.
+
+Version 5.8.1 streamlined the editor experience: essential search and social
+fields appear before optional tools, Smart Finisher and unavailable AI controls
+stay compact until requested, unchanged recommendations are excluded, and the
+save-state indicator no longer reacts to editor initialization events.
+
+Version 5.9.0 adds a local Content Portfolio for important, orphaned and stale
+content, with incoming and outgoing internal-link counts and a responsive,
+action-oriented overview.
+
+Version 5.10.0 adds local link-health checks for broken internal links and
+links that pass through redirects, with focused filters in Content Portfolio.
+
+Version 5.11.0 turns Search Console data into prioritized page-level insights
+for content decline and possible query overlap between multiple URLs.
+
+Version 5.11.1 fixes Content Portfolio table containment at desktop and narrow
+screen widths.
+
+Version 5.12.0 adds preview-first bulk editing with per-page permissions and
+SEO revision history for every stored change.
+
+Version 5.13.0 adds opt-in IndexNow batching and token-only site verification
+for Google, Bing and Pinterest.
+
+Version 5.14.0 adds role-based SEO access controls for reports, content editing,
+redirects, AI tools and global settings. Administrators keep full access, while
+editors receive safe report and content-SEO defaults that can be adjusted from
+the new Access screen.
+
+Version 5.15.0 adds reusable SEO title and description templates for each public
+content type, with live previews and individual page metadata taking priority.
+
+Version 5.16.0 turns the privacy-safe 404 log into a recovery workflow. It ranks
+published destinations locally and creates a permanent redirect only after an
+authorized administrator reviews and confirms the target.
+
+Version 5.17.0 adds redirect-health labels and portable CSV tools. Imports are
+validated, previewed and confirmed before any redirect is written.
+
+Version 5.18.0 adds global XML sitemap controls for public content types and
+taxonomies while preserving individual noindex and canonical exclusions.
+
+Version 5.19.0 adds validated schema defaults per public content type while
+retaining individual schema selections and custom JSON-LD as higher priorities.
+
+Version 5.20.0 adds a local Schema Health Center and aligns technical scans with
+the same custom, individual and global schema priority used on the frontend.
 
 ## Main features
 
@@ -37,6 +92,8 @@ provider to administrators by default through a filterable capability.
 * Guided schema, connected public identity, crawler policy and `/llms.txt`.
 * Optional read-only Google Search Console integration.
 * Optional review-only AI optimization and backlink candidate research.
+* Bounded SEO change history with safe one-click restoration.
+* Content portfolio with important, orphaned and stale-content workflows.
 
 ## Security and data lifecycle
 
