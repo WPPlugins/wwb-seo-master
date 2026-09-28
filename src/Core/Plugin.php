@@ -44,6 +44,7 @@ use WildWebBuilder\SEOMaster\Admin\ContentQualityPage;
 use WildWebBuilder\SEOMaster\Admin\ReviewPrompt;
 use WildWebBuilder\SEOMaster\Admin\SeoGuidePage;
 use WildWebBuilder\SEOMaster\Admin\AboutPage;
+use WildWebBuilder\SEOMaster\Admin\Navigation;
 use WildWebBuilder\SEOMaster\AI\OpenAIClient;
 use WildWebBuilder\SEOMaster\AI\Assistant;
 use WildWebBuilder\SEOMaster\Analysis\Analyzer;
@@ -189,6 +190,7 @@ final class Plugin {
 		$reviewPrompt      = new ReviewPrompt();
 		$seoGuidePage      = new SeoGuidePage();
 		$aboutPage         = new AboutPage();
+		$navigation        = new Navigation();
 		$secretStore       = new SecretStore();
 		$openAI            = new OpenAIClient( $secretStore );
 		$aiAssistant       = new Assistant( $openAI, $meta );
@@ -266,6 +268,7 @@ final class Plugin {
 		add_action( 'admin_enqueue_scripts', array( $reviewPrompt, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $seoGuidePage, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $aboutPage, 'assets' ) );
+		add_action( 'admin_enqueue_scripts', array( $navigation, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $dashboard, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $audit, 'assets' ) );
 		add_action( 'wp_dashboard_setup', array( $versionStatus, 'register' ) );
@@ -295,6 +298,9 @@ final class Plugin {
 		add_action( 'admin_menu', array( $contentQualityPage, 'menu' ) );
 		add_action( 'admin_menu', array( $seoGuidePage, 'menu' ) );
 		add_action( 'admin_menu', array( $aboutPage, 'menu' ) );
+		add_action( 'admin_menu', array( $navigation, 'menu' ) );
+		add_action( 'admin_menu', array( $navigation, 'organize' ), 999 );
+		add_filter( 'submenu_file', array( $navigation, 'activeWorkspace' ) );
 		add_action( 'admin_notices', array( $reviewPrompt, 'render' ) );
 		add_action( 'admin_post_wwb_seo_dismiss_review', array( $reviewPrompt, 'dismiss' ) );
 		add_action( 'admin_post_wwb_seo_ai_readiness_refresh', array( $aiReadinessPage, 'refresh' ) );

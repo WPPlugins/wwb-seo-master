@@ -16,7 +16,7 @@
 /**
  * Plugin Name: WWB SEO Master
  * Description: Easy WordPress SEO with metadata, schema, sitemaps, redirects, content checks and optional AI tools.
- * Version: 5.37.2
+ * Version: 5.38.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -34,7 +34,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.37.2' );
+define( 'WWBSEOMA_VERSION', '5.38.0' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -126,6 +126,7 @@ require_once WWBSEOMA_DIR . 'src/Admin/ContentQualityPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/ReviewPrompt.php';
 require_once WWBSEOMA_DIR . 'src/Admin/SeoGuidePage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/AboutPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/Navigation.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/Multilingual.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/PageBuilders.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/WooCommerce.php';

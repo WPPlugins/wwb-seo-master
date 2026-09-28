@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, redirects
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.37.2
+Stable tag: 5.38.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,13 @@ It controls and extends the sitemap system built into WordPress. The sitemap
 index remains available at `/wp-sitemap.xml`.
 
 == Changelog ==
+
+= 5.38.0 =
+* Streamlined the WWB SEO menu into nine clear destinations with automation and next actions first.
+* Added focused Content, Technical SEO, Search & AI, and Settings workspaces with role-aware tool cards.
+* Kept every existing admin URL and permission check compatible while grouping advanced screens out of the sidebar.
+* Added responsive, keyboard-friendly workspace navigation with clear descriptions and mobile layouts.
+* Reworked the practical SEO Guide around Overview, Autopilot, Next actions and the four focused workspaces.
 
 = 5.37.2 =
 * Added a polished review invitation at the top of WWB SEO admin pages.

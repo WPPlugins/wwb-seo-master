@@ -1,5 +1,12 @@
 WWB SEO Master release history
 
+= 5.38.0 =
+* Streamlined the WWB SEO menu into nine clear destinations with automation and next actions first.
+* Added Content, Technical SEO, Search & AI, and Settings workspaces with role-aware tool cards.
+* Preserved all existing admin URLs, callbacks and permissions for backward compatibility.
+* Added responsive workspace navigation and regression coverage for menu access and active states.
+* Adapted the SEO Guide to the new navigation, approval-first Autopilot flow and focused workspaces.
+
 = 5.37.2 =
 * Added an accessible, dismissible review invitation inside WWB SEO admin pages.
 * Added a clear WordPress.org review link near the top of the plugin description.
