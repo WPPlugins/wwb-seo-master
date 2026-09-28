@@ -10,6 +10,7 @@ use WildWebBuilder\SEOMaster\Core\SecretStore;
 final class OpenAIClient {
 	public const SETTINGS  = 'wwb_seo_ai_settings';
 	private const SECRET   = 'wwb_seo_ai_api_key';
+	// phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- WordPress AI Client is preferred; this opt-in endpoint is the documented fallback for older WordPress versions.
 	private const ENDPOINT = 'https://api.openai.com/v1/responses';
 	private const MODELS   = array( 'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol' );
 

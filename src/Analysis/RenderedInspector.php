@@ -81,12 +81,12 @@ final class RenderedInspector {
 		$titles = $document->getElementsByTagName( 'title' );
 		$result['summary']['titles'] = $titles->length;
 		if ( $titles->length !== 1 ) {
-			$this->add( $result, 'error', 'Rendered SEO title conflict', sprintf( __( 'The final HTML contains %d title elements.', 'wwb-seo-master' ), $titles->length ), __( 'Keep exactly one title element. Check the active theme and other SEO plugins for duplicate output.', 'wwb-seo-master' ) );
+			$this->add( $result, 'error', 'Rendered SEO title conflict', sprintf( /* translators: %d: Number of title elements. */ __( 'The final HTML contains %d title elements.', 'wwb-seo-master' ), $titles->length ), __( 'Keep exactly one title element. Check the active theme and other SEO plugins for duplicate output.', 'wwb-seo-master' ) );
 		}
 		$descriptions = $xpath->query( '//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="description"]' );
 		$result['summary']['descriptions'] = $descriptions ? $descriptions->length : 0;
 		if ( $descriptions && $descriptions->length > 1 ) {
-			$this->add( $result, 'warning', 'Duplicate rendered meta description', sprintf( __( 'The final HTML contains %d meta description elements.', 'wwb-seo-master' ), $descriptions->length ), __( 'Ensure only one SEO system outputs the meta description.', 'wwb-seo-master' ) );
+			$this->add( $result, 'warning', 'Duplicate rendered meta description', sprintf( /* translators: %d: Number of meta description elements. */ __( 'The final HTML contains %d meta description elements.', 'wwb-seo-master' ), $descriptions->length ), __( 'Ensure only one SEO system outputs the meta description.', 'wwb-seo-master' ) );
 		}
 		$canonicals = $xpath->query( '//link[contains(concat(" ",translate(normalize-space(@rel),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")," ")," canonical ")]' );
 		$result['summary']['canonicals'] = $canonicals ? $canonicals->length : 0;
@@ -112,7 +112,7 @@ final class RenderedInspector {
 		$ids = array();
 		foreach ( $xpath->query( '//*[@id]' ) ?: array() as $node ) {
 			$id = trim( $node->getAttribute( 'id' ) );
-			if ( $id !== '' && isset( $ids[ $id ] ) ) { $this->add( $result, 'info', 'Duplicate rendered HTML ID', sprintf( __( 'The ID “%s” appears more than once.', 'wwb-seo-master' ), $id ), __( 'Use unique IDs to keep anchors, labels and assistive technology reliable.', 'wwb-seo-master' ) ); break; }
+			if ( $id !== '' && isset( $ids[ $id ] ) ) { $this->add( $result, 'info', 'Duplicate rendered HTML ID', sprintf( /* translators: %s: Duplicate HTML ID. */ __( 'The ID “%s” appears more than once.', 'wwb-seo-master' ), $id ), __( 'Use unique IDs to keep anchors, labels and assistive technology reliable.', 'wwb-seo-master' ) ); break; }
 			$ids[ $id ] = true;
 		}
 		return $result;
@@ -123,7 +123,7 @@ final class RenderedInspector {
 		foreach ( $xpath->query( '//h1|//h2|//h3|//h4|//h5|//h6' ) ?: array() as $heading ) {
 			$level = (int) substr( strtolower( $heading->nodeName ), 1 );
 			if ( $previous > 0 && $level > $previous + 1 ) {
-				$this->add( $result, 'info', 'Rendered heading level skipped', sprintf( __( 'Heading order jumps from H%d to H%d near “%s”.', 'wwb-seo-master' ), $previous, $level, $this->short( $heading->textContent ) ), __( 'Use heading levels to describe content hierarchy, not visual size.', 'wwb-seo-master' ) );
+				$this->add( $result, 'info', 'Rendered heading level skipped', sprintf( /* translators: 1: Previous heading level. 2: Current heading level. 3: Heading text. */ __( 'Heading order jumps from H%1$d to H%2$d near “%3$s”.', 'wwb-seo-master' ), $previous, $level, $this->short( $heading->textContent ) ), __( 'Use heading levels to describe content hierarchy, not visual size.', 'wwb-seo-master' ) );
 				break;
 			}
 			$previous = $level;

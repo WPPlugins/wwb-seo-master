@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, redirects
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.37.1
+Stable tag: 5.37.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,14 @@ explains what it finds, why it matters and what you can do next.
 Start with the essentials such as SEO titles and meta descriptions, then use the
 technical, structured-data and content tools when you need them. Modules can be
 enabled separately, so you stay in control of what runs on your site.
+
+= Support independent development =
+
+WWB SEO Master is built and maintained with care. If the plugin helps your site,
+please consider leaving an honest review on WordPress.org. Your feedback helps
+other site owners discover the plugin and supports continued improvements.
+
+[Leave a review on WordPress.org](https://wordpress.org/support/plugin/wwb-seo-master/reviews/#new-post)
 
 = Main features =
 
@@ -50,6 +58,8 @@ enabled separately, so you stay in control of what runs on your site.
 * Measure SEO metadata changes against equal Search Console periods with transparent confidence labels.
 * Restore the SEO fields from before a negative experiment while preserving a new history entry.
 * Follow published URLs through robots, canonical, sitemap and optional Google inspection evidence in one Index Intelligence Center.
+* Follow a beginner-friendly SEO Guide with a recommended workflow, plain-language reasons and direct links to the right tools.
+* Prioritize page-level relevance and helpful-content reviews in an explainable Content Quality & Relevance Center.
 
 = AEO, GEO and AI search tools =
 
@@ -68,6 +78,17 @@ disabled by default, runs only after an authorized user requests it and never
 publishes changes automatically. WordPress 7.0 or newer can use the built-in
 WordPress AI Client. Older versions can use an administrator-configured OpenAI
 fallback.
+
+= About Wild Web Builder =
+
+WWB SEO Master is created and maintained by [Wild Web Builder](https://www.wildwebbuilder.com/),
+an independent digital studio specializing in custom WordPress websites, plugin
+development and complete web-based systems. We combine strategy, user-focused
+design, development, performance and search-friendly architecture to build
+solutions around real business needs.
+
+Learn more about our websites, plugins and digital solutions at
+[wildwebbuilder.com](https://www.wildwebbuilder.com/).
 
 = Privacy and control =
 
@@ -189,6 +210,14 @@ It controls and extends the sitemap system built into WordPress. The sitemap
 index remains available at `/wp-sitemap.xml`.
 
 == Changelog ==
+
+= 5.37.2 =
+* Added a polished review invitation at the top of WWB SEO admin pages.
+* Kept the invitation inside the plugin, made it accessible and allowed each user to dismiss it permanently.
+* Added a clear review link near the top of the WordPress.org plugin description.
+* Added an About page introducing Wild Web Builder and its WordPress, plugin, system, AI, automation, performance and SEO services.
+* Added a practical SEO Guide that explains what to do, why it matters and where to act.
+* Added Content Quality & Relevance Center with explainable relevance scoring, prioritized gaps and a separate human quality review.
 
 = 5.37.1 =
 * Polished Topical Authority wording with correct singular and plural page and link labels.

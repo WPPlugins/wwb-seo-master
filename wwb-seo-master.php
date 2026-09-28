@@ -16,7 +16,7 @@
 /**
  * Plugin Name: WWB SEO Master
  * Description: Easy WordPress SEO with metadata, schema, sitemaps, redirects, content checks and optional AI tools.
- * Version: 5.37.1
+ * Version: 5.37.2
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -24,6 +24,7 @@
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: wwb-seo-master
+ * Domain Path: /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,9 +34,18 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.37.1' );
+define( 'WWBSEOMA_VERSION', '5.37.2' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
+
+add_action(
+	'plugins_loaded',
+	static function (): void {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Required for the reviewed translations bundled with the release; WordPress.org language packs remain compatible.
+		load_plugin_textdomain( 'wwb-seo-master', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	},
+	5
+);
 
 require_once WWBSEOMA_DIR . 'src/Core/Meta.php';
 require_once WWBSEOMA_DIR . 'src/Core/Capabilities.php';
@@ -78,6 +88,7 @@ require_once WWBSEOMA_DIR . 'src/Analysis/KeywordMap.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/InternalLinkGraph.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/AISearchReadiness.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/TopicalAuthority.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/ContentQuality.php';
 require_once WWBSEOMA_DIR . 'src/AI/OpenAIClient.php';
 require_once WWBSEOMA_DIR . 'src/AI/Assistant.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/SchemaGraph.php';
@@ -111,6 +122,10 @@ require_once WWBSEOMA_DIR . 'src/Admin/InternalLinkGraphPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/ReleaseGuardPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/AISearchReadinessPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/TopicalAuthorityPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/ContentQualityPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/ReviewPrompt.php';
+require_once WWBSEOMA_DIR . 'src/Admin/SeoGuidePage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/AboutPage.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/Multilingual.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/PageBuilders.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/WooCommerce.php';

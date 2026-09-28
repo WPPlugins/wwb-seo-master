@@ -1,5 +1,12 @@
 WWB SEO Master release history
 
+= 5.37.2 =
+* Added an accessible, dismissible review invitation inside WWB SEO admin pages.
+* Added a clear WordPress.org review link near the top of the plugin description.
+* Added a responsive About page for WWB SEO Master and Wild Web Builder.
+* Added a beginner-friendly SEO Guide with a recommended workflow, publishing checklist and direct actions.
+* Added Content Quality & Relevance Center with transparent page-level relevance checks, human-review guidance, prioritization, filters and pagination.
+
 = 5.37.1 =
 * Improved Topical Authority language, mobile tap targets, keyboard focus and long-name handling.
 * Added filter-aware pagination and a clearer no-results recovery state for large sites.
