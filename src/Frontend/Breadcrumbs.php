@@ -43,10 +43,15 @@ final class Breadcrumbs {
 	public function items(): array {
 		$items = array(
 			array(
-				'name' => get_bloginfo( 'name' ),
+				'name' => $this->siteName(),
 				'url'  => home_url( '/' ),
 			),
 		);
+		// The front page has no parent trail. Avoid two entries pointing to the
+		// same URL and do not emit an artificial BreadcrumbList for it.
+		if ( is_front_page() ) {
+			return $items;
+		}
 		if ( is_singular() ) {
 			$post = get_queried_object();
 			if ( ! $post instanceof \WP_Post ) {
@@ -103,6 +108,19 @@ final class Breadcrumbs {
 			}
 		}
 		return $items;
+	}
+
+	private function siteName(): string {
+		$name = trim( wp_strip_all_tags( (string) get_bloginfo( 'name' ) ) );
+		if ( $name === '' ) {
+			$name = trim( wp_strip_all_tags( (string) $this->options->get( 'organization_name', '' ) ) );
+		}
+		if ( $name !== '' ) {
+			return $name;
+		}
+
+		$host = (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+		return preg_replace( '/^www\./i', '', $host ) ?: home_url( '/' );
 	}
 
 	public function schema(): ?array {

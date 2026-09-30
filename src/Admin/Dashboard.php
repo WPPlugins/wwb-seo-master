@@ -26,6 +26,7 @@ use WildWebBuilder\SEOMaster\Analysis\OpportunityCenter;
 use WildWebBuilder\SEOMaster\Analysis\CannibalizationCenter;
 use WildWebBuilder\SEOMaster\Analysis\GrowthCenter;
 use WildWebBuilder\SEOMaster\Analysis\TechnicalScanner;
+use WildWebBuilder\SEOMaster\Analysis\CommandHealth;
 
 final class Dashboard {
 	public function __construct( private Options $options, private Environment $environment, private Meta $meta, private OpportunityCenter $opportunities, private CannibalizationCenter $cannibalization, private GrowthCenter $growth, private TechnicalScanner $scanner, private NotFoundMonitor $monitor ) {}
@@ -115,8 +116,17 @@ final class Dashboard {
 
 	private function commandCenter(): void {
 		$data  = $this->commandData();
-		$score = $data['score'];
-		echo '<div class="wwb-command"><section class="wwb-command-hero"><div><span class="wwb-command-eyebrow">WWB SEO MASTER · ' . esc_html( WWBSEOMA_VERSION ) . '</span><h1>' . esc_html__( 'SEO Command Center', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'One focused workspace that shows what matters, why it matters and where to act next.', 'wwb-seo-master' ) . '</p></div><div class="wwb-health" style="--score:' . esc_attr( (string) $score ) . '"><div><strong>' . esc_html( (string) $score ) . '</strong><small>' . esc_html__( 'SEO health', 'wwb-seo-master' ) . '</small></div></div></section>';
+		$health = $data['health'];
+		$score  = $health['score'];
+		echo '<div class="wwb-command"><section class="wwb-command-hero"><div><span class="wwb-command-eyebrow">WWB SEO MASTER · ' . esc_html( WWBSEOMA_VERSION ) . '</span><h1>' . esc_html__( 'SEO Command Center', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'One focused workspace that shows what matters, why it matters and where to act next.', 'wwb-seo-master' ) . '</p></div>';
+		if ( ! empty( $health['ready'] ) ) {
+			echo '<div class="wwb-health" style="--score:' . esc_attr( (string) $score ) . '"><div><strong>' . esc_html( (string) $score ) . '</strong><small>' . esc_html__( 'SEO health', 'wwb-seo-master' ) . '</small></div></div>';
+		} else {
+			/* translators: %d: Percentage of published pages analyzed. */
+			echo '<a class="wwb-health is-pending" href="' . esc_url( admin_url( 'admin.php?page=wwb-seo-v4-technical' ) ) . '"><div><strong>—</strong><small>' . esc_html( $health['state'] === 'running' ? sprintf( __( '%d%% analyzed', 'wwb-seo-master' ), absint( $health['coverage'] ) ) : __( 'Run analysis', 'wwb-seo-master' ) ) . '</small></div></a>';
+		}
+		echo '</section>';
+		$this->healthBreakdown( $health );
 		echo '<section class="wwb-command-summary"><div><span class="dashicons dashicons-warning"></span><strong>' . esc_html( (string) $data['urgent'] ) . '</strong><small>' . esc_html__( 'urgent', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-chart-line"></span><strong>' . esc_html( (string) $data['opportunities'] ) . '</strong><small>' . esc_html__( 'open opportunities', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-randomize"></span><strong>' . esc_html( (string) $data['cannibalization'] ) . '</strong><small>' . esc_html__( 'content conflicts', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-admin-links"></span><strong>' . esc_html( (string) $data['not_found'] ) . '</strong><small>' . esc_html__( '404 requests', 'wwb-seo-master' ) . '</small></div></section>';
 		echo '<div class="wwb-command-layout"><main><div class="wwb-command-heading"><div><span>' . esc_html__( 'Priority queue', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Your best next actions', 'wwb-seo-master' ) . '</h2></div><p>' . esc_html__( 'Ranked by likely impact and effort. WWB shows a focused list instead of overwhelming you with every possible warning.', 'wwb-seo-master' ) . '</p></div><div class="wwb-command-tasks">';
 		if ( $data['tasks'] === array() ) {
@@ -127,7 +137,37 @@ final class Dashboard {
 		foreach ( $data['coverage'] as $item ) {
 			echo '<a class="wwb-coverage ' . esc_attr( $item['ready'] ? 'is-ready' : 'needs-run' ) . '" href="' . esc_url( $item['url'] ) . '"><span class="dashicons ' . esc_attr( $item['icon'] ) . '"></span><span><strong>' . esc_html( $item['label'] ) . '</strong><small>' . esc_html( $item['status'] ) . '</small></span><span class="dashicons dashicons-arrow-right-alt2"></span></a>';
 		}
-		echo '</section><section class="wwb-command-panel"><span class="wwb-panel-label">' . esc_html__( 'How the score works', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Transparent, not mysterious', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'The score starts at 100 and falls only for evidence WWB can verify locally or through connected Search Console data.', 'wwb-seo-master' ) . '</p><ul><li>' . esc_html__( 'Technical and environment issues', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Open high-impact opportunities', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Unreviewed content conflicts', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Recorded 404 demand', 'wwb-seo-master' ) . '</li></ul></section></aside></div></div>';
+		echo '</section><section class="wwb-command-panel"><span class="wwb-panel-label">' . esc_html__( 'How the score works', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Evidence, not task volume', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'SEO health uses the latest completed technical scan. Verified errors and warnings reduce the relevant component; optional recommendations do not.', 'wwb-seo-master' ) . '</p><ul><li>' . esc_html__( 'Normalized by the number of analyzed pages', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'The same page-level finding is counted once', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Opportunities, content conflicts and traffic changes remain separate decisions', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Run the technical scan again after meaningful improvements', 'wwb-seo-master' ) . '</li></ul></section></aside></div></div>';
+	}
+
+	private function healthBreakdown( array $health ): void {
+		if ( empty( $health['ready'] ) ) {
+			$title = $health['state'] === 'running' ? __( 'Analysis in progress', 'wwb-seo-master' ) : __( 'Build your SEO health baseline', 'wwb-seo-master' );
+			/* translators: 1: Number of analyzed published pages. 2: Total number of published pages. */
+			$text  = $health['state'] === 'running' ? sprintf( __( '%1$d of %2$d published pages have been analyzed. The health score appears when the scan is complete.', 'wwb-seo-master' ), absint( $health['processed'] ), absint( $health['total'] ) ) : __( 'Run the local technical scan before WWB shows a number. This avoids presenting an arbitrary score without enough evidence.', 'wwb-seo-master' );
+			echo '<section class="wwb-health-baseline"><div><span class="dashicons dashicons-chart-area"></span><div><strong>' . esc_html( $title ) . '</strong><p>' . esc_html( $text ) . '</p></div></div><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=wwb-seo-v4-technical' ) ) . '">' . esc_html__( 'Open technical scan', 'wwb-seo-master' ) . '</a></section>';
+			return;
+		}
+
+		$labels = array(
+			'technical'    => __( 'Technical foundation', 'wwb-seo-master' ),
+			'indexability' => __( 'Indexability', 'wwb-seo-master' ),
+			'metadata'     => __( 'Search metadata', 'wwb-seo-master' ),
+			'schema'       => __( 'Structured data', 'wwb-seo-master' ),
+			'content'      => __( 'Content & links', 'wwb-seo-master' ),
+		);
+		/* translators: %s: Localized date and time of the last completed scan. */
+		$completed = $health['updated'] !== '' ? ' · ' . sprintf( __( 'last completed %s', 'wwb-seo-master' ), $health['updated'] ) : '';
+		/* translators: 1: Number of analyzed published pages. 2: Optional last-completed text. */
+		$coverage = sprintf( __( '%1$d published pages analyzed%2$s', 'wwb-seo-master' ), absint( $health['processed'] ), $completed );
+		echo '<section class="wwb-health-details"><header><div><span>' . esc_html__( 'Explainable site health', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'What shapes this score', 'wwb-seo-master' ) . '</h2></div><p>' . esc_html( $coverage ) . '</p></header><div class="wwb-health-components">';
+		foreach ( $labels as $key => $label ) {
+			$component = $health['components'][ $key ];
+			$state     = $component['score'] >= 80 ? 'good' : ( $component['score'] >= 50 ? 'review' : 'attention' );
+			/* translators: %d: Number of verified findings in a health component. */
+			echo '<a class="is-' . esc_attr( $state ) . '" href="' . esc_url( admin_url( 'admin.php?page=wwb-seo-v4-technical' ) ) . '"><span><strong>' . esc_html( (string) $component['score'] ) . '</strong><small>/100</small></span><div><b>' . esc_html( $label ) . '</b><small>' . esc_html( $component['affected'] > 0 ? sprintf( _n( '%d verified finding', '%d verified findings', $component['affected'], 'wwb-seo-master' ), $component['affected'] ) : __( 'No scored findings', 'wwb-seo-master' ) ) . '</small></div><i><b style="width:' . esc_attr( (string) $component['score'] ) . '%"></b></i></a>';
+		}
+		echo '</div><footer><span class="dashicons dashicons-info-outline"></span><p>' . esc_html__( 'This is a local implementation-health score, not a ranking prediction. Relevance, usefulness, competition and search-engine decisions still matter.', 'wwb-seo-master' ) . '</p><a href="' . esc_url( admin_url( 'admin.php?page=wwb-seo-v4-technical' ) ) . '">' . esc_html__( 'Refresh evidence', 'wwb-seo-master' ) . '</a></footer></section>';
 	}
 
 	private function commandTask( array $task, int $position ): void {
@@ -138,35 +178,31 @@ final class Dashboard {
 	private function commandData(): array {
 		$tasks       = array();
 		$urgent      = 0;
-		$deductions  = 0;
 		foreach ( $this->environment->checks() as $check ) {
 			if ( ! empty( $check['ok'] ) ) { continue; }
 			++$urgent;
-			$deductions += 8;
 			$tasks[] = $this->commandItem( 96, 'high', __( 'Quick check', 'wwb-seo-master' ), __( 'Technical setup', 'wwb-seo-master' ), (string) $check['label'], (string) $check['help'], __( 'Review this system requirement before relying on SEO output.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-settings' ), __( 'Review settings', 'wwb-seo-master' ) );
 		}
 		$opportunityTasks = array_values( array_filter( $this->opportunities->tasks(), static fn( $task ) => ( $task['status'] ?? 'open' ) === 'open' ) );
 		foreach ( $opportunityTasks as $task ) {
 			$impact = (string) ( $task['priority'] ?? 'low' );
-			if ( $impact === 'high' ) { ++$urgent; $deductions += 3; }
+			if ( $impact === 'high' ) { ++$urgent; }
 			$tasks[] = $this->commandItem( $impact === 'high' ? 85 : ( $impact === 'medium' ? 65 : 45 ), $impact, $impact === 'high' ? __( 'Medium effort', 'wwb-seo-master' ) : __( 'Quick win', 'wwb-seo-master' ), $this->categoryLabel( (string) ( $task['category'] ?? '' ) ), (string) ( $task['title'] ?? '' ), (string) ( $task['reason'] ?? '' ), (string) ( $task['recommendation'] ?? '' ), (string) ( $task['url'] ?? '' ), (string) ( $task['action_label'] ?? __( 'Open', 'wwb-seo-master' ) ) );
 		}
 		$cannibalCases = array_values( array_filter( $this->cannibalization->cases(), static fn( $case ) => ( $case['status'] ?? 'open' ) === 'open' ) );
 		foreach ( $cannibalCases as $case ) {
 			$score = min( 94, max( 55, (int) ( $case['opportunity_score'] ?? 55 ) ) );
-			if ( $score >= 75 ) { ++$urgent; $deductions += 4; }
+			if ( $score >= 75 ) { ++$urgent; }
 			/* translators: %s: Search query with competing pages. */
 			$tasks[] = $this->commandItem( $score, $score >= 75 ? 'high' : 'medium', __( 'Needs review', 'wwb-seo-master' ), __( 'Cannibalization', 'wwb-seo-master' ), sprintf( __( 'Review “%s”', 'wwb-seo-master' ), (string) ( $case['query'] ?? '' ) ), (string) ( $case['reason'] ?? '' ), (string) ( $case['decision']['label'] ?? __( 'Compare the competing pages and choose a primary page.', 'wwb-seo-master' ) ), admin_url( 'admin.php?page=wwb-seo-cannibalization' ), __( 'Open decision', 'wwb-seo-master' ) );
 		}
 		$notFound = $this->monitor->all();
 		$notFoundHits = array_sum( array_map( static fn( $item ) => absint( $item['hits'] ?? 0 ), $notFound ) );
 		if ( $notFoundHits > 0 ) {
-			$deductions += min( 10, count( $notFound ) );
 			/* translators: %d: Number of recorded requests for missing URLs. */
 			$tasks[] = $this->commandItem( min( 82, 55 + count( $notFound ) ), count( $notFound ) >= 5 ? 'high' : 'medium', __( 'Quick win', 'wwb-seo-master' ), __( '404 recovery', 'wwb-seo-master' ), __( 'Recover requested missing URLs', 'wwb-seo-master' ), sprintf( _n( '%d recorded request points to a missing URL.', '%d recorded requests point to missing URLs.', $notFoundHits, 'wwb-seo-master' ), $notFoundHits ), __( 'Redirect valuable requests to the closest relevant destination and dismiss harmless noise.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-v4-404' ), __( 'Review 404s', 'wwb-seo-master' ) );
 		}
 		if ( $this->options->get( 'organization_name', '' ) === '' ) {
-			$deductions += 4;
 			$tasks[] = $this->commandItem( 58, 'medium', __( 'Quick win', 'wwb-seo-master' ), __( 'Knowledge graph', 'wwb-seo-master' ), __( 'Complete your public identity', 'wwb-seo-master' ), __( 'The site-wide schema graph is missing a recognizable organization or person name.', 'wwb-seo-master' ), __( 'Add the public name and logo visitors associate with this website.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-settings' ), __( 'Add identity', 'wwb-seo-master' ) );
 		}
 		$technical = $this->scanner->report();
@@ -177,17 +213,15 @@ final class Dashboard {
 		foreach ( array_slice( $growthData['decay'], 0, 3 ) as $decay ) {
 			$score  = max( 55, min( 92, absint( $decay['priority'] ?? 55 ) ) );
 			$impact = $score >= 75 ? 'high' : 'medium';
-			if ( $impact === 'high' ) { ++$urgent; $deductions += 3; }
+			if ( $impact === 'high' ) { ++$urgent; }
 			/* translators: %s: Title of a page with declining organic clicks. */
 			$tasks[] = $this->commandItem( $score, $impact, __( 'Needs review', 'wwb-seo-master' ), __( 'Content growth', 'wwb-seo-master' ), sprintf( __( 'Refresh “%s”', 'wwb-seo-master' ), (string) ( $decay['title'] ?? '' ) ), sprintf( __( 'Organic clicks declined by %s compared with the preceding equal period.', 'wwb-seo-master' ), number_format_i18n( (float) ( $decay['drop'] ?? 0 ) * 100, 0 ) . '%' ), __( 'Check accuracy, search intent and relevant internal links before changing content that still works.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-growth' ), __( 'Review evidence', 'wwb-seo-master' ) );
 		}
 		if ( ! $technicalReady ) { $tasks[] = $this->commandItem( 72, 'medium', __( 'About 1 minute', 'wwb-seo-master' ), __( 'Technical SEO', 'wwb-seo-master' ), __( 'Build your technical baseline', 'wwb-seo-master' ), __( 'No completed technical scan is available yet.', 'wwb-seo-master' ), __( 'Run the local scan so Command Center can prioritize page-level issues.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-v4-technical' ), __( 'Run scan', 'wwb-seo-master' ) ); }
 		usort( $tasks, static fn( $a, $b ) => ( $b['score'] <=> $a['score'] ) ?: strcmp( $a['title'], $b['title'] ) );
-		$deductions += min( 25, count( array_filter( $opportunityTasks, static fn( $task ) => ( $task['priority'] ?? '' ) === 'high' ) ) * 2 );
-		$deductions += min( 15, count( $cannibalCases ) * 2 );
-		$deductions += min( 12, count( $growthData['decay'] ) * 2 );
+		$health = ( new CommandHealth() )->calculate( $technical, $this->environment->checks() );
 		return array(
-			'score' => max( 0, 100 - min( 100, $deductions ) ), 'urgent' => $urgent,
+			'score' => $health['score'], 'health' => $health, 'urgent' => $urgent,
 			'opportunities' => count( $opportunityTasks ), 'cannibalization' => count( $cannibalCases ), 'not_found' => $notFoundHits, 'tasks' => $tasks,
 			'coverage' => array(
 				/* translators: %d: Number of pages included in the latest technical scan. */

@@ -32,11 +32,11 @@ final class SchemaGraph {
 		$orgId            = trailingslashit( home_url( '/' ) ) . '#organization';
 		$pageId           = $canonical . '#webpage';
 		$identityType     = $this->options->get( 'site_type', 'organization' ) === 'person' ? 'Person' : 'Organization';
-		$organizationName = $this->options->get( 'organization_name', '' );
+		$organizationName = $this->siteName();
 		$organization     = array(
 			'@type' => $identityType,
 			'@id'   => $orgId,
-			'name'  => $organizationName ? $organizationName : get_bloginfo( 'name' ),
+			'name'  => $organizationName,
 			'url'   => home_url( '/' ),
 		);
 		$logo             = (string) $this->options->get( 'organization_logo', '' );
@@ -64,7 +64,7 @@ final class SchemaGraph {
 			'@type'      => 'WebSite',
 			'@id'        => $siteId,
 			'url'        => home_url( '/' ),
-			'name'       => get_bloginfo( 'name' ),
+			'name'       => $organizationName,
 			'publisher'  => array( '@id' => $orgId ),
 			'inLanguage' => apply_filters( 'wwb_seo_post_locale', get_bloginfo( 'language' ), $postId ),
 		);
@@ -112,5 +112,18 @@ final class SchemaGraph {
 			),
 			$postId
 		);
+	}
+
+	private function siteName(): string {
+		$name = trim( wp_strip_all_tags( (string) get_bloginfo( 'name' ) ) );
+		if ( $name === '' ) {
+			$name = trim( wp_strip_all_tags( (string) $this->options->get( 'organization_name', '' ) ) );
+		}
+		if ( $name !== '' ) {
+			return $name;
+		}
+
+		$host = (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+		return preg_replace( '/^www\./i', '', $host ) ?: home_url( '/' );
 	}
 }

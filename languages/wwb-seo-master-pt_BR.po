@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master 5.38.0\n"
+"Project-Id-Version: WWB SEO Master 5.39.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wwb-seo-master\n"
 "Last-Translator: Wild Web Builder <support@wildwebbuilder.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -264,7 +264,7 @@ msgstr "Salvar acesso"
 #: src/Admin/ContentPortfolioPage.php:247
 #: src/Admin/ContentQualityPage.php:13
 #: src/Admin/ContentQualityPage.php:15
-#: src/Admin/Dashboard.php:60
+#: src/Admin/Dashboard.php:61
 #: src/Admin/GrowthCenterPage.php:32
 #: src/Admin/GrowthCenterPage.php:45
 #: src/Admin/GrowthCenterPage.php:58
@@ -577,7 +577,7 @@ msgstr "Continuar reconstruindo"
 #: src/Admin/Audit.php:62
 #: src/Admin/ContentPortfolioPage.php:130
 #: src/Admin/ContentPortfolioPage.php:178
-#: src/Admin/Dashboard.php:207
+#: src/Admin/Dashboard.php:241
 #: src/Admin/IndexIntelligencePage.php:54
 #: src/Admin/Navigation.php:13
 #: src/Admin/Navigation.php:37
@@ -691,7 +691,7 @@ msgid "Social image"
 msgstr "Imagem social"
 
 #: src/Admin/AutopilotPage.php:70
-#: src/Admin/Dashboard.php:299
+#: src/Admin/Dashboard.php:333
 #: src/Admin/Editor.php:246
 #: src/Admin/Editor.php:305
 #: src/Admin/Editor.php:390
@@ -806,7 +806,7 @@ msgid "Stop scan"
 msgstr "Parar verificação"
 
 #: src/Admin/AutopilotPage.php:100
-#: src/Admin/Dashboard.php:135
+#: src/Admin/Dashboard.php:175
 #: src/Admin/InternalLinkGraphPage.php:32
 msgid "priority"
 msgstr "prioridade"
@@ -1060,7 +1060,7 @@ msgstr "Nenhuma entrada ainda."
 
 #: src/Admin/BacklinkCenterPage.php:116
 #: src/Admin/BacklinkCenterPage.php:130
-#: src/Admin/Dashboard.php:107
+#: src/Admin/Dashboard.php:108
 msgid "Name"
 msgstr "Nome"
 
@@ -1143,8 +1143,8 @@ msgstr "Centro de Canibalização"
 
 #. translators: %s: Search query with competing pages.
 #: src/Admin/CannibalizationPage.php:15
-#: src/Admin/Dashboard.php:159
-#: src/Admin/Dashboard.php:196
+#: src/Admin/Dashboard.php:197
+#: src/Admin/Dashboard.php:230
 #: src/Admin/Navigation.php:140
 msgid "Cannibalization"
 msgstr "Canibalização"
@@ -1153,7 +1153,9 @@ msgstr "Canibalização"
 msgid "Find pages that may compete for the same query, compare their signals and choose a clear primary page without making automatic changes."
 msgstr "Encontre páginas que possam competir pela mesma consulta, compare seus sinais e escolha uma página primária clara sem fazer alterações automáticas."
 
+#. translators: %d: Percentage of published pages analyzed.
 #: src/Admin/CannibalizationPage.php:49
+#: src/Admin/Dashboard.php:126
 msgid "Run analysis"
 msgstr "Executar análise"
 
@@ -1193,7 +1195,7 @@ msgid "Total cases"
 msgstr "Total de casos"
 
 #: src/Admin/CannibalizationPage.php:55
-#: src/Admin/Dashboard.php:152
+#: src/Admin/Dashboard.php:190
 #: src/Admin/GrowthCenterPage.php:96
 #: src/Admin/OpportunityCenterPage.php:64
 #: src/Admin/OpportunityCenterPage.php:69
@@ -1284,9 +1286,9 @@ msgstr "Visualizar"
 #. translators: %s: Title of a page with declining organic clicks.
 #: src/Admin/CannibalizationPage.php:78
 #: src/Admin/ContentQualityPage.php:26
-#: src/Admin/Dashboard.php:159
-#: src/Admin/Dashboard.php:182
-#: src/Admin/Dashboard.php:301
+#: src/Admin/Dashboard.php:197
+#: src/Admin/Dashboard.php:218
+#: src/Admin/Dashboard.php:335
 msgid "Needs review"
 msgstr "Precisa de revisão"
 
@@ -1480,7 +1482,7 @@ msgstr "Última atualização do índice do link: %s. Também é mantido quando 
 #. translators: %d: number of selected content items.
 #: src/Admin/ContentPortfolioPage.php:176
 #: src/Admin/ContentPortfolioPage.php:230
-#: src/Admin/Dashboard.php:92
+#: src/Admin/Dashboard.php:93
 #: src/Admin/SchemaHealthPage.php:45
 #: src/Admin/TechnicalAuditPage.php:142
 #: src/Core/NotFoundMonitor.php:86
@@ -1775,248 +1777,224 @@ msgstr "Revisão recomendada"
 msgid "Priority improvement"
 msgstr "Melhoria prioritária"
 
-#: src/Admin/Dashboard.php:35
-#: src/Admin/Dashboard.php:119
+#: src/Admin/Dashboard.php:36
+#: src/Admin/Dashboard.php:121
 msgid "SEO Command Center"
 msgstr "Centro de Comando SEO"
 
-#: src/Admin/Dashboard.php:35
+#: src/Admin/Dashboard.php:36
 msgid "Command Center"
 msgstr "Centro de Comando"
 
-#: src/Admin/Dashboard.php:50
+#: src/Admin/Dashboard.php:51
 msgid "WWB SEO setup"
 msgstr "Configuração de SEO WWB"
 
-#: src/Admin/Dashboard.php:78
+#: src/Admin/Dashboard.php:79
 msgid "Indexability inspector"
 msgstr "Inspetor de indexabilidade"
 
-#: src/Admin/Dashboard.php:78
+#: src/Admin/Dashboard.php:79
 msgid "Check whether WWB SEO is giving search engines consistent permission, canonical and sitemap signals for a published page. Use this before requesting indexing or when a page is missing from search results."
 msgstr "Verifique se o SEO do WWB está fornecendo aos mecanismos de pesquisa permissão consistente, sinais canônicos e de mapa do site para uma página publicada. Use-o antes de solicitar a indexação ou quando uma página estiver faltando nos resultados da pesquisa."
 
-#: src/Admin/Dashboard.php:79
+#: src/Admin/Dashboard.php:80
 msgid "What this result means:"
 msgstr "O que este resultado significa:"
 
-#: src/Admin/Dashboard.php:79
+#: src/Admin/Dashboard.php:80
 msgid "“Indexable” means WWB SEO found no local blocking signal. It does not confirm that Google or Bing has crawled, indexed or ranked the page."
 msgstr "“Indexável” significa que o WWB SEO não encontrou nenhum sinal de bloqueio local. Isso não confirma se o Google ou o Bing rastrearam, indexaram ou classificaram a página."
 
-#: src/Admin/Dashboard.php:80
+#: src/Admin/Dashboard.php:81
 msgid "Choose a published page"
 msgstr "Escolha uma página publicada"
 
-#: src/Admin/Dashboard.php:94
+#: src/Admin/Dashboard.php:95
 msgid "Inspect"
 msgstr "Inspecionar"
 
-#: src/Admin/Dashboard.php:103
+#: src/Admin/Dashboard.php:104
 msgid "Quick setup"
 msgstr "Configuração rápida"
 
-#: src/Admin/Dashboard.php:103
+#: src/Admin/Dashboard.php:104
 msgid "Choose the essentials. Recommended technical settings are already enabled and can be changed later."
 msgstr "Escolha o essencial. As configurações técnicas recomendadas já estão habilitadas e podem ser alteradas posteriormente."
 
-#: src/Admin/Dashboard.php:106
+#: src/Admin/Dashboard.php:107
 msgid "This website represents"
 msgstr "Este site representa"
 
-#: src/Admin/Dashboard.php:106
+#: src/Admin/Dashboard.php:107
 msgid "An organization or business"
 msgstr "Uma organização ou empresa"
 
-#: src/Admin/Dashboard.php:106
+#: src/Admin/Dashboard.php:107
 msgid "A person"
 msgstr "Uma pessoa"
 
-#: src/Admin/Dashboard.php:107
+#: src/Admin/Dashboard.php:108
 msgid "Use the public name visitors recognize."
 msgstr "Use o nome público que os visitantes reconhecem."
 
-#: src/Admin/Dashboard.php:108
+#: src/Admin/Dashboard.php:109
 msgid "Logo URL"
 msgstr "URL do logotipo"
 
-#: src/Admin/Dashboard.php:108
+#: src/Admin/Dashboard.php:109
 msgid "Recommended: a square, crawlable image of at least 112 × 112 pixels."
 msgstr "Recomendado: uma imagem quadrada rastreável de pelo menos 112 × 112 pixels."
 
-#: src/Admin/Dashboard.php:110
+#: src/Admin/Dashboard.php:111
 msgid "Google Site Kit"
 msgstr "Kit de sites do Google"
 
-#: src/Admin/Dashboard.php:110
+#: src/Admin/Dashboard.php:111
 msgid "Use Site Kit companion mode"
 msgstr "Usar o modo complementar do Site Kit"
 
-#: src/Admin/Dashboard.php:110
+#: src/Admin/Dashboard.php:111
 msgid "Recommended. Site Kit keeps its own Google connection; WWB SEO will not ask you to duplicate basic reporting."
 msgstr "Recomendado. O Site Kit mantém sua própria conexão com o Google; WWB SEO não solicitará que você duplique relatórios básicos."
 
-#: src/Admin/Dashboard.php:111
+#: src/Admin/Dashboard.php:112
 msgid "Advanced Google insights"
 msgstr "Informações avançadas do Google"
 
-#: src/Admin/Dashboard.php:111
+#: src/Admin/Dashboard.php:112
 msgid "Enable optional direct Search Console integration"
 msgstr "Ative a integração direta opcional do Search Console"
 
-#: src/Admin/Dashboard.php:111
+#: src/Admin/Dashboard.php:112
 msgid "Leave this off when Site Kit is enough. It can be enabled later for WWB-specific query opportunities and URL inspection."
 msgstr "Deixe isso desativado quando o Site Kit for suficiente. Ele pode ser habilitado posteriormente para oportunidades de consulta específicas do WWB e inspeção de URL."
 
-#: src/Admin/Dashboard.php:112
+#: src/Admin/Dashboard.php:113
 msgid "Finish setup"
 msgstr "Concluir configuração"
 
-#: src/Admin/Dashboard.php:119
+#: src/Admin/Dashboard.php:121
 msgid "One focused workspace that shows what matters, why it matters and where to act next."
 msgstr "Um espaço de trabalho focado que mostra o que é importante, por que é importante e onde agir em seguida."
 
-#: src/Admin/Dashboard.php:119
+#: src/Admin/Dashboard.php:123
 msgid "SEO health"
 msgstr "Saúde SEO"
 
-#: src/Admin/Dashboard.php:120
+#: src/Admin/Dashboard.php:130
 msgid "urgent"
 msgstr "urgente"
 
-#: src/Admin/Dashboard.php:120
+#: src/Admin/Dashboard.php:130
 msgid "open opportunities"
 msgstr "oportunidades abertas"
 
-#: src/Admin/Dashboard.php:120
+#: src/Admin/Dashboard.php:130
 msgid "content conflicts"
 msgstr "conflitos de conteúdo"
 
-#: src/Admin/Dashboard.php:120
+#: src/Admin/Dashboard.php:130
 msgid "404 requests"
 msgstr "404 solicitações"
 
-#: src/Admin/Dashboard.php:121
+#: src/Admin/Dashboard.php:131
 msgid "Priority queue"
 msgstr "Fila prioritária"
 
-#: src/Admin/Dashboard.php:121
+#: src/Admin/Dashboard.php:131
 msgid "Your best next actions"
 msgstr "Suas melhores próximas ações"
 
-#: src/Admin/Dashboard.php:121
+#: src/Admin/Dashboard.php:131
 msgid "Ranked by likely impact and effort. WWB shows a focused list instead of overwhelming you with every possible warning."
 msgstr "Classificado por provável impacto e esforço. WWB mostra uma lista focada em vez de sobrecarregá-lo com todos os avisos possíveis."
 
-#: src/Admin/Dashboard.php:123
+#: src/Admin/Dashboard.php:133
 msgid "Nothing urgent is waiting"
 msgstr "Nada urgente está esperando"
 
-#: src/Admin/Dashboard.php:123
+#: src/Admin/Dashboard.php:133
 msgid "Run the source analyses from the coverage panel to look for new opportunities."
 msgstr "Execute as análises de origem no painel de cobertura para procurar novas oportunidades."
 
-#: src/Admin/Dashboard.php:126
+#: src/Admin/Dashboard.php:136
 msgid "Coverage"
 msgstr "Cobertura"
 
-#: src/Admin/Dashboard.php:126
+#: src/Admin/Dashboard.php:136
 msgid "Keep insights current"
 msgstr "Mantenha os insights atualizados"
 
-#: src/Admin/Dashboard.php:130
+#: src/Admin/Dashboard.php:140
 msgid "How the score works"
 msgstr "Como funciona a pontuação"
 
-#: src/Admin/Dashboard.php:130
-msgid "Transparent, not mysterious"
-msgstr "Transparente, não misterioso"
-
-#: src/Admin/Dashboard.php:130
-msgid "The score starts at 100 and falls only for evidence WWB can verify locally or through connected Search Console data."
-msgstr "A pontuação começa em 100 e cai apenas se houver evidências que o WWB possa verificar localmente ou por meio de dados conectados do Search Console."
-
-#: src/Admin/Dashboard.php:130
-msgid "Technical and environment issues"
-msgstr "Questões técnicas e ambientais"
-
-#: src/Admin/Dashboard.php:130
-msgid "Open high-impact opportunities"
-msgstr "Abra oportunidades de alto impacto"
-
-#: src/Admin/Dashboard.php:130
-msgid "Unreviewed content conflicts"
-msgstr "Conflitos de conteúdo não revisados"
-
-#: src/Admin/Dashboard.php:130
-msgid "Recorded 404 demand"
-msgstr "Demanda 404 registrada"
-
-#: src/Admin/Dashboard.php:135
+#: src/Admin/Dashboard.php:175
 msgid "impact"
 msgstr "impacto"
 
-#: src/Admin/Dashboard.php:135
+#: src/Admin/Dashboard.php:175
 #: src/Admin/OpportunityCenterPage.php:81
 msgid "Recommended:"
 msgstr "Recomendado:"
 
-#: src/Admin/Dashboard.php:146
+#: src/Admin/Dashboard.php:184
 msgid "Quick check"
 msgstr "Verificação rápida"
 
-#: src/Admin/Dashboard.php:146
+#: src/Admin/Dashboard.php:184
 msgid "Technical setup"
 msgstr "Configuração técnica"
 
-#: src/Admin/Dashboard.php:146
+#: src/Admin/Dashboard.php:184
 msgid "Review this system requirement before relying on SEO output."
 msgstr "Revise este requisito do sistema antes de confiar nos resultados de SEO."
 
-#: src/Admin/Dashboard.php:146
-#: src/Admin/Dashboard.php:223
+#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:257
 msgid "Review settings"
 msgstr "Revise as configurações"
 
-#: src/Admin/Dashboard.php:152
+#: src/Admin/Dashboard.php:190
 msgid "Medium effort"
 msgstr "Esforço médio"
 
 #. translators: %d: Number of recorded requests for missing URLs.
-#: src/Admin/Dashboard.php:152
-#: src/Admin/Dashboard.php:166
-#: src/Admin/Dashboard.php:170
+#: src/Admin/Dashboard.php:190
+#: src/Admin/Dashboard.php:203
+#: src/Admin/Dashboard.php:206
 msgid "Quick win"
 msgstr "Vitória rápida"
 
 #. translators: %s: Search query with competing pages.
-#: src/Admin/Dashboard.php:159
+#: src/Admin/Dashboard.php:197
 #, php-format
 msgid "Review “%s”"
 msgstr "Comente “%s”"
 
 #. translators: %s: Search query with competing pages.
-#: src/Admin/Dashboard.php:159
+#: src/Admin/Dashboard.php:197
 msgid "Compare the competing pages and choose a primary page."
 msgstr "Compare as páginas concorrentes e escolha uma página principal."
 
 #. translators: %s: Search query with competing pages.
-#: src/Admin/Dashboard.php:159
+#: src/Admin/Dashboard.php:197
 msgid "Open decision"
 msgstr "Decisão aberta"
 
 #. translators: %d: Number of recorded requests for missing URLs.
-#: src/Admin/Dashboard.php:166
+#: src/Admin/Dashboard.php:203
 msgid "404 recovery"
 msgstr "Recuperação 404"
 
 #. translators: %d: Number of recorded requests for missing URLs.
-#: src/Admin/Dashboard.php:166
+#: src/Admin/Dashboard.php:203
 msgid "Recover requested missing URLs"
 msgstr "Recuperar URLs ausentes solicitados"
 
 #. translators: %d: Number of recorded requests for missing URLs.
-#: src/Admin/Dashboard.php:166
+#: src/Admin/Dashboard.php:203
 #, php-format
 msgid "%d recorded request points to a missing URL."
 msgid_plural "%d recorded requests point to missing URLs."
@@ -2024,68 +2002,68 @@ msgstr[0] "A solicitação registrada %d aponta para um URL ausente."
 msgstr[1] "As solicitações registradas %d apontam para URLs ausentes."
 
 #. translators: %d: Number of recorded requests for missing URLs.
-#: src/Admin/Dashboard.php:166
+#: src/Admin/Dashboard.php:203
 msgid "Redirect valuable requests to the closest relevant destination and dismiss harmless noise."
 msgstr "Redirecione solicitações valiosas para o destino relevante mais próximo e descarte ruídos inofensivos."
 
 #. translators: %d: Number of recorded requests for missing URLs.
-#: src/Admin/Dashboard.php:166
+#: src/Admin/Dashboard.php:203
 msgid "Review 404s"
 msgstr "Revisão 404s"
 
-#: src/Admin/Dashboard.php:170
+#: src/Admin/Dashboard.php:206
 msgid "Knowledge graph"
 msgstr "Gráfico de conhecimento"
 
-#: src/Admin/Dashboard.php:170
+#: src/Admin/Dashboard.php:206
 msgid "Complete your public identity"
 msgstr "Complete sua identidade pública"
 
-#: src/Admin/Dashboard.php:170
+#: src/Admin/Dashboard.php:206
 msgid "The site-wide schema graph is missing a recognizable organization or person name."
 msgstr "O gráfico do esquema de todo o site não contém um nome reconhecível de organização ou pessoa."
 
-#: src/Admin/Dashboard.php:170
+#: src/Admin/Dashboard.php:206
 msgid "Add the public name and logo visitors associate with this website."
 msgstr "Adicione o nome público e o logotipo que os visitantes associam a este site."
 
-#: src/Admin/Dashboard.php:170
+#: src/Admin/Dashboard.php:206
 msgid "Add identity"
 msgstr "Adicionar identidade"
 
 #. translators: %s: Title of a page with declining organic clicks.
-#: src/Admin/Dashboard.php:182
+#: src/Admin/Dashboard.php:218
 msgid "Content growth"
 msgstr "Crescimento de conteúdo"
 
 #. translators: %s: Title of a page with declining organic clicks.
-#: src/Admin/Dashboard.php:182
+#: src/Admin/Dashboard.php:218
 #, php-format
 msgid "Refresh “%s”"
 msgstr "Atualize “%s”"
 
 #. translators: %s: Title of a page with declining organic clicks.
-#: src/Admin/Dashboard.php:182
+#: src/Admin/Dashboard.php:218
 #, php-format
 msgid "Organic clicks declined by %s compared with the preceding equal period."
 msgstr "Os cliques orgânicos diminuíram em %s em comparação com o mesmo período anterior."
 
 #. translators: %s: Title of a page with declining organic clicks.
-#: src/Admin/Dashboard.php:182
+#: src/Admin/Dashboard.php:218
 msgid "Check accuracy, search intent and relevant internal links before changing content that still works."
 msgstr "Verifique a precisão, a intenção de pesquisa e os links internos relevantes antes de alterar o conteúdo que ainda funciona."
 
 #. translators: %s: Title of a page with declining organic clicks.
-#: src/Admin/Dashboard.php:182
+#: src/Admin/Dashboard.php:218
 msgid "Review evidence"
 msgstr "Revise as evidências"
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:220
 msgid "About 1 minute"
 msgstr "Cerca de 1 minuto"
 
-#: src/Admin/Dashboard.php:184
-#: src/Admin/Dashboard.php:207
+#: src/Admin/Dashboard.php:220
+#: src/Admin/Dashboard.php:241
 #: src/Admin/Navigation.php:14
 #: src/Admin/Navigation.php:38
 #: src/Admin/Navigation.php:153
@@ -2094,230 +2072,230 @@ msgstr "Cerca de 1 minuto"
 msgid "Technical SEO"
 msgstr "SEO técnico"
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:220
 msgid "Build your technical baseline"
 msgstr "Construa sua linha de base técnica"
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:220
 msgid "No completed technical scan is available yet."
 msgstr "Nenhuma verificação técnica concluída está disponível ainda."
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:220
 msgid "Run the local scan so Command Center can prioritize page-level issues."
 msgstr "Execute a verificação local para que o Command Center possa priorizar problemas no nível da página."
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:220
 msgid "Run scan"
 msgstr "Executar verificação"
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:194
+#: src/Admin/Dashboard.php:228
 msgid "Technical scan"
 msgstr "Verificação técnica"
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:194
+#: src/Admin/Dashboard.php:228
 #, php-format
 msgid "%d pages checked"
 msgstr "Páginas %d verificadas"
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:194
+#: src/Admin/Dashboard.php:228
 msgid "Run your first scan"
 msgstr "Execute sua primeira verificação"
 
-#: src/Admin/Dashboard.php:195
+#: src/Admin/Dashboard.php:229
 msgid "Opportunity Center"
 msgstr "Centro de oportunidades"
 
-#: src/Admin/Dashboard.php:195
+#: src/Admin/Dashboard.php:229
 msgid "Action list available"
 msgstr "Lista de ações disponível"
 
-#: src/Admin/Dashboard.php:195
-#: src/Admin/Dashboard.php:196
+#: src/Admin/Dashboard.php:229
+#: src/Admin/Dashboard.php:230
 msgid "Needs analysis"
 msgstr "Análise de necessidades"
 
-#: src/Admin/Dashboard.php:196
+#: src/Admin/Dashboard.php:230
 msgid "Conflicts reviewed locally"
 msgstr "Conflitos revisados ​​localmente"
 
-#: src/Admin/Dashboard.php:197
+#: src/Admin/Dashboard.php:231
 #: src/Admin/GrowthCenterPage.php:13
 msgid "Content Refresh"
 msgstr "Atualização de conteúdo"
 
-#: src/Admin/Dashboard.php:197
+#: src/Admin/Dashboard.php:231
 msgid "Refresh opportunities prioritized"
 msgstr "Atualizar oportunidades priorizadas"
 
-#: src/Admin/Dashboard.php:197
+#: src/Admin/Dashboard.php:231
 msgid "Needs Search Console data"
 msgstr "Precisa de dados do Search Console"
 
-#: src/Admin/Dashboard.php:207
+#: src/Admin/Dashboard.php:241
 msgid "Internal links"
 msgstr "Links internos"
 
-#: src/Admin/Dashboard.php:207
+#: src/Admin/Dashboard.php:241
 msgid "Search performance"
 msgstr "Desempenho de pesquisa"
 
-#: src/Admin/Dashboard.php:207
+#: src/Admin/Dashboard.php:241
 msgid "SEO improvement"
 msgstr "Melhoria de SEO"
 
 #. translators: %s: Comma-separated list of other active SEO plugins.
-#: src/Admin/Dashboard.php:228
+#: src/Admin/Dashboard.php:262
 #, php-format
 msgid "Also active: %s. Duplicate metadata is automatically suppressed, but migrate and keep only one SEO plugin."
 msgstr "Também ativo: %s. Os metadados duplicados são automaticamente suprimidos, mas migre e mantenha apenas um plugin de SEO."
 
-#: src/Admin/Dashboard.php:232
+#: src/Admin/Dashboard.php:266
 msgid "SEO plugin conflict detected"
 msgstr "Conflito de plugin SEO detectado"
 
-#: src/Admin/Dashboard.php:235
+#: src/Admin/Dashboard.php:269
 msgid "Review plugins"
 msgstr "Revise os plug-ins"
 
-#: src/Admin/Dashboard.php:242
+#: src/Admin/Dashboard.php:276
 msgid "Add your public identity"
 msgstr "Adicione sua identidade pública"
 
-#: src/Admin/Dashboard.php:243
+#: src/Admin/Dashboard.php:277
 msgid "An organization or person name helps complete the site-wide schema graph."
 msgstr "O nome de uma organização ou pessoa ajuda a completar o gráfico do esquema de todo o site."
 
-#: src/Admin/Dashboard.php:245
+#: src/Admin/Dashboard.php:279
 msgid "Add name and logo"
 msgstr "Adicione nome e logotipo"
 
-#: src/Admin/Dashboard.php:251
+#: src/Admin/Dashboard.php:285
 msgid "Enable Site Kit companion mode"
 msgstr "Ativar o modo complementar do Site Kit"
 
-#: src/Admin/Dashboard.php:252
+#: src/Admin/Dashboard.php:286
 msgid "Avoid duplicate Google setup while keeping Site Kit responsible for its own account connection."
 msgstr "Evite configurações duplicadas do Google, mantendo o Site Kit responsável pela conexão de sua própria conta."
 
-#: src/Admin/Dashboard.php:254
+#: src/Admin/Dashboard.php:288
 msgid "Open settings"
 msgstr "Abrir configurações"
 
-#: src/Admin/Dashboard.php:259
+#: src/Admin/Dashboard.php:293
 msgid "Run a technical scan"
 msgstr "Execute uma verificação técnica"
 
-#: src/Admin/Dashboard.php:260
+#: src/Admin/Dashboard.php:294
 msgid "Find indexability, metadata, schema, image and internal-link issues across published content."
 msgstr "Encontre problemas de indexabilidade, metadados, esquema, imagem e links internos em todo o conteúdo publicado."
 
-#: src/Admin/Dashboard.php:262
+#: src/Admin/Dashboard.php:296
 msgid "Open technical SEO"
 msgstr "SEO técnico aberto"
 
-#: src/Admin/Dashboard.php:267
+#: src/Admin/Dashboard.php:301
 msgid "Inspect an important page"
 msgstr "Inspecione uma página importante"
 
-#: src/Admin/Dashboard.php:268
+#: src/Admin/Dashboard.php:302
 msgid "Review canonical, robots and sitemap signals together before asking search engines to index it."
 msgstr "Revise os sinais canônicos, dos robôs e do mapa do site antes de solicitar que os mecanismos de pesquisa os indexem."
 
-#: src/Admin/Dashboard.php:270
+#: src/Admin/Dashboard.php:304
 msgid "Open inspector"
 msgstr "Abrir inspetor"
 
-#: src/Admin/Dashboard.php:276
+#: src/Admin/Dashboard.php:310
 msgid "System health"
 msgstr "Saúde do sistema"
 
-#: src/Admin/Dashboard.php:285
+#: src/Admin/Dashboard.php:319
 #: src/Analysis/IndexIntelligence.php:69
 msgid "The selected content is not published."
 msgstr "O conteúdo selecionado não é publicado."
 
-#: src/Admin/Dashboard.php:295
+#: src/Admin/Dashboard.php:329
 msgid "Result:"
 msgstr "Resultado:"
 
-#: src/Admin/Dashboard.php:295
+#: src/Admin/Dashboard.php:329
 msgid "No local indexability problem detected."
 msgstr "Nenhum problema de indexabilidade local detectado."
 
-#: src/Admin/Dashboard.php:295
+#: src/Admin/Dashboard.php:329
 msgid "One or more local signals need review."
 msgstr "Um ou mais sinais locais precisam de revisão."
 
-#: src/Admin/Dashboard.php:297
+#: src/Admin/Dashboard.php:331
 msgid "Published URL"
 msgstr "URL publicado"
 
-#: src/Admin/Dashboard.php:297
+#: src/Admin/Dashboard.php:331
 msgid "The public address inspected by this local check."
 msgstr "O endereço público inspecionado por esta verificação local."
 
-#: src/Admin/Dashboard.php:298
+#: src/Admin/Dashboard.php:332
 msgid "Robots directive"
 msgstr "Diretiva de robôs"
 
-#: src/Admin/Dashboard.php:298
+#: src/Admin/Dashboard.php:332
 msgid "The page is not blocked by a WWB noindex directive."
 msgstr "A página não está bloqueada por uma diretiva noindex do WWB."
 
-#: src/Admin/Dashboard.php:298
+#: src/Admin/Dashboard.php:332
 msgid "Change Robots in the WWB SEO panel if this page should appear in search."
 msgstr "Altere Robots no painel WWB SEO se esta página aparecer na pesquisa."
 
-#: src/Admin/Dashboard.php:299
+#: src/Admin/Dashboard.php:333
 msgid "The preferred URL is on this website."
 msgstr "O URL preferido está neste site."
 
-#: src/Admin/Dashboard.php:299
+#: src/Admin/Dashboard.php:333
 msgid "The page points search engines to another website as the preferred version. Confirm that this is intentional."
 msgstr "A página aponta os motores de busca para outro site como a versão preferida. Confirme que isso é intencional."
 
-#: src/Admin/Dashboard.php:300
+#: src/Admin/Dashboard.php:334
 msgid "Eligible for sitemap"
 msgstr "Elegível para mapa do site"
 
-#: src/Admin/Dashboard.php:300
+#: src/Admin/Dashboard.php:334
 msgid "Yes"
 msgstr "Sim"
 
-#: src/Admin/Dashboard.php:300
+#: src/Admin/Dashboard.php:334
 msgid "No"
 msgstr "Não"
 
-#: src/Admin/Dashboard.php:300
+#: src/Admin/Dashboard.php:334
 msgid "WWB can include this page in the WordPress XML sitemap."
 msgstr "O WWB pode incluir esta página no mapa do site XML do WordPress."
 
-#: src/Admin/Dashboard.php:300
+#: src/Admin/Dashboard.php:334
 msgid "Enable the sitemap module and resolve robots or canonical warnings if this page belongs in the sitemap."
 msgstr "Habilite o módulo do mapa do site e resolva robôs ou avisos canônicos se esta página pertencer ao mapa do site."
 
-#: src/Admin/Dashboard.php:301
+#: src/Admin/Dashboard.php:335
 msgid "Local indexability verdict"
 msgstr "Veredicto de indexabilidade local"
 
-#: src/Admin/Dashboard.php:301
+#: src/Admin/Dashboard.php:335
 #: src/Admin/IndexIntelligencePage.php:66
 #: src/Analysis/AISearchReadiness.php:65
 msgid "Indexable"
 msgstr "Indexável"
 
-#: src/Admin/Dashboard.php:301
+#: src/Admin/Dashboard.php:335
 msgid "This verdict checks local configuration only; search engines make the final indexing decision."
 msgstr "Este veredicto verifica apenas a configuração local; os mecanismos de pesquisa tomam a decisão final de indexação."
 
-#: src/Admin/Dashboard.php:306
+#: src/Admin/Dashboard.php:340
 msgid "Open this page’s WWB SEO panel"
 msgstr "Abra o painel WWB SEO desta página"
 
-#: src/Admin/Dashboard.php:306
+#: src/Admin/Dashboard.php:340
 msgid "View published page"
 msgstr "Ver página publicada"
 
@@ -3961,6 +3939,7 @@ msgstr "Não mostre novamente"
 msgid "Schema defaults"
 msgstr "Padrões de esquema"
 
+#: src/Admin/Dashboard.php:156
 #: src/Admin/SchemaDefaultsPage.php:23
 msgid "Structured data"
 msgstr "Dados estruturados"
@@ -4015,6 +3994,7 @@ msgstr "Veja se as páginas publicadas possuem esquema guiado completo, marcaç�
 msgid "Run a new technical scan to build the schema health report."
 msgstr "Execute uma nova verificação técnica para criar o relatório de integridade do esquema."
 
+#: src/Admin/Dashboard.php:148
 #: src/Admin/SchemaHealthPage.php:27
 msgid "Open technical scan"
 msgstr "Abrir verificação técnica"
@@ -7146,3 +7126,109 @@ msgstr "Abrir visão geral"
 #: src/Admin/SeoGuidePage.php:65
 msgid "Open workspace"
 msgstr "Abrir espaço de trabalho"
+
+#. translators: %d: Percentage of published pages analyzed.
+#: src/Admin/Dashboard.php:126
+#, php-format
+msgid "%d%% analyzed"
+msgstr "%d%% analisado"
+
+#: src/Admin/Dashboard.php:140
+msgid "Evidence, not task volume"
+msgstr "Evidências, não volume de tarefas"
+
+#: src/Admin/Dashboard.php:140
+msgid "SEO health uses the latest completed technical scan. Verified errors and warnings reduce the relevant component; optional recommendations do not."
+msgstr "A integridade de SEO usa a verificação técnica concluída mais recente. Erros e alertas confirmados reduzem o componente correspondente; recomendações opcionais não."
+
+#: src/Admin/Dashboard.php:140
+msgid "Normalized by the number of analyzed pages"
+msgstr "Normalizado pelo número de páginas analisadas"
+
+#: src/Admin/Dashboard.php:140
+msgid "The same page-level finding is counted once"
+msgstr "A mesma constatação em uma página é contada apenas uma vez"
+
+#: src/Admin/Dashboard.php:140
+msgid "Opportunities, content conflicts and traffic changes remain separate decisions"
+msgstr "Oportunidades, conflitos de conteúdo e mudanças de tráfego continuam sendo decisões separadas"
+
+#: src/Admin/Dashboard.php:140
+msgid "Run the technical scan again after meaningful improvements"
+msgstr "Execute novamente a verificação técnica após melhorias importantes"
+
+#: src/Admin/Dashboard.php:145
+msgid "Analysis in progress"
+msgstr "Análise em andamento"
+
+#: src/Admin/Dashboard.php:145
+msgid "Build your SEO health baseline"
+msgstr "Crie a referência inicial de integridade de SEO"
+
+#. translators: 1: Number of analyzed published pages. 2: Total number of published pages.
+#: src/Admin/Dashboard.php:147
+#, php-format
+msgid "%1$d of %2$d published pages have been analyzed. The health score appears when the scan is complete."
+msgstr "%1$d de %2$d páginas publicadas foram analisadas. A pontuação de integridade aparecerá quando a verificação for concluída."
+
+#. translators: 1: Number of analyzed published pages. 2: Total number of published pages.
+#: src/Admin/Dashboard.php:147
+msgid "Run the local technical scan before WWB shows a number. This avoids presenting an arbitrary score without enough evidence."
+msgstr "Execute a verificação técnica local antes que o WWB mostre um número. Isso evita apresentar uma pontuação arbitrária sem evidências suficientes."
+
+#: src/Admin/Dashboard.php:153
+msgid "Technical foundation"
+msgstr "Base técnica"
+
+#: src/Admin/Dashboard.php:154
+msgid "Indexability"
+msgstr "Indexabilidade"
+
+#: src/Admin/Dashboard.php:155
+msgid "Search metadata"
+msgstr "Metadados de pesquisa"
+
+#: src/Admin/Dashboard.php:157
+msgid "Content & links"
+msgstr "Conteúdo e links"
+
+#: src/Admin/Dashboard.php:163
+msgid "Explainable site health"
+msgstr "Integridade explicável do site"
+
+#: src/Admin/Dashboard.php:163
+msgid "What shapes this score"
+msgstr "O que compõe esta pontuação"
+
+#. translators: 1: Number of analyzed published pages. 2: Optional last-completed text.
+#: src/Admin/Dashboard.php:162
+#, php-format
+msgid "%1$d published pages analyzed%2$s"
+msgstr "%1$d páginas publicadas analisadas%2$s"
+
+#. translators: %s: Localized date and time of the last completed scan.
+#: src/Admin/Dashboard.php:160
+#, php-format
+msgid "last completed %s"
+msgstr "última conclusão em %s"
+
+#. translators: %d: Number of verified findings in a health component.
+#: src/Admin/Dashboard.php:168
+#, php-format
+msgid "%d verified finding"
+msgid_plural "%d verified findings"
+msgstr[0] "%d constatação confirmada"
+msgstr[1] "%d constatações confirmadas"
+
+#. translators: %d: Number of verified findings in a health component.
+#: src/Admin/Dashboard.php:168
+msgid "No scored findings"
+msgstr "Nenhuma constatação pontuada"
+
+#: src/Admin/Dashboard.php:170
+msgid "This is a local implementation-health score, not a ranking prediction. Relevance, usefulness, competition and search-engine decisions still matter."
+msgstr "Esta é uma pontuação local da qualidade da implementação, não uma previsão de classificação. Relevância, utilidade, concorrência e decisões dos mecanismos de pesquisa continuam importantes."
+
+#: src/Admin/Dashboard.php:170
+msgid "Refresh evidence"
+msgstr "Atualizar evidências"

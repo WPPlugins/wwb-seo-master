@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, redirects
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.38.0
+Stable tag: 5.39.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,17 @@ It controls and extends the sitemap system built into WordPress. The sitemap
 index remains available at `/wp-sitemap.xml`.
 
 == Changelog ==
+
+= 5.39.0 =
+* Rebuilt Command Center SEO health as an explainable, size-normalized score based on the latest completed technical scan.
+* Added five clickable component scores for technical foundation, indexability, metadata, structured data, and content and links.
+* Replaced arbitrary pre-analysis numbers with clear not-analyzed and scan-progress states.
+* Prevented duplicate findings, optional recommendations, opportunity volume, and site size from unfairly reducing SEO health.
+* Added analysis coverage, completion time, score methodology, and a direct evidence-refresh action.
+
+= 5.38.1 =
+* Fixed invalid breadcrumb structured data when the WordPress site title is empty.
+* Avoided duplicate home-page breadcrumb entries and added safe site-name fallbacks for schema output.
 
 = 5.38.0 =
 * Streamlined the WWB SEO menu into nine clear destinations with automation and next actions first.
