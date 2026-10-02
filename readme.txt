@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, redirects
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.39.0
+Stable tag: 5.45.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,7 @@ other site owners discover the plugin and supports continued improvements.
 * Generate connected JSON-LD structured data with a guided schema builder.
 * Use the WordPress XML sitemap with additional sitemap and robots.txt controls.
 * Run understandable content audits and technical SEO scans with prioritized actions.
+* Rank work with an explainable Evidence Priority Engine based on impact, page value, confidence, ease and change safety.
 * Find internal-link opportunities and pages that may need more incoming links.
 * Create redirects, automatically redirect changed permalinks and monitor 404 errors.
 * Add breadcrumbs and manage SEO for categories, tags and other public taxonomies.
@@ -56,6 +57,8 @@ other site owners discover the plugin and supports continued improvements.
 * Review schema completeness across published content with direct repair actions.
 * Find pages with meaningful organic click decline and prioritize content refreshes.
 * Measure SEO metadata changes against equal Search Console periods with transparent confidence labels.
+* Plan focused SEO Impact Lab experiments before changing content, then connect the change, compare equal periods and record the decision.
+* Build a private, site-specific decision memory from completed experiments without sending results to WWB.
 * Restore the SEO fields from before a negative experiment while preserving a new history entry.
 * Follow published URLs through robots, canonical, sitemap and optional Google inspection evidence in one Index Intelligence Center.
 * Follow a beginner-friendly SEO Guide with a recommended workflow, plain-language reasons and direct links to the right tools.
@@ -105,10 +108,12 @@ preference.
 
 1. Upload the plugin ZIP in Plugins > Add New > Upload Plugin.
 2. Activate WWB SEO Master.
-3. Open WWB SEO > Settings and enable only the modules you need.
-4. Set the public identity used by the schema graph.
-5. Edit content or public taxonomy terms to configure SEO fields.
-6. Back up the site before using migration or permanent uninstall cleanup.
+3. Open WWB SEO > Overview and complete the simple start checklist.
+4. Confirm the public identity and core defaults in the Settings workspace.
+5. Run the first Technical SEO and Content Portfolio analyses to build a reliable baseline.
+6. Mark important lead, service, revenue or conversion pages with a higher Business value in the page editor.
+7. Open Next actions and work through one focused mission at a time.
+8. Back up the site before using migration or permanent uninstall cleanup.
 
 == External Services ==
 
@@ -124,8 +129,11 @@ and configured by the site owner. WWB SEO does not install a connector and does
 not control which provider the owner selects.
 
 When an authorized editor manually requests page optimization, the prompt may
-contain the site name, locale, saved page title, saved SEO/social metadata,
-schema type and a bounded plain-text copy of the saved page content. When an
+contain the site name, locale, public page URL, saved page title, saved SEO/social
+metadata, schema type, up to twelve matching read-only Search Console query rows
+and a bounded plain-text copy of the saved page content. If the editor explicitly
+selects live competitor research, the request also asks a capable provider to
+use web search and can return URLs and summarized patterns for manual review. When an
 administrator manually requests backlink candidates, it may contain the site
 name and URL, business goal, audience, location and up to eight recent public
 page titles and URLs. That second request also asks a capable provider to use web
@@ -146,8 +154,9 @@ administrator has saved an OpenAI API key.
 Page-optimization and backlink-candidate requests contain the same bounded data
 described above. A pseudonymous HMAC identifier derived from the current local
 user ID can also be sent for abuse prevention; it is not the WordPress username,
-email address or raw user ID. Requests set `store: false`. Backlink research may
-enable OpenAI web search. The encrypted API key remains on the WordPress site and
+email address or raw user ID. Requests set `store: false`. Backlink research and
+explicitly selected metadata competitor research may enable OpenAI web search.
+The encrypted API key remains on the WordPress site and
 is transmitted only in the authorization header for the request. Nothing is sent
 until an authorized user explicitly runs an AI action.
 
@@ -210,6 +219,56 @@ It controls and extends the sitemap system built into WordPress. The sitemap
 index remains available at `/wp-sitemap.xml`.
 
 == Changelog ==
+
+= 5.45.0 =
+* Added a consistent four-step workflow map and contextual help to the primary SEO screens.
+* Added an evidence-aware start checklist, native WordPress Help tabs and plain-language SEO definitions.
+* Updated the SEO Guide and installation path for Business value, evidence baselines and focused missions.
+* Updated the bundled Norwegian, German, French, Spanish and Portuguese translations for the new guidance.
+
+= 5.44.0 =
+* Replaced fixed 85/65/45 task values with an explainable Evidence Priority Engine.
+* Prioritizes actions using estimated impact, page business value, evidence confidence, ease and change safety.
+* Added a five-level Business value control for supporting, normal, lead, service, revenue and conversion pages.
+* Added visible evidence and score-factor breakdowns to Command Center and SEO Missions.
+* Search opportunities now reflect finalized Search Console impressions, CTR and position; decay missions reflect measured lost clicks.
+* Preserved focused missions, human review, local privacy, safe application and rescan verification.
+* Fixed the sticky SEO section tabs so they no longer cover the save confirmation while scrolling in the block editor.
+
+= 5.43.0 =
+* Upgraded page optimization into an Evidence-Driven Metadata Strategist.
+* Added page-specific Search Console query evidence when the optional read-only connection is available.
+* Added intent classification, confidence, primary/supporting/opportunity keyword roles and evidence explanations.
+* Added three distinct metadata approaches before selecting the strongest safe recommendation.
+* Added explicit opt-in live competitor research with verified URLs, visible caveats and no invented volume or difficulty metrics.
+* Preserved review-first application, capability controls, daily limits, revisions and manual WordPress saving.
+
+= 5.42.1 =
+* Added a clear content, page, URL or site-wide reference to every Command Center priority item.
+* Improved long-title and URL handling in the priority queue on desktop and mobile.
+
+= 5.42.0 =
+* Added a first-party Rank & Keyword Tracker powered by optional read-only Google Search Console data.
+* Compare query positions, clicks, impressions and CTR across equal finalized periods.
+* Map each tracked query to its leading landing page and flag landing-page changes.
+* Added clear gain, loss, new and stable states with search and status filters.
+* Refreshing Search Console now saves a bounded local snapshot; up to 26 snapshots are retained and removed on disconnect.
+* Improved the Search Console workspace with responsive, accessible tracker styling.
+
+= 5.41.0 =
+* Upgraded Next Actions into SEO Missions & Opportunities with a focused three-mission plan.
+* Added active mission tracking, progress, clear states and responsive mission cards.
+* Added rescan verification: active missions are completed automatically when their underlying finding disappears.
+* Preserved manual completion, snoozing, ignoring and reopening for findings that require human judgment.
+* Improved Impact Lab so strong pages can receive safe, measurable metadata experiments without lowering the controllable score.
+
+= 5.40.0 =
+* Added SEO Impact Lab: a guided hypothesis, baseline, change, measurement and decision workflow.
+* Detects both WordPress content changes and WWB SEO-field revisions without storing full article copies in the experiment log.
+* Compares equal Search Console periods with transparent confidence labels and explicit uncertainty.
+* Added safe SEO-field rollback only when a restorable WWB baseline is available.
+* Added a private Decision Memory that summarizes which outcomes worked on the current website.
+* Integrated Impact Lab into the streamlined navigation, Content workspace and practical SEO Guide.
 
 = 5.39.0 =
 * Rebuilt Command Center SEO health as an explainable, size-normalized score based on the latest completed technical scan.

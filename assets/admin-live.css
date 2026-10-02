@@ -21,7 +21,7 @@
 .wwb-save-state {
 	position: sticky;
 	top: 32px;
-	z-index: 20;
+	z-index: 22;
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -708,6 +708,10 @@
     margin-top: 18px;
 }
 
+.wwb-ai-evidence-mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:12px;margin-top:16px}.wwb-ai-evidence-mode>div,.wwb-ai-evidence-mode>label{padding:13px 14px;border:1px solid #dbe5f3;border-radius:10px;background:#fff}.wwb-ai-evidence-mode p{margin:4px 0 0;color:var(--wwb-muted)}.wwb-ai-evidence-mode>label{display:flex;align-items:flex-start;gap:9px;cursor:pointer}.wwb-ai-evidence-mode>label input{margin-top:3px}.wwb-ai-evidence-mode>label span,.wwb-ai-evidence-mode>label small{display:block}.wwb-ai-evidence-mode>label small{margin-top:3px;color:var(--wwb-muted);font-weight:400}.wwb-ai-strategy-summary{grid-column:1/-1;border-left:4px solid #3858e9!important}.wwb-ai-strategy-summary span{display:inline-block;padding:3px 8px;border-radius:999px;color:#1d3fc4;background:#eef2ff;font-size:11px;font-weight:700;text-transform:capitalize}.wwb-ai-keyword-strategy,.wwb-ai-metadata-options,.wwb-ai-competitors{grid-column:1/-1}.wwb-ai-keyword-grid,.wwb-ai-metadata-options>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}.wwb-ai-keyword-grid article,.wwb-ai-metadata-options article{padding:11px;border:1px solid #e1e5ea;border-radius:8px;background:#fafbfc}.wwb-ai-keyword-grid header{display:flex;justify-content:space-between;gap:8px}.wwb-ai-keyword-grid header span{color:#08783e;font-weight:700}.wwb-ai-keyword-grid small{text-transform:capitalize}.wwb-ai-keyword-grid p,.wwb-ai-metadata-options p{margin:7px 0}.wwb-ai-keyword-grid em{display:block;color:#687181;font-size:11px;font-style:normal}.wwb-ai-metadata-options article>span{display:block;color:#4e3a97;font-size:10px;font-weight:700;text-transform:uppercase}.wwb-ai-metadata-options article>b{display:block;margin:6px 0}.wwb-ai-metadata-options article>small{color:#687181}.wwb-ai-competitors ul{margin-bottom:0}.wwb-ai-competitors li{display:grid;gap:4px;padding:9px 0;border-bottom:1px solid #edf0f3}.wwb-ai-competitors li:last-child{border-bottom:0}.wwb-ai-competitors li a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wwb-ai-competitors li span{color:#566071}.wwb-ai-competitors li b{font-size:12px}
+
+@media(max-width:900px){.wwb-ai-evidence-mode{grid-template-columns:1fr}.wwb-ai-keyword-grid,.wwb-ai-metadata-options>div{grid-template-columns:1fr}}
+
 .wwb-ai-start small {
     flex-basis: 100%;
     color: var(--wwb-muted);
@@ -1082,7 +1086,7 @@
 .wwb-editor-status[data-state="ready"] small { color: #16833b; }
 .wwb-editor-status[data-state="attention"] small { color: #b26200; }
 .wwb-editor-status[data-state="opportunity"] small { color: #1759a7; }
-.wwb-editor-tabs { background: #f0f3f7; border: 1px solid #dcdcde; border-radius: 11px; display: flex; gap: 4px; margin: 16px 0 12px; overflow-x: auto; padding: 5px; position: sticky; top: 32px; z-index: 20; }
+.wwb-editor-tabs { background: #f0f3f7; border: 1px solid #dcdcde; border-radius: 11px; display: flex; gap: 4px; margin: 16px 0 12px; overflow-x: auto; padding: 5px; position: sticky; top: calc(32px + var(--wwb-save-state-stack-height, 76px)); z-index: 20; }
 .wwb-editor-tabs button { background: transparent; border: 0; border-radius: 7px; color: #3c434a; cursor: pointer; font-weight: 600; padding: 9px 15px; white-space: nowrap; }
 .wwb-editor-tabs button:hover { background: rgba(255,255,255,.7); color: #135e96; }
 .wwb-editor-tabs button[aria-selected="true"] { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); color: #135e96; }
@@ -1099,7 +1103,7 @@
 	.wwb-editor-hero { align-items: flex-start; flex-direction: column; gap: 18px; padding: 20px; }
 	.wwb-readiness-score { align-items: baseline; flex-direction: row; gap: 8px; }
 	.wwb-editor-status-grid { grid-template-columns: 1fr; }
-	.wwb-editor-tabs { top: 46px; }
+	.wwb-editor-tabs { top: calc(46px + var(--wwb-save-state-stack-height, 92px)); }
 	.wwb-editor-panel { padding: 16px; }
 	.wwb-panel-heading { flex-direction: column; }
 	.wwb-panel-heading > p { margin-left: 0; }

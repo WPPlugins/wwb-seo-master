@@ -1,5 +1,38 @@
 WWB SEO Master release history
 
+= 5.45.0 =
+* Added a consistent four-step workflow map and contextual help to the primary SEO screens.
+* Added an evidence-aware start checklist, native WordPress Help tabs and plain-language SEO definitions.
+* Updated the SEO Guide and installation path for Business value, evidence baselines and focused missions.
+* Updated the bundled Norwegian, German, French, Spanish and Portuguese translations for the new guidance.
+
+= 5.44.0 =
+* Replaced fixed task values with an explainable Evidence Priority Engine.
+* Added page-level business value and transparent impact, confidence, ease and safety factors.
+* Search opportunities now use finalized Search Console evidence and measured click loss where available.
+* Added visible evidence explanations to Command Center and SEO Missions.
+* Fixed an overlap between the sticky section tabs and the saved-state confirmation in the block editor.
+
+= 5.43.0 =
+* Added an Evidence-Driven Metadata Strategist with Search Console evidence, intent and keyword strategy, three metadata approaches and explicit opt-in competitor web research.
+
+= 5.42.1 =
+* Command Center recommendations now identify the affected content, page, query, URL or site-wide scope.
+
+= 5.42.0 =
+* Added a Search Console Rank & Keyword Tracker with landing-page mapping, equal-period movement analysis, filters and bounded local snapshots.
+
+= 5.41.0 =
+* Added a focused SEO Mission System to Next Actions with active missions, progress and direct actions.
+* Added automatic mission verification when a refreshed scan confirms that the original finding is gone.
+* Added responsive focus-plan UI and preserved manual states for human-review tasks.
+* Improved Impact Lab recommendations for pages that already have a strong local SEO score.
+
+= 5.40.0 =
+* Added SEO Impact Lab with hypothesis planning, private baselines, change detection, equal-period Search Console measurement and explicit decisions.
+* Added site-specific Decision Memory and safe rollback for restorable WWB SEO fields.
+* Integrated the workflow into navigation and the practical SEO Guide.
+
 = 5.39.0 =
 * Rebuilt Command Center SEO health as an explainable, size-normalized score based on the latest completed technical scan.
 * Added five clickable component scores for technical foundation, indexability, metadata, structured data, and content and links.

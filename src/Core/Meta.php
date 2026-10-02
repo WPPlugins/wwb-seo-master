@@ -17,11 +17,13 @@ namespace WildWebBuilder\SEOMaster\Core;
 
 final class Meta {
 	public const PREFIX = '_wwb_seo_';
-	public const FIELDS = array( 'title', 'description', 'focus_keyword', 'canonical', 'robots', 'og_title', 'og_description', 'og_image', 'schema_type', 'schema_data', 'schema_json', 'cornerstone', 'primary_topic', 'search_intent', 'content_role', 'content_cluster' );
+	public const FIELDS = array( 'title', 'description', 'focus_keyword', 'canonical', 'robots', 'og_title', 'og_description', 'og_image', 'schema_type', 'schema_data', 'schema_json', 'cornerstone', 'business_value', 'primary_topic', 'search_intent', 'content_role', 'content_cluster' );
 
 	public function register(): void {
 		foreach ( self::FIELDS as $field ) {
 			$sanitize = in_array( $field, array( 'canonical', 'og_image' ), true ) ? 'esc_url_raw' : 'sanitize_text_field';
+			if ( $field === 'business_value' ) {
+				$sanitize = array( $this, 'sanitizeBusinessValue' ); }
 			if ( in_array( $field, array( 'schema_data', 'schema_json' ), true ) ) {
 				$sanitize = array( $this, 'sanitizeJson' ); }
 			register_post_meta(
@@ -46,7 +48,9 @@ final class Meta {
 	public function set( int $postId, string $field, mixed $value ): void {
 		if ( ! in_array( $field, self::FIELDS, true ) ) {
 			return; }
-		if ( in_array( $field, array( 'canonical', 'og_image' ), true ) ) {
+		if ( $field === 'business_value' ) {
+			$value = (string) max( 1, min( 5, absint( $value ) ) );
+		} elseif ( in_array( $field, array( 'canonical', 'og_image' ), true ) ) {
 			$value = esc_url_raw( (string) $value ); } elseif ( in_array( $field, array( 'schema_data', 'schema_json' ), true ) ) {
 			$value = $this->sanitizeJson( $value ); } else {
 				$value = sanitize_text_field( (string) $value ); }
@@ -80,5 +84,9 @@ final class Meta {
 		if ( ! is_array( $decoded ) || json_last_error() !== JSON_ERROR_NONE ) {
 			return ''; }
 		return (string) wp_json_encode( $decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	}
+
+	public function sanitizeBusinessValue( mixed $value ): string {
+		return (string) max( 1, min( 5, absint( $value ) ) );
 	}
 }

@@ -16,7 +16,7 @@
 /**
  * Plugin Name: WWB SEO Master
  * Description: Easy WordPress SEO with metadata, schema, sitemaps, redirects, content checks and optional AI tools.
- * Version: 5.39.0
+ * Version: 5.45.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -34,7 +34,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.39.0' );
+define( 'WWBSEOMA_VERSION', '5.45.0' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -82,6 +82,7 @@ require_once WWBSEOMA_DIR . 'src/Analysis/ContentPortfolio.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/OpportunityCenter.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/CannibalizationCenter.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/GrowthCenter.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/ImpactLab.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/IndexIntelligence.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/SmartFinisher.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/Autopilot.php';
@@ -98,6 +99,7 @@ require_once WWBSEOMA_DIR . 'src/Frontend/Presenter.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/ArchivePresenter.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/AnswerBlocks.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/SiteVerification.php';
+require_once WWBSEOMA_DIR . 'src/Admin/WorkflowHelp.php';
 require_once WWBSEOMA_DIR . 'src/Admin/Editor.php';
 require_once WWBSEOMA_DIR . 'src/Admin/Dashboard.php';
 require_once WWBSEOMA_DIR . 'src/Admin/Settings.php';
@@ -116,6 +118,7 @@ require_once WWBSEOMA_DIR . 'src/Admin/OpportunityCenterPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/VersionStatus.php';
 require_once WWBSEOMA_DIR . 'src/Admin/CannibalizationPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/GrowthCenterPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/ImpactLabPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/IndexIntelligencePage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/AutopilotPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/KeywordMapPage.php';

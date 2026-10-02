@@ -8,9 +8,10 @@ namespace WildWebBuilder\SEOMaster\AI;
 use WildWebBuilder\SEOMaster\Core\Capabilities;
 
 use WildWebBuilder\SEOMaster\Core\Meta;
+use WildWebBuilder\SEOMaster\Core\SearchConsole;
 
 final class Assistant {
-	public function __construct( private OpenAIClient $client, private Meta $meta ) {}
+	public function __construct( private OpenAIClient $client, private Meta $meta, private ?SearchConsole $searchConsole = null ) {}
 
 	public static function capability(): string {
 		/** This capability controls access to requests billed to the site's configured AI provider. */
@@ -38,6 +39,9 @@ final class Assistant {
 		set_transient( $cooldown, 1, 10 );
 		set_transient( $globalLock, 1, 90 );
 		$content      = trim( wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ), true ) );
+		$pageUrl      = (string) get_permalink( $postId );
+		$searchEvidence = $this->searchEvidence( $pageUrl );
+		$competitorResearch = ! empty( $_POST['competitor_research'] );
 		$analyzedMeta = array(
 			'seo_title'          => $this->meta->get( $postId, 'title' ),
 			'meta_description'   => $this->meta->get( $postId, 'description' ),
@@ -59,8 +63,12 @@ final class Assistant {
 					'og_title'       => $analyzedMeta['social_title'],
 					'og_description' => $analyzedMeta['social_description'],
 					'schema_type'    => $analyzedMeta['schema_type'],
+					'page_url'       => $pageUrl,
+					'search_console_evidence' => $searchEvidence,
+					'competitor_research' => $competitorResearch,
 					'content'        => $content,
-				)
+				),
+				$competitorResearch
 			);
 		} finally {
 			delete_transient( $globalLock );
@@ -71,6 +79,36 @@ final class Assistant {
 		$result['analyzed_meta'] = $analyzedMeta;
 		$this->incrementUsage( $usage );
 		wp_send_json_success( $result );
+	}
+
+	private function searchEvidence( string $pageUrl ): array {
+		if ( ! $this->searchConsole || ! $this->searchConsole->connected() || '' === $this->searchConsole->property() ) {
+			return array();
+		}
+		$tracker = $this->searchConsole->keywordTracker( 28, 250 );
+		if ( is_wp_error( $tracker ) ) {
+			return array();
+		}
+		$normalize = static fn( string $url ): string => untrailingslashit( strtolower( $url ) );
+		$target = $normalize( $pageUrl );
+		$evidence = array();
+		foreach ( (array) ( $tracker['rows'] ?? array() ) as $row ) {
+			if ( $normalize( (string) ( $row['page'] ?? '' ) ) !== $target ) {
+				continue;
+			}
+			$evidence[] = array(
+				'query'           => sanitize_text_field( (string) ( $row['query'] ?? '' ) ),
+				'clicks'          => (float) ( $row['clicks'] ?? 0 ),
+				'impressions'     => (float) ( $row['impressions'] ?? 0 ),
+				'ctr'             => (float) ( $row['ctr'] ?? 0 ),
+				'position'        => (float) ( $row['position'] ?? 0 ),
+				'position_change' => (float) ( $row['position_change'] ?? 0 ),
+			);
+			if ( count( $evidence ) >= 12 ) {
+				break;
+			}
+		}
+		return $evidence;
 	}
 
 	private function usage(): array {

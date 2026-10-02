@@ -56,6 +56,17 @@
 	var saveStateDetail = saveState ? saveState.querySelector('small') : null;
 	var saveStateAction = saveState ? saveState.querySelector('.wwb-save-state-action') : null;
 
+	function updateStickyStack() {
+		if (!saveState) return;
+		root.style.setProperty('--wwb-save-state-stack-height', Math.ceil(saveState.getBoundingClientRect().height + 8) + 'px');
+	}
+	updateStickyStack();
+	if (saveState && typeof window.ResizeObserver === 'function') {
+		new window.ResizeObserver(updateStickyStack).observe(saveState);
+	} else {
+		window.addEventListener('resize', updateStickyStack);
+	}
+
     function field(name) {
         return root.querySelector('[name="wwb_seo[' + name + ']"]');
     }
@@ -163,6 +174,7 @@
 			saveStateAction.hidden = state !== 'unsaved' && state !== 'error';
 			saveStateAction.textContent = wwbSeoLive.labels.goToSave;
 		}
+		updateStickyStack();
 		updateSaveButtonHighlight(state === 'unsaved' || state === 'error');
 		window.dispatchEvent(new CustomEvent('wwb:seo-save-state', { detail: { state: state, confirmed: Boolean(justSaved) } }));
 	}

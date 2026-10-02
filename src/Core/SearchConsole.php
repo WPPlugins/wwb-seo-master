@@ -21,6 +21,7 @@ final class SearchConsole {
 	public const CREDENTIALS = 'wwb_seo_search_console_credentials';
 	public const TOKENS      = 'wwb_seo_search_console_tokens';
 	public const PROPERTY    = 'wwb_seo_search_console_property';
+	public const RANK_HISTORY = 'wwb_seo_search_console_rank_history';
 	private const SCOPE      = 'https://www.googleapis.com/auth/webmasters.readonly';
 
 	public function redirectUri(): string {
@@ -119,6 +120,7 @@ final class SearchConsole {
 	public function disconnect(): void {
 		delete_option( self::TOKENS );
 		delete_option( self::PROPERTY );
+		delete_option( self::RANK_HISTORY );
 		$this->clearCache();
 	}
 
@@ -287,6 +289,7 @@ final class SearchConsole {
 				'ctr'                  => (float) ( $new['ctr'] ?? 0 ),
 				'previous_position'    => (float) ( $old['position'] ?? 0 ),
 				'position'             => (float) ( $new['position'] ?? 0 ),
+				'drop'                 => $drop,
 			);
 		}
 		usort( $items, static fn( $a, $b ) => ( $b['previous_clicks'] - $b['clicks'] ) <=> ( $a['previous_clicks'] - $a['clicks'] ) );
@@ -371,15 +374,157 @@ final class SearchConsole {
 		return $items;
 	}
 
+	/**
+	 * Compare query-to-page performance across two equal finalized periods.
+	 *
+	 * Positive position_change means the query improved (for example 8 to 5 = +3).
+	 */
+	public function keywordTracker( int $days = 28, int $limit = 250 ): array|\WP_Error {
+		$days          = max( 7, min( 90, $days ) );
+		$limit         = max( 10, min( 500, $limit ) );
+		$currentEnd    = gmdate( 'Y-m-d', strtotime( '-2 days' ) );
+		$currentStart  = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 1 ) . ' days' ) );
+		$previousEnd   = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 2 ) . ' days' ) );
+		$previousStart = gmdate( 'Y-m-d', strtotime( '-' . ( ( $days * 2 ) + 1 ) . ' days' ) );
+		$current       = $this->analyticsDimensionsRange( array( 'query', 'page' ), $currentStart, $currentEnd, $limit );
+		if ( is_wp_error( $current ) ) {
+			return $current;
+		}
+		$previous = $this->analyticsDimensionsRange( array( 'query', 'page' ), $previousStart, $previousEnd, $limit );
+		if ( is_wp_error( $previous ) ) {
+			return $previous;
+		}
+
+		$rows = $this->keywordChangesFromRows( $current, $previous );
+		return array(
+			'rows'            => $rows,
+			'current_start'   => $currentStart,
+			'current_end'     => $currentEnd,
+			'previous_start'  => $previousStart,
+			'previous_end'    => $previousEnd,
+			'summary'         => array(
+				'tracked' => count( $rows ),
+				'gained'  => count( array_filter( $rows, static fn( $row ) => 'gained' === $row['status'] ) ),
+				'lost'    => count( array_filter( $rows, static fn( $row ) => 'lost' === $row['status'] ) ),
+				'new'     => count( array_filter( $rows, static fn( $row ) => 'new' === $row['status'] ) ),
+			),
+		);
+	}
+
+	public function keywordChangesFromRows( array $current, array $previous ): array {
+		$now = $this->aggregateQueryPageRows( $current );
+		$old = $this->aggregateQueryPageRows( $previous );
+		$queries = array_unique( array_merge( array_keys( $now ), array_keys( $old ) ) );
+		$items = array();
+		foreach ( $queries as $query ) {
+			$new = $now[ $query ] ?? null;
+			$before = $old[ $query ] ?? null;
+			$currentPosition = (float) ( $new['position'] ?? 0 );
+			$previousPosition = (float) ( $before['position'] ?? 0 );
+			$positionChange = $new && $before ? $previousPosition - $currentPosition : 0.0;
+			$status = 'steady';
+			if ( $new && ! $before ) {
+				$status = 'new';
+			} elseif ( ! $new && $before ) {
+				$status = 'lost';
+			} elseif ( $positionChange >= 1.0 ) {
+				$status = 'gained';
+			} elseif ( $positionChange <= -1.0 ) {
+				$status = 'lost';
+			}
+			$items[] = array(
+				'query'             => $query,
+				'page'              => (string) ( $new['page'] ?? '' ),
+				'previous_page'     => (string) ( $before['page'] ?? '' ),
+				'page_changed'      => $new && $before && $new['page'] !== $before['page'],
+				'clicks'            => (float) ( $new['clicks'] ?? 0 ),
+				'previous_clicks'   => (float) ( $before['clicks'] ?? 0 ),
+				'impressions'       => (float) ( $new['impressions'] ?? 0 ),
+				'ctr'               => (float) ( $new['ctr'] ?? 0 ),
+				'position'          => $currentPosition,
+				'previous_position' => $previousPosition,
+				'position_change'   => $positionChange,
+				'status'            => $status,
+			);
+		}
+		usort( $items, static function ( $a, $b ) {
+			$priority = array( 'new' => 3, 'gained' => 2, 'lost' => 1, 'steady' => 0 );
+			return ( $priority[ $b['status'] ] <=> $priority[ $a['status'] ] ) ?: ( $b['impressions'] <=> $a['impressions'] );
+		} );
+		return $items;
+	}
+
+	public function captureRankSnapshot( array $tracker ): void {
+		if ( empty( $tracker['rows'] ) || ! is_array( $tracker['rows'] ) ) {
+			return;
+		}
+		$history = get_option( self::RANK_HISTORY, array() );
+		$history = is_array( $history ) ? $history : array();
+		$key = gmdate( 'Y-m-d' ) . '|' . md5( $this->property() );
+		$history[ $key ] = array(
+			'captured_at' => time(),
+			'property'    => $this->property(),
+			'period_end'  => sanitize_text_field( (string) ( $tracker['current_end'] ?? '' ) ),
+			'rows'        => array_slice( $tracker['rows'], 0, 250 ),
+		);
+		if ( count( $history ) > 26 ) {
+			$history = array_slice( $history, -26, null, true );
+		}
+		update_option( self::RANK_HISTORY, $history, false );
+	}
+
+	public function rankHistoryCount(): int {
+		$history = get_option( self::RANK_HISTORY, array() );
+		return is_array( $history ) ? count( $history ) : 0;
+	}
+
+	private function aggregateQueryPageRows( array $rows ): array {
+		$queries = array();
+		foreach ( $rows as $row ) {
+			$query = sanitize_text_field( (string) ( $row['keys'][0] ?? '' ) );
+			$page  = esc_url_raw( (string) ( $row['keys'][1] ?? '' ), array( 'http', 'https' ) );
+			if ( '' === $query || '' === $page ) {
+				continue;
+			}
+			if ( ! isset( $queries[ $query ] ) ) {
+				$queries[ $query ] = array( 'clicks' => 0.0, 'impressions' => 0.0, 'weighted_position' => 0.0, 'pages' => array() );
+			}
+			$impressions = max( 0.0, (float) ( $row['impressions'] ?? 0 ) );
+			$queries[ $query ]['clicks'] += max( 0.0, (float) ( $row['clicks'] ?? 0 ) );
+			$queries[ $query ]['impressions'] += $impressions;
+			$queries[ $query ]['weighted_position'] += max( 0.0, (float) ( $row['position'] ?? 0 ) ) * $impressions;
+			$queries[ $query ]['pages'][ $page ] = ( $queries[ $query ]['pages'][ $page ] ?? 0 ) + $impressions;
+		}
+		foreach ( $queries as &$item ) {
+			arsort( $item['pages'] );
+			$item['page'] = (string) array_key_first( $item['pages'] );
+			$item['ctr'] = $item['impressions'] > 0 ? $item['clicks'] / $item['impressions'] : 0.0;
+			$item['position'] = $item['impressions'] > 0 ? $item['weighted_position'] / $item['impressions'] : 0.0;
+			unset( $item['weighted_position'], $item['pages'] );
+		}
+		unset( $item );
+		return $queries;
+	}
+
 	private function analyticsDimensions( array $dimensions, int $days, int $limit ): array|\WP_Error {
-		$property = $this->property();
-		if ( $property === '' ) { return new \WP_Error( 'missing_property', __( 'Choose a Search Console property first.', 'wwb-seo-master' ) ); }
 		$end = gmdate( 'Y-m-d', strtotime( '-2 days' ) );
 		$start = gmdate( 'Y-m-d', strtotime( '-' . ( max( 2, min( 90, $days ) ) + 1 ) . ' days' ) );
+		return $this->analyticsDimensionsRange( $dimensions, $start, $end, $limit );
+	}
+
+	private function analyticsDimensionsRange( array $dimensions, string $start, string $end, int $limit ): array|\WP_Error {
+		$allowed = array( 'query', 'page', 'date', 'device', 'country' );
+		$dimensions = array_values( array_intersect( array_map( 'sanitize_key', $dimensions ), $allowed ) );
+		if ( empty( $dimensions ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $start ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $end ) || $start > $end ) {
+			return new \WP_Error( 'invalid_analytics_request', __( 'Use valid Search Console dimensions and dates.', 'wwb-seo-master' ) );
+		}
+		$property = $this->property();
+		if ( $property === '' ) { return new \WP_Error( 'missing_property', __( 'Choose a Search Console property first.', 'wwb-seo-master' ) ); }
+		$limit = max( 1, min( 500, $limit ) );
 		$cacheKey = 'wwb_seo_sc_' . md5( $property . '|' . implode( ',', $dimensions ) . '|' . $start . '|' . $end . '|' . $limit );
 		$cached = get_transient( $cacheKey );
 		if ( is_array( $cached ) ) { return $cached; }
-		$data = $this->request( 'POST', 'https://www.googleapis.com/webmasters/v3/sites/' . rawurlencode( $property ) . '/searchAnalytics/query', array( 'startDate' => $start, 'endDate' => $end, 'dimensions' => $dimensions, 'type' => 'web', 'aggregationType' => 'auto', 'rowLimit' => max( 1, min( 500, $limit ) ), 'dataState' => 'final' ) );
+		$data = $this->request( 'POST', 'https://www.googleapis.com/webmasters/v3/sites/' . rawurlencode( $property ) . '/searchAnalytics/query', array( 'startDate' => $start, 'endDate' => $end, 'dimensions' => $dimensions, 'type' => 'web', 'aggregationType' => 'auto', 'rowLimit' => $limit, 'dataState' => 'final' ) );
 		if ( is_wp_error( $data ) ) { return $data; }
 		$rows = array();
 		foreach ( is_array( $data['rows'] ?? null ) ? $data['rows'] : array() as $row ) {

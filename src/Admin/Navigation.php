@@ -34,6 +34,7 @@ final class Navigation {
 			'wwb-seo-v4-overview'       => __( 'Overview', 'wwb-seo-master' ),
 			'wwb-seo-autopilot'         => __( 'SEO Autopilot', 'wwb-seo-master' ),
 			'wwb-seo-opportunities'     => __( 'Next actions', 'wwb-seo-master' ),
+			'wwb-seo-impact-lab'        => __( 'Impact Lab', 'wwb-seo-master' ),
 			'wwb-seo-work-content'      => __( 'Content', 'wwb-seo-master' ),
 			'wwb-seo-work-technical'    => __( 'Technical SEO', 'wwb-seo-master' ),
 			'wwb-seo-work-search-ai'    => __( 'Search & AI', 'wwb-seo-master' ),
@@ -60,6 +61,10 @@ final class Navigation {
 	/** Highlight the relevant workspace when one of its existing tools is open. */
 	public function activeWorkspace( ?string $submenuFile ): ?string {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only menu state.
+		// Primary destinations must highlight themselves even when they also appear inside a workspace.
+		if ( in_array( $page, array( 'wwb-seo-v4-overview', 'wwb-seo-autopilot', 'wwb-seo-opportunities', 'wwb-seo-impact-lab', 'wwb-seo-guide', 'wwb-seo-about' ), true ) ) {
+			return $page;
+		}
 		foreach ( $this->groups() as $workspace => $group ) {
 			foreach ( $group['items'] as $item ) {
 				if ( $page === $item['slug'] ) {
@@ -72,9 +77,34 @@ final class Navigation {
 
 	public function assets( string $hook ): void {
 		wp_enqueue_style( 'wwb-seo-navigation', plugins_url( 'assets/admin-navigation.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
+		if ( str_contains( $hook, 'wwb-seo' ) ) {
+			wp_enqueue_style( 'wwb-seo-help', plugins_url( 'assets/admin-help.css', WWBSEOMA_FILE ), array( 'wwb-seo-navigation' ), WWBSEOMA_VERSION );
+		}
 		if ( str_starts_with( $hook, 'wwb-seo_page_wwb-seo-work-' ) ) {
 			wp_enqueue_style( 'wwb-seo-workspaces', plugins_url( 'assets/admin-workspaces.css', WWBSEOMA_FILE ), array( 'wwb-seo-navigation' ), WWBSEOMA_VERSION );
 		}
+	}
+
+	/** Add native WordPress help that follows users across every WWB SEO screen. */
+	public function contextualHelp( \WP_Screen $screen ): void {
+		if ( ! str_contains( (string) $screen->id, 'wwb-seo' ) ) {
+			return;
+		}
+		$screen->add_help_tab(
+			array(
+				'id'      => 'wwb-seo-help-workflow',
+				'title'   => __( 'WWB workflow', 'wwb-seo-master' ),
+				'content' => '<h2>' . esc_html__( 'A simple everyday workflow', 'wwb-seo-master' ) . '</h2><ol><li>' . esc_html__( 'Use Overview to understand the current state.', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Choose one useful mission in Next actions.', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Use Autopilot only when a safe improvement can be prepared for review.', 'wwb-seo-master' ) . '</li><li>' . esc_html__( 'Use Impact Lab for important changes you want to measure.', 'wwb-seo-master' ) . '</li></ol><p><a href="' . esc_url( $this->url( 'wwb-seo-guide' ) ) . '">' . esc_html__( 'Open the complete SEO Guide', 'wwb-seo-master' ) . '</a></p>',
+			)
+		);
+		$screen->add_help_tab(
+			array(
+				'id'      => 'wwb-seo-help-language',
+				'title'   => __( 'SEO terms', 'wwb-seo-master' ),
+				'content' => '<h2>' . esc_html__( 'Common terms in plain language', 'wwb-seo-master' ) . '</h2><dl><dt><strong>' . esc_html__( 'Indexability', 'wwb-seo-master' ) . '</strong></dt><dd>' . esc_html__( 'Whether the page is allowed and technically prepared to appear in search. It does not confirm that Google has indexed it.', 'wwb-seo-master' ) . '</dd><dt><strong>' . esc_html__( 'Canonical URL', 'wwb-seo-master' ) . '</strong></dt><dd>' . esc_html__( 'The preferred address when the same or very similar content can be reached through more than one URL.', 'wwb-seo-master' ) . '</dd><dt><strong>' . esc_html__( 'Structured data (schema)', 'wwb-seo-master' ) . '</strong></dt><dd>' . esc_html__( 'Machine-readable facts that describe visible page content to compatible services.', 'wwb-seo-master' ) . '</dd><dt><strong>' . esc_html__( 'Content competition (cannibalization)', 'wwb-seo-master' ) . '</strong></dt><dd>' . esc_html__( 'Two or more pages may be trying to answer the same search need.', 'wwb-seo-master' ) . '</dd><dt><strong>' . esc_html__( 'AEO and GEO', 'wwb-seo-master' ) . '</strong></dt><dd>' . esc_html__( 'Ways of making clear, accurate content easier for answer engines and AI-assisted search to understand. They do not guarantee inclusion.', 'wwb-seo-master' ) . '</dd></dl>',
+			)
+		);
+		$screen->set_help_sidebar( '<p><strong>' . esc_html__( 'Remember', 'wwb-seo-master' ) . '</strong></p><p>' . esc_html__( 'WWB reports evidence and recommendations. You remain in control, and no score can guarantee rankings.', 'wwb-seo-master' ) . '</p>' );
 	}
 
 	public function content(): void {
@@ -103,6 +133,7 @@ final class Navigation {
 		}
 		$group = $groups[ $workspace ];
 		echo '<div class="wrap wwb-workspace"><header class="wwb-workspace-hero"><span class="wwb-workspace-kicker">WWB SEO MASTER · ' . esc_html( WWBSEOMA_VERSION ) . '</span><h1>' . esc_html( $group['title'] ) . '</h1><p>' . esc_html( $group['description'] ) . '</p></header>';
+		WorkflowHelp::explainer( __( 'How to use this workspace', 'wwb-seo-master' ), __( 'Use it when you need a specialist tool rather than the everyday priority queue.', 'wwb-seo-master' ), __( 'WWB groups related tools here and keeps their reports separate.', 'wwb-seo-master' ), __( 'Choose only the tool that answers your current question. You do not need to use every tool.', 'wwb-seo-master' ), __( 'For everyday work, return to Next actions and start with the highest useful mission.', 'wwb-seo-master' ) );
 		echo '<nav class="wwb-workspace-switcher" aria-label="' . esc_attr__( 'SEO workspaces', 'wwb-seo-master' ) . '">';
 		foreach ( $groups as $slug => $candidate ) {
 			$class = $slug === $workspace ? ' is-current' : '';
@@ -134,6 +165,7 @@ final class Navigation {
 				'title' => __( 'Content workspace', 'wwb-seo-master' ),
 				'description' => __( 'Plan, improve and connect content from one focused workspace.', 'wwb-seo-master' ),
 				'items' => array(
+					array( 'slug' => 'wwb-seo-impact-lab', 'title' => __( 'SEO Impact Lab', 'wwb-seo-master' ), 'description' => __( 'Plan, measure and remember which SEO changes actually worked.', 'wwb-seo-master' ), 'icon' => 'dashicons-experiment', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-content', 'title' => __( 'Content portfolio', 'wwb-seo-master' ), 'description' => __( 'See content health, importance and internal-link coverage.', 'wwb-seo-master' ), 'icon' => 'dashicons-portfolio', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-content-quality', 'title' => __( 'Content quality', 'wwb-seo-master' ), 'description' => __( 'Review relevance, helpfulness and evidence-based improvements.', 'wwb-seo-master' ), 'icon' => 'dashicons-editor-spellcheck', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-keyword-map', 'title' => __( 'Keyword map', 'wwb-seo-master' ), 'description' => __( 'Give every important search intent a clear destination.', 'wwb-seo-master' ), 'icon' => 'dashicons-location-alt', 'capability' => Capabilities::EDIT_CONTENT ),

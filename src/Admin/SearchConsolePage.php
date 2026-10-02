@@ -30,6 +30,13 @@ final class SearchConsolePage {
 		add_submenu_page( 'wwb-seo-v4', __( 'Search Console', 'wwb-seo-master' ), __( 'Search Console', 'wwb-seo-master' ), Capabilities::MANAGE_SETTINGS, 'wwb-seo-v4-search-console', array( $this, 'page' ) );
 	}
 
+	public function assets( string $hook ): void {
+		if ( 'wwb-seo_page_wwb-seo-v4-search-console' !== $hook ) {
+			return;
+		}
+		wp_enqueue_style( 'wwb-seo-search-console', plugins_url( 'assets/admin-search-console.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
+	}
+
 	public function page(): void {
 		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			return;}
@@ -132,7 +139,12 @@ final class SearchConsolePage {
 	public function refresh(): void {
 		$this->authorize( 'wwb_seo_search_console_refresh' );
 		$this->service->clearCache();
-		$this->redirect( __( 'Search Console cache cleared.', 'wwb-seo-master' ) );
+		$tracker = $this->service->keywordTracker( 28, 250 );
+		if ( is_wp_error( $tracker ) ) {
+			$this->redirect( $tracker->get_error_message(), true );
+		}
+		$this->service->captureRankSnapshot( $tracker );
+		$this->redirect( __( 'Fresh Search Console data loaded and a local tracker snapshot saved.', 'wwb-seo-master' ) );
 	}
 
 	public function inspect(): void {
@@ -152,6 +164,7 @@ final class SearchConsolePage {
 		$opportunities = $this->service->opportunities( 28, 10 );
 		$decay         = $this->service->contentDecay( 28, 10 );
 		$cannibal      = $this->service->cannibalization( 28, 10 );
+		$tracker       = $this->service->keywordTracker( 28, 250 );
 		if ( is_wp_error( $comparison ) ) {
 			$this->error( $comparison );
 			return;}
@@ -178,6 +191,7 @@ final class SearchConsolePage {
 			echo '<div class="postbox" style="padding:16px"><small>' . esc_html( $label ) . '</small><strong style="display:block;font-size:24px;margin-top:6px">' . esc_html( $value[0] ) . '</strong><span style="color:' . esc_attr( str_starts_with( $value[1], '+' ) ? '#16833b' : '#646970' ) . '">' . esc_html( $value[1] ) . ' ' . esc_html__( 'vs previous period', 'wwb-seo-master' ) . '</span></div>';}
 		echo '</div>';
 		$this->opportunityTable( $opportunities );
+		if ( ! is_wp_error( $tracker ) ) { $this->rankTracker( $tracker ); }
 		if ( ! is_wp_error( $decay ) ) { $this->decayTable( $decay ); }
 		if ( ! is_wp_error( $cannibal ) ) { $this->cannibalizationTable( $cannibal ); }
 		$this->table( __( 'Top search queries', 'wwb-seo-master' ), $queries );
@@ -194,6 +208,61 @@ final class SearchConsolePage {
 			if ( is_array( $inspection ) ) {
 				$this->inspectionResult( $inspection );}
 		}
+	}
+
+	private function rankTracker( array $tracker ): void {
+		$rows = is_array( $tracker['rows'] ?? null ) ? $tracker['rows'] : array();
+		$summary = wp_parse_args( (array) ( $tracker['summary'] ?? array() ), array( 'tracked' => 0, 'gained' => 0, 'lost' => 0, 'new' => 0 ) );
+		$status = sanitize_key( wp_unslash( $_GET['rank_status'] ?? 'all' ) );
+		if ( ! in_array( $status, array( 'all', 'gained', 'lost', 'new', 'steady' ), true ) ) { $status = 'all'; }
+		$search = sanitize_text_field( wp_unslash( $_GET['rank_search'] ?? '' ) );
+		$filtered = array_values( array_filter( $rows, static function ( $row ) use ( $status, $search ) {
+			$statusMatch = 'all' === $status || $status === ( $row['status'] ?? '' );
+			$searchMatch = '' === $search || false !== stripos( (string) ( $row['query'] ?? '' ), $search ) || false !== stripos( (string) ( $row['page'] ?? '' ), $search );
+			return $statusMatch && $searchMatch;
+		} ) );
+
+		echo '<section class="wwb-sc-tracker"><div class="wwb-sc-section-head"><div><span class="wwb-sc-eyebrow">' . esc_html__( 'FIRST-PARTY SEARCH DATA', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Rank & Keyword Tracker', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'See which queries gained or lost visibility and which landing page Google chose. The comparison uses two equal, finalized 28-day periods.', 'wwb-seo-master' ) . '</p></div><div class="wwb-sc-history"><strong>' . esc_html( number_format_i18n( $this->service->rankHistoryCount() ) ) . '</strong><span>' . esc_html__( 'local snapshots', 'wwb-seo-master' ) . '</span></div></div>';
+		echo '<div class="wwb-sc-tracker-cards">';
+		foreach ( array(
+			array( 'tracked', __( 'Tracked queries', 'wwb-seo-master' ), 'neutral' ),
+			array( 'gained', __( 'Position gains', 'wwb-seo-master' ), 'positive' ),
+			array( 'lost', __( 'Needs attention', 'wwb-seo-master' ), 'negative' ),
+			array( 'new', __( 'New queries', 'wwb-seo-master' ), 'new' ),
+		) as $card ) {
+			echo '<div class="wwb-sc-stat wwb-sc-stat--' . esc_attr( $card[2] ) . '"><strong>' . esc_html( number_format_i18n( (int) $summary[ $card[0] ] ) ) . '</strong><span>' . esc_html( $card[1] ) . '</span></div>';
+		}
+		echo '</div>';
+		echo '<form class="wwb-sc-filters" method="get"><input type="hidden" name="page" value="wwb-seo-v4-search-console"><label><span class="screen-reader-text">' . esc_html__( 'Filter status', 'wwb-seo-master' ) . '</span><select name="rank_status">';
+		foreach ( array( 'all' => __( 'All movements', 'wwb-seo-master' ), 'gained' => __( 'Gains', 'wwb-seo-master' ), 'lost' => __( 'Losses', 'wwb-seo-master' ), 'new' => __( 'New', 'wwb-seo-master' ), 'steady' => __( 'Stable', 'wwb-seo-master' ) ) as $key => $label ) {
+			echo '<option value="' . esc_attr( $key ) . '" ' . selected( $status, $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select></label><label class="wwb-sc-search"><span class="screen-reader-text">' . esc_html__( 'Search queries or pages', 'wwb-seo-master' ) . '</span><input type="search" name="rank_search" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search query or page…', 'wwb-seo-master' ) . '"></label><button class="button">' . esc_html__( 'Filter', 'wwb-seo-master' ) . '</button></form>';
+		echo '<div class="wwb-sc-table-wrap"><table class="widefat wwb-sc-rank-table"><thead><tr><th>' . esc_html__( 'Query', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Landing page', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Position', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Movement', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Clicks', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'Impressions', 'wwb-seo-master' ) . '</th><th>' . esc_html__( 'CTR', 'wwb-seo-master' ) . '</th></tr></thead><tbody>';
+		if ( array() === $filtered ) {
+			echo '<tr><td colspan="7" class="wwb-sc-empty"><strong>' . esc_html__( 'No matching query movements yet.', 'wwb-seo-master' ) . '</strong><span>' . esc_html__( 'Try another filter, or refresh after Search Console has collected more data.', 'wwb-seo-master' ) . '</span></td></tr>';
+		}
+		foreach ( array_slice( $filtered, 0, 100 ) as $row ) {
+			$change = (float) $row['position_change'];
+			$changeText = 'new' === $row['status'] ? __( 'New', 'wwb-seo-master' ) : ( abs( $change ) < 0.05 ? '—' : ( $change > 0 ? '+' : '' ) . number_format_i18n( $change, 1 ) );
+			$page = (string) $row['page'];
+			$statusLabels = array( 'gained' => __( 'Gained', 'wwb-seo-master' ), 'lost' => __( 'Lost', 'wwb-seo-master' ), 'new' => __( 'New', 'wwb-seo-master' ), 'steady' => __( 'Stable', 'wwb-seo-master' ) );
+			$previousText = '';
+			if ( $row['previous_position'] > 0 ) {
+				/* translators: %s: previous average Google Search Console position. */
+				$previousText = sprintf( __( 'was %s', 'wwb-seo-master' ), number_format_i18n( $row['previous_position'], 1 ) );
+			}
+			echo '<tr><td><strong>' . esc_html( $row['query'] ) . '</strong><span class="wwb-sc-badge wwb-sc-badge--' . esc_attr( $row['status'] ) . '">' . esc_html( $statusLabels[ $row['status'] ] ?? $row['status'] ) . '</span></td><td>';
+			if ( '' !== $page ) { echo '<a href="' . esc_url( $page ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( wp_html_excerpt( preg_replace( '#^https?://#', '', $page ), 52, '…' ) ) . '</a>'; } else { echo '—'; }
+			if ( ! empty( $row['page_changed'] ) ) { echo '<span class="wwb-sc-page-change">' . esc_html__( 'Landing page changed', 'wwb-seo-master' ) . '</span>'; }
+			echo '</td><td><strong>' . esc_html( $row['position'] > 0 ? number_format_i18n( $row['position'], 1 ) : '—' ) . '</strong><small>' . esc_html( $previousText ) . '</small></td><td><span class="wwb-sc-movement wwb-sc-movement--' . esc_attr( $row['status'] ) . '">' . esc_html( $changeText ) . '</span></td><td>' . esc_html( number_format_i18n( $row['clicks'], 0 ) ) . '<small>' . esc_html( $this->signedNumber( $row['clicks'] - $row['previous_clicks'] ) ) . '</small></td><td>' . esc_html( number_format_i18n( $row['impressions'], 0 ) ) . '</td><td>' . esc_html( number_format_i18n( $row['ctr'] * 100, 1 ) . '%' ) . '</td></tr>';
+		}
+		echo '</tbody></table></div><p class="description">' . esc_html__( 'Positions are Search Console averages, not live rank checks. Up to 26 bounded snapshots are stored locally and removed when you disconnect.', 'wwb-seo-master' ) . '</p></section>';
+	}
+
+	private function signedNumber( float $value ): string {
+		if ( abs( $value ) < 0.05 ) { return '0'; }
+		return ( $value > 0 ? '+' : '' ) . number_format_i18n( $value, 0 );
 	}
 
 	private function inspectionResult( array $result ): void {

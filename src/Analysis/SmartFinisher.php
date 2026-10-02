@@ -117,7 +117,10 @@ final class SmartFinisher {
 				$check['passed'] = $length >= 35 && $length <= 60;
 			} elseif ( $check['id'] === 'meta.description' ) {
 				$length          = $this->length( $package['description'] );
-				$check['passed'] = $length >= 120 && $length <= 160;
+				$check['passed'] = $length > 0;
+			} elseif ( $check['id'] === 'meta.description_length' ) {
+				$length          = $this->length( $package['description'] );
+				$check['passed'] = $length === 0 || ( $length >= 120 && $length <= 160 );
 			} elseif ( $check['id'] === 'focus.present' ) {
 				$check['passed'] = $package['focus_keyword'] !== '';
 			} elseif ( $check['id'] === 'focus.in_title' ) {
@@ -159,9 +162,21 @@ final class SmartFinisher {
 
 	private function focusTitle( string $title, string $focus ): string {
 		$candidate = $title;
-		if ( $focus !== '' && ! str_contains( $this->lower( $candidate ), $this->lower( $focus ) ) ) {
+		if ( $focus !== '' && ! str_contains( $this->lower( $candidate ), $this->lower( $focus ) ) && ! $this->substantiallyOverlaps( $candidate, $focus ) ) {
 			$candidate = $focus . ' — ' . $candidate;}
 		return $this->title( $candidate, 60 );
+	}
+
+	private function substantiallyOverlaps( string $title, string $focus ): bool {
+		$words = static function ( string $value ): array {
+			$value = function_exists( 'mb_strtolower' ) ? mb_strtolower( $value ) : strtolower( $value );
+			$value = trim( preg_replace( '/[^\p{L}\p{N}]+/u', ' ', $value ) ?? $value );
+			return array_values( array_unique( array_filter( preg_split( '/\s+/u', $value ) ?: array() ) ) );
+		};
+		$titleWords = $words( $title );
+		$focusWords = $words( $focus );
+		if ( $focusWords === array() ) { return true; }
+		return count( array_intersect( $titleWords, $focusWords ) ) / count( $focusWords ) >= 0.6;
 	}
 
 	private function firstHeading( array $document, string $fallback ): string {
@@ -178,7 +193,7 @@ final class SmartFinisher {
 		if ( $this->length( $value ) <= $limit ) {
 			return $value;}
 		$short = function_exists( 'mb_substr' ) ? mb_substr( $value, 0, $limit ) : substr( $value, 0, $limit );
-		return rtrim( preg_replace( '/\s+\S*$/u', '', $short ) ?? $short, " \t\n\r\0\x0B,;:-" );
+		return rtrim( preg_replace( '/\s+\S*$/u', '', $short ) ?? $short, " \t\n\r\0\x0B,;:-—–" );
 	}
 
 	private function length( string $value ): int {

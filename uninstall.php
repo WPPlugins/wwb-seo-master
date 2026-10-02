@@ -54,6 +54,7 @@ function wwb_seo_v4_uninstall_site(): void {
 		'wwb_seo_cannibalization_report',
 		'wwb_seo_cannibalization_states',
 		'wwb_seo_growth_report',
+		'wwb_seo_impact_lab',
 		'wwb_seo_index_intelligence',
 		'wwb_seo_autopilot_report',
 		'wwb_seo_autopilot_state',
