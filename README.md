@@ -1,4 +1,4 @@
-# WWB SEO Master 5.45.0
+# WWB SEO Master 5.45.1
 
 WWB SEO Master is a privacy-first WordPress SEO toolkit requiring WordPress
 6.0+ and PHP 8.0+. It has no license check, advertising or telemetry.

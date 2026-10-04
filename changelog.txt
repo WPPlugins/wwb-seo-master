@@ -1,5 +1,9 @@
 WWB SEO Master release history
 
+= 5.45.1 =
+* Refined the WordPress.org display name and summary to describe the complete SEO toolkit clearly.
+* Improved directory discovery terms while keeping the established plugin slug and privacy-first positioning.
+
 = 5.45.0 =
 * Added a consistent four-step workflow map and contextual help to the primary SEO screens.
 * Added an evidence-aware start checklist, native WordPress Help tabs and plain-language SEO definitions.

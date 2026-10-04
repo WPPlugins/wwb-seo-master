@@ -1,14 +1,14 @@
-=== WWB SEO Master ===
+=== WWB SEO Master – Complete SEO Toolkit ===
 Contributors: aleksa64
-Tags: seo, metadata, schema, sitemap, redirects
+Tags: seo, metadata, schema, sitemap, artificial intelligence
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.45.0
+Stable tag: 5.45.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Easy WordPress SEO for metadata, schema, XML sitemaps, redirects, content checks and optional AI assistance.
+Complete WordPress SEO toolkit with prioritized actions, metadata, schema, sitemaps, internal links and optional AI assistance.
 
 == Description ==
 
@@ -218,7 +218,26 @@ read the convention.
 It controls and extends the sitemap system built into WordPress. The sitemap
 index remains available at `/wp-sitemap.xml`.
 
+== Screenshots ==
+
+1. SEO Command Center turns site-wide evidence into a clear health overview and guided improvement path.
+2. Next actions prioritizes the most valuable SEO missions instead of presenting an overwhelming checklist.
+3. SEO Autopilot scans published content and prepares reviewable, reversible improvements that require approval.
+4. SEO Impact Lab measures important changes over equal periods and records what worked for the website.
+5. The editor overview combines publishing readiness, saved-state feedback, schema status and internal-link opportunities.
+6. Search controls keep focus phrase, business value and search appearance decisions together in the editor.
+7. Optional provider-aware AI prepares one reviewable SEO, AIO, GEO and AEO improvement package without automatic publishing.
+8. Content workspace groups the portfolio, content quality, keyword mapping and related specialist tools.
+9. Technical SEO workspace provides direct access to audits, index intelligence, schema health, sitemaps and redirects.
+10. Search and AI workspace keeps optional Search Console evidence, AI readiness and assisted workflows together.
+11. The practical SEO Guide explains the recommended workflow, priorities and limits in plain language.
+12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
+
 == Changelog ==
+
+= 5.45.1 =
+* Refined the WordPress.org display name and summary to describe the complete SEO toolkit clearly.
+* Improved directory discovery terms while keeping the established plugin slug and privacy-first positioning.
 
 = 5.45.0 =
 * Added a consistent four-step workflow map and contextual help to the primary SEO screens.
