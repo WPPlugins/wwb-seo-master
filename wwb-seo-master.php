@@ -16,7 +16,7 @@
 /**
  * Plugin Name: WWB SEO Master – Complete SEO Toolkit
  * Description: Complete WordPress SEO toolkit with prioritized actions, metadata, schema, sitemaps, internal links and optional AI assistance.
- * Version: 5.45.1
+ * Version: 5.46.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -34,7 +34,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.45.1' );
+define( 'WWBSEOMA_VERSION', '5.46.0' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -49,6 +49,7 @@ add_action(
 
 require_once WWBSEOMA_DIR . 'src/Core/Meta.php';
 require_once WWBSEOMA_DIR . 'src/Core/Capabilities.php';
+require_once WWBSEOMA_DIR . 'src/Core/SEOAbilities.php';
 require_once WWBSEOMA_DIR . 'src/Core/Templates.php';
 require_once WWBSEOMA_DIR . 'src/Core/SEORevisions.php';
 require_once WWBSEOMA_DIR . 'src/Core/ReleaseGuard.php';
@@ -91,6 +92,8 @@ require_once WWBSEOMA_DIR . 'src/Analysis/InternalLinkGraph.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/AISearchReadiness.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/TopicalAuthority.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/ContentQuality.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/LinkIntelligence.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/TaxonomyLanguageIntelligence.php';
 require_once WWBSEOMA_DIR . 'src/AI/OpenAIClient.php';
 require_once WWBSEOMA_DIR . 'src/AI/Assistant.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/SchemaGraph.php';
@@ -127,6 +130,9 @@ require_once WWBSEOMA_DIR . 'src/Admin/ReleaseGuardPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/AISearchReadinessPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/TopicalAuthorityPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/ContentQualityPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/LinkIntelligencePage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/TaxonomyLanguagePage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/SEOAbilitiesPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/ReviewPrompt.php';
 require_once WWBSEOMA_DIR . 'src/Admin/SeoGuidePage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/AboutPage.php';

@@ -67,6 +67,9 @@ function wwb_seo_v4_uninstall_site(): void {
 		'wwb_seo_refresh_workflow',
 		'wwb_seo_ai_readiness',
 		'wwb_seo_topical_authority',
+		'wwb_seo_link_intelligence',
+		'wwb_seo_taxonomy_language_intelligence',
+		'wwb_seo_abilities',
 	) as $option ) {
 		delete_option( $option );}
 	$postKeys = array(

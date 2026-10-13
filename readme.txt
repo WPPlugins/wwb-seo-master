@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, artificial intelligence
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.45.1
+Stable tag: 5.46.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ other site owners discover the plugin and supports continued improvements.
 * Follow published URLs through robots, canonical, sitemap and optional Google inspection evidence in one Index Intelligence Center.
 * Follow a beginner-friendly SEO Guide with a recommended workflow, plain-language reasons and direct links to the right tools.
 * Prioritize page-level relevance and helpful-content reviews in an explainable Content Quality & Relevance Center.
+* Trace broken and risky links back to the exact post, page, menu, taxonomy description or author bio that contains them.
+* Review taxonomy archive metadata and multilingual canonical or indexability consistency without penalizing optional opportunities.
+* Share selected read-only SEO evidence with authorized WordPress Abilities API clients while retaining capability controls.
 
 = AEO, GEO and AI search tools =
 
@@ -120,6 +123,15 @@ preference.
 This plugin has no licensing, update-check, advertising, analytics or telemetry
 service. The following optional services are used only when a site administrator
 configures and invokes their associated features.
+
+= External link checks =
+
+Link Intelligence runs locally by default. When an authorized user explicitly
+selects the external-destination option, WWB sends limited HEAD requests, with a
+bounded GET fallback for servers that reject HEAD, to no more than 50 unique public
+URLs found in site content. The request reveals the site server IP address and a
+WWB SEO user-agent to each destination. No page content, user identity or analytics
+data is sent. External checks are never scheduled or enabled automatically.
 
 = WordPress AI Client and configured AI provider =
 
@@ -234,6 +246,13 @@ index remains available at `/wp-sitemap.xml`.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.46.0 =
+* Added Link Intelligence with exact source locations across content, menus, taxonomy descriptions and author bios.
+* Added optional, bounded external link checks with safe URL validation and duplicate-request protection.
+* Added Taxonomy & Multilingual Intelligence for archive metadata, canonical and translation-index consistency.
+* Added permission-aware, read-only WordPress Abilities API controls for compatible clients and AI agents.
+* Integrated all three tools into the related Technical SEO and Search & AI workspaces with responsive interfaces.
 
 = 5.45.1 =
 * Refined the WordPress.org display name and summary to describe the complete SEO toolkit clearly.

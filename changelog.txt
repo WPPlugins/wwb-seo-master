@@ -1,5 +1,11 @@
 WWB SEO Master release history
 
+= 5.46.0 =
+* Added site-wide Link Intelligence with exact source locations and optional bounded external checks.
+* Added Taxonomy & Multilingual Intelligence for archive and translated-content consistency.
+* Added permission-aware, read-only WordPress Abilities API controls.
+* Added responsive interfaces and logical workspace placement for all three features.
+
 = 5.45.1 =
 * Refined the WordPress.org display name and summary to describe the complete SEO toolkit clearly.
 * Improved directory discovery terms while keeping the established plugin slug and privacy-first positioning.
