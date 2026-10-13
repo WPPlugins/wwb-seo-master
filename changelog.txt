@@ -1,5 +1,9 @@
 WWB SEO Master release history
 
+= 5.46.1 =
+* Fixed the streamlined admin navigation so specialist screens remain accessible through their workspaces without reappearing as a long sidebar list.
+* Kept the primary workflow in a clear order: Overview, SEO Autopilot, Next actions, Impact Lab, Content, Technical SEO, Search & AI, Settings, SEO Guide and About.
+
 = 5.46.0 =
 * Added site-wide Link Intelligence with exact source locations and optional bounded external checks.
 * Added Taxonomy & Multilingual Intelligence for archive and translated-content consistency.

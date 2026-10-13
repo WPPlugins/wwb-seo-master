@@ -52,9 +52,9 @@ final class Navigation {
 			$ordered[] = $registered[ $slug ];
 			unset( $registered[ $slug ] );
 		}
-		// WordPress uses registered submenu entries for its own page-access check.
-		// Keep grouped screens registered and hide them only in the rendered sidebar.
-		$ordered = array_merge( $ordered, array_values( $registered ) );
+		// Every specialist screen was already registered with add_submenu_page(), so
+		// its page hook and capability check remain available. Only expose the
+		// streamlined destinations in the rendered WordPress sidebar.
 		$submenu[ self::PARENT ] = $ordered; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WordPress exposes this array for menu organization.
 	}
 
