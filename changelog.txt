@@ -1,5 +1,10 @@
 WWB SEO Master release history
 
+= 5.46.3 =
+* Fixed the Overview and SEO Guide links for marking important pages so they open Content Portfolio correctly.
+* Prevented role-aware priority queues from showing actions whose destination the current user cannot access.
+* Re-verified every registered WWB SEO admin screen and every rendered internal admin link for administrator and editor access.
+
 = 5.46.2 =
 * Fixed access to specialist tools opened from the streamlined Content, Technical SEO, Search & AI and Settings workspaces.
 * Kept the simplified sidebar while preserving WordPress capability checks for hidden tool pages.

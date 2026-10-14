@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, artificial intelligence
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.46.2
+Stable tag: 5.46.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -246,6 +246,11 @@ index remains available at `/wp-sitemap.xml`.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.46.3 =
+* Fixed the Overview and SEO Guide links for marking important pages so they open Content Portfolio correctly.
+* Prevented role-aware priority queues from showing actions whose destination the current user cannot access.
+* Re-verified every registered WWB SEO admin screen and every rendered internal admin link for administrator and editor access.
 
 = 5.46.2 =
 * Fixed access to specialist tools opened from the streamlined Content, Technical SEO, Search & AI and Settings workspaces.

@@ -160,7 +160,7 @@ final class Dashboard {
 		echo '<section class="wwb-start-checklist"><header><div><span>' . esc_html__( 'START HERE', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Your simple setup and improvement path', 'wwb-seo-master' ) . '</h2></div><p>' . esc_html__( 'Complete the foundation once, then work from one prioritized action at a time.', 'wwb-seo-master' ) . '</p></header><ol>';
 		$this->checklistItem( true, __( 'Foundation saved', 'wwb-seo-master' ), __( 'Your public identity and core defaults are available.', 'wwb-seo-master' ), 'wwb-seo-work-settings', __( 'Review settings', 'wwb-seo-master' ) );
 		$this->checklistItem( ! empty( $health['ready'] ), __( 'Build a reliable baseline', 'wwb-seo-master' ), __( 'Run the technical scan so health and priorities use current evidence.', 'wwb-seo-master' ), 'wwb-seo-v4-technical', __( 'Open technical scan', 'wwb-seo-master' ) );
-		$this->checklistItem( $valuedPages !== array(), __( 'Mark your most important pages', 'wwb-seo-master' ), __( 'Set Business value in the page editor so revenue, service and lead pages can rise in the queue.', 'wwb-seo-master' ), 'wwb-seo-content-portfolio', __( 'Open Content portfolio', 'wwb-seo-master' ) );
+		$this->checklistItem( $valuedPages !== array(), __( 'Mark your most important pages', 'wwb-seo-master' ), __( 'Set Business value in the page editor so revenue, service and lead pages can rise in the queue.', 'wwb-seo-master' ), 'wwb-seo-content', __( 'Open Content portfolio', 'wwb-seo-master' ) );
 		$this->checklistItem( $hasActions, __( 'Choose one next action', 'wwb-seo-master' ), __( 'Start with the highest useful mission; optional ideas can wait.', 'wwb-seo-master' ), 'wwb-seo-opportunities', __( 'Open Next actions', 'wwb-seo-master' ) );
 		echo '</ol></section>';
 	}
@@ -268,6 +268,11 @@ final class Dashboard {
 			$tasks[] = $this->commandItem( $score, $impact, __( 'Needs review', 'wwb-seo-master' ), __( 'Content growth', 'wwb-seo-master' ), sprintf( __( 'Refresh “%s”', 'wwb-seo-master' ), (string) ( $decay['title'] ?? '' ) ), sprintf( __( 'Organic clicks declined by %s compared with the preceding equal period.', 'wwb-seo-master' ), number_format_i18n( (float) ( $decay['drop'] ?? 0 ) * 100, 0 ) . '%' ), __( 'Check accuracy, search intent and relevant internal links before changing content that still works.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-growth' ), __( 'Review evidence', 'wwb-seo-master' ) );
 		}
 		if ( ! $technicalReady ) { $tasks[] = $this->commandItem( 72, 'medium', __( 'About 1 minute', 'wwb-seo-master' ), __( 'Technical SEO', 'wwb-seo-master' ), __( 'Build your technical baseline', 'wwb-seo-master' ), __( 'No completed technical scan is available yet.', 'wwb-seo-master' ), __( 'Run the local scan so Command Center can prioritize page-level issues.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-v4-technical' ), __( 'Run scan', 'wwb-seo-master' ) ); }
+		// A report may be visible to editors while its recommended destination is
+		// restricted to administrators. Never render an action the current user
+		// cannot open; otherwise WordPress correctly returns an access error.
+		$tasks  = array_values( array_filter( $tasks, fn( array $task ): bool => $this->canAccessTask( $task ) ) );
+		$urgent = count( array_filter( $tasks, static fn( array $task ): bool => ( $task['impact'] ?? '' ) === 'high' ) );
 		usort( $tasks, static fn( $a, $b ) => ( $b['score'] <=> $a['score'] ) ?: strcmp( $a['title'], $b['title'] ) );
 		$health = ( new CommandHealth() )->calculate( $technical, $this->environment->checks() );
 		return array(
@@ -287,6 +292,31 @@ final class Dashboard {
 		$contextLabel  = $contextLabel !== '' ? $contextLabel : __( 'Site-wide', 'wwb-seo-master' );
 		$contextDetail = $contextDetail !== '' ? $contextDetail : home_url( '/' );
 		return compact( 'score', 'impact', 'effort', 'category', 'title', 'reason', 'recommendation', 'url', 'button' ) + array( 'context_label' => $contextLabel, 'context_detail' => $contextDetail );
+	}
+
+	private function canAccessTask( array $task ): bool {
+		$url   = (string) ( $task['url'] ?? '' );
+		$query = wp_parse_url( $url, PHP_URL_QUERY );
+		if ( ! is_string( $query ) || $query === '' ) {
+			return true;
+		}
+		parse_str( $query, $args );
+		$page = sanitize_key( (string) ( $args['page'] ?? '' ) );
+		$capabilities = array(
+			'wwb-seo-settings'          => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-access'            => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-templates'         => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-sitemap'           => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-schema-defaults'   => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-v4-migration'      => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-v4-search-console' => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-ai'                => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-abilities'         => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-release-guard'     => Capabilities::MANAGE_SETTINGS,
+			'wwb-seo-v4-redirects'      => Capabilities::MANAGE_REDIRECTS,
+			'wwb-seo-v4-404'            => Capabilities::MANAGE_REDIRECTS,
+		);
+		return ! isset( $capabilities[ $page ] ) || current_user_can( $capabilities[ $page ] );
 	}
 
 	private function opportunityContext( array $task ): array {
