@@ -1,5 +1,9 @@
 WWB SEO Master release history
 
+= 5.46.2 =
+* Fixed access to specialist tools opened from the streamlined Content, Technical SEO, Search & AI and Settings workspaces.
+* Kept the simplified sidebar while preserving WordPress capability checks for hidden tool pages.
+
 = 5.46.1 =
 * Fixed the streamlined admin navigation so specialist screens remain accessible through their workspaces without reappearing as a long sidebar list.
 * Kept the primary workflow in a clear order: Overview, SEO Autopilot, Next actions, Impact Lab, Content, Technical SEO, Search & AI, Settings, SEO Guide and About.

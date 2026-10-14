@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, artificial intelligence
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.46.1
+Stable tag: 5.46.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -246,6 +246,10 @@ index remains available at `/wp-sitemap.xml`.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.46.2 =
+* Fixed access to specialist tools opened from the streamlined Content, Technical SEO, Search & AI and Settings workspaces.
+* Kept the simplified sidebar while preserving WordPress capability checks for hidden tool pages.
 
 = 5.46.1 =
 * Fixed the streamlined admin navigation so specialist screens remain accessible through their workspaces without reappearing as a long sidebar list.

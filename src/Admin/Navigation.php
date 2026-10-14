@@ -52,9 +52,12 @@ final class Navigation {
 			$ordered[] = $registered[ $slug ];
 			unset( $registered[ $slug ] );
 		}
-		// Every specialist screen was already registered with add_submenu_page(), so
-		// its page hook and capability check remain available. Only expose the
-		// streamlined destinations in the rendered WordPress sidebar.
+		// WordPress also uses the submenu registry to authorize admin.php?page=...
+		// requests. Keep specialist screens registered after the visible entries;
+		// admin-navigation.css hides their links without making the pages inaccessible.
+		foreach ( $registered as $item ) {
+			$ordered[] = $item;
+		}
 		$submenu[ self::PARENT ] = $ordered; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WordPress exposes this array for menu organization.
 	}
 
