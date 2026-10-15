@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.3\n"
+"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00+0200\n"
@@ -598,7 +598,7 @@ msgstr "Adicionar entrada"
 
 #: src/Admin/IndexIntelligencePage.php:52
 msgid "Add Google evidence when you need it"
-msgstr "Adicione evidências do Google quando precisar"
+msgstr "Adicione dados do Google quando precisar"
 
 #: src/Admin/SeoGuidePage.php:48
 msgid "Add Google or AI evidence only when needed"
@@ -807,7 +807,7 @@ msgstr "Todas as verificações de relevância observáveis ​​são aprovadas
 
 #: src/Admin/Editor.php:83 src/Admin/Editor.php:480
 msgid "All page and SEO changes are saved."
-msgstr "Todas as alterações de página e SEO são salvas."
+msgstr "Todas as alterações da página e de SEO foram salvas."
 
 #: src/Admin/ContentQualityPage.php:28
 msgid "All quality states"
@@ -2583,7 +2583,7 @@ msgstr "Intenção diferente/ignorar"
 
 #: src/Admin/Settings.php:81
 msgid "Direct read-only Search Console"
-msgstr "Search Console direto somente leitura"
+msgstr "Acesso direto e somente leitura ao Search Console"
 
 #: src/Admin/SitemapPage.php:27
 msgid ""
@@ -3068,7 +3068,7 @@ msgstr "Corrigir configurações"
 #: src/Admin/Editor.php:428 src/Admin/Editor.php:508 src/Core/Migration.php:74
 #: src/Core/Migration.php:82
 msgid "Focus phrase"
-msgstr "Frase de foco"
+msgstr "Palavra-chave de foco"
 
 #: src/Analysis/Analyzer.php:109
 msgid "Focus phrase in content"
@@ -3761,7 +3761,7 @@ msgstr "Inteligência de índice"
 #: src/Admin/IndexIntelligencePage.php:15
 #: src/Admin/IndexIntelligencePage.php:45
 msgid "Index Intelligence Center"
-msgstr "Centro de Inteligência de Índice"
+msgstr "Centro de análise de indexação"
 
 #: src/Admin/Dashboard.php:183 src/Admin/Navigation.php:107
 msgid "Indexability"
@@ -5733,7 +5733,7 @@ msgstr "Páginas prioritárias"
 
 #: src/Admin/Dashboard.php:134
 msgid "Priority queue"
-msgstr "Fila prioritária"
+msgstr "Lista de prioridades"
 
 #: src/Admin/Dashboard.php:212
 msgid "Priority score factors"
@@ -5803,7 +5803,7 @@ msgstr "Identidade pública"
 
 #: src/Admin/Settings.php:150
 msgid "Public identity and knowledge graph"
-msgstr "Identidade pública e gráfico de conhecimento"
+msgstr "Identidade pública e grafo de conhecimento"
 
 #: src/Admin/Settings.php:153
 msgid "Public name"
@@ -6874,7 +6874,7 @@ msgstr "Campos de esquema"
 
 #: src/Admin/Navigation.php:191 src/Admin/SchemaHealthPage.php:17
 msgid "Schema health"
-msgstr "Integridade do esquema"
+msgstr "Status dos dados estruturados"
 
 #: src/Admin/SchemaHealthPage.php:25
 msgid "Schema Health Center"
@@ -6929,7 +6929,7 @@ msgstr "Espaço de trabalho de pesquisa e IA"
 
 #: src/Admin/Editor.php:330
 msgid "Search appearance"
-msgstr "Aparência da pesquisa"
+msgstr "Aparência nos resultados de pesquisa"
 
 #: src/Admin/TopicalAuthorityPage.php:34
 msgid "Search clusters or pages…"
@@ -7192,7 +7192,7 @@ msgstr "Guia de SEO"
 
 #: src/Admin/Dashboard.php:123
 msgid "SEO health"
-msgstr "Saúde SEO"
+msgstr "Status de SEO"
 
 #: src/Admin/Dashboard.php:143
 msgid ""
@@ -9417,7 +9417,7 @@ msgstr "Você permanece no controle."
 
 #: src/Admin/Dashboard.php:134
 msgid "Your best next actions"
-msgstr "Suas melhores próximas ações"
+msgstr "Suas próximas ações prioritárias"
 
 #: src/Admin/Editor.php:91
 msgid ""
@@ -9470,7 +9470,7 @@ msgstr "SEU FLUXO DE TRABALHO DE SEO"
 
 #: src/Admin/Dashboard.php:160
 msgid "Your simple setup and improvement path"
-msgstr "Sua configuração simples e caminho de melhoria"
+msgstr "Configuração simples e caminho para melhorias"
 
 #. translators: %s: Content title.
 #: src/Analysis/OpportunityCenter.php:150

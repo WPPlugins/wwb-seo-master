@@ -4,7 +4,7 @@ Tags: seo, metadata, schema, sitemap, artificial intelligence
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.51.3
+Stable tag: 5.51.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -246,6 +246,11 @@ index remains available at `/wp-sitemap.xml`.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.51.4 =
+* Improved German, Spanish, French, Norwegian and Brazilian Portuguese terminology across the main SEO workflows.
+* Replaced literal or misleading translations for search appearance, focus phrases, structured data, indexing analysis and Google evidence.
+* Clarified saved-state confirmations, priority labels and workspace names in the bundled translations.
 
 = 5.51.3 =
 * Fixed schema saving when Google Maps latitude and longitude contain decimal values.

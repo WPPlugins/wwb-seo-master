@@ -16,7 +16,7 @@
 /**
  * Plugin Name: WWB SEO Master – Complete SEO Toolkit
  * Description: Complete WordPress SEO toolkit with prioritized actions, metadata, schema, sitemaps, internal links and optional AI assistance.
- * Version: 5.51.3
+ * Version: 5.51.4
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -34,7 +34,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.51.3' );
+define( 'WWBSEOMA_VERSION', '5.51.4' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
 

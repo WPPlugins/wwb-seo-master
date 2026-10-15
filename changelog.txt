@@ -1,5 +1,10 @@
 WWB SEO Master release history
 
+= 5.51.4 =
+* Improved German, Spanish, French, Norwegian and Brazilian Portuguese terminology across the main SEO workflows.
+* Replaced literal or misleading translations for search appearance, focus phrases, structured data, indexing analysis and Google evidence.
+* Clarified saved-state confirmations, priority labels and workspace names in the bundled translations.
+
 = 5.51.3 =
 * Fixed schema saving when Google Maps latitude and longitude contain decimal values.
 * Added locale-friendly support for both decimal points and decimal commas in schema number fields.

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.3\n"
+"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00+0200\n"
@@ -750,7 +750,7 @@ msgstr "AI-søkindeksering"
 #: src/Admin/AISearchReadinessPage.php:11
 #: src/Admin/AISearchReadinessPage.php:17
 msgid "AI Search Readiness Center"
-msgstr "AI Search Readiness Center"
+msgstr "Klargjøring for AI-søk"
 
 #: src/Admin/AISettingsPage.php:29
 msgid "AI settings saved."
@@ -804,7 +804,7 @@ msgstr "Alle observerbare relevanskontroller består."
 
 #: src/Admin/Editor.php:83 src/Admin/Editor.php:480
 msgid "All page and SEO changes are saved."
-msgstr "Alle side- og SEO-endringer lagres."
+msgstr "Alle side- og SEO-endringer er lagret."
 
 #: src/Admin/ContentQualityPage.php:28
 msgid "All quality states"
@@ -2556,7 +2556,7 @@ msgstr "Annen hensikt / ignorer"
 
 #: src/Admin/Settings.php:81
 msgid "Direct read-only Search Console"
-msgstr "Direkte skrivebeskyttet Search Console"
+msgstr "Direkte lesetilgang til Search Console"
 
 #: src/Admin/SitemapPage.php:27
 msgid ""
@@ -3719,7 +3719,7 @@ msgstr "Indeks intelligens"
 #: src/Admin/IndexIntelligencePage.php:15
 #: src/Admin/IndexIntelligencePage.php:45
 msgid "Index Intelligence Center"
-msgstr "Index Intelligence Center"
+msgstr "Indekseringsanalyse"
 
 #: src/Admin/Dashboard.php:183 src/Admin/Navigation.php:107
 msgid "Indexability"
@@ -5675,7 +5675,7 @@ msgstr "Prioriterte sider"
 
 #: src/Admin/Dashboard.php:134
 msgid "Priority queue"
-msgstr "Prioritert kø"
+msgstr "Prioritetsliste"
 
 #: src/Admin/Dashboard.php:212
 msgid "Priority score factors"
@@ -6804,7 +6804,7 @@ msgstr "Skjemafelt"
 
 #: src/Admin/Navigation.php:191 src/Admin/SchemaHealthPage.php:17
 msgid "Schema health"
-msgstr "Skjema helse"
+msgstr "Status for strukturerte data"
 
 #: src/Admin/SchemaHealthPage.php:25
 msgid "Schema Health Center"
@@ -6853,11 +6853,11 @@ msgstr "Søk i analysert innhold"
 
 #: src/Admin/Navigation.php:15 src/Admin/Navigation.php:201
 msgid "Search and AI workspace"
-msgstr "Søk og AI arbeidsområde"
+msgstr "Arbeidsområde for søk og AI"
 
 #: src/Admin/Editor.php:330
 msgid "Search appearance"
-msgstr "Søkeutseende"
+msgstr "Visning i søkeresultater"
 
 #: src/Admin/TopicalAuthorityPage.php:34
 msgid "Search clusters or pages…"
@@ -7115,7 +7115,7 @@ msgstr "SEO-veiledning"
 
 #: src/Admin/Dashboard.php:123
 msgid "SEO health"
-msgstr "SEO helse"
+msgstr "SEO-status"
 
 #: src/Admin/Dashboard.php:143
 msgid ""
@@ -7649,7 +7649,7 @@ msgstr "Teknisk SEO-problem"
 
 #: src/Admin/Navigation.php:14 src/Admin/Navigation.php:184
 msgid "Technical SEO workspace"
-msgstr "Teknisk SEO arbeidsområde"
+msgstr "Arbeidsområde for teknisk SEO"
 
 #: src/Admin/Dashboard.php:225
 msgid "Technical setup"
@@ -9308,7 +9308,7 @@ msgstr "Du holder kontrollen."
 
 #: src/Admin/Dashboard.php:134
 msgid "Your best next actions"
-msgstr "Dine beste neste handlinger"
+msgstr "Dine viktigste neste handlinger"
 
 #: src/Admin/Editor.php:91
 msgid ""

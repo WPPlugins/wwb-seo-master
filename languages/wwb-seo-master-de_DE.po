@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.3\n"
+"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00+0200\n"
@@ -610,7 +610,7 @@ msgstr "Eintrag hinzufügen"
 
 #: src/Admin/IndexIntelligencePage.php:52
 msgid "Add Google evidence when you need it"
-msgstr "Fügen Sie Google-Beweise hinzu, wenn Sie sie benötigen"
+msgstr "Google-Daten hinzufügen, wenn sie benötigt werden"
 
 #: src/Admin/SeoGuidePage.php:48
 msgid "Add Google or AI evidence only when needed"
@@ -769,7 +769,7 @@ msgstr "KI-Suchindizierung"
 #: src/Admin/AISearchReadinessPage.php:11
 #: src/Admin/AISearchReadinessPage.php:17
 msgid "AI Search Readiness Center"
-msgstr "AI Search Readiness Center"
+msgstr "Zentrum für KI-Suchbereitschaft"
 
 #: src/Admin/AISettingsPage.php:29
 msgid "AI settings saved."
@@ -824,7 +824,7 @@ msgstr "Alle beobachtbaren Relevanzprüfungen bestehen."
 
 #: src/Admin/Editor.php:83 src/Admin/Editor.php:480
 msgid "All page and SEO changes are saved."
-msgstr "Alle Seiten- und SEO-Änderungen werden gespeichert."
+msgstr "Alle Seiten- und SEO-Änderungen wurden gespeichert."
 
 #: src/Admin/ContentQualityPage.php:28
 msgid "All quality states"
@@ -2242,7 +2242,7 @@ msgstr "Inhaltstypen"
 
 #: src/Admin/Navigation.php:13 src/Admin/Navigation.php:168
 msgid "Content workspace"
-msgstr "Inhaltsarbeitsbereich"
+msgstr "Inhaltsbereich"
 
 #: src/Admin/ContentQualityPage.php:26
 msgid "context matters"
@@ -2627,7 +2627,7 @@ msgstr "Andere Absicht/Ignorieren"
 
 #: src/Admin/Settings.php:81
 msgid "Direct read-only Search Console"
-msgstr "Direkte schreibgeschützte Search Console"
+msgstr "Direkter Lesezugriff auf die Search Console"
 
 #: src/Admin/SitemapPage.php:27
 msgid ""
@@ -3121,7 +3121,7 @@ msgstr "Korrigieren Sie die Einstellungen"
 #: src/Admin/Editor.php:428 src/Admin/Editor.php:508 src/Core/Migration.php:74
 #: src/Core/Migration.php:82
 msgid "Focus phrase"
-msgstr "Fokussatz"
+msgstr "Fokus-Keyphrase"
 
 #: src/Analysis/Analyzer.php:109
 msgid "Focus phrase in content"
@@ -3822,7 +3822,7 @@ msgstr "Index-Intelligenz"
 #: src/Admin/IndexIntelligencePage.php:15
 #: src/Admin/IndexIntelligencePage.php:45
 msgid "Index Intelligence Center"
-msgstr "Index Intelligence Center"
+msgstr "Zentrum für Indexierungsanalyse"
 
 #: src/Admin/Dashboard.php:183 src/Admin/Navigation.php:107
 msgid "Indexability"
@@ -5833,7 +5833,7 @@ msgstr "Prioritätsseiten"
 
 #: src/Admin/Dashboard.php:134
 msgid "Priority queue"
-msgstr "Prioritätswarteschlange"
+msgstr "Prioritätenliste"
 
 #: src/Admin/Dashboard.php:212
 msgid "Priority score factors"
@@ -5903,7 +5903,7 @@ msgstr "Öffentliche Identität"
 
 #: src/Admin/Settings.php:150
 msgid "Public identity and knowledge graph"
-msgstr "Öffentlicher Identitäts- und Wissensgraph"
+msgstr "Öffentliche Identität und Wissensgraph"
 
 #: src/Admin/Settings.php:153
 msgid "Public name"
@@ -6985,7 +6985,7 @@ msgstr "Schemafelder"
 
 #: src/Admin/Navigation.php:191 src/Admin/SchemaHealthPage.php:17
 msgid "Schema health"
-msgstr "Schemagesundheit"
+msgstr "Status strukturierter Daten"
 
 #: src/Admin/SchemaHealthPage.php:25
 msgid "Schema Health Center"
@@ -7036,11 +7036,11 @@ msgstr "Durchsuchen Sie analysierte Inhalte"
 
 #: src/Admin/Navigation.php:15 src/Admin/Navigation.php:201
 msgid "Search and AI workspace"
-msgstr "Such- und KI-Arbeitsbereich"
+msgstr "Bereich für Suche und KI"
 
 #: src/Admin/Editor.php:330
 msgid "Search appearance"
-msgstr "Aussehen suchen"
+msgstr "Darstellung in den Suchergebnissen"
 
 #: src/Admin/TopicalAuthorityPage.php:34
 msgid "Search clusters or pages…"
@@ -7309,7 +7309,7 @@ msgstr "SEO-Leitfaden"
 
 #: src/Admin/Dashboard.php:123
 msgid "SEO health"
-msgstr "SEO-Gesundheit"
+msgstr "SEO-Status"
 
 #: src/Admin/Dashboard.php:143
 msgid ""
@@ -7853,7 +7853,7 @@ msgstr "Technisches SEO-Problem"
 
 #: src/Admin/Navigation.php:14 src/Admin/Navigation.php:184
 msgid "Technical SEO workspace"
-msgstr "Technischer SEO-Arbeitsbereich"
+msgstr "Bereich für technische SEO"
 
 #: src/Admin/Dashboard.php:225
 msgid "Technical setup"
@@ -9571,7 +9571,7 @@ msgstr "Sie behalten die Kontrolle."
 
 #: src/Admin/Dashboard.php:134
 msgid "Your best next actions"
-msgstr "Ihre besten nächsten Aktionen"
+msgstr "Ihre wichtigsten nächsten Schritte"
 
 #: src/Admin/Editor.php:91
 msgid ""
@@ -9624,7 +9624,7 @@ msgstr "IHR SEO-WORKFLOW"
 
 #: src/Admin/Dashboard.php:160
 msgid "Your simple setup and improvement path"
-msgstr "Ihr einfacher Einrichtungs- und Verbesserungspfad"
+msgstr "Einfach einrichten und gezielt verbessern"
 
 #. translators: %s: Content title.
 #: src/Analysis/OpportunityCenter.php:150
