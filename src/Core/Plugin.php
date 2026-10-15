@@ -200,7 +200,7 @@ final class Plugin {
 		$navigation        = new Navigation();
 		$secretStore       = new SecretStore();
 		$openAI            = new OpenAIClient( $secretStore );
-		$aiAssistant       = new Assistant( $openAI, $meta, new SearchConsole() );
+		$aiAssistant       = new Assistant( $openAI, $meta, new SearchConsole(), $options );
 		$aiSettings        = new AISettingsPage( $openAI );
 		$backlinkCenter    = new BacklinkCenter();
 		$backlinkPage      = new BacklinkCenterPage( $backlinkCenter, $openAI );
@@ -266,6 +266,7 @@ final class Plugin {
 		add_filter( 'option_page_capability_wwb_seo_schema_defaults', static fn() => Capabilities::MANAGE_SETTINGS );
 		add_action( 'admin_init', array( $editor, 'columns' ) );
 		add_action( 'admin_enqueue_scripts', array( $editor, 'assets' ) );
+		add_action( 'admin_enqueue_scripts', array( $editor, 'listAssets' ) );
 		add_action( 'admin_enqueue_scripts', array( $settings, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $searchConsolePage, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $contentPage, 'assets' ) );
@@ -400,6 +401,9 @@ final class Plugin {
 		add_action( 'admin_post_wwb_seo_bulk_apply', array( $contentPage, 'applyBulk' ) );
 		add_action( 'wp_ajax_wwb_seo_ai_analyze', array( $aiAssistant, 'ajaxAnalyze' ) );
 		add_action( 'wp_ajax_wwb_seo_restore_revision', array( $editor, 'restoreRevision' ) );
+		add_action( 'wp_ajax_wwb_seo_quick_analyze', array( $editor, 'quickAnalyze' ) );
+		add_action( 'wp_ajax_wwb_seo_quick_apply', array( $editor, 'quickApply' ) );
+		add_action( 'wp_ajax_wwb_seo_quick_undo', array( $editor, 'quickUndo' ) );
 		add_action( 'add_meta_boxes', array( $editor, 'boxes' ) );
 		add_action( 'save_post', array( $editor, 'save' ) );
 		add_action( 'save_post', array( $releaseGuard, 'capture' ), 70, 2 );

@@ -35,7 +35,7 @@ final class SeoGuidePage {
 		$this->workspace( __( 'Content', 'wwb-seo-master' ), __( 'Improve content quality, intent, internal links, topical coverage and refresh priorities.', 'wwb-seo-master' ), 'wwb-seo-work-content' );
 		$this->workspace( __( 'Technical SEO', 'wwb-seo-master' ), __( 'Review audits, indexing, schema, sitemaps, redirects, 404 requests and release safety.', 'wwb-seo-master' ), 'wwb-seo-work-technical' );
 		$this->workspace( __( 'Search & AI', 'wwb-seo-master' ), __( 'Use optional Search Console evidence, AI readiness checks and assisted workflows.', 'wwb-seo-master' ), 'wwb-seo-work-search-ai' );
-		$this->workspace( __( 'Settings', 'wwb-seo-master' ), __( 'Manage global behavior, metadata templates, schema defaults, access and migration.', 'wwb-seo-master' ), 'wwb-seo-work-settings' );
+		$this->workspace( __( 'Settings', 'wwb-seo-master' ), __( 'Manage global behavior, metadata templates, reusable business schema details, access and migration.', 'wwb-seo-master' ), 'wwb-seo-work-settings' );
 		echo '</div></section>';
 
 		echo '<section id="wwb-guide-workflow" class="wwb-guide-workflow" aria-labelledby="wwb-guide-workflow-title"><header><span class="wwb-guide-label">' . esc_html__( 'RECOMMENDED WORKFLOW', 'wwb-seo-master' ) . '</span><h2 id="wwb-guide-workflow-title">' . esc_html__( 'Do the important work in the right order', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Set safe foundations once, build a current evidence baseline and then improve one valuable page or issue at a time.', 'wwb-seo-master' ) . '</p></header><div class="wwb-guide-steps">';

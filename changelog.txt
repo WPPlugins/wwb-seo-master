@@ -1,5 +1,59 @@
 WWB SEO Master release history
 
+= 5.51.3 =
+* Fixed schema saving when Google Maps latitude and longitude contain decimal values.
+* Added locale-friendly support for both decimal points and decimal commas in schema number fields.
+* Added safe latitude and longitude range validation in page-level and reusable schema defaults.
+
+= 5.51.2 =
+* Replaced the ambiguous score status Review suggested with Could be improved.
+* Corrected Norwegian and other bundled translations that could be mistaken for a customer-review request.
+
+= 5.51.1 =
+* Protected the configured public brand from being shortened or replaced by an ambiguous place name in AI title suggestions.
+* Made AI recommendations use the public identity saved in WWB settings, with the WordPress site name as fallback.
+* Replaced the rigid 60-character AI title cutoff with a safer soft limit that preserves meaning and the full public name.
+
+= 5.51.0 =
+* Separated fast local potential checks from optional whole-page AI optimization in page and post lists.
+* Added a per-row Improve with AI action that opens the existing review-first editor workflow and starts the analysis.
+* Preserved approval, editability, usage limits, capabilities and WordPress save controls for every AI recommendation.
+
+= 5.50.0 =
+* Added the current SEO score directly to every editable page and post row before analysis.
+* Added accessible, color-coded score badges that update immediately after analysis, optimization and undo.
+* Kept the detailed on-demand analysis and potential score workflow without hiding the current score.
+
+= 5.49.3 =
+* Reworked Norwegian Bokmål interface text for natural grammar and clearer everyday language.
+* Replaced literal translations of review, evidence, links and schema with consistent SEO terminology.
+* Improved Norwegian headings, actions and explanations across the dashboard, editor and specialist tools.
+
+= 5.49.2 =
+* Rebuilt page-list SEO potential around the exact safe field changes that are actually available.
+* Separated automatic score potential from checks that still require content review, with concrete reasons and a direct edit link.
+* Prevented low-scoring pages from being described as fully optimized merely because metadata automation cannot repair their content.
+* Preserved existing editorial metadata unless a missing field or a failed scored check provides a safe reason to change it.
+
+= 5.49.1 =
+* Fixed the AI answer block so its heading follows the WordPress site language instead of storing the English heading.
+* Added compatibility handling so existing AI blocks with the legacy English heading display the translated heading.
+* Prevented the whole-page AI workflow from offering or appending another answer block or the same FAQ question when one already exists.
+
+= 5.49.0 =
+* Added per-page Analyze SEO and Improve SEO actions directly to the Pages and Posts overview screens.
+* Added on-demand score potential, safe automatic metadata optimization and immediate rollback.
+* Kept list screens fast by running analysis only when requested and protected every action with permissions and nonces.
+
+= 5.48.0 =
+* Added reusable Local Business, Organization and Service schema information that can be entered once in Schema defaults.
+* Added automatic inheritance with clear page-level overrides for telephone, address, profiles and other repeated business facts.
+* Updated schema validation and previews so inherited values are recognized immediately without replacing existing page-specific data.
+
+= 5.47.0 =
+* Added a whole-page AI optimizer with editable recommendations and one approved-package save action.
+* Added page topic and search-intent controls while keeping canonical and robots directives protected.
+
 = 5.46.3 =
 * Fixed the Overview and SEO Guide links for marking important pages so they open Content Portfolio correctly.
 * Prevented role-aware priority queues from showing actions whose destination the current user cannot access.

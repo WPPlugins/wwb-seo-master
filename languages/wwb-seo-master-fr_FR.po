@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master 5.40.0\n"
+"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
-"PO-Revision-Date: 2026-10-13 11:30+0200\n"
+"PO-Revision-Date: 2026-10-15 00:00+0200\n"
 "Last-Translator: Wild Web Builder <support@wildwebbuilder.com>\n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Domain: wwb-seo-master\n"
 "X-Generator: WWB SEO Master translation build\n"
 
-#: src/Admin/Editor.php:495
+#: src/Admin/Editor.php:614
 msgid ""
 " Complete markup can make a page eligible, but Google never guarantees a "
 "rich result."
@@ -23,11 +23,11 @@ msgstr ""
 "Un balisage complet peut rendre une page éligible, mais Google ne garantit "
 "jamais un résultat riche."
 
-#: src/Admin/Editor.php:489
+#: src/Admin/Editor.php:608
 msgid " — Google rich-result type"
 msgstr "— Type de résultats enrichis Google"
 
-#: src/Admin/Editor.php:489
+#: src/Admin/Editor.php:608
 msgid " — semantic type"
 msgstr "— type sémantique"
 
@@ -198,7 +198,7 @@ msgstr[0] "La page %d utilise toujours un plan de sujet déduit."
 msgstr[1] "Les pages %d utilisent toujours des plans de sujet déduits."
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:278
+#: src/Admin/Dashboard.php:283
 #, php-format
 msgid "%d pages checked"
 msgstr "Pages %d vérifiées"
@@ -212,7 +212,7 @@ msgstr[0] "La requête enregistrée %d pointe vers une URL manquante."
 msgstr[1] "Les requêtes enregistrées %d pointent vers des URL manquantes."
 
 #. translators: %d: Number of required schema fields that need attention.
-#: src/Admin/Editor.php:494
+#: src/Admin/Editor.php:613
 #, php-format
 msgid "%d required field(s) need attention"
 msgstr "Les champs obligatoires %d nécessitent une attention particulière"
@@ -270,7 +270,7 @@ msgstr "(Non défini)"
 #. translators: %s: Installed plugin version.
 #. translators: %d: Word count.
 #: src/Admin/AboutPage.php:31 src/Admin/AboutPage.php:46
-#: src/Admin/ContentQualityPage.php:30 src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/ContentQualityPage.php:30 src/Admin/LinkIntelligencePage.php:26
 #: src/Admin/ReviewPrompt.php:35 src/Admin/SeoGuidePage.php:67
 msgid "(opens in a new tab)"
 msgstr "(ouvre dans un nouvel onglet)"
@@ -284,7 +284,7 @@ msgstr "(Sans titre)"
 msgid "1 item selected"
 msgstr "1 article sélectionné"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "1 — Supporting content"
 msgstr "1 — Contenu de support"
 
@@ -296,7 +296,7 @@ msgstr "1. Identifiants Google OAuth"
 msgid "17+ years"
 msgstr "17+ ans"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "2 — Low business value"
 msgstr "2 — Faible valeur commerciale"
 
@@ -304,7 +304,7 @@ msgstr "2 — Faible valeur commerciale"
 msgid "2. Connect account"
 msgstr "2. Connecter le compte"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "3 — Normal page"
 msgstr "3 — Page normale"
 
@@ -312,11 +312,11 @@ msgstr "3 — Page normale"
 msgid "3. Search Console property"
 msgstr "3. Propriété de la console de recherche"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "4 — Important lead or service page"
 msgstr "4 — Page de prospect ou de service importante"
 
-#: src/Admin/Navigation.php:191 src/Admin/Settings.php:36
+#: src/Admin/Navigation.php:194 src/Admin/Settings.php:36
 msgid "404 Monitor"
 msgstr "404 Moniteur"
 
@@ -333,7 +333,7 @@ msgstr "404 Récupération"
 msgid "404 requests"
 msgstr "404 demandes"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "5 — Critical revenue or conversion page"
 msgstr "5 — Page de revenus ou de conversion critiques"
 
@@ -458,7 +458,7 @@ msgstr ""
 "Une courte revue de WordPress.org aide ce plugin indépendant à se développer"
 " et prend en charge le temps passé à l'améliorer."
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "A simple everyday workflow"
 msgstr "Un flux de travail simple au quotidien"
 
@@ -507,7 +507,7 @@ msgstr "Environ 1 minute"
 msgid "About WWB SEO Master"
 msgstr "À propos du Master SEO WWB"
 
-#: src/Admin/AccessPage.php:16 src/Admin/Navigation.php:215
+#: src/Admin/AccessPage.php:16 src/Admin/Navigation.php:218
 msgid "Access"
 msgstr "Accéder"
 
@@ -526,7 +526,7 @@ msgstr ""
 msgid "Action"
 msgstr "Action"
 
-#: src/Admin/Dashboard.php:279
+#: src/Admin/Dashboard.php:284
 msgid "Action list available"
 msgstr "Liste d'actions disponible"
 
@@ -551,7 +551,7 @@ msgstr ""
 "Ajoutez un résumé concis et spécifique à une page qui aide les utilisateurs "
 "à choisir le résultat."
 
-#: src/Admin/Editor.php:80 src/Admin/Editor.php:233
+#: src/Admin/Editor.php:81 src/Admin/Editor.php:350
 msgid "Add a meta description to preview it here."
 msgstr "Ajoutez une méta description pour la prévisualiser ici."
 
@@ -623,7 +623,7 @@ msgstr "Ajoutez un texte alternatif significatif aux images informatives."
 msgid "Add more page content before running the AI analysis."
 msgstr "Ajoutez plus de contenu de page avant d'exécuter l'analyse IA."
 
-#: src/Admin/Dashboard.php:352
+#: src/Admin/Dashboard.php:382
 msgid "Add name and logo"
 msgstr "Ajouter un nom et un logo"
 
@@ -646,11 +646,7 @@ msgstr "Ajouter une redirection"
 msgid "Add selected candidates to my plan"
 msgstr "Ajouter les candidats sélectionnés à mon plan"
 
-#: src/Admin/Editor.php:451
-msgid "Add selected improvements to editor"
-msgstr "Ajouter les améliorations sélectionnées à l'éditeur"
-
-#: src/Admin/Editor.php:433
+#: src/Admin/Editor.php:551
 msgid "Add selected recommendations to editor"
 msgstr "Ajouter les recommandations sélectionnées à l'éditeur"
 
@@ -658,10 +654,6 @@ msgstr "Ajouter les recommandations sélectionnées à l'éditeur"
 msgid "Add the public name and logo visitors associate with this website."
 msgstr ""
 "Ajoutez le nom public et le logo que les visiteurs associent à ce site Web."
-
-#: src/Admin/Editor.php:451
-msgid "Add to editor"
-msgstr "Ajouter à l'éditeur"
 
 #: src/Admin/BacklinkCenterPage.php:105
 msgid "Add to my plan"
@@ -672,24 +664,15 @@ msgid "Add useful content when the topic requires more explanation."
 msgstr ""
 "Ajoutez du contenu utile lorsque le sujet nécessite plus d’explications."
 
-#: src/Admin/Dashboard.php:349
+#: src/Admin/Dashboard.php:379
 msgid "Add your public identity"
 msgstr "Ajoutez votre identité publique"
-
-#: src/Admin/Editor.php:451
-msgid ""
-"Adding a suggestion changes only the editor. It is stored permanently only "
-"after WordPress confirms Update or Publish."
-msgstr ""
-"L'ajout d'une suggestion ne modifie que l'éditeur. Il est stocké de manière "
-"permanente uniquement après que WordPress ait confirmé la mise à jour ou la "
-"publication."
 
 #: src/Admin/Settings.php:167
 msgid "Additional verified information"
 msgstr "Informations supplémentaires vérifiées"
 
-#: src/Admin/Editor.php:196 src/Admin/Editor.php:251
+#: src/Admin/Editor.php:306 src/Admin/Editor.php:368
 msgid "Advanced"
 msgstr "Avancé"
 
@@ -697,7 +680,7 @@ msgstr "Avancé"
 msgid "Advanced Google insights"
 msgstr "Informations Google avancées"
 
-#: src/Admin/Editor.php:529
+#: src/Admin/Editor.php:655
 msgid "Advanced: custom JSON-LD override"
 msgstr "Avancé : remplacement JSON-LD personnalisé"
 
@@ -709,7 +692,7 @@ msgstr "Avancé : tester ma propre idée"
 msgid "Advisory only and does not reduce the score"
 msgstr "Conseil uniquement et ne réduit pas le score"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "AEO and GEO"
 msgstr "OEA et GEO"
 
@@ -717,7 +700,7 @@ msgstr "OEA et GEO"
 msgid "Affected pages"
 msgstr "Pages concernées"
 
-#: src/Admin/Editor.php:345 src/Admin/ImpactLabPage.php:149
+#: src/Admin/Editor.php:463 src/Admin/ImpactLabPage.php:149
 msgid "After"
 msgstr "Après"
 
@@ -725,7 +708,7 @@ msgstr "Après"
 msgid "AI and automation"
 msgstr "IA et automatisation"
 
-#: src/Admin/AISettingsPage.php:18 src/Admin/Navigation.php:203
+#: src/Admin/AISettingsPage.php:18 src/Admin/Navigation.php:206
 msgid "AI Assistant"
 msgstr "Assistant IA"
 
@@ -749,11 +732,11 @@ msgstr "Politique relative aux robots d'exploration de l'IA"
 msgid "AI discovery file"
 msgstr "Fichier de découverte IA"
 
-#: src/Admin/Editor.php:324
+#: src/Admin/Editor.php:442
 msgid "AI optimization"
 msgstr "Optimisation de l'IA"
 
-#: src/Admin/AISearchReadinessPage.php:11 src/Admin/Navigation.php:202
+#: src/Admin/AISearchReadinessPage.php:11 src/Admin/Navigation.php:205
 #: src/Admin/TopicalAuthorityPage.php:72
 msgid "AI Readiness"
 msgstr "Préparation à l'IA"
@@ -783,7 +766,7 @@ msgstr "Centre de préparation à la recherche IA"
 msgid "AI settings saved."
 msgstr "Paramètres IA enregistrés."
 
-#: src/Admin/Editor.php:230
+#: src/Admin/Editor.php:347
 msgid ""
 "Aim for a clear, unique title. Roughly 35–60 characters often display well, "
 "but accuracy matters more than hitting an exact length."
@@ -829,7 +812,7 @@ msgstr "SEO tout-en-un (ancien)"
 msgid "All observable relevance checks pass."
 msgstr "Tous les contrôles de pertinence observables réussissent."
 
-#: src/Admin/Editor.php:82 src/Admin/Editor.php:362
+#: src/Admin/Editor.php:83 src/Admin/Editor.php:480
 msgid "All page and SEO changes are saved."
 msgstr ""
 "Toutes les modifications de page et de référencement sont enregistrées."
@@ -885,7 +868,7 @@ msgid "Allowed"
 msgstr "Autorisé"
 
 #. translators: %s: Comma-separated list of other active SEO plugins.
-#: src/Admin/Dashboard.php:335
+#: src/Admin/Dashboard.php:365
 #, php-format
 msgid ""
 "Also active: %s. Duplicate metadata is automatically suppressed, but migrate"
@@ -902,7 +885,7 @@ msgstr "A toujours un accès complet"
 msgid "Amber · review it"
 msgstr "Ambre · commente-le"
 
-#: src/Admin/Editor.php:262
+#: src/Admin/Editor.php:379
 msgid ""
 "An administrator selected one or more triggered rules for additional "
 "protection."
@@ -944,7 +927,7 @@ msgstr "Une page indexable est remplacée par noindex."
 msgid "An organization or business"
 msgstr "Une organisation ou une entreprise"
 
-#: src/Admin/Dashboard.php:350
+#: src/Admin/Dashboard.php:380
 msgid ""
 "An organization or person name helps complete the site-wide schema graph."
 msgstr ""
@@ -976,7 +959,7 @@ msgstr ""
 "préparation des pages. Les fondations des entités sont incluses dans le "
 "score du site. Rien n'est publié ou réécrit automatiquement."
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "Analyze"
 msgstr "Analyser"
 
@@ -1050,12 +1033,12 @@ msgstr ""
 "Répondez tôt au besoin du visiteur et introduisez le sujet de manière "
 "naturelle."
 
-#: src/Admin/Editor.php:95
+#: src/Admin/Editor.php:96
 msgid "Applied — update page to save"
 msgstr "Appliqué – page de mise à jour pour enregistrer"
 
 #. translators: %s: SEO field label.
-#: src/Admin/Editor.php:418
+#: src/Admin/Editor.php:536
 #, php-format
 msgid "Apply %s"
 msgstr "Appliquer %s"
@@ -1101,7 +1084,7 @@ msgstr ""
 "Champs approuvés appliqués. Les valeurs originales sont enregistrées et la "
 "mesure a commencé."
 
-#: src/Admin/Editor.php:116
+#: src/Admin/Editor.php:117
 msgid "Approved for the next save attempt."
 msgstr "Approuvé pour la prochaine tentative de sauvegarde."
 
@@ -1122,7 +1105,7 @@ msgstr "Indexation des archives"
 msgid "Area (optional)"
 msgstr "Zone (facultatif)"
 
-#: src/Admin/Navigation.php:152
+#: src/Admin/Navigation.php:155
 msgid "Ask an administrator to review your WWB SEO access permissions."
 msgstr ""
 "Demandez à un administrateur de vérifier vos autorisations d'accès WWB SEO."
@@ -1198,7 +1181,7 @@ msgstr "Pertinence moyenne"
 msgid "AVOID COMMON TRAPS"
 msgstr "ÉVITER LES PIÈGES COURANTS"
 
-#: src/Admin/Dashboard.php:359
+#: src/Admin/Dashboard.php:389
 msgid ""
 "Avoid duplicate Google setup while keeping Site Kit responsible for its own "
 "account connection."
@@ -1207,7 +1190,7 @@ msgstr ""
 "responsable de sa propre connexion à son compte."
 
 #: src/Admin/BacklinkCenterPage.php:18 src/Admin/BacklinkCenterPage.php:25
-#: src/Admin/Navigation.php:176
+#: src/Admin/Navigation.php:179
 msgid "Backlink Center"
 msgstr "Centre de backlinks"
 
@@ -1252,7 +1235,7 @@ msgstr "Page Web de base"
 msgid "Become more visible locally"
 msgstr "Devenez plus visible localement"
 
-#: src/Admin/Editor.php:345 src/Admin/ImpactLabPage.php:149
+#: src/Admin/Editor.php:463 src/Admin/ImpactLabPage.php:149
 msgid "Before"
 msgstr "Avant"
 
@@ -1360,7 +1343,7 @@ msgstr "Développer une reconnaissance locale dans %s"
 msgid "Build recognition and trust"
 msgstr "Bâtir la reconnaissance et la confiance"
 
-#: src/Admin/Navigation.php:173
+#: src/Admin/Navigation.php:176
 msgid "Build stronger topic clusters and identify missing coverage."
 msgstr ""
 "Créez des groupes de sujets plus solides et identifiez la couverture "
@@ -1382,7 +1365,7 @@ msgstr ""
 "Construisez la carte pour générer des suggestions locales explicables. Rien "
 "n'est enregistré sur une page jusqu'à ce que vous approuviez son plan."
 
-#: src/Admin/Editor.php:537
+#: src/Admin/Editor.php:663
 msgid ""
 "Build useful paths between related pages. WWB excludes existing links, "
 "noindex content, redirected URLs and pages with an external canonical."
@@ -1431,11 +1414,11 @@ msgstr "Conçu pour évoluer avec WordPress et de vrais sites Web"
 msgid "Built to make serious SEO easier"
 msgstr "Conçu pour faciliter le référencement sérieux"
 
-#: src/Admin/Editor.php:327
+#: src/Admin/Editor.php:445
 msgid "Bulk edit"
 msgstr "Modification groupée"
 
-#: src/Admin/Editor.php:224
+#: src/Admin/Editor.php:334
 msgid "Business value"
 msgstr "Valeur commerciale"
 
@@ -1458,7 +1441,7 @@ msgstr "Candidat"
 
 #. translators: %s: Search query with competing pages.
 #: src/Admin/CannibalizationPage.php:15 src/Admin/Dashboard.php:247
-#: src/Admin/Dashboard.php:280 src/Admin/Navigation.php:172
+#: src/Admin/Dashboard.php:285 src/Admin/Navigation.php:175
 msgid "Cannibalization"
 msgstr "Cannibalisation"
 
@@ -1474,14 +1457,14 @@ msgstr "Canonique"
 msgid "Canonical destination changed"
 msgstr "Destination canonique modifiée"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Dashboard.php:406
-#: src/Admin/Editor.php:252 src/Admin/Editor.php:311 src/Admin/Editor.php:396
-#: src/Admin/Navigation.php:104 src/Core/Migration.php:74
+#: src/Admin/AutopilotPage.php:70 src/Admin/Dashboard.php:436
+#: src/Admin/Editor.php:369 src/Admin/Editor.php:429 src/Admin/Editor.php:514
+#: src/Admin/Navigation.php:107 src/Core/Migration.php:74
 #: src/Core/Migration.php:83 src/Core/TermMeta.php:90
 msgid "Canonical URL"
 msgstr "URL canonique"
 
-#: src/Admin/Navigation.php:193
+#: src/Admin/Navigation.php:196
 msgid "Catch SEO regressions before important content changes go live."
 msgstr ""
 "Détectez les régressions SEO avant que les changements de contenu importants"
@@ -1503,11 +1486,11 @@ msgstr "Changement détecté"
 msgid "Change detected:"
 msgstr "Changement détecté :"
 
-#: src/Admin/Editor.php:331
+#: src/Admin/Editor.php:449
 msgid "Change note"
 msgstr "Modifier la remarque"
 
-#: src/Admin/Dashboard.php:405
+#: src/Admin/Dashboard.php:435
 msgid ""
 "Change Robots in the WWB SEO panel if this page should appear in search."
 msgstr ""
@@ -1529,7 +1512,7 @@ msgstr "Modifié depuis la modification groupée du portefeuille de contenu."
 msgid "Changed: %s"
 msgstr "Modifié : %s"
 
-#: src/Admin/Editor.php:363
+#: src/Admin/Editor.php:481
 msgid ""
 "Changes in this panel are stored only when you use WordPress Update or "
 "Publish."
@@ -1683,7 +1666,7 @@ msgstr "Choisissez une action"
 msgid "Choose an action and track it to completion."
 msgstr "Choisissez une action et suivez-la jusqu'à son achèvement."
 
-#: src/Admin/Editor.php:407
+#: src/Admin/Editor.php:525
 msgid "Choose an approach"
 msgstr "Choisissez une approche"
 
@@ -1699,7 +1682,7 @@ msgstr "Choisissez au moins une page et une action valide."
 msgid "Choose exactly which fields to apply."
 msgstr "Choisissez exactement les champs à appliquer."
 
-#: src/Admin/Editor.php:519
+#: src/Admin/Editor.php:641
 msgid "Choose image"
 msgstr "Choisir une image"
 
@@ -1722,7 +1705,7 @@ msgstr ""
 msgid "Choose one authoritative pillar page"
 msgstr "Choisissez une page pilier faisant autorité"
 
-#: src/Admin/Editor.php:229
+#: src/Admin/Editor.php:339
 msgid ""
 "Choose one natural phrase that describes the page’s main search intent. Do "
 "not force it into every paragraph."
@@ -1742,11 +1725,11 @@ msgstr ""
 "Choisissez une page et un résultat. Testez un changement clair plutôt que de"
 " tout changer d’un coup."
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "Choose one useful mission in Next actions."
 msgstr "Choisissez une mission utile dans Actions suivantes."
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid ""
 "Choose only the tool that answers your current question. You do not need to "
 "use every tool."
@@ -1766,7 +1749,7 @@ msgstr "Choisissez le contenu publié"
 msgid "Choose published content that you can edit."
 msgstr "Choisissez le contenu publié que vous pouvez modifier."
 
-#: src/Admin/Navigation.php:214
+#: src/Admin/Navigation.php:217
 msgid "Choose safe structured-data defaults for the site."
 msgstr ""
 "Choisissez des valeurs par défaut de données structurées sûres pour le site."
@@ -1779,14 +1762,6 @@ msgstr ""
 "Choisissez les essentiels. Les paramètres techniques recommandés sont déjà "
 "activés et peuvent être modifiés ultérieurement."
 
-#: src/Admin/SchemaDefaultsPage.php:23
-msgid ""
-"Choose the most appropriate starting schema type for each public content "
-"type."
-msgstr ""
-"Choisissez le type de schéma de départ le plus approprié pour chaque type de"
-" contenu public."
-
 #: src/Admin/WorkflowHelp.php:11
 msgid "Choose the most valuable task to work on now."
 msgstr ""
@@ -1796,7 +1771,7 @@ msgstr ""
 msgid "Choose the primary page first"
 msgstr "Choisissez d'abord la page principale"
 
-#: src/Admin/Editor.php:486
+#: src/Admin/Editor.php:604
 msgid ""
 "Choose the type that best matches the main visible content. Required fields "
 "must be complete before WWB SEO publishes the selected structured-data node."
@@ -1812,7 +1787,7 @@ msgstr ""
 "Choisissez quels groupes de contenu public peuvent apparaître dans le plan "
 "du site XML WordPress."
 
-#: src/Admin/Editor.php:511
+#: src/Admin/Editor.php:633
 msgid "Choose…"
 msgstr "Choisir…"
 
@@ -1829,7 +1804,7 @@ msgstr ""
 msgid "Citation Builder"
 msgstr "Générateur de citations"
 
-#: src/Admin/Editor.php:245
+#: src/Admin/Editor.php:362
 msgid "Citation-ready content helpers"
 msgstr "Assistants de contenu prêts à être cités"
 
@@ -1894,7 +1869,7 @@ msgstr "Code"
 msgid "Command Center"
 msgstr "Centre de commande"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "Common terms in plain language"
 msgstr "Termes courants en langage simple"
 
@@ -1902,7 +1877,7 @@ msgstr "Termes courants en langage simple"
 msgid "Compare intent, conversions and content quality."
 msgstr "Comparez l'intention, les conversions et la qualité du contenu."
 
-#: src/Admin/Navigation.php:186
+#: src/Admin/Navigation.php:189
 msgid "Compare local index, canonical and sitemap signals."
 msgstr "Comparez les signaux d'index local, canoniques et de plan de site."
 
@@ -1998,7 +1973,7 @@ msgstr "confiance"
 msgid "Confidence"
 msgstr "Confiance"
 
-#: src/Admin/Editor.php:401
+#: src/Admin/Editor.php:519
 msgid "Confidence:"
 msgstr "Confiance:"
 
@@ -2022,13 +1997,13 @@ msgstr ""
 "Configurez un connecteur WordPress AI avec recherche sur le Web ou ajoutez "
 "d'abord une clé API OpenAI."
 
-#: src/Admin/Navigation.php:210
+#: src/Admin/Navigation.php:213
 msgid "Configure global behavior, templates, access and data transfer."
 msgstr ""
 "Configurez le comportement global, les modèles, l'accès et le transfert de "
 "données."
 
-#: src/Admin/Navigation.php:203
+#: src/Admin/Navigation.php:206
 msgid "Configure optional AI help and its privacy controls."
 msgstr ""
 "Configurez l'aide facultative de l'IA et ses contrôles de confidentialité."
@@ -2052,7 +2027,7 @@ msgstr ""
 msgid "Confirm whether the pages answer the same search intent."
 msgstr "Vérifiez si les pages répondent à la même intention de recherche."
 
-#: src/Admin/Dashboard.php:280
+#: src/Admin/Dashboard.php:285
 msgid "Conflicts reviewed locally"
 msgstr "Conflits examinés localement"
 
@@ -2064,7 +2039,7 @@ msgstr "Connectez d'abord un compte Google Search Console."
 msgid "Connect Google Search Console"
 msgstr "Connectez la console de recherche Google"
 
-#: src/Admin/Navigation.php:201
+#: src/Admin/Navigation.php:204
 msgid "Connect optional read-only Google evidence and inspect URLs."
 msgstr ""
 "Connectez des preuves Google facultatives en lecture seule et inspectez les "
@@ -2125,9 +2100,9 @@ msgid "Contact email"
 msgstr "E-mail de contact"
 
 #: src/Admin/Audit.php:62 src/Admin/ContentPortfolioPage.php:130
-#: src/Admin/ContentPortfolioPage.php:178 src/Admin/Dashboard.php:314
+#: src/Admin/ContentPortfolioPage.php:178 src/Admin/Dashboard.php:344
 #: src/Admin/IndexIntelligencePage.php:54 src/Admin/Navigation.php:13
-#: src/Admin/Navigation.php:38 src/Admin/Navigation.php:164
+#: src/Admin/Navigation.php:38 src/Admin/Navigation.php:167
 #: src/Admin/ReleaseGuardPage.php:13 src/Admin/SeoGuidePage.php:35
 msgid "Content"
 msgstr "Contenu"
@@ -2151,7 +2126,7 @@ msgstr "Groupe de contenu"
 msgid "content clusters"
 msgstr "clusters de contenu"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "Content competition (cannibalization)"
 msgstr "Concurrence de contenu (cannibalisation)"
 
@@ -2193,7 +2168,7 @@ msgid "Content map rebuilt."
 msgstr "Carte de contenu reconstruite."
 
 #: src/Admin/ContentPortfolioPage.php:19 src/Admin/ContentPortfolioPage.php:94
-#: src/Admin/Navigation.php:169
+#: src/Admin/Navigation.php:172
 msgid "Content portfolio"
 msgstr "Portefeuille de contenu"
 
@@ -2201,7 +2176,7 @@ msgstr "Portefeuille de contenu"
 msgid "Content Quality"
 msgstr "Qualité du contenu"
 
-#: src/Admin/Navigation.php:170
+#: src/Admin/Navigation.php:173
 msgid "Content quality"
 msgstr "Qualité du contenu"
 
@@ -2222,11 +2197,11 @@ msgstr "Pages de qualité du contenu"
 msgid "Content quality results"
 msgstr "Résultats de qualité du contenu"
 
-#: src/Admin/Dashboard.php:281 src/Admin/GrowthCenterPage.php:13
+#: src/Admin/Dashboard.php:286 src/Admin/GrowthCenterPage.php:13
 msgid "Content Refresh"
 msgstr "Actualisation du contenu"
 
-#: src/Admin/Navigation.php:175
+#: src/Admin/Navigation.php:178
 msgid "Content refresh"
 msgstr "Actualisation du contenu"
 
@@ -2243,7 +2218,7 @@ msgstr "Rôle de contenu"
 msgid "Content to improve"
 msgstr "Contenu à améliorer"
 
-#: src/Admin/SchemaDefaultsPage.php:27
+#: src/Admin/SchemaDefaultsPage.php:33
 msgid "Content type"
 msgstr "Type de contenu"
 
@@ -2251,7 +2226,7 @@ msgstr "Type de contenu"
 msgid "Content types"
 msgstr "Types de contenu"
 
-#: src/Admin/Navigation.php:13 src/Admin/Navigation.php:165
+#: src/Admin/Navigation.php:13 src/Admin/Navigation.php:168
 msgid "Content workspace"
 msgstr "Espace de travail de contenu"
 
@@ -2296,12 +2271,12 @@ msgid "Contribute expert knowledge, not a generic link request"
 msgstr ""
 "Apportez des connaissances d'expert, pas une demande de lien générique"
 
-#: src/Admin/Navigation.php:212
+#: src/Admin/Navigation.php:215
 msgid "Control core modules, site identity and integrations."
 msgstr ""
 "Contrôlez les modules de base, l’identité du site et les intégrations."
 
-#: src/Admin/Editor.php:236
+#: src/Admin/Editor.php:353
 msgid ""
 "Control how the page looks when people share it. Empty fields safely reuse "
 "your search metadata."
@@ -2309,15 +2284,15 @@ msgstr ""
 "Contrôlez l'apparence de la page lorsque les gens la partagent. Les champs "
 "vides réutilisent en toute sécurité vos métadonnées de recherche."
 
-#: src/Admin/Navigation.php:189
+#: src/Admin/Navigation.php:192
 msgid "Control which public content appears in the sitemap."
 msgstr "Contrôlez quel contenu public apparaît dans le plan du site."
 
-#: src/Admin/Editor.php:81 src/Admin/InternalLinkGraphPage.php:10
+#: src/Admin/Editor.php:82 src/Admin/InternalLinkGraphPage.php:10
 msgid "Copied"
 msgstr "Copié"
 
-#: src/Admin/Editor.php:554 src/Admin/InternalLinkGraphPage.php:32
+#: src/Admin/Editor.php:680 src/Admin/InternalLinkGraphPage.php:32
 msgid "Copy link"
 msgstr "Copier le lien"
 
@@ -2331,7 +2306,7 @@ msgstr ""
 "WWB SEO Master. Les valeurs WWB existantes ne sont jamais écrasées et chaque"
 " page modifiée reçoit une sauvegarde de restauration."
 
-#: src/Admin/Editor.php:554 src/Admin/InternalLinkGraphPage.php:32
+#: src/Admin/Editor.php:680 src/Admin/InternalLinkGraphPage.php:32
 msgid "Copy URL"
 msgstr "Copier l'URL"
 
@@ -2409,7 +2384,7 @@ msgstr ""
 "Créez une application Web OAuth 2.0 dans Google Cloud, activez l'API Search "
 "Console et ajoutez exactement cet URI de redirection autorisé :"
 
-#: src/Admin/Navigation.php:190
+#: src/Admin/Navigation.php:193
 msgid "Create and manage safe URL redirects."
 msgstr "Créez et gérez des redirections d'URL sécurisées."
 
@@ -2433,7 +2408,7 @@ msgstr "Créez une ressource à laquelle les gens souhaitent faire référence"
 msgid "Create the plan to see concrete recommendations here."
 msgstr "Créez le plan pour voir des recommandations concrètes ici."
 
-#: src/Admin/Editor.php:410
+#: src/Admin/Editor.php:528
 msgid "Creates a complete, accurate metadata package."
 msgstr "Crée un package de métadonnées complet et précis."
 
@@ -2466,7 +2441,7 @@ msgstr ""
 msgid "CTR"
 msgstr "CTR"
 
-#: src/Admin/AutopilotPage.php:107 src/Admin/Editor.php:414
+#: src/Admin/AutopilotPage.php:107 src/Admin/Editor.php:532
 #: src/Admin/ImpactLabPage.php:183
 msgid "Current"
 msgstr "Actuel"
@@ -2493,11 +2468,11 @@ msgstr ""
 " les flux de travail que les plugins standard ne peuvent pas résoudre "
 "correctement."
 
-#: src/Admin/Editor.php:530 src/Admin/SchemaHealthPage.php:33
+#: src/Admin/Editor.php:656 src/Admin/SchemaHealthPage.php:33
 msgid "Custom JSON-LD"
 msgstr "JSON-LD personnalisé"
 
-#: src/Admin/Editor.php:318
+#: src/Admin/Editor.php:436
 msgid "Custom schema JSON"
 msgstr "Schéma personnalisé JSON"
 
@@ -2543,7 +2518,7 @@ msgstr "jours"
 msgid "days since update"
 msgstr "jours depuis la mise à jour"
 
-#: src/Admin/Navigation.php:215
+#: src/Admin/Navigation.php:218
 msgid "Decide which WordPress roles can use each SEO workflow."
 msgstr "Décidez quels rôles WordPress peuvent utiliser chaque workflow SEO."
 
@@ -2583,7 +2558,7 @@ msgstr "Déclaré canonique"
 msgid "declining pages"
 msgstr "pages en déclin"
 
-#: src/Admin/SchemaDefaultsPage.php:27
+#: src/Admin/SchemaDefaultsPage.php:33
 msgid "Default schema"
 msgstr "Schéma par défaut"
 
@@ -2611,11 +2586,11 @@ msgstr "Décrivez ce que vous attendez du changement pour améliorer."
 msgid "Descriptive main heading"
 msgstr "Rubrique principale descriptive"
 
-#: src/Admin/Editor.php:232
+#: src/Admin/Editor.php:349
 msgid "Desktop"
 msgstr "Bureau"
 
-#: src/Admin/Editor.php:538
+#: src/Admin/Editor.php:664
 msgid "Destinations that fit the topic of the page you are editing."
 msgstr "Destinations qui correspondent au sujet de la page que vous modifiez."
 
@@ -2755,11 +2730,11 @@ msgstr "Modifier"
 msgid "Edit content SEO"
 msgstr "Modifier le référencement du contenu"
 
-#: src/Admin/Editor.php:556 src/Admin/InternalLinkGraphPage.php:32
+#: src/Admin/Editor.php:682 src/Admin/InternalLinkGraphPage.php:32
 msgid "Edit source"
 msgstr "Modifier la source"
 
-#: src/Admin/Editor.php:177
+#: src/Admin/Editor.php:287
 msgid "Editor Experience 2.0"
 msgstr "Expérience d'éditeur 2.0"
 
@@ -2767,7 +2742,7 @@ msgstr "Expérience d'éditeur 2.0"
 msgid "Elementor content"
 msgstr "Contenu d'élément"
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid "Eligible for sitemap"
 msgstr "Éligible au plan du site"
 
@@ -2779,7 +2754,7 @@ msgstr "Activer l'assistant"
 msgid "Enable optional direct Search Console integration"
 msgstr "Activer l'intégration directe facultative de la Search Console"
 
-#: src/Admin/Dashboard.php:358
+#: src/Admin/Dashboard.php:388
 msgid "Enable Site Kit companion mode"
 msgstr "Activer le mode compagnon Site Kit"
 
@@ -2791,7 +2766,7 @@ msgstr "Activez d’abord l’Assistant AI."
 msgid "Enable the AI Assistant in WWB SEO settings first."
 msgstr "Activez d'abord l'assistant AI dans les paramètres WWB SEO."
 
-#: src/Admin/Editor.php:445
+#: src/Admin/Editor.php:563
 msgid ""
 "Enable the assistant and configure a WordPress AI connector or an OpenAI "
 "fallback key when you want AI suggestions."
@@ -2827,7 +2802,7 @@ msgstr ""
 "Activez le module Search Console sous Paramètres SEO WWB avant de vous "
 "connecter."
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid ""
 "Enable the sitemap module and resolve robots or canonical warnings if this "
 "page belongs in the sitemap."
@@ -2878,7 +2853,7 @@ msgstr ""
 "Des périodes de Search Console finalisées égales affichent %s moins de clics"
 " organiques."
 
-#: src/Admin/LinkIntelligencePage.php:21 src/Admin/TechnicalAuditPage.php:95
+#: src/Admin/LinkIntelligencePage.php:24 src/Admin/TechnicalAuditPage.php:95
 msgid "Errors"
 msgstr "Erreurs"
 
@@ -2926,7 +2901,7 @@ msgstr "Des preuves, pas un volume de tâches"
 msgid "Evidence:"
 msgstr "Preuve:"
 
-#: src/Admin/Editor.php:331
+#: src/Admin/Editor.php:449
 msgid "Example: Updated title after Search Console review"
 msgstr "Exemple : titre mis à jour après examen de la Search Console"
 
@@ -2964,11 +2939,11 @@ msgstr ""
 msgid "Experiments and decisions"
 msgstr "Expériences et décisions"
 
-#: src/Admin/Editor.php:251
+#: src/Admin/Editor.php:368
 msgid "Expert controls"
 msgstr "Contrôles experts"
 
-#: src/Admin/Editor.php:529
+#: src/Admin/Editor.php:655
 msgid ""
 "Experts only. Valid custom JSON-LD replaces the complete generated graph for"
 " this page. Leave empty to use the guided builder."
@@ -2977,7 +2952,7 @@ msgstr ""
 "généré complet pour cette page. Laissez vide pour utiliser le constructeur "
 "guidé."
 
-#: src/Admin/Editor.php:207
+#: src/Admin/Editor.php:317
 msgid "Explainable audit"
 msgstr "Audit explicable"
 
@@ -2985,7 +2960,7 @@ msgstr "Audit explicable"
 msgid "Explainable site health"
 msgstr "Santé du site explicable"
 
-#: src/Admin/Editor.php:262
+#: src/Admin/Editor.php:379
 msgid "Explicit approval required"
 msgstr "Approbation explicite requise"
 
@@ -3030,13 +3005,13 @@ msgstr ""
 "métadonnées, des données structurées et des fondations conviviales pour la "
 "recherche."
 
-#: src/Admin/Editor.php:345 src/Admin/Editor.php:414
+#: src/Admin/Editor.php:463 src/Admin/Editor.php:532
 msgid "Field"
 msgstr "Champ"
 
 #. translators: 1: Number of matching topic clusters, 2: Analysis timestamp.
 #: src/Admin/ContentQualityPage.php:28 src/Admin/InternalLinkGraphPage.php:24
-#: src/Admin/KeywordMapPage.php:38 src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/KeywordMapPage.php:38 src/Admin/LinkIntelligencePage.php:24
 #: src/Admin/SearchConsolePage.php:240 src/Admin/TopicalAuthorityPage.php:37
 msgid "Filter"
 msgstr "Filtre"
@@ -3045,7 +3020,7 @@ msgstr "Filtre"
 msgid "Final HTML"
 msgstr "HTML final"
 
-#: src/Admin/Navigation.php:191
+#: src/Admin/Navigation.php:194
 msgid "Find broken requests and turn real demand into fixes."
 msgstr ""
 "Recherchez les demandes interrompues et transformez la demande réelle en "
@@ -3055,11 +3030,11 @@ msgstr ""
 msgid "Find candidates with AI"
 msgstr "Trouvez des candidats avec l'IA"
 
-#: src/Admin/Navigation.php:188
+#: src/Admin/Navigation.php:191
 msgid "Find incomplete or conflicting structured data."
 msgstr "Recherchez des données structurées incomplètes ou contradictoires."
 
-#: src/Admin/Dashboard.php:367
+#: src/Admin/Dashboard.php:397
 msgid ""
 "Find indexability, metadata, schema, image and internal-link issues across "
 "published content."
@@ -3067,12 +3042,12 @@ msgstr ""
 "Recherchez les problèmes d’indexabilité, de métadonnées, de schémas, "
 "d’images et de liens internes dans le contenu publié."
 
-#: src/Admin/Navigation.php:172
+#: src/Admin/Navigation.php:175
 msgid "Find pages competing for the same search intent."
 msgstr ""
 "Recherchez des pages en compétition pour la même intention de recherche."
 
-#: src/Admin/Editor.php:540
+#: src/Admin/Editor.php:666
 msgid "Find pages that can link here"
 msgstr "Trouver des pages pouvant être liées ici"
 
@@ -3103,7 +3078,7 @@ msgstr "Type de recherche"
 msgid "Finish setup"
 msgstr "Terminer la configuration"
 
-#: src/Admin/Editor.php:245
+#: src/Admin/Editor.php:362
 msgid ""
 "First step\n"
 "Second step\n"
@@ -3125,8 +3100,8 @@ msgstr "Corriger le lien"
 msgid "Fix settings"
 msgstr "Corriger les paramètres"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:229
-#: src/Admin/Editor.php:310 src/Admin/Editor.php:390 src/Core/Migration.php:74
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:339
+#: src/Admin/Editor.php:428 src/Admin/Editor.php:508 src/Core/Migration.php:74
 #: src/Core/Migration.php:82
 msgid "Focus phrase"
 msgstr "Phrase de mise au point"
@@ -3164,7 +3139,7 @@ msgstr ""
 "Impact Lab pour définir un résultat et comparer des périodes égales de la "
 "Search Console."
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid ""
 "For everyday work, return to Next actions and start with the highest useful "
 "mission."
@@ -3187,8 +3162,8 @@ msgstr ""
 #: src/Admin/IndexIntelligencePage.php:81
 #: src/Admin/InternalLinkGraphPage.php:14
 #: src/Admin/InternalLinkGraphPage.php:35 src/Admin/KeywordMapPage.php:22
-#: src/Admin/KeywordMapPage.php:51 src/Admin/LinkIntelligencePage.php:14
-#: src/Admin/LinkIntelligencePage.php:27 src/Admin/Navigation.php:128
+#: src/Admin/KeywordMapPage.php:51 src/Admin/LinkIntelligencePage.php:15
+#: src/Admin/LinkIntelligencePage.php:30 src/Admin/Navigation.php:131
 #: src/Admin/OpportunityCenterPage.php:42
 #: src/Admin/OpportunityCenterPage.php:133 src/Admin/ReleaseGuardPage.php:11
 #: src/Admin/ReleaseGuardPage.php:12 src/Admin/ReleaseGuardPage.php:13
@@ -3236,11 +3211,11 @@ msgstr ""
 "L'analyse de l'ensemble du site a démarré. Vous pouvez quitter cette page "
 "pendant qu'elle continue en arrière-plan."
 
-#: src/Admin/Navigation.php:212
+#: src/Admin/Navigation.php:215
 msgid "General settings"
 msgstr "Paramètres généraux"
 
-#: src/Admin/Editor.php:528
+#: src/Admin/Editor.php:654
 msgid "Generated schema node preview"
 msgstr "Aperçu du nœud de schéma généré"
 
@@ -3271,7 +3246,7 @@ msgstr ""
 " utilisateur peut modifier le référencement uniquement pour le contenu qu’il"
 " est autrement autorisé à modifier."
 
-#: src/Admin/Navigation.php:171
+#: src/Admin/Navigation.php:174
 msgid "Give every important search intent a clear destination."
 msgstr ""
 "Donnez à chaque intention de recherche importante une destination claire."
@@ -3294,7 +3269,7 @@ msgstr ""
 "fournisseur, la Search Console, la migration et la configuration du plugin. "
 "Seuls les administrateurs peuvent modifier cette matrice d'accès."
 
-#: src/Admin/Editor.php:91 src/Admin/Editor.php:369
+#: src/Admin/Editor.php:92 src/Admin/Editor.php:487
 msgid "Go to WordPress save button"
 msgstr "Accédez au bouton Enregistrer de WordPress"
 
@@ -3302,7 +3277,7 @@ msgstr "Accédez au bouton Enregistrer de WordPress"
 msgid "Goal"
 msgstr "But"
 
-#: src/Admin/Editor.php:76 src/Admin/Editor.php:471
+#: src/Admin/Editor.php:77 src/Admin/Editor.php:589
 #: src/Core/BacklinkCenter.php:282
 msgid "Good"
 msgstr "Bien"
@@ -3365,11 +3340,11 @@ msgstr "Preuves d'inspection Google mises à jour."
 msgid "Google issues"
 msgstr "Problèmes Google"
 
-#: src/Admin/Editor.php:232
+#: src/Admin/Editor.php:349
 msgid "Google preview"
 msgstr "Aperçu Google"
 
-#: src/Admin/Dashboard.php:307 src/Admin/SearchConsolePage.php:43
+#: src/Admin/Dashboard.php:337 src/Admin/SearchConsolePage.php:43
 msgid "Google Search Console"
 msgstr "Console de recherche Google"
 
@@ -3421,11 +3396,11 @@ msgstr "Expériences de croissance"
 msgid "Growth insights refreshed."
 msgstr "Perspectives de croissance actualisées."
 
-#: src/Admin/SchemaDefaultsPage.php:27
+#: src/Admin/SchemaDefaultsPage.php:33
 msgid "Guidance"
 msgstr "Conseils"
 
-#: src/Admin/Editor.php:485
+#: src/Admin/Editor.php:603
 msgid "Guided schema builder"
 msgstr "Générateur de schéma guidé"
 
@@ -3574,7 +3549,7 @@ msgstr "Comment utiliser les actions suivantes"
 msgid "How to use Overview"
 msgstr "Comment utiliser Aperçu"
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid "How to use this workspace"
 msgstr "Comment utiliser cet espace de travail"
 
@@ -3591,7 +3566,7 @@ msgstr "Le HTML reste dans WordPress et n'est jamais envoyé à WWB."
 msgid "https://wildwebbuilder.com"
 msgstr "https://wildwebbuilder.com"
 
-#: src/Admin/Editor.php:262
+#: src/Admin/Editor.php:379
 msgid "I understand — allow next save"
 msgstr "Je comprends - autoriser la prochaine sauvegarde"
 
@@ -3667,7 +3642,7 @@ msgstr "Importer la configuration"
 msgid "Import detected metadata"
 msgstr "Importer les métadonnées détectées"
 
-#: src/Admin/Navigation.php:216
+#: src/Admin/Navigation.php:219
 msgid "Import existing metadata from another SEO plugin."
 msgstr "Importez les métadonnées existantes à partir d’un autre plugin SEO."
 
@@ -3699,8 +3674,8 @@ msgstr "Importer des redirections validées"
 msgid "Important"
 msgstr "Important"
 
-#: src/Admin/CannibalizationPage.php:76 src/Admin/Editor.php:222
-#: src/Admin/Editor.php:319 src/Analysis/InternalLinks.php:63
+#: src/Admin/CannibalizationPage.php:76 src/Admin/Editor.php:332
+#: src/Admin/Editor.php:437 src/Analysis/InternalLinks.php:63
 msgid "Important content"
 msgstr "Contenu important"
 
@@ -3823,7 +3798,7 @@ msgstr "Contrôle d'index"
 msgid "Index date archives"
 msgstr "Archives des dates d'indexation"
 
-#: src/Admin/IndexIntelligencePage.php:15 src/Admin/Navigation.php:186
+#: src/Admin/IndexIntelligencePage.php:15 src/Admin/Navigation.php:189
 msgid "Index Intelligence"
 msgstr "Intelligence de l'index"
 
@@ -3832,7 +3807,7 @@ msgstr "Intelligence de l'index"
 msgid "Index Intelligence Center"
 msgstr "Centre de renseignements sur les index"
 
-#: src/Admin/Dashboard.php:183 src/Admin/Navigation.php:104
+#: src/Admin/Dashboard.php:183 src/Admin/Navigation.php:107
 msgid "Indexability"
 msgstr "Indexabilité"
 
@@ -3844,7 +3819,7 @@ msgstr "Inspecteur d’indexabilité"
 msgid "Indexability-aware XML sitemap"
 msgstr "Plan du site XML prenant en compte l'indexabilité"
 
-#: src/Admin/Dashboard.php:408 src/Admin/IndexIntelligencePage.php:66
+#: src/Admin/Dashboard.php:438 src/Admin/IndexIntelligencePage.php:66
 #: src/Analysis/AISearchReadiness.php:65
 msgid "Indexable"
 msgstr "Indexable"
@@ -3875,11 +3850,11 @@ msgstr ""
 msgid "Inspect"
 msgstr "Inspecter"
 
-#: src/Admin/Dashboard.php:374
+#: src/Admin/Dashboard.php:404
 msgid "Inspect an important page"
 msgstr "Inspecter une page importante"
 
-#: src/Admin/Navigation.php:182
+#: src/Admin/Navigation.php:185
 msgid ""
 "Inspect crawling, indexing, schema and URL health without hunting through "
 "the menu."
@@ -3949,7 +3924,7 @@ msgstr "connexions internes"
 msgid "Internal Link Graph"
 msgstr "Graphique des liens internes"
 
-#: src/Admin/Navigation.php:174
+#: src/Admin/Navigation.php:177
 msgid "Internal link graph"
 msgstr "Graphe des liens internes"
 
@@ -3957,7 +3932,7 @@ msgstr "Graphe des liens internes"
 msgid "Internal Link Graph rebuilt."
 msgstr "Graphique de lien interne reconstruit."
 
-#: src/Admin/Dashboard.php:314
+#: src/Admin/Dashboard.php:344
 msgid "Internal links"
 msgstr "Liens internes"
 
@@ -4037,7 +4012,7 @@ msgstr ""
 msgid "Keep the suggested page as primary."
 msgstr "Conservez la page suggérée comme page principale."
 
-#: src/Admin/Editor.php:88
+#: src/Admin/Editor.php:89
 msgid "Keep this page open while WordPress finishes saving."
 msgstr ""
 "Gardez cette page ouverte pendant que WordPress termine l'enregistrement."
@@ -4050,7 +4025,7 @@ msgstr "Carte des mots clés et des intentions de recherche"
 msgid "Keyword Map"
 msgstr "Carte des mots clés"
 
-#: src/Admin/Navigation.php:171
+#: src/Admin/Navigation.php:174
 msgid "Keyword map"
 msgstr "Carte des mots clés"
 
@@ -4155,7 +4130,7 @@ msgstr "apprentissage"
 msgid "Leave a review"
 msgstr "Laisser un avis"
 
-#: src/Admin/Editor.php:252
+#: src/Admin/Editor.php:369
 msgid ""
 "Leave empty to use the page URL. Set this only when another URL is the "
 "preferred version of substantially duplicate content."
@@ -4184,7 +4159,7 @@ msgstr ""
 "Créez un lien directement vers la destination finale pour éviter une "
 "redirection inutile."
 
-#: src/Admin/Editor.php:538
+#: src/Admin/Editor.php:664
 msgid "Link from this page"
 msgstr "Lien depuis cette page"
 
@@ -4235,7 +4210,7 @@ msgstr ""
 "et établies afin que les visiteurs et les moteurs de recherche puissent la "
 "découvrir."
 
-#: src/Admin/Editor.php:184 src/Admin/Editor.php:195
+#: src/Admin/Editor.php:294 src/Admin/Editor.php:305
 msgid "Links"
 msgstr "Links"
 
@@ -4262,7 +4237,8 @@ msgstr ""
 "Ce paramètre n'améliore donc pas le classement Google ni l'éligibilité à AI "
 "Overview."
 
-#: src/Admin/ImpactLabPage.php:112 src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/Editor.php:343 src/Admin/ImpactLabPage.php:112
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "Local"
 msgstr "Locale"
 
@@ -4289,7 +4265,7 @@ msgstr ""
 msgid "Local indexability signals scanned."
 msgstr "Signaux d'indexabilité locale analysés."
 
-#: src/Admin/Dashboard.php:408
+#: src/Admin/Dashboard.php:438
 msgid "Local indexability verdict"
 msgstr "Verdict d'indexabilité locale"
 
@@ -4310,7 +4286,7 @@ msgstr ""
 msgid "Local permission"
 msgstr "Autorisation locale"
 
-#: src/Admin/Editor.php:537
+#: src/Admin/Editor.php:663
 msgid "Local recommendations"
 msgstr "Recommandations locales"
 
@@ -4356,7 +4332,7 @@ msgid "Looks for a new change or newly available evidence."
 msgstr ""
 "Recherche un nouveau changement ou des preuves nouvellement disponibles."
 
-#: src/Admin/Editor.php:79 src/Admin/Editor.php:210
+#: src/Admin/Editor.php:80 src/Admin/Editor.php:320
 msgid "Looks good"
 msgstr "Ça a l'air bien"
 
@@ -4395,7 +4371,7 @@ msgstr ""
 "client WordPress AI comme préférence et non comme exigence. L'utilisation du"
 " fournisseur peut être facturée par le fournisseur configuré."
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid ""
 "Machine-readable facts that describe visible page content to compatible "
 "services."
@@ -4407,7 +4383,7 @@ msgstr ""
 msgid "Main goal"
 msgstr "Objectif principal"
 
-#: src/Admin/Editor.php:487
+#: src/Admin/Editor.php:606
 msgid "Main schema type"
 msgstr "Type de schéma principal"
 
@@ -4428,19 +4404,11 @@ msgstr "Effectuer le changement prévu"
 msgid "Make trusted business profiles consistent"
 msgstr "Rendre les profils d'entreprise fiables cohérents"
 
-#: src/Admin/SeoGuidePage.php:38
-msgid ""
-"Manage global behavior, metadata templates, schema defaults, access and "
-"migration."
-msgstr ""
-"Gérez le comportement global, les modèles de métadonnées, les valeurs par "
-"défaut du schéma, l'accès et la migration."
-
 #: src/Core/Capabilities.php:29
 msgid "Manage global SEO settings"
 msgstr "Gérer les paramètres de référencement globaux"
 
-#: src/Admin/Navigation.php:199
+#: src/Admin/Navigation.php:202
 msgid ""
 "Manage optional search-engine evidence, AI readiness and assisted workflows."
 msgstr ""
@@ -4455,7 +4423,7 @@ msgstr "Gérer les redirections et les 404"
 msgid "Manual"
 msgstr "Manuel"
 
-#: src/Admin/Editor.php:322
+#: src/Admin/Editor.php:440
 msgid "Manual edit"
 msgstr "Modification manuelle"
 
@@ -4479,7 +4447,7 @@ msgstr "Marquer comme terminé"
 msgid "Mark the pages that matter most"
 msgstr "Marquez les pages qui comptent le plus"
 
-#: src/Admin/Editor.php:222
+#: src/Admin/Editor.php:332
 msgid ""
 "Mark this as one of the pages you most want visitors and search engines to "
 "find. WWB will prioritize it in content and internal-link reviews."
@@ -4504,7 +4472,7 @@ msgstr "Nombre maximum de caractères envoyés"
 msgid "Maximum important pages"
 msgstr "Nombre maximum de pages importantes"
 
-#: src/Admin/Editor.php:411
+#: src/Admin/Editor.php:529
 msgid "Maximum optimization"
 msgstr "Optimisation maximale"
 
@@ -4545,8 +4513,8 @@ msgid "Merge or refocus only pages that satisfy the same intent."
 msgstr ""
 "Fusionnez ou recentrez uniquement les pages qui répondent au même objectif."
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:231
-#: src/Admin/Editor.php:309 src/Admin/Editor.php:392 src/Core/Migration.php:74
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:348
+#: src/Admin/Editor.php:427 src/Admin/Editor.php:510 src/Core/Migration.php:74
 #: src/Core/Migration.php:81 src/Core/TermMeta.php:89
 msgid "Meta description"
 msgstr "Méta description"
@@ -4567,7 +4535,7 @@ msgstr "Méta description supprimée"
 msgid "Meta description template"
 msgstr "Modèle de méta description"
 
-#: src/Admin/Editor.php:325 src/Admin/Navigation.php:216
+#: src/Admin/Editor.php:443 src/Admin/Navigation.php:219
 #: src/Admin/Settings.php:37 src/Admin/Settings.php:210
 msgid "Migration"
 msgstr "Migration"
@@ -4604,7 +4572,7 @@ msgstr "URL manquante"
 msgid "Mission in progress"
 msgstr "Mission en cours"
 
-#: src/Admin/Editor.php:232
+#: src/Admin/Editor.php:349
 msgid "Mobile"
 msgstr "Mobile"
 
@@ -4666,12 +4634,12 @@ msgstr "Mon hypothèse"
 msgid "Name"
 msgstr "Nom"
 
-#: src/Admin/Dashboard.php:279 src/Admin/Dashboard.php:280
+#: src/Admin/Dashboard.php:284 src/Admin/Dashboard.php:285
 msgid "Needs analysis"
 msgstr "Analyse des besoins"
 
-#: src/Admin/Audit.php:51 src/Admin/Audit.php:76 src/Admin/Editor.php:78
-#: src/Admin/Editor.php:99 src/Admin/Editor.php:474
+#: src/Admin/Audit.php:51 src/Admin/Audit.php:76 src/Admin/Editor.php:79
+#: src/Admin/Editor.php:100 src/Admin/Editor.php:592
 #: src/Admin/SearchConsolePage.php:230
 msgid "Needs attention"
 msgstr "A besoin d'attention"
@@ -4692,11 +4660,11 @@ msgstr "Nécessite des champs obligatoires"
 #. translators: %s: Title of a page with declining organic clicks.
 #: src/Admin/CannibalizationPage.php:78 src/Admin/ContentQualityPage.php:26
 #: src/Admin/Dashboard.php:247 src/Admin/Dashboard.php:268
-#: src/Admin/Dashboard.php:408 src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/Dashboard.php:438 src/Admin/LinkIntelligencePage.php:24
 msgid "Needs review"
 msgstr "Besoin d'un examen"
 
-#: src/Admin/Dashboard.php:281
+#: src/Admin/Dashboard.php:286
 msgid "Needs Search Console data"
 msgstr "Nécessite des données de la Search Console"
 
@@ -4720,7 +4688,7 @@ msgstr "Nouveau noindex"
 msgid "Next actions"
 msgstr "Actions suivantes"
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid "No"
 msgstr "Non"
 
@@ -4728,7 +4696,7 @@ msgstr "Non"
 msgid "No actions in this view"
 msgstr "Aucune action dans cette vue"
 
-#: src/Admin/Editor.php:501
+#: src/Admin/Editor.php:621
 msgid ""
 "No additional fields are needed. WWB SEO uses the page title, description, "
 "canonical URL and site graph automatically."
@@ -4792,7 +4760,7 @@ msgid "No incomplete guided schema was found in the last scan."
 msgstr ""
 "Aucun schéma guidé incomplet n’a été trouvé lors de la dernière analyse."
 
-#: src/Admin/Dashboard.php:402
+#: src/Admin/Dashboard.php:432
 msgid "No local indexability problem detected."
 msgstr "Aucun problème d'indexabilité locale détecté."
 
@@ -4812,7 +4780,7 @@ msgstr ""
 "Pas de missions ouvertes. Actualisez l’analyse pour rechercher de nouvelles "
 "opportunités."
 
-#: src/Admin/Editor.php:102
+#: src/Admin/Editor.php:103
 msgid "No open suggestions"
 msgstr "Aucune suggestion ouverte"
 
@@ -4839,7 +4807,7 @@ msgstr "Aucun résultat noté"
 msgid "No selected values needed changing."
 msgstr "Aucune valeur sélectionnée n’a besoin d’être modifiée."
 
-#: src/Admin/Editor.php:334
+#: src/Admin/Editor.php:452
 msgid "No SEO changes have been recorded yet."
 msgstr "Aucune modification SEO n’a encore été enregistrée."
 
@@ -4864,7 +4832,7 @@ msgstr ""
 "Aucun chevauchement important n’a été trouvé dans les données de requêtes "
 "principales disponibles."
 
-#: src/Admin/Editor.php:547
+#: src/Admin/Editor.php:673
 msgid "No strong unused suggestions found yet."
 msgstr "Aucune suggestion forte inutilisée trouvée pour l'instant."
 
@@ -4881,7 +4849,7 @@ msgid "No technical SEO issues were found by this scan."
 msgstr ""
 "Aucun problème technique de référencement n’a été trouvé par cette analyse."
 
-#: src/Admin/Navigation.php:152
+#: src/Admin/Navigation.php:155
 msgid "No tools are available for your role"
 msgstr "Aucun outil n'est disponible pour votre rôle"
 
@@ -4917,7 +4885,7 @@ msgstr "Aucune des pages sélectionnées ne peut être modifiée."
 msgid "Normalized by the number of analyzed pages"
 msgstr "Normalisé par le nombre de pages analysées"
 
-#: src/Admin/Editor.php:445
+#: src/Admin/Editor.php:563
 msgid "Not configured"
 msgstr "Non configuré"
 
@@ -4930,8 +4898,8 @@ msgstr "Non confirmé"
 msgid "Not inspected"
 msgstr "Non inspecté"
 
-#: src/Admin/AutopilotPage.php:107 src/Admin/Editor.php:347
-#: src/Admin/Editor.php:348 src/Admin/Editor.php:419
+#: src/Admin/AutopilotPage.php:107 src/Admin/Editor.php:465
+#: src/Admin/Editor.php:466 src/Admin/Editor.php:537
 msgid "Not set"
 msgstr "Non défini"
 
@@ -4943,7 +4911,7 @@ msgstr "Remarques"
 msgid "Nothing here right now"
 msgstr "Rien ici pour le moment"
 
-#: src/Admin/Editor.php:542
+#: src/Admin/Editor.php:668
 msgid ""
 "Nothing is inserted automatically. Review the context, then copy the URL or "
 "ready-made link and place it where it genuinely helps the reader."
@@ -5033,7 +5001,7 @@ msgstr ""
 msgid "One main heading"
 msgstr "Une rubrique principale"
 
-#: src/Admin/Dashboard.php:402
+#: src/Admin/Dashboard.php:432
 msgid "One or more local signals need review."
 msgstr "Un ou plusieurs signaux locaux doivent être examinés."
 
@@ -5101,7 +5069,7 @@ msgstr "Ouvrir"
 msgid "Open actions"
 msgstr "Actions ouvertes"
 
-#: src/Admin/Editor.php:445
+#: src/Admin/Editor.php:563
 msgid "Open AI settings"
 msgstr "Ouvrir les paramètres de l'IA"
 
@@ -5121,7 +5089,7 @@ msgstr "Portefeuille de contenu ouvert"
 msgid "Open decision"
 msgstr "Décision ouverte"
 
-#: src/Admin/Editor.php:531
+#: src/Admin/Editor.php:657
 msgid "Open Google Rich Results Test"
 msgstr "Ouvrir le test des résultats enrichis de Google"
 
@@ -5129,15 +5097,15 @@ msgstr "Ouvrir le test des résultats enrichis de Google"
 msgid "Open Graph and X Cards"
 msgstr "Ouvrir les cartes graphiques et X"
 
-#: src/Admin/Editor.php:238
+#: src/Admin/Editor.php:355
 msgid "Open Graph description"
 msgstr "Description du graphique ouvert"
 
-#: src/Admin/Editor.php:239
+#: src/Admin/Editor.php:356
 msgid "Open Graph image URL"
 msgstr "Ouvrir l’URL de l’image graphique"
 
-#: src/Admin/Editor.php:237
+#: src/Admin/Editor.php:354
 msgid "Open Graph title"
 msgstr "Titre du graphique ouvert"
 
@@ -5145,7 +5113,7 @@ msgstr "Titre du graphique ouvert"
 msgid "Open in editor"
 msgstr "Ouvrir dans l'éditeur"
 
-#: src/Admin/Dashboard.php:377
+#: src/Admin/Dashboard.php:407
 msgid "Open inspector"
 msgstr "Ouvrir l'inspecteur"
 
@@ -5202,7 +5170,7 @@ msgstr "Ouvrir le pilote automatique SEO"
 msgid "Open SEO Impact Lab"
 msgstr "Laboratoire d'impact SEO ouvert"
 
-#: src/Admin/Dashboard.php:361
+#: src/Admin/Dashboard.php:391
 msgid "Open settings"
 msgstr "Ouvrir les paramètres"
 
@@ -5223,7 +5191,7 @@ msgstr "Ouvrir la page suggérée"
 msgid "Open technical scan"
 msgstr "Analyse technique ouverte"
 
-#: src/Admin/Dashboard.php:369
+#: src/Admin/Dashboard.php:399
 msgid "Open technical SEO"
 msgstr "SEO technique ouvert"
 
@@ -5231,7 +5199,7 @@ msgstr "SEO technique ouvert"
 msgid "Open Technical SEO workspace"
 msgstr "Espace de travail de référencement technique ouvert"
 
-#: src/Admin/Navigation.php:97 src/Admin/WorkflowHelp.php:16
+#: src/Admin/Navigation.php:100 src/Admin/WorkflowHelp.php:16
 msgid "Open the complete SEO Guide"
 msgstr "Ouvrez le guide SEO complet"
 
@@ -5258,7 +5226,7 @@ msgstr ""
 msgid "Open the URL and confirm that it returns a normal HTML page."
 msgstr "Ouvrez l'URL et confirmez qu'elle renvoie une page HTML normale."
 
-#: src/Admin/Dashboard.php:413
+#: src/Admin/Dashboard.php:443
 msgid "Open this page’s WWB SEO panel"
 msgstr "Ouvrez le panneau SEO WWB de cette page"
 
@@ -5321,7 +5289,7 @@ msgstr ""
 msgid "opportunity"
 msgstr "opportunité"
 
-#: src/Admin/Dashboard.php:279
+#: src/Admin/Dashboard.php:284
 msgid "Opportunity Center"
 msgstr "Centre d'opportunités"
 
@@ -5337,20 +5305,20 @@ msgstr "Liste d'opportunités actualisée."
 msgid "Opportunity score"
 msgstr "Score d'opportunité"
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "Optimization steps"
 msgstr "Étapes d'optimisation"
 
-#: src/Admin/Editor.php:445 src/Admin/Editor.php:448
+#: src/Admin/Editor.php:563
 msgid "Optimize with AI"
 msgstr "Optimiser avec l'IA"
 
-#: src/Admin/Audit.php:78 src/Admin/Editor.php:100
+#: src/Admin/Audit.php:78 src/Admin/Editor.php:101
 #: src/Admin/SeoGuidePage.php:48 src/Admin/TechnicalAuditPage.php:133
 msgid "Optional"
 msgstr "Facultatif"
 
-#: src/Admin/Editor.php:445
+#: src/Admin/Editor.php:563
 msgid "Optional AI assistant"
 msgstr "Assistant IA en option"
 
@@ -5481,7 +5449,7 @@ msgstr "plan du site extérieur"
 msgid "Overall readiness"
 msgstr "Préparation globale"
 
-#: src/Admin/Editor.php:191 src/Admin/Navigation.php:34
+#: src/Admin/Editor.php:301 src/Admin/Navigation.php:34
 #: src/Admin/WorkflowHelp.php:10
 msgid "Overview"
 msgstr "Aperçu"
@@ -5508,11 +5476,11 @@ msgstr "Récupération de page"
 msgid "Page is supported internally"
 msgstr "La page est prise en charge en interne"
 
-#: src/AI/Assistant.php:28
+#: src/Admin/Editor.php:274 src/AI/Assistant.php:28
 msgid "Page not found."
 msgstr "Page introuvable."
 
-#: src/Admin/Editor.php:85
+#: src/Admin/Editor.php:86
 msgid "Page or SEO changes are not saved yet."
 msgstr ""
 "Les modifications de page ou de référencement ne sont pas encore "
@@ -5624,17 +5592,17 @@ msgstr "Jeton de vérification Pinterest"
 msgid "Placement"
 msgstr "Placement"
 
-#: src/Admin/Navigation.php:176
+#: src/Admin/Navigation.php:179
 msgid "Plan and review link-building opportunities."
 msgstr "Planifiez et examinez les opportunités de création de liens."
 
-#: src/Admin/Navigation.php:166
+#: src/Admin/Navigation.php:169
 msgid "Plan, improve and connect content from one focused workspace."
 msgstr ""
 "Planifiez, améliorez et connectez le contenu à partir d’un espace de travail"
 " ciblé."
 
-#: src/Admin/Navigation.php:168
+#: src/Admin/Navigation.php:171
 msgid "Plan, measure and remember which SEO changes actually worked."
 msgstr ""
 "Planifiez, mesurez et rappelez-vous quels changements SEO ont réellement "
@@ -5708,7 +5676,7 @@ msgstr ""
 msgid "Prepare safe improvements and approve every change."
 msgstr "Préparez des améliorations sûres et approuvez chaque changement."
 
-#: src/Admin/Editor.php:177
+#: src/Admin/Editor.php:287
 msgid ""
 "Prepare search, social, structured data and internal links in one focused "
 "workflow."
@@ -5720,7 +5688,7 @@ msgstr ""
 msgid "Preparing scan"
 msgstr "Préparation de la numérisation"
 
-#: src/Admin/Editor.php:409
+#: src/Admin/Editor.php:527
 msgid "Preserves existing wording and fills clear gaps."
 msgstr "Préserve le libellé existant et comble les lacunes évidentes."
 
@@ -5736,7 +5704,7 @@ msgstr "Aperçu des modifications groupées"
 msgid "Preview changes"
 msgstr "Aperçu des modifications"
 
-#: src/Admin/Editor.php:232
+#: src/Admin/Editor.php:349
 msgid "Preview device"
 msgstr "Appareil de prévisualisation"
 
@@ -5761,7 +5729,7 @@ msgstr "clics précédents"
 msgid "Previous clicks"
 msgstr "Clics précédents"
 
-#: src/Admin/Editor.php:93
+#: src/Admin/Editor.php:94
 msgid ""
 "Previous metadata was restored in the editor, but is not saved yet. Update "
 "the page to keep it."
@@ -5790,7 +5758,7 @@ msgid "Primary outcome"
 msgstr "Résultat principal"
 
 #. translators: %d: Number of competing pages.
-#: src/Admin/KeywordMapPage.php:48
+#: src/Admin/Editor.php:340 src/Admin/KeywordMapPage.php:48
 msgid "Primary topic"
 msgstr "Sujet principal"
 
@@ -5803,16 +5771,16 @@ msgid "Prioritize meaningful losses by recoverable opportunity."
 msgstr ""
 "Donnez la priorité aux pertes significatives par opportunité récupérable."
 
-#: src/Admin/Navigation.php:175
+#: src/Admin/Navigation.php:178
 msgid "Prioritize older content with realistic growth potential."
 msgstr ""
 "Donnez la priorité au contenu plus ancien avec un potentiel de croissance "
 "réaliste."
 
 #: src/Admin/AutopilotPage.php:102 src/Admin/InternalLinkGraphPage.php:32
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 #: src/Admin/OpportunityCenterPage.php:87
-#: src/Admin/TaxonomyLanguagePage.php:21
+#: src/Admin/TaxonomyLanguagePage.php:22
 msgid "priority"
 msgstr "priorité"
 
@@ -5901,10 +5869,6 @@ msgstr ""
 msgid "Protect the leading page"
 msgstr "Protéger la page d'accueil"
 
-#: src/Admin/Editor.php:448
-msgid "Provider-aware AI optimization"
-msgstr "Optimisation de l'IA adaptée au fournisseur"
-
 #: src/Admin/Settings.php:155
 msgid "Public contact email"
 msgstr "E-mail de contact public"
@@ -5938,7 +5902,7 @@ msgstr "Publier des règles explicites du robot d'exploration IA"
 msgid "Published"
 msgstr "Publié"
 
-#: src/Admin/Dashboard.php:404
+#: src/Admin/Dashboard.php:434
 msgid "Published URL"
 msgstr "URL publiée"
 
@@ -5947,7 +5911,7 @@ msgstr "URL publiée"
 msgid "published URLs"
 msgstr "URL publiées"
 
-#: src/Admin/Editor.php:179
+#: src/Admin/Editor.php:289
 msgid "Publishing readiness by area"
 msgstr "Préparation à la publication par domaine"
 
@@ -6033,7 +5997,7 @@ msgstr ""
 msgid "readiness"
 msgstr "préparation"
 
-#: src/Admin/Editor.php:98 src/Admin/Editor.php:262 src/Admin/Settings.php:238
+#: src/Admin/Editor.php:99 src/Admin/Editor.php:379 src/Admin/Settings.php:238
 msgid "Ready"
 msgstr "Prêt"
 
@@ -6085,14 +6049,14 @@ msgstr ""
 "Recommandation prête. Consultez l'aperçu avant et après ci-dessous ; rien "
 "n'a encore changé."
 
-#: src/Admin/Editor.php:400
+#: src/Admin/Editor.php:518
 msgid ""
 "Recommendations are based only on this page and never guarantee rankings."
 msgstr ""
 "Les recommandations sont basées uniquement sur cette page et ne garantissent"
 " jamais les classements."
 
-#: src/Admin/Editor.php:92 src/Admin/Editor.php:439
+#: src/Admin/Editor.php:93 src/Admin/Editor.php:557
 msgid ""
 "Recommendations were added to the editor, but are not saved yet. Review "
 "them, then update the page."
@@ -6100,7 +6064,7 @@ msgstr ""
 "Les recommandations ont été ajoutées à l'éditeur, mais ne sont pas encore "
 "enregistrées. Passez-les en revue, puis mettez à jour la page."
 
-#: src/Admin/Editor.php:410 src/Admin/Editor.php:414 src/Admin/Editor.php:506
+#: src/Admin/Editor.php:528 src/Admin/Editor.php:532 src/Admin/Editor.php:628
 #: src/Admin/SeoGuidePage.php:44
 msgid "Recommended"
 msgstr "Recommandé"
@@ -6122,17 +6086,13 @@ msgstr ""
 msgid "Recommended for most users"
 msgstr "Recommandé pour la plupart des utilisateurs"
 
-#: src/Admin/Editor.php:239
+#: src/Admin/Editor.php:356
 msgid ""
 "Recommended image: 1200 × 630 pixels, crawlable and representative of the "
 "page."
 msgstr ""
 "Image recommandée : 1200 × 630 pixels, explorable et représentative de la "
 "page."
-
-#: src/Admin/Editor.php:451
-msgid "Recommended improvements"
-msgstr "Améliorations recommandées"
 
 #: src/Admin/WorkflowHelp.php:26
 msgid "Recommended next step"
@@ -6207,7 +6167,7 @@ msgstr ""
 "Redirigez les demandes précieuses vers la destination pertinente la plus "
 "proche et éliminez les bruits inoffensifs."
 
-#: src/Admin/ContentPortfolioPage.php:187 src/Admin/Navigation.php:190
+#: src/Admin/ContentPortfolioPage.php:187 src/Admin/Navigation.php:193
 #: src/Admin/Settings.php:35
 msgid "Redirects"
 msgstr "Redirections"
@@ -6253,7 +6213,7 @@ msgstr ""
 "Actualisez les opportunités après le correctif afin que WWB puisse le "
 "vérifier automatiquement."
 
-#: src/Admin/Dashboard.php:281
+#: src/Admin/Dashboard.php:286
 msgid "Refresh opportunities prioritized"
 msgstr "Actualiser les opportunités priorisées"
 
@@ -6277,11 +6237,11 @@ msgstr "Actualiser « %s »"
 msgid "Related terms: %s"
 msgstr "Termes associés : %s"
 
-#: src/Admin/Navigation.php:193 src/Admin/ReleaseGuardPage.php:9
+#: src/Admin/Navigation.php:196 src/Admin/ReleaseGuardPage.php:9
 msgid "Release Guard"
 msgstr "Libérer la garde"
 
-#: src/Admin/Editor.php:115
+#: src/Admin/Editor.php:116
 msgid "Release Guard found serious SEO changes. Publish or update anyway?"
 msgstr ""
 "Release Guard a trouvé de sérieux changements en matière de référencement. "
@@ -6310,7 +6270,7 @@ msgid "Relevant pages link to and from this page naturally."
 msgstr ""
 "Les pages pertinentes renvoient naturellement vers et depuis cette page."
 
-#: src/Admin/Editor.php:540
+#: src/Admin/Editor.php:666
 msgid ""
 "Relevant source pages you can edit to create a contextual link back to this "
 "page."
@@ -6318,7 +6278,7 @@ msgstr ""
 "Pages sources pertinentes que vous pouvez modifier pour créer un lien "
 "contextuel vers cette page."
 
-#: src/Admin/Navigation.php:107
+#: src/Admin/Navigation.php:110
 msgid "Remember"
 msgstr "Souviens-toi"
 
@@ -6393,7 +6353,7 @@ msgstr "Remplacer le schéma par le produit"
 msgid "Replace schema with WebPage"
 msgstr "Remplacer le schéma par WebPage"
 
-#: src/Admin/Editor.php:506
+#: src/Admin/Editor.php:628
 msgid "Required"
 msgstr "Requis"
 
@@ -6405,7 +6365,7 @@ msgstr "Résoudre les pages piliers concurrentes"
 msgid "Resolve overlapping primary topics"
 msgstr "Résoudre les sujets principaux qui se chevauchent"
 
-#: src/Admin/Editor.php:204
+#: src/Admin/Editor.php:314
 msgid ""
 "Resolve the essentials first, then use the specialist sections only when you"
 " need them."
@@ -6430,7 +6390,7 @@ msgstr ""
 msgid "Restart full scan"
 msgstr "Redémarrer l'analyse complète"
 
-#: src/Admin/Editor.php:437
+#: src/Admin/Editor.php:555
 msgid "Restore previous metadata"
 msgstr "Restaurer les métadonnées précédentes"
 
@@ -6450,7 +6410,7 @@ msgstr ""
 msgid "Restore the WWB SEO fields saved before this experiment?"
 msgstr "Restaurer les champs WWB SEO enregistrés avant cette expérience ?"
 
-#: src/Admin/Editor.php:126
+#: src/Admin/Editor.php:127
 msgid ""
 "Restore this SEO version? The current SEO values will be saved as a new "
 "revision."
@@ -6458,7 +6418,7 @@ msgstr ""
 "Restaurer cette version SEO ? Les valeurs SEO actuelles seront enregistrées "
 "en tant que nouvelle révision."
 
-#: src/Admin/Editor.php:350
+#: src/Admin/Editor.php:468
 msgid "Restore this version"
 msgstr "Restaurer cette version"
 
@@ -6483,15 +6443,15 @@ msgstr "Restauré à partir de l'historique des modifications SEO."
 msgid "Restored from SEO Impact Lab."
 msgstr "Restauré à partir de SEO Impact Lab."
 
-#: src/Admin/Editor.php:326
+#: src/Admin/Editor.php:444
 msgid "Restored version"
 msgstr "Version restaurée"
 
-#: src/Admin/Editor.php:127
+#: src/Admin/Editor.php:128
 msgid "Restoring SEO version…"
 msgstr "Restauration de la version SEO…"
 
-#: src/Admin/Dashboard.php:402
+#: src/Admin/Dashboard.php:432
 msgid "Result:"
 msgstr "Résultat:"
 
@@ -6511,11 +6471,10 @@ msgstr "revoir"
 #: src/Admin/Audit.php:51 src/Admin/Audit.php:77
 #: src/Admin/BacklinkCenterPage.php:65 src/Admin/CannibalizationPage.php:63
 #: src/Admin/CannibalizationPage.php:66 src/Admin/ContentQualityPage.php:28
-#: src/Admin/Editor.php:186 src/Admin/Editor.php:451
-#: src/Admin/IndexIntelligencePage.php:70 src/Admin/KeywordMapPage.php:47
-#: src/Admin/LinkIntelligencePage.php:23 src/Admin/Settings.php:212
-#: src/Admin/TechnicalAuditPage.php:132 src/Admin/TopicalAuthorityPage.php:61
-#: src/Core/BacklinkCenter.php:282
+#: src/Admin/Editor.php:296 src/Admin/IndexIntelligencePage.php:70
+#: src/Admin/KeywordMapPage.php:47 src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/Settings.php:212 src/Admin/TechnicalAuditPage.php:132
+#: src/Admin/TopicalAuthorityPage.php:61 src/Core/BacklinkCenter.php:282
 msgid "Review"
 msgstr "Revoir"
 
@@ -6544,7 +6503,7 @@ msgstr ""
 "Examinez les audits, l'indexation, le schéma, les plans de site, les "
 "redirections, les demandes 404 et la sécurité des versions."
 
-#: src/Admin/Dashboard.php:375
+#: src/Admin/Dashboard.php:405
 msgid ""
 "Review canonical, robots and sitemap signals together before asking search "
 "engines to index it."
@@ -6569,7 +6528,7 @@ msgstr "Vérifier le contenu"
 msgid "Review content opportunities instead"
 msgstr "Examinez plutôt les opportunités de contenu"
 
-#: src/Admin/Navigation.php:184
+#: src/Admin/Navigation.php:187
 msgid "Review core on-page checks and optional recommendations."
 msgstr ""
 "Passez en revue les principales vérifications sur la page et les "
@@ -6603,7 +6562,7 @@ msgstr "Vérifier les paramètres d'identité"
 msgid "Review intent"
 msgstr "Intention de révision"
 
-#: src/Admin/Navigation.php:202
+#: src/Admin/Navigation.php:205
 msgid "Review machine-readable signals for AI search and answer systems."
 msgstr ""
 "Examinez les signaux lisibles par machine pour les systèmes de recherche et "
@@ -6630,39 +6589,39 @@ msgstr ""
 msgid "Review page"
 msgstr "Page de révision"
 
-#: src/Admin/Dashboard.php:342
+#: src/Admin/Dashboard.php:372
 msgid "Review plugins"
 msgstr "Examiner les plugins"
 
-#: src/Admin/Editor.php:400
+#: src/Admin/Editor.php:518
 msgid "Review recommendations"
 msgstr "Examiner les recommandations"
 
 #: src/Admin/ContentQualityPage.php:34
 msgid "Review recommended"
-msgstr "Examen recommandé"
+msgstr "Vérification recommandée"
 
-#: src/Admin/Navigation.php:170
+#: src/Admin/Navigation.php:173
 msgid "Review relevance, helpfulness and evidence-based improvements."
 msgstr ""
 "Examiner la pertinence, l’utilité et les améliorations fondées sur des "
 "données probantes."
 
 #: src/Admin/Dashboard.php:161 src/Admin/Dashboard.php:225
-#: src/Admin/Dashboard.php:330
+#: src/Admin/Dashboard.php:360
 msgid "Review settings"
 msgstr "Vérifier les paramètres"
 
-#: src/Admin/Editor.php:77 src/Admin/Editor.php:473
-msgid "Review suggested"
-msgstr "Avis suggéré"
+#: src/Admin/Editor.php:78 src/Admin/Editor.php:591
+msgid "Could be improved"
+msgstr "Peut être amélioré"
 
 #. translators: %d: Number of pages without incoming internal links.
 #: src/Analysis/TopicalAuthority.php:95
 msgid "Review the cluster’s coverage"
 msgstr "Vérifier la couverture du cluster"
 
-#: src/Admin/Editor.php:86
+#: src/Admin/Editor.php:87
 msgid ""
 "Review the highlighted fields, then use WordPress Update or Publish to keep "
 "the changes."
@@ -6690,8 +6649,8 @@ msgstr "Modifications basées sur un examen et conseils compréhensibles"
 msgid "Revise and retest"
 msgstr "Réviser et retester"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:253
-#: src/Admin/Editor.php:312 src/Admin/Editor.php:397 src/Core/TermMeta.php:91
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:370
+#: src/Admin/Editor.php:430 src/Admin/Editor.php:515 src/Core/TermMeta.php:91
 msgid "Robots"
 msgstr "Robots"
 
@@ -6699,7 +6658,7 @@ msgstr "Robots"
 msgid "Robots and canonical agree."
 msgstr "Les robots et les canoniques sont d'accord."
 
-#: src/Admin/Dashboard.php:405
+#: src/Admin/Dashboard.php:435
 msgid "Robots directive"
 msgstr "Directive robots"
 
@@ -6761,7 +6720,7 @@ msgstr ""
 "Exécutez une nouvelle analyse technique pour créer le rapport sur l’état du "
 "schéma."
 
-#: src/Admin/Dashboard.php:366
+#: src/Admin/Dashboard.php:396
 msgid "Run a technical scan"
 msgstr "Exécuter une analyse technique"
 
@@ -6776,7 +6735,7 @@ msgstr "Courez à nouveau"
 msgid "Run analysis"
 msgstr "Exécuter une analyse"
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "Run analysis again"
 msgstr "Exécutez à nouveau l'analyse"
 
@@ -6851,11 +6810,11 @@ msgid "Run your first analysis"
 msgstr "Exécutez votre première analyse"
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:278
+#: src/Admin/Dashboard.php:283
 msgid "Run your first scan"
 msgstr "Exécutez votre première analyse"
 
-#: src/Admin/Editor.php:409
+#: src/Admin/Editor.php:527
 msgid "Safe improvement"
 msgstr "Amélioration sûre"
 
@@ -6892,10 +6851,6 @@ msgstr "Enregistrer la décision"
 msgid "Save guard rules"
 msgstr "Enregistrer les règles de garde"
 
-#: src/Admin/Editor.php:451
-msgid "Save in WordPress"
-msgstr "Enregistrer dans WordPress"
-
 #: src/Admin/ImpactLabPage.php:127
 msgid "Save manual baseline"
 msgstr "Enregistrer la ligne de base manuelle"
@@ -6908,7 +6863,7 @@ msgstr "Enregistrer le module et la stratégie"
 msgid "Save OAuth credentials"
 msgstr "Enregistrer les informations d'identification OAuth"
 
-#: src/Admin/Editor.php:450
+#: src/Admin/Editor.php:568
 msgid "Save or update the page first so AI reads the latest content."
 msgstr ""
 "Enregistrez ou mettez d'abord à jour la page pour que l'IA lise le dernier "
@@ -6922,7 +6877,7 @@ msgstr "Enregistrer le forfait"
 msgid "Save property"
 msgstr "Enregistrer la propriété"
 
-#: src/Admin/SchemaDefaultsPage.php:41
+#: src/Admin/SchemaDefaultsPage.php:47
 msgid "Save schema defaults"
 msgstr "Enregistrer les valeurs par défaut du schéma"
 
@@ -6942,7 +6897,7 @@ msgstr "Enregistrez d'abord l'ID client et le secret Google OAuth."
 msgid "Saved — leave blank to keep it"
 msgstr "Enregistré – laissez vide pour le conserver"
 
-#: src/Admin/Editor.php:87
+#: src/Admin/Editor.php:88
 msgid "Saving page and SEO changes…"
 msgstr "Sauvegarde de la page et modifications SEO…"
 
@@ -6972,7 +6927,7 @@ msgstr "Scanner les signaux locaux"
 msgid "Scan paused"
 msgstr "Analyse interrompue"
 
-#: src/Admin/Navigation.php:185
+#: src/Admin/Navigation.php:188
 msgid "Scan published content for technical problems."
 msgstr "Analysez le contenu publié à la recherche de problèmes techniques."
 
@@ -6994,20 +6949,20 @@ msgstr "Pages %1$d numérisées des pages %2$d."
 msgid "Scanning in the background"
 msgstr "Numérisation en arrière-plan"
 
-#: src/Admin/Editor.php:183 src/Admin/Editor.php:194
+#: src/Admin/Editor.php:293 src/Admin/Editor.php:304
 msgid "Schema"
 msgstr "Schéma"
 
-#: src/Admin/Navigation.php:214 src/Admin/SchemaDefaultsPage.php:14
+#: src/Admin/Navigation.php:217 src/Admin/SchemaDefaultsPage.php:14
 #: src/Admin/SchemaDefaultsPage.php:23
 msgid "Schema defaults"
 msgstr "Valeurs par défaut du schéma"
 
-#: src/Admin/Editor.php:317
+#: src/Admin/Editor.php:435
 msgid "Schema fields"
 msgstr "Champs de schéma"
 
-#: src/Admin/Navigation.php:188 src/Admin/SchemaHealthPage.php:17
+#: src/Admin/Navigation.php:191 src/Admin/SchemaHealthPage.php:17
 msgid "Schema health"
 msgstr "État de santé du schéma"
 
@@ -7016,7 +6971,7 @@ msgid "Schema Health Center"
 msgstr "Centre de santé de schéma"
 
 #. translators: %d: Number of required schema fields that need attention.
-#: src/Admin/Editor.php:494
+#: src/Admin/Editor.php:613
 msgid "Schema is complete"
 msgstr "Le schéma est terminé"
 
@@ -7026,8 +6981,8 @@ msgstr ""
 "Le schéma correspond au contenu que les gens peuvent réellement voir sur la "
 "page."
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:316
-#: src/Admin/Editor.php:398
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:434
+#: src/Admin/Editor.php:516
 msgid "Schema type"
 msgstr "Type de schéma"
 
@@ -7044,13 +6999,13 @@ msgstr ""
 "et risque de spam inversé 10 %. Il s'agit d'estimations de planification, "
 "pas de métriques Google."
 
-#: src/Admin/ContentPortfolioPage.php:121 src/Admin/Editor.php:181
-#: src/Admin/Editor.php:192
+#: src/Admin/ContentPortfolioPage.php:121 src/Admin/Editor.php:291
+#: src/Admin/Editor.php:302
 msgid "Search"
 msgstr "Recherche"
 
 #: src/Admin/Navigation.php:15 src/Admin/Navigation.php:40
-#: src/Admin/Navigation.php:197 src/Admin/SeoGuidePage.php:37
+#: src/Admin/Navigation.php:200 src/Admin/SeoGuidePage.php:37
 msgid "Search & AI"
 msgstr "Recherche et IA"
 
@@ -7058,11 +7013,11 @@ msgstr "Recherche et IA"
 msgid "Search analyzed content"
 msgstr "Rechercher du contenu analysé"
 
-#: src/Admin/Navigation.php:15 src/Admin/Navigation.php:198
+#: src/Admin/Navigation.php:15 src/Admin/Navigation.php:201
 msgid "Search and AI workspace"
 msgstr "Espace de travail de recherche et d'IA"
 
-#: src/Admin/Editor.php:220
+#: src/Admin/Editor.php:330
 msgid "Search appearance"
 msgstr "Apparence de recherche"
 
@@ -7070,7 +7025,7 @@ msgstr "Apparence de recherche"
 msgid "Search clusters or pages…"
 msgstr "Rechercher des clusters ou des pages…"
 
-#: src/Admin/Navigation.php:201 src/Admin/SearchConsolePage.php:30
+#: src/Admin/Navigation.php:204 src/Admin/SearchConsolePage.php:30
 msgid "Search Console"
 msgstr "Console de recherche"
 
@@ -7122,7 +7077,7 @@ msgstr ""
 "passage de la page."
 
 #. translators: %d: Number of competing pages.
-#: src/Admin/KeywordMapPage.php:48
+#: src/Admin/Editor.php:341 src/Admin/KeywordMapPage.php:48
 msgid "Search intent"
 msgstr "Intention de recherche"
 
@@ -7149,11 +7104,11 @@ msgstr "Opportunité de recherche : %s"
 msgid "Search pages or topics…"
 msgstr "Rechercher des pages ou des sujets…"
 
-#: src/Admin/Dashboard.php:314
+#: src/Admin/Dashboard.php:344
 msgid "Search performance"
 msgstr "Performances de recherche"
 
-#: src/Admin/Dashboard.php:307
+#: src/Admin/Dashboard.php:337
 msgid "Search performance data"
 msgstr "Données sur les performances de recherche"
 
@@ -7162,7 +7117,7 @@ msgstr "Données sur les performances de recherche"
 msgid "Search query"
 msgstr "Requête de recherche"
 
-#: src/Admin/Editor.php:220
+#: src/Admin/Editor.php:330
 msgid "Search result"
 msgstr "Résultat de la recherche"
 
@@ -7182,7 +7137,7 @@ msgstr "Visibilité de la recherche"
 msgid "Secure encryption"
 msgstr "Cryptage sécurisé"
 
-#: src/Admin/Navigation.php:169
+#: src/Admin/Navigation.php:172
 msgid "See content health, importance and internal-link coverage."
 msgstr ""
 "Consultez l’état du contenu, son importance et la couverture des liens "
@@ -7253,11 +7208,11 @@ msgstr ""
 "Sélectionnez une propriété Search Console disponible pour le compte "
 "connecté."
 
-#: src/Admin/Editor.php:414
+#: src/Admin/Editor.php:532
 msgid "Select all recommendations"
 msgstr "Sélectionnez toutes les recommandations"
 
-#: src/Admin/AutopilotPage.php:105 src/Admin/Editor.php:451
+#: src/Admin/AutopilotPage.php:105 src/Admin/Editor.php:569
 msgid "Select all safe changes"
 msgstr "Sélectionnez toutes les modifications sécurisées"
 
@@ -7273,7 +7228,7 @@ msgstr "Sélectionner un candidat"
 msgid "Select the strongest page as primary."
 msgstr "Sélectionnez la page la plus forte comme principale."
 
-#: src/Admin/Editor.php:96
+#: src/Admin/Editor.php:97
 msgid ""
 "Selected AI improvements are in the editor, but are not saved yet. Review "
 "them, then update the page."
@@ -7295,7 +7250,7 @@ msgstr "Accès au référencement"
 msgid "SEO access was updated."
 msgstr "L'accès SEO a été mis à jour."
 
-#: src/Admin/Audit.php:28 src/Admin/Navigation.php:184
+#: src/Admin/Audit.php:28 src/Admin/Navigation.php:187
 msgid "SEO Audit"
 msgstr "Audit SEO"
 
@@ -7304,15 +7259,15 @@ msgstr "Audit SEO"
 msgid "SEO Autopilot"
 msgstr "Pilote automatique SEO"
 
-#: src/Admin/Editor.php:340
+#: src/Admin/Editor.php:458
 msgid "SEO change"
 msgstr "Changement de référencement"
 
-#: src/Admin/Editor.php:329
+#: src/Admin/Editor.php:447
 msgid "SEO change history"
 msgstr "Historique des modifications SEO"
 
-#: src/Admin/Editor.php:83 src/Admin/Editor.php:362
+#: src/Admin/Editor.php:84 src/Admin/Editor.php:480
 msgid "SEO changes saved."
 msgstr "Modifications SEO enregistrées."
 
@@ -7320,7 +7275,7 @@ msgstr "Modifications SEO enregistrées."
 msgid "SEO Command Center"
 msgstr "Centre de commande SEO"
 
-#: src/Admin/Editor.php:189
+#: src/Admin/Editor.php:299
 msgid "SEO editor sections"
 msgstr "Sections de l'éditeur SEO"
 
@@ -7342,11 +7297,11 @@ msgstr ""
 "recommandations facultatives ne le font pas."
 
 #: src/Admin/ImpactLabPage.php:13 src/Admin/ImpactLabPage.php:100
-#: src/Admin/Navigation.php:168
+#: src/Admin/Navigation.php:171
 msgid "SEO Impact Lab"
 msgstr "Laboratoire d'impact SEO"
 
-#: src/Admin/Dashboard.php:314
+#: src/Admin/Dashboard.php:344
 msgid "SEO improvement"
 msgstr "Amélioration du référencement"
 
@@ -7358,15 +7313,15 @@ msgstr "Missions et opportunités SEO"
 msgid "SEO Opportunity Center"
 msgstr "Centre d'opportunités de référencement"
 
-#: src/Admin/Dashboard.php:339
+#: src/Admin/Dashboard.php:369
 msgid "SEO plugin conflict detected"
 msgstr "Conflit de plugin SEO détecté"
 
-#: src/Admin/Editor.php:177
+#: src/Admin/Editor.php:287
 msgid "SEO publishing readiness"
 msgstr "Préparation à la publication SEO"
 
-#: src/Admin/Editor.php:262 src/Admin/ReleaseGuardPage.php:9
+#: src/Admin/Editor.php:379 src/Admin/ReleaseGuardPage.php:9
 #: src/Admin/ReleaseGuardPage.php:13
 msgid "SEO Release Guard"
 msgstr "Garde de version SEO"
@@ -7374,10 +7329,6 @@ msgstr "Garde de version SEO"
 #: src/Admin/AccessPage.php:25
 msgid "SEO roles and access"
 msgstr "Rôles et accès SEO"
-
-#: src/Admin/Editor.php:153
-msgid "SEO score"
-msgstr "Note SEO"
 
 #: src/Admin/Navigation.php:16
 msgid "SEO settings workspace"
@@ -7387,17 +7338,17 @@ msgstr "Espace de travail des paramètres SEO"
 msgid "SEO STATUS"
 msgstr "STATUT DE RÉFÉRENCEMENT"
 
-#: src/Admin/Navigation.php:213 src/Admin/TemplatesPage.php:13
+#: src/Admin/Navigation.php:216 src/Admin/TemplatesPage.php:13
 #: src/Admin/TemplatesPage.php:28
 msgid "SEO templates"
 msgstr "Modèles de référencement"
 
-#: src/Admin/Navigation.php:103
+#: src/Admin/Navigation.php:106
 msgid "SEO terms"
 msgstr "Conditions de référencement"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:230
-#: src/Admin/Editor.php:308 src/Admin/Editor.php:391 src/Core/Migration.php:74
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:347
+#: src/Admin/Editor.php:426 src/Admin/Editor.php:509 src/Core/Migration.php:74
 #: src/Core/Migration.php:80 src/Core/TermMeta.php:88
 msgid "SEO title"
 msgstr "Titre SEO"
@@ -7418,11 +7369,11 @@ msgstr "Le titre SEO soutient le sujet"
 msgid "SEO title template"
 msgstr "Modèle de titre SEO"
 
-#: src/Admin/Editor.php:302
+#: src/Admin/Editor.php:420
 msgid "SEO version restored."
 msgstr "Version SEO restaurée."
 
-#: src/Admin/Navigation.php:137
+#: src/Admin/Navigation.php:140
 msgid "SEO workspaces"
 msgstr "Espaces de travail SEO"
 
@@ -7448,7 +7399,7 @@ msgstr ""
 "page de prospect ou de service importante et 5 pour une page de revenus ou "
 "de conversion critique."
 
-#: src/Admin/Navigation.php:213
+#: src/Admin/Navigation.php:216
 msgid "Set consistent metadata defaults by content type."
 msgstr ""
 "Définissez des valeurs par défaut de métadonnées cohérentes par type de "
@@ -7480,12 +7431,12 @@ msgstr ""
 "prioritaire à la fois."
 
 #: src/Admin/Navigation.php:16 src/Admin/Navigation.php:41
-#: src/Admin/Navigation.php:208 src/Admin/SeoGuidePage.php:38
+#: src/Admin/Navigation.php:211 src/Admin/SeoGuidePage.php:38
 #: src/Admin/Settings.php:34
 msgid "Settings"
 msgstr "Paramètres"
 
-#: src/Admin/Navigation.php:209
+#: src/Admin/Navigation.php:212
 msgid "Settings and administration"
 msgstr "Paramètres et administration"
 
@@ -7512,7 +7463,7 @@ msgstr "Afficher les pages et les détails concernés"
 msgid "Site authority foundation"
 msgstr "Fondation de l'autorité du site"
 
-#: src/Admin/Editor.php:253
+#: src/Admin/Editor.php:370
 msgid "Site default"
 msgstr "Valeur par défaut du site"
 
@@ -7533,7 +7484,7 @@ msgstr ""
 msgid "Site verification"
 msgstr "Vérification du site"
 
-#: src/Admin/Dashboard.php:204 src/Admin/Dashboard.php:287
+#: src/Admin/Dashboard.php:204 src/Admin/Dashboard.php:292
 msgid "Site-wide"
 msgstr "À l'échelle du site"
 
@@ -7541,7 +7492,7 @@ msgstr "À l'échelle du site"
 msgid "Site-wide AI discovery foundations"
 msgstr "Fondements de la découverte de l'IA à l'échelle du site"
 
-#: src/Admin/Dashboard.php:310
+#: src/Admin/Dashboard.php:340
 msgid "Site-wide or detected URL"
 msgstr "URL détectée ou à l'échelle du site"
 
@@ -7553,16 +7504,16 @@ msgstr "Plan du site"
 msgid "Smart defaults"
 msgstr "Paramètres par défaut intelligents"
 
-#: src/Admin/Editor.php:537
+#: src/Admin/Editor.php:663
 msgid "Smart internal links"
 msgstr "Liens internes intelligents"
 
-#: src/Admin/Editor.php:323 src/Admin/Editor.php:400
+#: src/Admin/Editor.php:441 src/Admin/Editor.php:518
 msgid "Smart SEO Finisher"
 msgstr "Finisseur SEO intelligent"
 
 #. translators: %s: Date and time when the metadata snapshot was saved.
-#: src/Admin/Editor.php:436
+#: src/Admin/Editor.php:554
 #, php-format
 msgid "Snapshot saved %s"
 msgstr "Instantané enregistré %s"
@@ -7584,30 +7535,30 @@ msgstr "Répéter 7 jours"
 msgid "Snoozed"
 msgstr "Répété"
 
-#: src/Admin/Editor.php:182 src/Admin/Editor.php:193
+#: src/Admin/Editor.php:292 src/Admin/Editor.php:303
 msgid "Social"
 msgstr "Sociale"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:314
-#: src/Admin/Editor.php:394
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:432
+#: src/Admin/Editor.php:512
 msgid "Social description"
 msgstr "Description sociale"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:315
-#: src/Admin/Editor.php:395
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:433
+#: src/Admin/Editor.php:513
 msgid "Social image"
 msgstr "Image sociale"
 
-#: src/Admin/Editor.php:236
+#: src/Admin/Editor.php:353
 msgid "Social preview"
 msgstr "Aperçu social"
 
-#: src/Admin/Editor.php:236
+#: src/Admin/Editor.php:353
 msgid "Social sharing"
 msgstr "Partage social"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:313
-#: src/Admin/Editor.php:393
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:431
+#: src/Admin/Editor.php:511
 msgid "Social title"
 msgstr "Titre social"
 
@@ -7646,7 +7597,7 @@ msgstr "Commencer d'abord une expérience"
 msgid "start here"
 msgstr "commence ici"
 
-#: src/Admin/Editor.php:204
+#: src/Admin/Editor.php:314
 msgid "Start here"
 msgstr "Commencez ici"
 
@@ -7755,7 +7706,7 @@ msgstr "Une expertise forte et connectée"
 msgid "Structured data"
 msgstr "Données structurées"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "Structured data (schema)"
 msgstr "Données structurées (schéma)"
 
@@ -7768,7 +7719,7 @@ msgstr ""
 "une page éligible à des fonctionnalités, mais ne garantit pas leur "
 "apparition."
 
-#: src/Admin/Editor.php:553 src/Admin/InternalLinkGraphPage.php:32
+#: src/Admin/Editor.php:679 src/Admin/InternalLinkGraphPage.php:32
 msgid "Suggested anchor:"
 msgstr "Ancre suggérée :"
 
@@ -7782,11 +7733,11 @@ msgstr "Approche suggérée"
 msgid "Suggested first move: %s"
 msgstr "Premier mouvement suggéré : %s"
 
-#: src/Admin/Editor.php:101 src/Admin/Editor.php:537
+#: src/Admin/Editor.php:102 src/Admin/Editor.php:663
 msgid "suggestions"
 msgstr "suggestions"
 
-#: src/Admin/Editor.php:231
+#: src/Admin/Editor.php:348
 msgid ""
 "Summarize the page accurately and explain its value. Roughly 120–160 "
 "characters often fit common snippets, but search engines may show more, less"
@@ -7812,11 +7763,11 @@ msgstr "Champs pris en charge"
 msgid "Supporting references"
 msgstr "Références à l’appui"
 
-#: src/Admin/Editor.php:338
+#: src/Admin/Editor.php:456
 msgid "System"
 msgstr "Système"
 
-#: src/Admin/Dashboard.php:383
+#: src/Admin/Dashboard.php:413
 msgid "System health"
 msgstr "Santé du système"
 
@@ -7836,7 +7787,7 @@ msgstr "Cible"
 msgid "Target redirects again"
 msgstr "Cibler à nouveau les redirections"
 
-#: src/Admin/LinkIntelligencePage.php:21 src/Admin/SitemapPage.php:35
+#: src/Admin/LinkIntelligencePage.php:24 src/Admin/SitemapPage.php:35
 msgid "Taxonomies"
 msgstr "Taxonomies"
 
@@ -7848,7 +7799,7 @@ msgstr ""
 "Les archives taxonomiques telles que les catégories et les groupes de "
 "produits peuvent être contrôlées indépendamment."
 
-#: src/Admin/Navigation.php:180
+#: src/Admin/Navigation.php:183
 msgid "Technical"
 msgstr "Technique"
 
@@ -7857,13 +7808,13 @@ msgid "Technical foundation"
 msgstr "Base technique"
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:278
+#: src/Admin/Dashboard.php:283
 msgid "Technical scan"
 msgstr "Analyse technique"
 
-#: src/Admin/Dashboard.php:270 src/Admin/Dashboard.php:314
+#: src/Admin/Dashboard.php:270 src/Admin/Dashboard.php:344
 #: src/Admin/Navigation.php:14 src/Admin/Navigation.php:39
-#: src/Admin/Navigation.php:185 src/Admin/SeoGuidePage.php:36
+#: src/Admin/Navigation.php:188 src/Admin/SeoGuidePage.php:36
 #: src/Admin/TechnicalAuditPage.php:26
 msgid "Technical SEO"
 msgstr "Référencement technique"
@@ -7876,7 +7827,7 @@ msgstr "SEO technique et inspecteur de rendu"
 msgid "Technical SEO issue"
 msgstr "Problème de référencement technique"
 
-#: src/Admin/Navigation.php:14 src/Admin/Navigation.php:181
+#: src/Admin/Navigation.php:14 src/Admin/Navigation.php:184
 msgid "Technical SEO workspace"
 msgstr "Espace de travail technique de référencement"
 
@@ -8031,7 +7982,7 @@ msgstr ""
 "La première page possède environ %s%% de visibilité mesurée. Renforcez-le "
 "avant d’envisager une consolidation."
 
-#: src/Admin/Editor.php:212
+#: src/Admin/Editor.php:322
 msgid ""
 "The live result is advisory. The saved audit is recalculated on the server "
 "when the page is saved."
@@ -8061,7 +8012,7 @@ msgid ""
 msgstr ""
 "La page a un objectif clair et répond aux besoins probables du visiteur."
 
-#: src/Admin/Dashboard.php:405
+#: src/Admin/Dashboard.php:435
 msgid "The page is not blocked by a WWB noindex directive."
 msgstr "La page n'est pas bloquée par une directive WWB noindex."
 
@@ -8073,7 +8024,7 @@ msgstr "La page n'est pas éligible pour le plan du site XML."
 msgid "The page plan could not be saved."
 msgstr "Le plan de page n'a pas pu être enregistré."
 
-#: src/Admin/Dashboard.php:406
+#: src/Admin/Dashboard.php:436
 msgid ""
 "The page points search engines to another website as the preferred version. "
 "Confirm that this is intentional."
@@ -8081,7 +8032,7 @@ msgstr ""
 "La page pointe les moteurs de recherche vers un autre site Web comme version"
 " préférée. Confirmez que c'est intentionnel."
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid ""
 "The preferred address when the same or very similar content can be reached "
 "through more than one URL."
@@ -8093,11 +8044,11 @@ msgstr ""
 msgid "The preferred URL changes away from the page itself."
 msgstr "L'URL préférée change en dehors de la page elle-même."
 
-#: src/Admin/Dashboard.php:406
+#: src/Admin/Dashboard.php:436
 msgid "The preferred URL is on this website."
 msgstr "L'URL préférée est sur ce site Web."
 
-#: src/Admin/Editor.php:233
+#: src/Admin/Editor.php:350
 msgid ""
 "The preview may show only two lines, like a search result. The complete "
 "metadata remains visible and editable in the field above."
@@ -8114,7 +8065,7 @@ msgstr ""
 "La file d'attente de recommandations terminée précédemment reste disponible "
 "pendant l'exécution de cette analyse."
 
-#: src/Admin/Dashboard.php:404
+#: src/Admin/Dashboard.php:434
 msgid "The public address inspected by this local check."
 msgstr "L'adresse publique inspectée par ce contrôle local."
 
@@ -8160,7 +8111,7 @@ msgstr ""
 "Le score reflète uniquement les signaux locaux observables. Il ne garantit "
 "jamais l’inclusion, la citation ou le classement dans un système d’IA."
 
-#: src/Admin/Editor.php:205
+#: src/Admin/Editor.php:315
 msgid ""
 "The score summarizes core technical checks. Blue recommendations such as "
 "title length, content depth and link opportunities are advisory and do not "
@@ -8178,7 +8129,7 @@ msgstr ""
 "Le secret et les jetons OAuth sont cryptés avant stockage à l’aide des clés "
 "d’authentification de cette installation WordPress."
 
-#: src/Admin/Editor.php:97
+#: src/Admin/Editor.php:98
 msgid "The selected AI improvements were saved with the page."
 msgstr ""
 "Les améliorations de l'IA sélectionnées ont été enregistrées avec la page."
@@ -8187,7 +8138,7 @@ msgstr ""
 msgid "The selected content has no public URL."
 msgstr "Le contenu sélectionné n'a pas d'URL publique."
 
-#: src/Admin/Dashboard.php:392 src/Analysis/IndexIntelligence.php:69
+#: src/Admin/Dashboard.php:422 src/Analysis/IndexIntelligence.php:69
 msgid "The selected content is not published."
 msgstr "Le contenu sélectionné n'est pas publié."
 
@@ -8204,7 +8155,7 @@ msgstr "La modification SEO sélectionnée n'a pas pu être restaurée."
 msgid "The selected SEO change is no longer available."
 msgstr "La modification SEO sélectionnée n'est plus disponible."
 
-#: src/Admin/Editor.php:94
+#: src/Admin/Editor.php:95
 msgid "The selected SEO recommendations were saved with the page."
 msgstr ""
 "Les recommandations SEO sélectionnées ont été enregistrées avec la page."
@@ -8213,7 +8164,7 @@ msgstr ""
 msgid "The selected SEO revision no longer exists."
 msgstr "La révision SEO sélectionnée n'existe plus."
 
-#: src/Admin/Editor.php:128
+#: src/Admin/Editor.php:129
 msgid "The SEO version could not be restored."
 msgstr "La version SEO n'a pas pu être restaurée."
 
@@ -8332,7 +8283,7 @@ msgstr ""
 "amélioration réalisable. Les recommandations sont des orientations et non "
 "des garanties de classement."
 
-#: src/Admin/Editor.php:245
+#: src/Admin/Editor.php:362
 msgid ""
 "These shortcodes always produce visible HTML. FAQ and how-to markup is added"
 " only when the matching visible content is present."
@@ -8417,7 +8368,7 @@ msgid "This page lost %s%% of its clicks compared with the previous period."
 msgstr ""
 "Cette page a perdu %s%% de ses clics par rapport à la période précédente."
 
-#: src/Admin/Editor.php:528
+#: src/Admin/Editor.php:654
 msgid ""
 "This preview shows the saved main node. Save the page after editing fields "
 "to refresh it. The public graph also connects the site, organization, page "
@@ -8439,7 +8390,7 @@ msgstr ""
 "Cette proposition enregistrée réduirait le score contrôlable. Jetez-le et "
 "exécutez une nouvelle analyse avec les sauvegardes corrigées."
 
-#: src/Admin/Dashboard.php:408
+#: src/Admin/Dashboard.php:438
 msgid ""
 "This verdict checks local configuration only; search engines make the final "
 "indexing decision."
@@ -8500,7 +8451,7 @@ msgstr "Plan du sujet"
 msgid "Topic:"
 msgstr "Sujet:"
 
-#: src/Admin/Navigation.php:173
+#: src/Admin/Navigation.php:176
 msgid "Topical authority"
 msgstr "Autorité thématique"
 
@@ -8578,16 +8529,6 @@ msgstr ""
 msgid "Turn the idea into a practical digital solution"
 msgstr "Transformez l’idée en une solution numérique pratique"
 
-#: src/Admin/Editor.php:448
-msgid ""
-"Turn the saved page into one reviewable SEO, AIO, GEO and AEO improvement "
-"package. Preview every change, apply only what you approve, and save the "
-"page yourself."
-msgstr ""
-"Transformez la page enregistrée en un package d'amélioration SEO, AIO, GEO "
-"et AEO consultable. Prévisualisez chaque modification, appliquez uniquement "
-"ce que vous approuvez et enregistrez la page vous-même."
-
 #: src/Admin/GrowthCenterPage.php:71
 msgid ""
 "Turn verified organic decline into a calm, prioritized workflow—then measure"
@@ -8614,7 +8555,7 @@ msgstr ""
 "Démarrez une mission, résolvez le problème et laissez WWB confirmer le "
 "résultat."
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "Two or more pages may be trying to answer the same search need."
 msgstr ""
 "Deux pages ou plus peuvent tenter de répondre au même besoin de recherche."
@@ -8632,7 +8573,7 @@ msgstr ""
 msgid "Type"
 msgstr "Taper"
 
-#: src/Admin/SchemaDefaultsPage.php:40
+#: src/Admin/SchemaDefaultsPage.php:46
 msgid ""
 "Type can be eligible for a Google rich result when all required visible "
 "information is present."
@@ -8652,7 +8593,7 @@ msgstr "pages indisponibles"
 msgid "uncertain"
 msgstr "incertain"
 
-#: src/Admin/Navigation.php:174
+#: src/Admin/Navigation.php:177
 msgid "Understand how authority and navigation flow between pages."
 msgstr ""
 "Comprenez comment l'autorité et la navigation circulent entre les pages."
@@ -8665,7 +8606,7 @@ msgstr "COMPRENDRE LA PRIORITÉ"
 msgid "UNDERSTAND THE AUDIT"
 msgstr "COMPRENDRE L'AUDIT"
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "Undo applied changes"
 msgstr "Annuler les modifications appliquées"
 
@@ -8684,7 +8625,7 @@ msgstr "Dimension de la Search Console non prise en charge."
 #. translators: %d: number of selected content items.
 #: src/Admin/ContentPortfolioPage.php:176
 #: src/Admin/ContentPortfolioPage.php:230 src/Admin/Dashboard.php:93
-#: src/Admin/Dashboard.php:301 src/Admin/SchemaHealthPage.php:45
+#: src/Admin/Dashboard.php:331 src/Admin/SchemaHealthPage.php:45
 #: src/Admin/TechnicalAuditPage.php:142 src/Core/NotFoundMonitor.php:86
 msgid "Untitled"
 msgstr "Sans titre"
@@ -8740,7 +8681,7 @@ msgstr "URL/contact"
 msgid "URL inspection"
 msgstr "Inspection des URL"
 
-#: src/Admin/Editor.php:237
+#: src/Admin/Editor.php:354
 msgid "Use a clear social title, or leave this empty to reuse the SEO title."
 msgstr ""
 "Utilisez un titre social clair ou laissez ce champ vide pour réutiliser le "
@@ -8768,7 +8709,7 @@ msgstr ""
 msgid "Use AI tools"
 msgstr "Utiliser des outils d'IA"
 
-#: src/Admin/Editor.php:238
+#: src/Admin/Editor.php:355
 msgid ""
 "Use an accurate social summary, or leave this empty to reuse the meta "
 "description."
@@ -8780,7 +8721,7 @@ msgstr ""
 msgid "Use Autopilot for safe preparation"
 msgstr "Utilisez le pilote automatique pour une préparation en toute sécurité"
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "Use Autopilot only when a safe improvement can be prepared for review."
 msgstr ""
 "Utilisez Autopilot uniquement lorsqu’une amélioration sûre peut être "
@@ -8810,7 +8751,7 @@ msgstr ""
 "Utilisez des niveaux de titre pour décrire la hiérarchie du contenu, et non "
 "la taille visuelle."
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "Use Impact Lab for important changes you want to measure."
 msgstr ""
 "Utilisez Impact Lab pour les changements importants que vous souhaitez "
@@ -8824,7 +8765,7 @@ msgstr ""
 "Utilisez-le pour une métadonnée importante ou un changement de contenu "
 "lorsque vous souhaitez apprendre du résultat."
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid ""
 "Use it when you need a specialist tool rather than the everyday priority "
 "queue."
@@ -8870,7 +8811,7 @@ msgstr ""
 "Utilisez les preuves facultatives de la Search Console, les contrôles de "
 "préparation à l’IA et les flux de travail assistés."
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "Use Overview to understand the current state."
 msgstr "Utilisez Présentation pour comprendre l’état actuel."
 
@@ -8911,7 +8852,7 @@ msgstr ""
 "Utilisez les mots que votre public comprend, mais écrivez naturellement. La "
 "répétition ne rend pas une page inutile plus utile."
 
-#: src/Admin/Editor.php:251
+#: src/Admin/Editor.php:368
 msgid ""
 "Use these controls only when the page needs a different canonical or "
 "indexing directive."
@@ -8931,7 +8872,7 @@ msgstr ""
 "Utilisez des identifiants uniques pour garantir la fiabilité des ancres, des"
 " étiquettes et des technologies d’assistance."
 
-#: src/Admin/Editor.php:228
+#: src/Admin/Editor.php:338
 msgid ""
 "Used only to rank recommendations. It does not change metadata, content or "
 "rankings by itself."
@@ -8978,7 +8919,7 @@ msgstr ""
 "WordPress AI lorsqu'il est pris en charge, ou la solution de secours OpenAI "
 "configurée."
 
-#: src/Admin/Editor.php:411
+#: src/Admin/Editor.php:529
 msgid "Uses the clearest relevant heading and applies every selected field."
 msgstr ""
 "Utilise le titre pertinent le plus clair et applique chaque champ "
@@ -9026,7 +8967,7 @@ msgstr "Profils vérifiés"
 msgid "Version %s — Release"
 msgstr "Version %s — Version"
 
-#: src/Admin/CannibalizationPage.php:76 src/Admin/Editor.php:558
+#: src/Admin/CannibalizationPage.php:76 src/Admin/Editor.php:684
 msgid "View"
 msgstr "Voir"
 
@@ -9038,7 +8979,7 @@ msgid_plural "View %d mapped pages"
 msgstr[0] "Afficher la page cartographiée %d"
 msgstr[1] "Afficher les pages cartographiées %d"
 
-#: src/Admin/Editor.php:207
+#: src/Admin/Editor.php:317
 msgid "View all checks"
 msgstr "Voir tous les chèques"
 
@@ -9053,7 +8994,7 @@ msgstr "Afficher les liens"
 msgid "View page"
 msgstr "Afficher la page"
 
-#: src/Admin/Dashboard.php:413
+#: src/Admin/Dashboard.php:443
 msgid "View published page"
 msgstr "Afficher la page publiée"
 
@@ -9118,12 +9059,12 @@ msgstr "En attente de données"
 msgid "Warnings"
 msgstr "Avertissements"
 
-#: src/Admin/Editor.php:262
+#: src/Admin/Editor.php:379
 msgid "Watching for SEO regressions before Update or Publish."
 msgstr ""
 "Surveiller les régressions SEO avant la mise à jour ou la publication."
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid ""
 "Ways of making clear, accurate content easier for answer engines and AI-"
 "assisted search to understand. They do not guarantee inclusion."
@@ -9203,7 +9144,7 @@ msgstr "Quand c'est utile"
 msgid "Where to improve first"
 msgstr "Où s'améliorer en premier"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid ""
 "Whether the page is allowed and technically prepared to appear in search. It"
 " does not confirm that Google has indexed it."
@@ -9240,7 +9181,7 @@ msgstr "Pourquoi cela doit être révisé"
 msgid "Why this plugin exists"
 msgstr "Pourquoi ce plugin existe"
 
-#: src/Admin/Editor.php:403
+#: src/Admin/Editor.php:521
 msgid "Why this verdict?"
 msgstr "Pourquoi ce jugement ?"
 
@@ -9277,12 +9218,12 @@ msgid "WordPress block content"
 msgstr "WordPress bloque le contenu"
 
 #. translators: %s: Local time when WordPress saved the page.
-#: src/Admin/Editor.php:367
+#: src/Admin/Editor.php:485
 #, php-format
 msgid "WordPress confirmed the save at %s."
 msgstr "WordPress a confirmé la sauvegarde sur %s."
 
-#: src/Admin/Editor.php:89
+#: src/Admin/Editor.php:90
 msgid "WordPress could not confirm the save."
 msgstr "WordPress n'a pas pu confirmer la sauvegarde."
 
@@ -9302,7 +9243,7 @@ msgstr "Version WordPress"
 msgid "Worldwide"
 msgstr "Mondial"
 
-#: src/Admin/Editor.php:220
+#: src/Admin/Editor.php:330
 msgid "Write a clear promise for searchers and preview it while you work."
 msgstr ""
 "Rédigez une promesse claire pour les chercheurs et prévisualisez-la pendant "
@@ -9326,7 +9267,7 @@ msgstr ""
 "Search Console pour obtenir des preuves de requêtes et d'impressions "
 "réelles."
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid "WWB can include this page in the WordPress XML sitemap."
 msgstr "WWB peut inclure cette page dans le plan du site XML WordPress."
 
@@ -9364,7 +9305,7 @@ msgstr ""
 msgid "WWB does"
 msgstr "WWB fait"
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid "WWB groups related tools here and keeps their reports separate."
 msgstr ""
 "WWB regroupe ici les outils associés et conserve leurs rapports séparés."
@@ -9385,7 +9326,7 @@ msgstr ""
 "WWB enregistre l'état avant et compare des périodes de mesure égales lorsque"
 " des preuves sont disponibles."
 
-#: src/Admin/Navigation.php:107
+#: src/Admin/Navigation.php:110
 msgid ""
 "WWB reports evidence and recommendations. You remain in control, and no "
 "score can guarantee rankings."
@@ -9429,7 +9370,7 @@ msgstr ""
 "WWB SEO a créé une redirection 301 de %1$s vers %2$s car le lien permanent a"
 " changé."
 
-#: src/Admin/Editor.php:84
+#: src/Admin/Editor.php:85
 msgid "WWB SEO is synchronized with the saved WordPress page."
 msgstr "WWB SEO est synchronisé avec la page WordPress enregistrée."
 
@@ -9489,7 +9430,7 @@ msgstr "WWB SEO nécessite WordPress 6.0 ou une version plus récente."
 msgid "WWB SEO setup"
 msgstr "Configuration du référencement WWB"
 
-#: src/Admin/Editor.php:330
+#: src/Admin/Editor.php:448
 msgid ""
 "WWB stores up to 20 SEO versions for this page. Add an optional note before "
 "saving to remember why the change was made."
@@ -9528,16 +9469,16 @@ msgstr ""
 "WWB créera un index local et privé de liens entre les pages publiées. Aucun "
 "contenu n'est envoyé nulle part."
 
-#: src/Admin/Navigation.php:96
+#: src/Admin/Navigation.php:99
 msgid "WWB workflow"
 msgstr "Flux de travail WWB"
 
-#: src/Admin/Navigation.php:189 src/Admin/SitemapPage.php:13
+#: src/Admin/Navigation.php:192 src/Admin/SitemapPage.php:13
 #: src/Admin/SitemapPage.php:23
 msgid "XML sitemap"
 msgstr "Plan du site XML"
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid "Yes"
 msgstr "Oui"
 
@@ -9561,7 +9502,7 @@ msgstr ""
 msgid "You are not allowed to manage SEO access."
 msgstr "Vous n'êtes pas autorisé à gérer l'accès SEO."
 
-#: src/Admin/Editor.php:297
+#: src/Admin/Editor.php:415
 msgid "You are not allowed to restore SEO versions for this content."
 msgstr ""
 "Vous n'êtes pas autorisé à restaurer les versions SEO pour ce contenu."
@@ -9600,7 +9541,7 @@ msgstr ""
 "Vous décidez si la recommandation convient à la page. Démarrez, suspendez-le"
 " ou ignorez-le sans modifier automatiquement le site Web."
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "You stay in control."
 msgstr "Vous gardez le contrôle."
 
@@ -9608,7 +9549,7 @@ msgstr "Vous gardez le contrôle."
 msgid "Your best next actions"
 msgstr "Vos meilleures prochaines actions"
 
-#: src/Admin/Editor.php:90
+#: src/Admin/Editor.php:91
 msgid ""
 "Your changes remain in the editor. Check the WordPress error and try Update "
 "again."
@@ -9628,7 +9569,7 @@ msgstr "vos clients idéaux"
 msgid "Your next three SEO missions"
 msgstr "Vos trois prochaines missions SEO"
 
-#: src/Admin/Editor.php:204
+#: src/Admin/Editor.php:314
 msgid "Your page at a glance"
 msgstr "Votre page en un coup d'œil"
 
@@ -9721,11 +9662,11 @@ msgstr ""
 "obligations en matière de confidentialité avant d'activer cette "
 "fonctionnalité."
 
-#: src/Admin/Editor.php:449
+#: src/Admin/Editor.php:567
 msgid "Evidence-driven strategy"
 msgstr "Stratégie fondée sur des données probantes"
 
-#: src/Admin/Editor.php:449
+#: src/Admin/Editor.php:567
 msgid ""
 "WWB combines the saved page with available read-only Search Console queries."
 " It never invents search volume or ranking data."
@@ -9734,11 +9675,11 @@ msgstr ""
 "seule dans la Search Console. Il n’invente jamais le volume de recherche ou "
 "les données de classement."
 
-#: src/Admin/Editor.php:449
+#: src/Admin/Editor.php:567
 msgid "Include live competitor research"
 msgstr "Inclure une recherche en direct sur les concurrents"
 
-#: src/Admin/Editor.php:449
+#: src/Admin/Editor.php:567
 msgid ""
 "Optional: allows the configured AI provider to search the web and inspect "
 "current competitor patterns. Results require human review."
@@ -9747,26 +9688,22 @@ msgstr ""
 "et d'inspecter les modèles actuels des concurrents. Les résultats "
 "nécessitent un examen humain."
 
-#: src/Admin/Editor.php:450
-msgid "Build keyword & metadata strategy"
-msgstr "Élaborer une stratégie de mots clés et de métadonnées"
-
-#: src/Admin/LinkIntelligencePage.php:10 src/Admin/Navigation.php:192
+#: src/Admin/LinkIntelligencePage.php:10 src/Admin/Navigation.php:195
 msgid "Link Intelligence"
 msgstr "Analyse des liens"
 
-#: src/Admin/LinkIntelligencePage.php:17
+#: src/Admin/LinkIntelligencePage.php:20
 msgid ""
 "Link intelligence refreshed. Review the highest-priority evidence first."
 msgstr ""
 "Intelligence des liens actualisée. Examinez d’abord les preuves les plus "
 "prioritaires."
 
-#: src/Admin/LinkIntelligencePage.php:18
+#: src/Admin/LinkIntelligencePage.php:21
 msgid "Build the first link baseline"
 msgstr "Construire la première référence de lien"
 
-#: src/Admin/LinkIntelligencePage.php:18
+#: src/Admin/LinkIntelligencePage.php:21
 msgid ""
 "Start locally. External checks are optional and limited to keep the scan "
 "considerate and fast."
@@ -9774,94 +9711,94 @@ msgstr ""
 "Commencez localement. Les vérifications externes sont facultatives et "
 "limitées pour que l’analyse soit réfléchie et rapide."
 
-#: src/Admin/LinkIntelligencePage.php:20
+#: src/Admin/LinkIntelligencePage.php:23
 msgid "sources inspected"
 msgstr "sources inspectées"
 
-#: src/Admin/LinkIntelligencePage.php:20
+#: src/Admin/LinkIntelligencePage.php:23
 msgid "link placements"
 msgstr "emplacements de liens"
 
-#: src/Admin/LinkIntelligencePage.php:20
+#: src/Admin/LinkIntelligencePage.php:23
 msgid "broken or unsafe"
 msgstr "cassé ou dangereux"
 
-#: src/Admin/LinkIntelligencePage.php:20
+#: src/Admin/LinkIntelligencePage.php:23
 msgid "review decisions"
 msgstr "revoir les décisions"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Severity"
 msgstr "Gravité"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "All findings"
 msgstr "Tous les résultats"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Found in"
 msgstr "Trouvé dans"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Every source"
 msgstr "Chaque source"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Posts and pages"
 msgstr "Articles et pages"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Menus"
 msgstr "Menus"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Author bios"
 msgstr "Biographies des auteurs"
 
 #. translators: %s: UTC timestamp.
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 #, php-format
 msgid "Last scan: %s UTC"
 msgstr "Dernière analyse :%sUTC"
 
 #. translators: %s: UTC timestamp.
-#: src/Admin/LinkIntelligencePage.php:22
+#: src/Admin/LinkIntelligencePage.php:25
 msgid "Prioritized link findings"
 msgstr "Résultats de liens prioritaires"
 
 #. translators: %s: UTC timestamp.
-#: src/Admin/LinkIntelligencePage.php:22
+#: src/Admin/LinkIntelligencePage.php:25
 msgid "No findings in this view"
 msgstr "Aucun résultat dans cette vue"
 
 #. translators: %s: UTC timestamp.
-#: src/Admin/LinkIntelligencePage.php:22
+#: src/Admin/LinkIntelligencePage.php:25
 msgid "Change the filters or run a fresh scan after editing the site."
 msgstr ""
 "Modifiez les filtres ou lancez une nouvelle analyse après avoir modifié le "
 "site."
 
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 msgid "Fix"
 msgstr "Réparer"
 
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 msgid "Found in:"
 msgstr "Trouvé dans :"
 
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 msgid "Open exact source"
 msgstr "Ouvrir la source exacte"
 
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 msgid "Test destination"
 msgstr "Destination des tests"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Link Intelligence Center"
 msgstr "Centre d’analyse des liens"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid ""
 "Find where a link lives, understand why it matters and repair the highest-"
 "impact destinations first."
@@ -9869,58 +9806,58 @@ msgstr ""
 "Trouvez où se trouve un lien, comprenez pourquoi il est important et réparez"
 " en premier les destinations les plus impactantes."
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Also check up to 50 external destinations"
 msgstr "Consultez également jusqu'à 50 destinations externes"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Scan link sources"
 msgstr "Scanner les sources des liens"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Discover"
 msgstr "Découvrir"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Content, menus, taxonomies and author bios."
 msgstr "Contenu, menus, taxonomies et biographies des auteurs."
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Prioritize"
 msgstr "Prioriser"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Broken internal paths appear before optional reviews."
 msgstr ""
 "Les chemins internes brisés apparaissent avant les révisions facultatives."
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Open the source"
 msgstr "Ouvrir la source"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Every finding identifies where the link was found."
 msgstr "Chaque résultat identifie l'endroit où le lien a été trouvé."
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Verify"
 msgstr "Vérifier"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Run the scan again after meaningful changes."
 msgstr "Exécutez à nouveau l'analyse après des modifications significatives."
 
-#: src/Admin/Navigation.php:187
+#: src/Admin/Navigation.php:190
 msgid "Taxonomy & languages"
 msgstr "Taxonomie et langues"
 
-#: src/Admin/Navigation.php:187
+#: src/Admin/Navigation.php:190
 msgid "Review archive metadata and multilingual SEO consistency."
 msgstr ""
 "Vérifiez les métadonnées des archives et la cohérence du référencement "
 "multilingue."
 
-#: src/Admin/Navigation.php:192
+#: src/Admin/Navigation.php:195
 msgid ""
 "Find broken destinations and the exact content, menu, term or profile that "
 "contains them."
@@ -9928,11 +9865,11 @@ msgstr ""
 "Recherchez les destinations interrompues et le contenu exact, le menu, le "
 "terme ou le profil qui les contient."
 
-#: src/Admin/Navigation.php:204
+#: src/Admin/Navigation.php:207
 msgid "AI & agent access"
 msgstr "Accès à l'IA et aux agents"
 
-#: src/Admin/Navigation.php:204
+#: src/Admin/Navigation.php:207
 msgid ""
 "Control permission-aware, read-only SEO abilities for compatible tools."
 msgstr ""
@@ -10077,15 +10014,15 @@ msgstr "L’API Abilities est prête"
 msgid "Requires WordPress 6.9+"
 msgstr "Nécessite WordPress 6.9+"
 
-#: src/Admin/SEOAbilitiesPage.php:16
+#: src/Admin/SEOAbilitiesPage.php:17
 msgid "SEO ability controls saved."
 msgstr "Contrôles de capacité SEO enregistrés."
 
-#: src/Admin/SEOAbilitiesPage.php:17
+#: src/Admin/SEOAbilitiesPage.php:18
 msgid "Private by permission, transparent by design"
 msgstr "Privé par autorisation, transparent par conception"
 
-#: src/Admin/SEOAbilitiesPage.php:17
+#: src/Admin/SEOAbilitiesPage.php:18
 msgid ""
 "These abilities never publish, edit, delete or start a scan. WordPress "
 "checks the current user’s WWB report permission for every request."
@@ -10094,53 +10031,53 @@ msgstr ""
 "une analyse. WordPress vérifie l'autorisation de rapport WWB de "
 "l'utilisateur actuel pour chaque demande."
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Site SEO summary"
 msgstr "Résumé du référencement du site"
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Latest technical, link and taxonomy-language evidence counts."
 msgstr ""
 "Derniers décomptes de preuves techniques, de liens et de langage "
 "taxonomique."
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Page SEO evidence"
 msgstr "Preuve de référencement de page"
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Saved metadata and index controls for one post the user can edit."
 msgstr ""
 "Métadonnées enregistrées et contrôles d'index pour une publication que "
 "l'utilisateur peut modifier."
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Link intelligence report"
 msgstr "Rapport de renseignement sur les liens"
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Latest prioritized link findings without triggering network requests."
 msgstr ""
 "Dernières découvertes de liens prioritaires sans déclencher de requêtes "
 "réseau."
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Taxonomy and language report"
 msgstr "Rapport sur la taxonomie et la langue"
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Latest archive and multilingual consistency findings."
 msgstr "Derniers résultats d’archives et de cohérence multilingue."
 
-#: src/Admin/SEOAbilitiesPage.php:19
+#: src/Admin/SEOAbilitiesPage.php:20
 msgid "Read only"
 msgstr "Lecture seule"
 
-#: src/Admin/SEOAbilitiesPage.php:20
+#: src/Admin/SEOAbilitiesPage.php:21
 msgid "Save ability controls"
 msgstr "Enregistrer les contrôles de capacité"
 
-#: src/Admin/SEOAbilitiesPage.php:20
+#: src/Admin/SEOAbilitiesPage.php:21
 msgid ""
 "Disabled abilities disappear from WordPress discovery after the next "
 "request."
@@ -10172,15 +10109,15 @@ msgstr ""
 msgid "Analyze taxonomies and languages"
 msgstr "Analyser les taxonomies et les langues"
 
-#: src/Admin/TaxonomyLanguagePage.php:16
+#: src/Admin/TaxonomyLanguagePage.php:17
 msgid "Taxonomy and language evidence refreshed."
 msgstr "Taxonomie et preuves linguistiques actualisées."
 
-#: src/Admin/TaxonomyLanguagePage.php:17
+#: src/Admin/TaxonomyLanguagePage.php:18
 msgid "Create a reliable archive baseline"
 msgstr "Créer une base de référence d'archives fiable"
 
-#: src/Admin/TaxonomyLanguagePage.php:17
+#: src/Admin/TaxonomyLanguagePage.php:18
 msgid ""
 "WWB will review public taxonomies and, when available, translation "
 "relationships from Polylang or WPML."
@@ -10188,27 +10125,27 @@ msgstr ""
 "WWB examinera les taxonomies publiques et, le cas échéant, les relations de "
 "traduction depuis Polylang ou WPML."
 
-#: src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "public terms"
 msgstr "conditions publiques"
 
-#: src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "language evidence"
 msgstr "preuve linguistique"
 
-#: src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "detected locales"
 msgstr "paramètres régionaux détectés"
 
-#: src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "decisions to review"
 msgstr "décisions à réviser"
 
-#: src/Admin/TaxonomyLanguagePage.php:19
+#: src/Admin/TaxonomyLanguagePage.php:20
 msgid "How to read this"
 msgstr "Comment lire ceci"
 
-#: src/Admin/TaxonomyLanguagePage.php:19
+#: src/Admin/TaxonomyLanguagePage.php:20
 msgid ""
 "Errors indicate contradictory signals. Reviews need a human decision. "
 "Opportunities are optional and do not reduce an SEO score."
@@ -10217,25 +10154,25 @@ msgstr ""
 "décision humaine. Les opportunités sont facultatives et ne réduisent pas un "
 "score SEO."
 
-#: src/Admin/TaxonomyLanguagePage.php:20
+#: src/Admin/TaxonomyLanguagePage.php:21
 msgid "No conflicts found"
 msgstr "Aucun conflit trouvé"
 
-#: src/Admin/TaxonomyLanguagePage.php:20
+#: src/Admin/TaxonomyLanguagePage.php:21
 msgid "The reviewed archive and language signals are internally consistent."
 msgstr ""
 "Les archives examinées et les signaux linguistiques sont cohérents en "
 "interne."
 
-#: src/Admin/TaxonomyLanguagePage.php:21
+#: src/Admin/TaxonomyLanguagePage.php:22
 msgid "Applies to:"
 msgstr "S'applique à :"
 
-#: src/Admin/TaxonomyLanguagePage.php:21
+#: src/Admin/TaxonomyLanguagePage.php:22
 msgid "Open exact item"
 msgstr "Ouvrir l'élément exact"
 
-#: src/Admin/TaxonomyLanguagePage.php:21
+#: src/Admin/TaxonomyLanguagePage.php:22
 msgid "View archive or page"
 msgstr "Afficher l'archive ou la page"
 
@@ -10501,3 +10438,276 @@ msgstr ""
 #: src/Core/SEOAbilities.php:29
 msgid "The requested post is unavailable."
 msgstr "Le message demandé n'est pas disponible."
+
+#: src/Admin/Editor.php:340
+msgid ""
+"Describe the page’s main subject in a short, natural phrase. This helps "
+"content, AI-readiness and keyword-map reviews agree on the same topic."
+msgstr ""
+"Décrivez le sujet principal de la page avec une expression courte et "
+"naturelle. Les analyses de contenu, de préparation à l’IA et de cartographie"
+" des mots-clés s’appuieront ainsi sur le même sujet."
+
+#: src/Admin/Editor.php:343
+msgid "Choose intent"
+msgstr "Choisir l’intention"
+
+#: src/Admin/Editor.php:343
+msgid "Informational"
+msgstr "Informationnelle"
+
+#: src/Admin/Editor.php:343
+msgid "Commercial research"
+msgstr "Recherche commerciale"
+
+#: src/Admin/Editor.php:343
+msgid "Transactional"
+msgstr "Transactionnelle"
+
+#: src/Admin/Editor.php:343
+msgid "Navigational"
+msgstr "Navigationnelle"
+
+#: src/Admin/Editor.php:346
+msgid ""
+"Choose what a visitor most likely wants to accomplish. WWB can recommend "
+"this in the whole-page optimization."
+msgstr ""
+"Choisissez ce que le visiteur souhaite probablement accomplir. WWB peut le "
+"recommander lors de l’optimisation de la page entière."
+
+#: src/Admin/Editor.php:566
+msgid "Whole-page AI optimization"
+msgstr "Optimisation IA de la page entière"
+
+#: src/Admin/Editor.php:566
+msgid "Optimize the whole page"
+msgstr "Optimiser toute la page"
+
+#: src/Admin/Editor.php:566
+msgid ""
+"Get one editable recommendation package for search metadata, social sharing,"
+" page topic, search intent, schema and useful content opportunities. Nothing"
+" changes until you approve it."
+msgstr ""
+"Obtenez un seul ensemble de recommandations modifiables pour les métadonnées"
+" de recherche, le partage social, le sujet de la page, l’intention de "
+"recherche, le schéma et les opportunités de contenu utiles. Rien ne change "
+"avant votre approbation."
+
+#: src/Admin/Editor.php:568
+msgid "Recommend everything for this page"
+msgstr "Tout recommander pour cette page"
+
+#: src/Admin/Editor.php:569
+msgid "Review and edit"
+msgstr "Vérifier et modifier"
+
+#: src/Admin/Editor.php:569
+msgid "Apply"
+msgstr "Appliquer"
+
+#: src/Admin/Editor.php:569
+msgid "Save page"
+msgstr "Enregistrer la page"
+
+#: src/Admin/Editor.php:569
+msgid "Your complete page package"
+msgstr "Votre ensemble complet pour la page"
+
+#: src/Admin/Editor.php:569
+msgid ""
+"Edit any proposed value directly below. Uncheck anything you do not want to "
+"use."
+msgstr ""
+"Modifiez directement ci-dessous toute valeur proposée. Décochez ce que vous "
+"ne souhaitez pas utiliser."
+
+#: src/Admin/Editor.php:569
+msgid "Indexing stays protected"
+msgstr "L’indexation reste protégée"
+
+#: src/Admin/Editor.php:569
+msgid ""
+"AI does not change robots directives or canonical URLs. Schema types are "
+"suggested, but factual schema details must come from information you verify."
+msgstr ""
+"L’IA ne modifie ni les directives robots ni les URL canoniques. Des types de"
+" schéma sont proposés, mais les informations factuelles du schéma doivent "
+"provenir de données que vous avez vérifiées."
+
+#: src/Admin/Editor.php:569
+msgid "Apply selected and save page"
+msgstr "Appliquer la sélection et enregistrer la page"
+
+#: src/Admin/Editor.php:569
+msgid "Apply without saving"
+msgstr "Appliquer sans enregistrer"
+
+#: src/Admin/Editor.php:569
+msgid ""
+"Every proposed value is editable. WordPress saves the approved package with "
+"the page and keeps its normal revision and permission checks."
+msgstr ""
+"Chaque valeur proposée est modifiable. WordPress enregistre l’ensemble "
+"approuvé avec la page et conserve ses contrôles habituels de révision et "
+"d’autorisation."
+
+#: src/Admin/Editor.php:605
+msgid "Enter business details once:"
+msgstr "Saisissez les informations de l’entreprise une seule fois :"
+
+#: src/Admin/Editor.php:605
+msgid ""
+"Reusable values from Schema defaults are inherited automatically. Leave a "
+"field empty to use the site default, or enter a value to override it only on"
+" this page."
+msgstr ""
+"Les valeurs réutilisables des réglages de schéma sont héritées "
+"automatiquement. Laissez un champ vide pour utiliser la valeur par défaut du"
+" site, ou saisissez une valeur qui remplacera celle-ci uniquement sur cette "
+"page."
+
+#: src/Admin/Editor.php:605
+msgid "Manage site defaults"
+msgstr "Gérer les valeurs par défaut du site"
+
+#: src/Admin/Editor.php:646
+msgid "Site default:"
+msgstr "Valeur par défaut du site :"
+
+#: src/Admin/SchemaDefaultsPage.php:23
+msgid ""
+"Set reusable business details once, then choose the most appropriate "
+"starting schema type for each public content type."
+msgstr ""
+"Définissez une seule fois les informations réutilisables de l’entreprise, "
+"puis choisissez le type de schéma de départ le plus adapté à chaque type de "
+"contenu public."
+
+#: src/Admin/SchemaDefaultsPage.php:27
+msgid "Enter once"
+msgstr "Saisir une seule fois"
+
+#: src/Admin/SchemaDefaultsPage.php:27
+msgid "Reusable business information"
+msgstr "Informations réutilisables de l’entreprise"
+
+#: src/Admin/SchemaDefaultsPage.php:27
+msgid ""
+"Pages inherit these values automatically. In the page editor, leave a field "
+"empty to keep using the site default or enter a different value for that "
+"page only."
+msgstr ""
+"Les pages héritent automatiquement de ces valeurs. Dans l’éditeur, laissez "
+"un champ vide pour conserver la valeur par défaut du site, ou saisissez une "
+"autre valeur uniquement pour cette page."
+
+#: src/Admin/SchemaDefaultsPage.php:32
+msgid "Content rules"
+msgstr "Règles de contenu"
+
+#: src/Admin/SchemaDefaultsPage.php:32
+msgid "Default schema by content type"
+msgstr "Schéma par défaut selon le type de contenu"
+
+#: src/Admin/SchemaDefaultsPage.php:32
+msgid ""
+"These choices provide a safe starting point. A schema type selected on an "
+"individual page always wins."
+msgstr ""
+"Ces choix constituent un point de départ sûr. Le type de schéma sélectionné "
+"sur une page individuelle est toujours prioritaire."
+
+#: src/Admin/SeoGuidePage.php:38
+msgid ""
+"Manage global behavior, metadata templates, reusable business schema "
+"details, access and migration."
+msgstr ""
+"Gérez le comportement global, les modèles de métadonnées, les informations "
+"de schéma réutilisables de l’entreprise, les accès et la migration."
+
+#: src/Admin/Editor.php:150 src/Admin/Editor.php:201
+msgid "Analyze SEO"
+msgstr "Analyser le SEO"
+
+#: src/Admin/Editor.php:154
+msgid "Now:"
+msgstr "Actuel :"
+
+#: src/Admin/Editor.php:206
+msgid "Current SEO score: %d out of 100"
+msgstr "Score SEO actuel : %d sur 100"
+
+#: src/Admin/Editor.php:155
+msgid "Potential:"
+msgstr "Potentiel :"
+
+#: src/Admin/Editor.php:156
+msgid "Improve SEO"
+msgstr "Améliorer le SEO"
+
+#: src/Admin/Editor.php:157
+msgid "Undo"
+msgstr "Annuler"
+
+#: src/Admin/Editor.php:158
+msgid "SEO improved"
+msgstr "SEO amélioré"
+
+#: src/Admin/Editor.php:159 src/Admin/Editor.php:222
+msgid "This page already has the strongest safe automatic result."
+msgstr "Cette page possède déjà le meilleur résultat automatique sûr."
+
+#: src/Admin/Editor.php:160
+msgid "The request could not be completed. Please try again."
+msgstr "La demande n’a pas pu être traitée. Veuillez réessayer."
+
+#: src/Admin/Editor.php:185
+msgid "WWB SEO"
+msgstr "WWB SEO"
+
+#: src/Admin/Editor.php:240
+msgid "No safe automatic changes are available for this page."
+msgstr ""
+"Aucune modification automatique sûre n’est disponible pour cette page."
+
+#: src/Admin/Editor.php:243
+msgid "Applied from the page-list SEO quick optimizer."
+msgstr "Appliqué depuis l’optimiseur SEO rapide de la liste des pages."
+
+#: src/Admin/Editor.php:253
+msgid "The quick-optimization backup is no longer available."
+msgstr "La sauvegarde de l’optimisation rapide n’est plus disponible."
+
+#: src/Admin/Editor.php:260
+msgid "Undid the page-list SEO quick optimization."
+msgstr "Optimisation SEO rapide de la liste des pages annulée."
+
+#: src/Admin/Editor.php:270
+msgid "You cannot optimize this page."
+msgstr "Vous ne pouvez pas optimiser cette page."
+
+#: src/Admin/Editor.php:151
+msgid "Analyzing..."
+msgstr "Analyse en cours..."
+
+#: src/Admin/Editor.php:152
+msgid "Improving..."
+msgstr "Amélioration en cours..."
+
+#: src/Admin/Editor.php:153
+msgid "Restoring..."
+msgstr "Restauration..."
+
+#: src/Admin/Editor.php:150 src/Admin/Editor.php:210
+msgid "Check safe potential"
+msgstr "Vérifier le potentiel sûr"
+
+#: src/Admin/Editor.php:213
+msgid "Improve with AI"
+msgstr "Améliorer avec l’IA"
+
+#: src/Admin/Editor.php:215
+msgid "Set up AI"
+msgstr "Configurer l’IA"

@@ -34,6 +34,12 @@ final class AnswerBlocks {
 			$attributes,
 			'wwbseo_answer'
 		);
+		// Older AI recommendations stored the English default explicitly, which
+		// bypassed WordPress translations on non-English sites. Treat that legacy
+		// value as the translatable default while preserving custom titles.
+		if ( 'Short answer' === trim( (string) $attributes['title'] ) ) {
+			$attributes['title'] = __( 'Short answer', 'wwb-seo-master' );
+		}
 		$id         = 'wwb-answer-' . substr( md5( (string) $attributes['title'] . $content ), 0, 10 );
 		$source     = esc_url( (string) $attributes['source'] );
 		return '<aside class="wwb-answer" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id . '-title' ) . '"><h2 id="' . esc_attr( $id . '-title' ) . '">' . esc_html( (string) $attributes['title'] ) . '</h2><div>' . wp_kses_post( wpautop( do_shortcode( $content ) ) ) . '</div>' . ( $source !== '' ? '<p class="wwb-answer-source"><a href="' . $source . '" rel="cite noopener">' . esc_html__( 'Source', 'wwb-seo-master' ) . '</a></p>' : '' ) . '</aside>';

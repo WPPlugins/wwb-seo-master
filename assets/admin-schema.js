@@ -24,7 +24,11 @@
 
     function value(panel, key) {
         var control = panel.querySelector('[name="wwb_schema[' + key + ']"]');
-        return control ? String(control.value || '').trim() : '';
+        if (!control) return '';
+        var direct = String(control.value || '').trim();
+        if (direct) return direct;
+        var field = control.closest('.wwb-schema-field');
+        return field ? String(field.dataset.defaultValue || '').trim() : '';
     }
 
     function showError(field, message) {
@@ -39,7 +43,9 @@
         var errors = 0;
         panel.querySelectorAll('.wwb-schema-field').forEach(function (field) {
             var control = field.querySelector('input,textarea,select');
-            var missing = field.dataset.required === '1' && (!control || !String(control.value || '').trim());
+            var effectiveValue = control ? String(control.value || '').trim() : '';
+            if (!effectiveValue) effectiveValue = String(field.dataset.defaultValue || '').trim();
+            var missing = field.dataset.required === '1' && !effectiveValue;
             showError(field, missing ? 'Complete this required field before publishing schema.' : '');
             if (missing) errors++;
             var counter = field.querySelector('.wwb-schema-counter');

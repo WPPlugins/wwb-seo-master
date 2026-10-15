@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master 5.40.0\n"
+"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
-"PO-Revision-Date: 2026-10-13 11:30+0200\n"
+"PO-Revision-Date: 2026-10-15 00:00+0200\n"
 "Last-Translator: Wild Web Builder <support@wildwebbuilder.com>\n"
 "Language-Team: Norwegian Bokmål\n"
 "Language: nb_NO\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Domain: wwb-seo-master\n"
 "X-Generator: WWB SEO Master translation build\n"
 
-#: src/Admin/Editor.php:495
+#: src/Admin/Editor.php:614
 msgid ""
 " Complete markup can make a page eligible, but Google never guarantees a "
 "rich result."
@@ -23,11 +23,11 @@ msgstr ""
 "Fullstendig oppmerking kan gjøre en side kvalifisert, men Google garanterer "
 "aldri et rikt resultat."
 
-#: src/Admin/Editor.php:489
+#: src/Admin/Editor.php:608
 msgid " — Google rich-result type"
 msgstr "— Google-type med rike resultater"
 
-#: src/Admin/Editor.php:489
+#: src/Admin/Editor.php:608
 msgid " — semantic type"
 msgstr "— semantisk type"
 
@@ -96,7 +96,7 @@ msgstr "%1$s visninger, %2$s%% CTR og gjennomsnittlig plassering %3$s."
 #: src/Analysis/TechnicalScanner.php:135
 #, php-format
 msgid "%1$s schema is incomplete: %2$s"
-msgstr "%1$s-skjemaet er ufullstendig: %2$s"
+msgstr "%1$s-schemaet er ufullstendig: %2$s"
 
 #. translators: %d: Number of additional findings hidden in this group.
 #: src/Admin/TechnicalAuditPage.php:146
@@ -109,8 +109,8 @@ msgstr "%d ytterligere funn er skjult i dette sammendraget."
 #, php-format
 msgid "%d cluster link"
 msgid_plural "%d cluster links"
-msgstr[0] "%d klyngekobling"
-msgstr[1] "%d klyngekoblinger"
+msgstr[0] "%d klyngelenke"
+msgstr[1] "%d klyngelenker"
 
 #. translators: %d: Number of competing pages.
 #: src/Admin/KeywordMapPage.php:47
@@ -163,8 +163,8 @@ msgstr "%d elementer valgt"
 #, php-format
 msgid "%d link issue"
 msgid_plural "%d link issues"
-msgstr[0] "%d-koblingsproblem"
-msgstr[1] "%d-koblingsproblemer"
+msgstr[0] "%d lenkeproblem"
+msgstr[1] "%d lenkeproblemer"
 
 #. translators: %d: Number of matching pages.
 #: src/Admin/ContentQualityPage.php:28
@@ -199,7 +199,7 @@ msgstr[0] "%d-siden bruker fortsatt en utledet emneplan."
 msgstr[1] "%d-sider bruker fortsatt antydede emneplaner."
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:278
+#: src/Admin/Dashboard.php:283
 #, php-format
 msgid "%d pages checked"
 msgstr "%d-sider sjekket"
@@ -213,7 +213,7 @@ msgstr[0] "%d registrert forespørsel peker på en manglende URL."
 msgstr[1] "%d registrerte forespørsler peker på manglende URL-er."
 
 #. translators: %d: Number of required schema fields that need attention.
-#: src/Admin/Editor.php:494
+#: src/Admin/Editor.php:613
 #, php-format
 msgid "%d required field(s) need attention"
 msgstr "%d påkrevde felt(er) trenger oppmerksomhet"
@@ -271,7 +271,7 @@ msgstr "(Ikke angitt)"
 #. translators: %s: Installed plugin version.
 #. translators: %d: Word count.
 #: src/Admin/AboutPage.php:31 src/Admin/AboutPage.php:46
-#: src/Admin/ContentQualityPage.php:30 src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/ContentQualityPage.php:30 src/Admin/LinkIntelligencePage.php:26
 #: src/Admin/ReviewPrompt.php:35 src/Admin/SeoGuidePage.php:67
 msgid "(opens in a new tab)"
 msgstr "(åpnes i en ny fane)"
@@ -285,7 +285,7 @@ msgstr "(Uten tittel)"
 msgid "1 item selected"
 msgstr "1 element er valgt"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "1 — Supporting content"
 msgstr "1 — Støtteinnhold"
 
@@ -297,7 +297,7 @@ msgstr "1. Google OAuth-legitimasjon"
 msgid "17+ years"
 msgstr "17+ år"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "2 — Low business value"
 msgstr "2 — Lav forretningsverdi"
 
@@ -305,7 +305,7 @@ msgstr "2 — Lav forretningsverdi"
 msgid "2. Connect account"
 msgstr "2. Koble til konto"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "3 — Normal page"
 msgstr "3 — Normal side"
 
@@ -313,11 +313,11 @@ msgstr "3 — Normal side"
 msgid "3. Search Console property"
 msgstr "3. Søk i konsollens eiendom"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "4 — Important lead or service page"
 msgstr "4 — Viktig kundeemne eller serviceside"
 
-#: src/Admin/Navigation.php:191 src/Admin/Settings.php:36
+#: src/Admin/Navigation.php:194 src/Admin/Settings.php:36
 msgid "404 Monitor"
 msgstr "404 Monitor"
 
@@ -334,7 +334,7 @@ msgstr "404 Gjenoppretting"
 msgid "404 requests"
 msgstr "404 forespørsler"
 
-#: src/Admin/Editor.php:225
+#: src/Admin/Editor.php:335
 msgid "5 — Critical revenue or conversion page"
 msgstr "5 — Kritisk inntekt eller konverteringsside"
 
@@ -437,7 +437,7 @@ msgid ""
 "A short plan helps you spend time where evidence and business value suggest "
 "the greatest practical benefit."
 msgstr ""
-"En kort plan hjelper deg å bruke tid der bevis og forretningsverdi tyder på "
+"En kort plan hjelper deg å bruke tid der datagrunnlaget og forretningsverdien tyder på "
 "den største praktiske fordelen."
 
 #: src/Admin/OpportunityCenterPage.php:110
@@ -454,7 +454,7 @@ msgstr ""
 "En kort gjennomgang av WordPress.org hjelper denne uavhengige plugin-en å "
 "vokse og støtter tiden som brukes på å forbedre den."
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "A simple everyday workflow"
 msgstr "En enkel hverdagsarbeidsflyt"
 
@@ -500,7 +500,7 @@ msgstr "Ca 1 minutt"
 msgid "About WWB SEO Master"
 msgstr "Om WWB SEO Master"
 
-#: src/Admin/AccessPage.php:16 src/Admin/Navigation.php:215
+#: src/Admin/AccessPage.php:16 src/Admin/Navigation.php:218
 msgid "Access"
 msgstr "Adgang"
 
@@ -518,7 +518,7 @@ msgstr ""
 msgid "Action"
 msgstr "Handling"
 
-#: src/Admin/Dashboard.php:279
+#: src/Admin/Dashboard.php:284
 msgid "Action list available"
 msgstr "Handlingsliste tilgjengelig"
 
@@ -543,7 +543,7 @@ msgstr ""
 "Legg til et kortfattet, sidespesifikt sammendrag som hjelper folk å velge "
 "resultatet."
 
-#: src/Admin/Editor.php:80 src/Admin/Editor.php:233
+#: src/Admin/Editor.php:81 src/Admin/Editor.php:350
 msgid "Add a meta description to preview it here."
 msgstr "Legg til en metabeskrivelse for å forhåndsvise den her."
 
@@ -595,11 +595,11 @@ msgstr "Legg til oppføring"
 
 #: src/Admin/IndexIntelligencePage.php:52
 msgid "Add Google evidence when you need it"
-msgstr "Legg til Google-bevis når du trenger det"
+msgstr "Legg til Google-data når du trenger det"
 
 #: src/Admin/SeoGuidePage.php:48
 msgid "Add Google or AI evidence only when needed"
-msgstr "Legg kun til Google- eller AI-bevis når det er nødvendig"
+msgstr "Legg bare til data fra Google eller AI når det er nødvendig"
 
 #: src/Admin/Dashboard.php:256
 msgid "Add identity"
@@ -613,7 +613,7 @@ msgstr "Legg til meningsfull alt-tekst til informative bilder."
 msgid "Add more page content before running the AI analysis."
 msgstr "Legg til mer sideinnhold før du kjører AI-analysen."
 
-#: src/Admin/Dashboard.php:352
+#: src/Admin/Dashboard.php:382
 msgid "Add name and logo"
 msgstr "Legg til navn og logo"
 
@@ -636,11 +636,7 @@ msgstr "Legg til viderekobling"
 msgid "Add selected candidates to my plan"
 msgstr "Legg til valgte kandidater i planen min"
 
-#: src/Admin/Editor.php:451
-msgid "Add selected improvements to editor"
-msgstr "Legg til valgte forbedringer i editoren"
-
-#: src/Admin/Editor.php:433
+#: src/Admin/Editor.php:551
 msgid "Add selected recommendations to editor"
 msgstr "Legg til valgte anbefalinger i redaktøren"
 
@@ -650,10 +646,6 @@ msgstr ""
 "Legg til det offentlige navnet og logoen besøkende forbinder med denne "
 "nettsiden."
 
-#: src/Admin/Editor.php:451
-msgid "Add to editor"
-msgstr "Legg til i editor"
-
 #: src/Admin/BacklinkCenterPage.php:105
 msgid "Add to my plan"
 msgstr "Legg til planen min"
@@ -662,23 +654,15 @@ msgstr "Legg til planen min"
 msgid "Add useful content when the topic requires more explanation."
 msgstr "Legg til nyttig innhold når emnet krever mer forklaring."
 
-#: src/Admin/Dashboard.php:349
+#: src/Admin/Dashboard.php:379
 msgid "Add your public identity"
 msgstr "Legg til din offentlige identitet"
-
-#: src/Admin/Editor.php:451
-msgid ""
-"Adding a suggestion changes only the editor. It is stored permanently only "
-"after WordPress confirms Update or Publish."
-msgstr ""
-"Hvis du legger til et forslag, endres bare redaktøren. Den lagres permanent "
-"bare etter at WordPress bekrefter oppdatering eller publisering."
 
 #: src/Admin/Settings.php:167
 msgid "Additional verified information"
 msgstr "Ytterligere bekreftet informasjon"
 
-#: src/Admin/Editor.php:196 src/Admin/Editor.php:251
+#: src/Admin/Editor.php:306 src/Admin/Editor.php:368
 msgid "Advanced"
 msgstr "Avansert"
 
@@ -686,7 +670,7 @@ msgstr "Avansert"
 msgid "Advanced Google insights"
 msgstr "Avansert Google-innsikt"
 
-#: src/Admin/Editor.php:529
+#: src/Admin/Editor.php:655
 msgid "Advanced: custom JSON-LD override"
 msgstr "Avansert: tilpasset JSON-LD-overstyring"
 
@@ -698,7 +682,7 @@ msgstr "Avansert: test min egen idé"
 msgid "Advisory only and does not reduce the score"
 msgstr "Kun rådgivende og reduserer ikke poengsummen"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "AEO and GEO"
 msgstr "AEO og GEO"
 
@@ -706,7 +690,7 @@ msgstr "AEO og GEO"
 msgid "Affected pages"
 msgstr "Berørte sider"
 
-#: src/Admin/Editor.php:345 src/Admin/ImpactLabPage.php:149
+#: src/Admin/Editor.php:463 src/Admin/ImpactLabPage.php:149
 msgid "After"
 msgstr "Etter"
 
@@ -714,20 +698,20 @@ msgstr "Etter"
 msgid "AI and automation"
 msgstr "AI og automatisering"
 
-#: src/Admin/AISettingsPage.php:18 src/Admin/Navigation.php:203
+#: src/Admin/AISettingsPage.php:18 src/Admin/Navigation.php:206
 msgid "AI Assistant"
 msgstr "AI-assistent"
 
 #: src/Admin/BacklinkCenterPage.php:53
 msgid "AI backlink candidates"
-msgstr "AI-tilbakekoblingskandidater"
+msgstr "Forslag til eksterne lenker med AI"
 
 #: src/Admin/BacklinkCenterPage.php:55
 msgid ""
 "AI could not create backlink candidates. Check the AI settings and try "
 "again."
 msgstr ""
-"AI kunne ikke opprette tilbakekoblingskandidater. Sjekk AI-innstillingene og"
+"AI kunne ikke foreslå eksterne lenker. Sjekk AI-innstillingene og"
 " prøv igjen."
 
 #: src/Admin/Settings.php:172
@@ -738,11 +722,11 @@ msgstr "AI-søkerobotpolicy"
 msgid "AI discovery file"
 msgstr "AI-oppdagelsesfil"
 
-#: src/Admin/Editor.php:324
+#: src/Admin/Editor.php:442
 msgid "AI optimization"
 msgstr "AI-optimalisering"
 
-#: src/Admin/AISearchReadinessPage.php:11 src/Admin/Navigation.php:202
+#: src/Admin/AISearchReadinessPage.php:11 src/Admin/Navigation.php:205
 #: src/Admin/TopicalAuthorityPage.php:72
 msgid "AI Readiness"
 msgstr "AI-beredskap"
@@ -753,7 +737,7 @@ msgstr "AI-beredskapsanalysen er oppdatert."
 
 #: src/AI/OpenAIClient.php:281
 msgid "AI returned unreadable backlink suggestions."
-msgstr "AI returnerte uleselige tilbakekoblingsforslag."
+msgstr "AI returnerte uleselige forslag til eksterne lenker."
 
 #: src/Analysis/AISearchReadiness.php:45
 msgid "AI search crawler access"
@@ -772,7 +756,7 @@ msgstr "AI Search Readiness Center"
 msgid "AI settings saved."
 msgstr "AI-innstillinger lagret."
 
-#: src/Admin/Editor.php:230
+#: src/Admin/Editor.php:347
 msgid ""
 "Aim for a clear, unique title. Roughly 35–60 characters often display well, "
 "but accuracy matters more than hitting an exact length."
@@ -818,7 +802,7 @@ msgstr "Alt i ett SEO (legacy)"
 msgid "All observable relevance checks pass."
 msgstr "Alle observerbare relevanskontroller består."
 
-#: src/Admin/Editor.php:82 src/Admin/Editor.php:362
+#: src/Admin/Editor.php:83 src/Admin/Editor.php:480
 msgid "All page and SEO changes are saved."
 msgstr "Alle side- og SEO-endringer lagres."
 
@@ -872,7 +856,7 @@ msgid "Allowed"
 msgstr "Tillatt"
 
 #. translators: %s: Comma-separated list of other active SEO plugins.
-#: src/Admin/Dashboard.php:335
+#: src/Admin/Dashboard.php:365
 #, php-format
 msgid ""
 "Also active: %s. Duplicate metadata is automatically suppressed, but migrate"
@@ -887,9 +871,9 @@ msgstr "Har alltid full tilgang"
 
 #: src/Admin/SeoGuidePage.php:59
 msgid "Amber · review it"
-msgstr "Amber · anmelde den"
+msgstr "Gul · bør gjennomgås"
 
-#: src/Admin/Editor.php:262
+#: src/Admin/Editor.php:379
 msgid ""
 "An administrator selected one or more triggered rules for additional "
 "protection."
@@ -921,7 +905,7 @@ msgstr "En eksisterende tilpasset SEO-tittel blir tom."
 
 #: src/Admin/ReleaseGuardPage.php:13
 msgid "An existing guided schema type becomes empty."
-msgstr "En eksisterende veiledet skjematype blir tom."
+msgstr "En eksisterende veiledet schema-type blir tom."
 
 #: src/Admin/ReleaseGuardPage.php:13
 msgid "An indexable page is changed to noindex."
@@ -931,7 +915,7 @@ msgstr "En indekserbar side endres til noindex."
 msgid "An organization or business"
 msgstr "En organisasjon eller bedrift"
 
-#: src/Admin/Dashboard.php:350
+#: src/Admin/Dashboard.php:380
 msgid ""
 "An organization or person name helps complete the site-wide schema graph."
 msgstr ""
@@ -964,7 +948,7 @@ msgstr ""
 "er inkludert i nettstedets poengsum. Ingenting publiseres eller skrives om "
 "automatisk."
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "Analyze"
 msgstr "Analysere"
 
@@ -1034,12 +1018,12 @@ msgstr ""
 msgid "Answer the visitor’s need early and introduce the subject naturally."
 msgstr "Svar den besøkendes behov tidlig og introduser emnet naturlig."
 
-#: src/Admin/Editor.php:95
+#: src/Admin/Editor.php:96
 msgid "Applied — update page to save"
 msgstr "Brukt – oppdater siden for å lagre"
 
 #. translators: %s: SEO field label.
-#: src/Admin/Editor.php:418
+#: src/Admin/Editor.php:536
 #, php-format
 msgid "Apply %s"
 msgstr "Bruk %s"
@@ -1085,7 +1069,7 @@ msgstr ""
 "Godkjente felt er brukt. De opprinnelige verdiene lagres og målingen har "
 "startet."
 
-#: src/Admin/Editor.php:116
+#: src/Admin/Editor.php:117
 msgid "Approved for the next save attempt."
 msgstr "Godkjent for neste lagringsforsøk."
 
@@ -1106,7 +1090,7 @@ msgstr "Arkivindeksering"
 msgid "Area (optional)"
 msgstr "Område (valgfritt)"
 
-#: src/Admin/Navigation.php:152
+#: src/Admin/Navigation.php:155
 msgid "Ask an administrator to review your WWB SEO access permissions."
 msgstr "Be en administrator om å gjennomgå WWB SEO-tilgangstillatelsene dine."
 
@@ -1179,7 +1163,7 @@ msgstr "Gjennomsnittlig relevans"
 msgid "AVOID COMMON TRAPS"
 msgstr "UNNGÅ VANLIGE FELLER"
 
-#: src/Admin/Dashboard.php:359
+#: src/Admin/Dashboard.php:389
 msgid ""
 "Avoid duplicate Google setup while keeping Site Kit responsible for its own "
 "account connection."
@@ -1188,17 +1172,17 @@ msgstr ""
 "egen kontotilkobling."
 
 #: src/Admin/BacklinkCenterPage.php:18 src/Admin/BacklinkCenterPage.php:25
-#: src/Admin/Navigation.php:176
+#: src/Admin/Navigation.php:179
 msgid "Backlink Center"
-msgstr "Tilbakekoblingssenter"
+msgstr "Senter for eksterne lenker"
 
 #: src/Admin/BacklinkCenterPage.php:27
 msgid "Backlink Center saved."
-msgstr "Tilbakekoblingssenteret er lagret."
+msgstr "Senteret for eksterne lenker er lagret."
 
 #: src/Admin/BacklinkCenterPage.php:49
 msgid "Backlink Quality Score"
-msgstr "Kvalitetspoeng for tilbakekobling"
+msgstr "Kvalitetspoeng for ekstern lenke"
 
 #: src/Analysis/OpportunityCenter.php:186
 msgid ""
@@ -1233,7 +1217,7 @@ msgstr "Grunnleggende webside"
 msgid "Become more visible locally"
 msgstr "Bli mer synlig lokalt"
 
-#: src/Admin/Editor.php:345 src/Admin/ImpactLabPage.php:149
+#: src/Admin/Editor.php:463 src/Admin/ImpactLabPage.php:149
 msgid "Before"
 msgstr "Før"
 
@@ -1291,7 +1275,7 @@ msgstr "Blå · valgfri mulighet"
 
 #: src/Admin/Settings.php:142
 msgid "Breadcrumb HTML and schema"
-msgstr "Breadcrumb HTML og skjema"
+msgstr "Brødsmulesti i HTML og schema"
 
 #: src/Frontend/Breadcrumbs.php:33
 msgid "Breadcrumbs"
@@ -1303,7 +1287,7 @@ msgstr "Brukket"
 
 #: src/Admin/ContentPortfolioPage.php:113
 msgid "broken links or redirects"
-msgstr "ødelagte koblinger eller omdirigeringer"
+msgstr "ødelagte lenker eller viderekoblinger"
 
 #: src/Admin/Dashboard.php:162
 msgid "Build a reliable baseline"
@@ -1311,7 +1295,7 @@ msgstr "Bygg en pålitelig grunnlinje"
 
 #: src/Admin/TopicalAuthorityPage.php:33
 msgid "Build authority where evidence is weakest"
-msgstr "Bygg autoritet der bevisene er svakest"
+msgstr "Bygg autoritet der datagrunnlaget er svakest"
 
 #: src/Admin/KeywordMapPage.php:32
 msgid "Build content map"
@@ -1319,7 +1303,7 @@ msgstr "Bygg innholdskart"
 
 #: src/Admin/AISearchReadinessPage.php:19
 msgid "Build evidence before measuring visibility"
-msgstr "Bygg bevis før du måler synlighet"
+msgstr "Bygg et datagrunnlag før du måler synlighet"
 
 #: src/Admin/InternalLinkGraphPage.php:22
 msgid ""
@@ -1339,13 +1323,13 @@ msgstr "Bygg lokal anerkjennelse i %s"
 msgid "Build recognition and trust"
 msgstr "Bygg anerkjennelse og tillit"
 
-#: src/Admin/Navigation.php:173
+#: src/Admin/Navigation.php:176
 msgid "Build stronger topic clusters and identify missing coverage."
 msgstr "Bygg sterkere emneklynger og identifiser manglende dekning."
 
 #: src/Admin/SeoGuidePage.php:43
 msgid "Build the evidence baseline"
-msgstr "Bygg bevisgrunnlaget"
+msgstr "Bygg datagrunnlaget"
 
 #: src/Admin/TopicalAuthorityPage.php:49
 msgid "Build the foundations first"
@@ -1359,7 +1343,7 @@ msgstr ""
 "Bygg kartet for å generere forklarlige lokale forslag. Ingenting lagres på "
 "en side før du godkjenner planen."
 
-#: src/Admin/Editor.php:537
+#: src/Admin/Editor.php:663
 msgid ""
 "Build useful paths between related pages. WWB excludes existing links, "
 "noindex content, redirected URLs and pages with an external canonical."
@@ -1370,7 +1354,7 @@ msgstr ""
 
 #: src/Admin/InternalLinkGraphPage.php:22
 msgid "Build your authority map"
-msgstr "Bygg ditt autoritetskart"
+msgstr "Bygg autoritetskartet ditt"
 
 #: src/Admin/OpportunityCenterPage.php:60
 msgid "Build your first action plan"
@@ -1408,11 +1392,11 @@ msgstr "Bygget for å utvikle seg med WordPress og ekte nettsteder"
 msgid "Built to make serious SEO easier"
 msgstr "Bygget for å gjøre seriøs SEO enklere"
 
-#: src/Admin/Editor.php:327
+#: src/Admin/Editor.php:445
 msgid "Bulk edit"
 msgstr "Masseredigering"
 
-#: src/Admin/Editor.php:224
+#: src/Admin/Editor.php:334
 msgid "Business value"
 msgstr "Forretningsverdi"
 
@@ -1436,7 +1420,7 @@ msgstr "Kandidat"
 
 #. translators: %s: Search query with competing pages.
 #: src/Admin/CannibalizationPage.php:15 src/Admin/Dashboard.php:247
-#: src/Admin/Dashboard.php:280 src/Admin/Navigation.php:172
+#: src/Admin/Dashboard.php:285 src/Admin/Navigation.php:175
 msgid "Cannibalization"
 msgstr "Kannibalisering"
 
@@ -1452,14 +1436,14 @@ msgstr "Kanonisk"
 msgid "Canonical destination changed"
 msgstr "Kanonisk destinasjon endret"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Dashboard.php:406
-#: src/Admin/Editor.php:252 src/Admin/Editor.php:311 src/Admin/Editor.php:396
-#: src/Admin/Navigation.php:104 src/Core/Migration.php:74
+#: src/Admin/AutopilotPage.php:70 src/Admin/Dashboard.php:436
+#: src/Admin/Editor.php:369 src/Admin/Editor.php:429 src/Admin/Editor.php:514
+#: src/Admin/Navigation.php:107 src/Core/Migration.php:74
 #: src/Core/Migration.php:83 src/Core/TermMeta.php:90
 msgid "Canonical URL"
 msgstr "Kanonisk URL"
 
-#: src/Admin/Navigation.php:193
+#: src/Admin/Navigation.php:196
 msgid "Catch SEO regressions before important content changes go live."
 msgstr "Se SEO-regresjoner før viktige innholdsendringer publiseres."
 
@@ -1479,11 +1463,11 @@ msgstr "Endring oppdaget"
 msgid "Change detected:"
 msgstr "Endring oppdaget:"
 
-#: src/Admin/Editor.php:331
+#: src/Admin/Editor.php:449
 msgid "Change note"
 msgstr "Endre notat"
 
-#: src/Admin/Dashboard.php:405
+#: src/Admin/Dashboard.php:435
 msgid ""
 "Change Robots in the WWB SEO panel if this page should appear in search."
 msgstr "Endre roboter i WWB SEO-panelet hvis denne siden skulle vises i søk."
@@ -1503,7 +1487,7 @@ msgstr "Endret fra masseredigering av innholdsportefølje."
 msgid "Changed: %s"
 msgstr "Endret: %s"
 
-#: src/Admin/Editor.php:363
+#: src/Admin/Editor.php:481
 msgid ""
 "Changes in this panel are stored only when you use WordPress Update or "
 "Publish."
@@ -1652,7 +1636,7 @@ msgstr "Velg en handling"
 msgid "Choose an action and track it to completion."
 msgstr "Velg en handling og spor den til fullføring."
 
-#: src/Admin/Editor.php:407
+#: src/Admin/Editor.php:525
 msgid "Choose an approach"
 msgstr "Velg en tilnærming"
 
@@ -1668,7 +1652,7 @@ msgstr "Velg minst én side og en gyldig handling."
 msgid "Choose exactly which fields to apply."
 msgstr "Velg nøyaktig hvilke felt du vil bruke."
 
-#: src/Admin/Editor.php:519
+#: src/Admin/Editor.php:641
 msgid "Choose image"
 msgstr "Velg bilde"
 
@@ -1690,7 +1674,7 @@ msgstr ""
 msgid "Choose one authoritative pillar page"
 msgstr "Velg én autoritativ søyleside"
 
-#: src/Admin/Editor.php:229
+#: src/Admin/Editor.php:339
 msgid ""
 "Choose one natural phrase that describes the page’s main search intent. Do "
 "not force it into every paragraph."
@@ -1710,11 +1694,11 @@ msgstr ""
 "Velg én side og ett utfall. Test én klar endring i stedet for å endre alt på"
 " en gang."
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "Choose one useful mission in Next actions."
 msgstr "Velg ett nyttig oppdrag i Neste handlinger."
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid ""
 "Choose only the tool that answers your current question. You do not need to "
 "use every tool."
@@ -1734,7 +1718,7 @@ msgstr "Velg publisert innhold"
 msgid "Choose published content that you can edit."
 msgstr "Velg publisert innhold som du kan redigere."
 
-#: src/Admin/Navigation.php:214
+#: src/Admin/Navigation.php:217
 msgid "Choose safe structured-data defaults for the site."
 msgstr "Velg sikre standarder for strukturerte data for nettstedet."
 
@@ -1746,13 +1730,6 @@ msgstr ""
 "Velg det viktigste. Anbefalte tekniske innstillinger er allerede aktivert og"
 " kan endres senere."
 
-#: src/Admin/SchemaDefaultsPage.php:23
-msgid ""
-"Choose the most appropriate starting schema type for each public content "
-"type."
-msgstr ""
-"Velg den mest passende startskjematypen for hver offentlig innholdstype."
-
 #: src/Admin/WorkflowHelp.php:11
 msgid "Choose the most valuable task to work on now."
 msgstr "Velg den mest verdifulle oppgaven å jobbe med nå."
@@ -1761,7 +1738,7 @@ msgstr "Velg den mest verdifulle oppgaven å jobbe med nå."
 msgid "Choose the primary page first"
 msgstr "Velg primærsiden først"
 
-#: src/Admin/Editor.php:486
+#: src/Admin/Editor.php:604
 msgid ""
 "Choose the type that best matches the main visible content. Required fields "
 "must be complete before WWB SEO publishes the selected structured-data node."
@@ -1776,7 +1753,7 @@ msgstr ""
 "Velg hvilke offentlige innholdsgrupper som kan vises i WordPress XML-"
 "nettkartet."
 
-#: src/Admin/Editor.php:511
+#: src/Admin/Editor.php:633
 msgid "Choose…"
 msgstr "Velge…"
 
@@ -1792,7 +1769,7 @@ msgstr ""
 msgid "Citation Builder"
 msgstr "Sitasjonsbygger"
 
-#: src/Admin/Editor.php:245
+#: src/Admin/Editor.php:362
 msgid "Citation-ready content helpers"
 msgstr "Siteringsklare innholdshjelpere"
 
@@ -1855,7 +1832,7 @@ msgstr "Kode"
 msgid "Command Center"
 msgstr "Kommandosenter"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "Common terms in plain language"
 msgstr "Vanlige termer i klarspråk"
 
@@ -1863,7 +1840,7 @@ msgstr "Vanlige termer i klarspråk"
 msgid "Compare intent, conversions and content quality."
 msgstr "Sammenlign intensjoner, konverteringer og innholdskvalitet."
 
-#: src/Admin/Navigation.php:186
+#: src/Admin/Navigation.php:189
 msgid "Compare local index, canonical and sitemap signals."
 msgstr "Sammenlign lokal indeks, kanoniske og nettstedskartsignaler."
 
@@ -1895,11 +1872,11 @@ msgstr "Komplette digitale løsninger – ikke bare nettsteder"
 
 #: src/Admin/SchemaHealthPage.php:33
 msgid "Complete guided schema"
-msgstr "Komplett veiledet skjema"
+msgstr "Fullfør veiledet schema"
 
 #: src/Admin/SchemaHealthPage.php:45
 msgid "Complete schema"
-msgstr "Komplett skjema"
+msgstr "Fullfør schema"
 
 #: src/Admin/AboutPage.php:38
 msgid "Complete systems and web applications"
@@ -1917,7 +1894,7 @@ msgstr ""
 #: src/Admin/ContentQualityPage.php:30
 msgid "Complete the human quality review and monitor real search evidence."
 msgstr ""
-"Fullfør den menneskelige kvalitetsgjennomgangen og overvåk ekte søkebevis."
+"Fullfør den manuelle kvalitetsgjennomgangen og følg med på faktiske søkedata."
 
 #: src/Admin/Dashboard.php:256
 msgid "Complete your public identity"
@@ -1958,7 +1935,7 @@ msgstr "tillit"
 msgid "Confidence"
 msgstr "Selvtillit"
 
-#: src/Admin/Editor.php:401
+#: src/Admin/Editor.php:519
 msgid "Confidence:"
 msgstr "Selvtillit:"
 
@@ -1982,11 +1959,11 @@ msgstr ""
 "Konfigurer en WordPress AI-kobling med nettsøk eller legg til en OpenAI API-"
 "nøkkel først."
 
-#: src/Admin/Navigation.php:210
+#: src/Admin/Navigation.php:213
 msgid "Configure global behavior, templates, access and data transfer."
 msgstr "Konfigurer global atferd, maler, tilgang og dataoverføring."
 
-#: src/Admin/Navigation.php:203
+#: src/Admin/Navigation.php:206
 msgid "Configure optional AI help and its privacy controls."
 msgstr "Konfigurer valgfri AI-hjelp og dens personvernkontroller."
 
@@ -2006,7 +1983,7 @@ msgstr "Bekreft hovedemnet og søkehensikten i søkeordkart."
 msgid "Confirm whether the pages answer the same search intent."
 msgstr "Bekreft om sidene svarer på samme søkehensikt."
 
-#: src/Admin/Dashboard.php:280
+#: src/Admin/Dashboard.php:285
 msgid "Conflicts reviewed locally"
 msgstr "Konflikter gjennomgått lokalt"
 
@@ -2018,10 +1995,10 @@ msgstr "Koble til en Google Search Console-konto først."
 msgid "Connect Google Search Console"
 msgstr "Koble til Google Search Console"
 
-#: src/Admin/Navigation.php:201
+#: src/Admin/Navigation.php:204
 msgid "Connect optional read-only Google evidence and inspect URLs."
 msgstr ""
-"Koble til valgfri skrivebeskyttet Google-bevis og inspiser nettadresser."
+"Koble til valgfrie, skrivebeskyttede Google-data og inspiser nettadresser."
 
 #. translators: %d: Number of pages with inferred topic plans.
 #: src/Analysis/TopicalAuthority.php:94
@@ -2050,7 +2027,7 @@ msgstr "Tilkoblet"
 
 #: src/Analysis/AISearchReadiness.php:43
 msgid "Connected schema graph"
-msgstr "Koblet skjemagraf"
+msgstr "Sammenkoblet schema-graf"
 
 #: src/Admin/Settings.php:137
 msgid "Connected Schema.org graph"
@@ -2077,9 +2054,9 @@ msgid "Contact email"
 msgstr "Kontakt e-post"
 
 #: src/Admin/Audit.php:62 src/Admin/ContentPortfolioPage.php:130
-#: src/Admin/ContentPortfolioPage.php:178 src/Admin/Dashboard.php:314
+#: src/Admin/ContentPortfolioPage.php:178 src/Admin/Dashboard.php:344
 #: src/Admin/IndexIntelligencePage.php:54 src/Admin/Navigation.php:13
-#: src/Admin/Navigation.php:38 src/Admin/Navigation.php:164
+#: src/Admin/Navigation.php:38 src/Admin/Navigation.php:167
 #: src/Admin/ReleaseGuardPage.php:13 src/Admin/SeoGuidePage.php:35
 msgid "Content"
 msgstr "Innhold"
@@ -2090,7 +2067,7 @@ msgstr "Innhold og lenker"
 
 #: src/Admin/ContentPortfolioPage.php:103
 msgid "Content analysis completed. Internal link counts are now up to date."
-msgstr "Innholdsanalyse fullført. Interne koblingstall er nå oppdatert."
+msgstr "Innholdsanalysen er fullført. Tallene for interne lenker er oppdatert."
 
 #. translators: %d: Number of competing pages.
 #: src/Admin/KeywordMapPage.php:48
@@ -2101,7 +2078,7 @@ msgstr "Innholdsklynge"
 msgid "content clusters"
 msgstr "innholdsklynger"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "Content competition (cannibalization)"
 msgstr "Innholdskonkurranse (kannibalisering)"
 
@@ -2143,7 +2120,7 @@ msgid "Content map rebuilt."
 msgstr "Innholdskart gjenoppbygd."
 
 #: src/Admin/ContentPortfolioPage.php:19 src/Admin/ContentPortfolioPage.php:94
-#: src/Admin/Navigation.php:169
+#: src/Admin/Navigation.php:172
 msgid "Content portfolio"
 msgstr "Innholdsportefølje"
 
@@ -2151,7 +2128,7 @@ msgstr "Innholdsportefølje"
 msgid "Content Quality"
 msgstr "Innholdskvalitet"
 
-#: src/Admin/Navigation.php:170
+#: src/Admin/Navigation.php:173
 msgid "Content quality"
 msgstr "Innholdskvalitet"
 
@@ -2172,11 +2149,11 @@ msgstr "Innholdskvalitetssider"
 msgid "Content quality results"
 msgstr "Resultater av innholdskvalitet"
 
-#: src/Admin/Dashboard.php:281 src/Admin/GrowthCenterPage.php:13
+#: src/Admin/Dashboard.php:286 src/Admin/GrowthCenterPage.php:13
 msgid "Content Refresh"
 msgstr "Oppdater innhold"
 
-#: src/Admin/Navigation.php:175
+#: src/Admin/Navigation.php:178
 msgid "Content refresh"
 msgstr "Oppdatering av innhold"
 
@@ -2193,7 +2170,7 @@ msgstr "Innholdsrolle"
 msgid "Content to improve"
 msgstr "Innhold for å forbedre"
 
-#: src/Admin/SchemaDefaultsPage.php:27
+#: src/Admin/SchemaDefaultsPage.php:33
 msgid "Content type"
 msgstr "Innholdstype"
 
@@ -2201,7 +2178,7 @@ msgstr "Innholdstype"
 msgid "Content types"
 msgstr "Innholdstyper"
 
-#: src/Admin/Navigation.php:13 src/Admin/Navigation.php:165
+#: src/Admin/Navigation.php:13 src/Admin/Navigation.php:168
 msgid "Content workspace"
 msgstr "Arbeidsområde for innhold"
 
@@ -2245,11 +2222,11 @@ msgstr "Fortsett tilbakerulling"
 msgid "Contribute expert knowledge, not a generic link request"
 msgstr "Bidra med ekspertkunnskap, ikke en generisk lenkeforespørsel"
 
-#: src/Admin/Navigation.php:212
+#: src/Admin/Navigation.php:215
 msgid "Control core modules, site identity and integrations."
 msgstr "Kontroller kjernemoduler, nettstedsidentitet og integrasjoner."
 
-#: src/Admin/Editor.php:236
+#: src/Admin/Editor.php:353
 msgid ""
 "Control how the page looks when people share it. Empty fields safely reuse "
 "your search metadata."
@@ -2257,15 +2234,15 @@ msgstr ""
 "Kontroller hvordan siden ser ut når folk deler den. Tomme felt kan trygt "
 "gjenbruke søkemetadataene dine."
 
-#: src/Admin/Navigation.php:189
+#: src/Admin/Navigation.php:192
 msgid "Control which public content appears in the sitemap."
 msgstr "Kontroller hvilket offentlig innhold som vises i nettstedskartet."
 
-#: src/Admin/Editor.php:81 src/Admin/InternalLinkGraphPage.php:10
+#: src/Admin/Editor.php:82 src/Admin/InternalLinkGraphPage.php:10
 msgid "Copied"
 msgstr "Kopiert"
 
-#: src/Admin/Editor.php:554 src/Admin/InternalLinkGraphPage.php:32
+#: src/Admin/Editor.php:680 src/Admin/InternalLinkGraphPage.php:32
 msgid "Copy link"
 msgstr "Kopier lenken"
 
@@ -2279,7 +2256,7 @@ msgstr ""
 "Eksisterende WWB-verdier overskrives aldri, og hver endrede side mottar en "
 "tilbakestillingssikkerhetskopi."
 
-#: src/Admin/Editor.php:554 src/Admin/InternalLinkGraphPage.php:32
+#: src/Admin/Editor.php:680 src/Admin/InternalLinkGraphPage.php:32
 msgid "Copy URL"
 msgstr "Kopier URL"
 
@@ -2355,7 +2332,7 @@ msgstr ""
 "Opprett en OAuth 2.0-nettapplikasjon i Google Cloud, aktiver Search Console "
 "API, og legg til denne eksakte autoriserte omdirigerings-URI:"
 
-#: src/Admin/Navigation.php:190
+#: src/Admin/Navigation.php:193
 msgid "Create and manage safe URL redirects."
 msgstr "Opprett og administrer sikre URL-viderekoblinger."
 
@@ -2379,7 +2356,7 @@ msgstr "Opprett én ressurs folk vil referere til"
 msgid "Create the plan to see concrete recommendations here."
 msgstr "Lag planen for å se konkrete anbefalinger her."
 
-#: src/Admin/Editor.php:410
+#: src/Admin/Editor.php:528
 msgid "Creates a complete, accurate metadata package."
 msgstr "Skaper en komplett, nøyaktig metadatapakke."
 
@@ -2409,7 +2386,7 @@ msgstr ""
 msgid "CTR"
 msgstr "CTR"
 
-#: src/Admin/AutopilotPage.php:107 src/Admin/Editor.php:414
+#: src/Admin/AutopilotPage.php:107 src/Admin/Editor.php:532
 #: src/Admin/ImpactLabPage.php:183
 msgid "Current"
 msgstr "Nåværende"
@@ -2435,13 +2412,13 @@ msgstr ""
 "Tilpasset funksjonalitet, integrasjoner og administrasjonsverktøy for "
 "arbeidsflyter som standard plugins ikke kan løse godt."
 
-#: src/Admin/Editor.php:530 src/Admin/SchemaHealthPage.php:33
+#: src/Admin/Editor.php:656 src/Admin/SchemaHealthPage.php:33
 msgid "Custom JSON-LD"
 msgstr "Egendefinert JSON-LD"
 
-#: src/Admin/Editor.php:318
+#: src/Admin/Editor.php:436
 msgid "Custom schema JSON"
-msgstr "Egendefinert skjema JSON"
+msgstr "Egendefinert schema i JSON"
 
 #: src/Admin/AboutPage.php:36
 msgid "Custom WordPress websites"
@@ -2485,7 +2462,7 @@ msgstr "dager"
 msgid "days since update"
 msgstr "dager siden oppdatering"
 
-#: src/Admin/Navigation.php:215
+#: src/Admin/Navigation.php:218
 msgid "Decide which WordPress roles can use each SEO workflow."
 msgstr "Bestem hvilke WordPress-roller som kan bruke hver SEO-arbeidsflyt."
 
@@ -2525,9 +2502,9 @@ msgstr "Erklært kanonisk"
 msgid "declining pages"
 msgstr "synkende sider"
 
-#: src/Admin/SchemaDefaultsPage.php:27
+#: src/Admin/SchemaDefaultsPage.php:33
 msgid "Default schema"
-msgstr "Standardskjema"
+msgstr "Standard-schema"
 
 #: src/Analysis/AISearchReadiness.php:40
 msgid "Define the organization or person represented by the website."
@@ -2553,11 +2530,11 @@ msgstr "Beskriv hva du forventer at endringen skal forbedre."
 msgid "Descriptive main heading"
 msgstr "Beskrivende hovedoverskrift"
 
-#: src/Admin/Editor.php:232
+#: src/Admin/Editor.php:349
 msgid "Desktop"
 msgstr "Skrivebord"
 
-#: src/Admin/Editor.php:538
+#: src/Admin/Editor.php:664
 msgid "Destinations that fit the topic of the page you are editing."
 msgstr "Destinasjoner som passer til emnet på siden du redigerer."
 
@@ -2627,7 +2604,7 @@ msgstr "Avvist"
 
 #: src/Admin/SeoGuidePage.php:63
 msgid "Do not add unrelated schema"
-msgstr "Ikke legg til urelatert skjema"
+msgstr "Ikke legg til irrelevant schema"
 
 #: src/Admin/SeoGuidePage.php:63
 msgid "Do not force keywords"
@@ -2694,11 +2671,11 @@ msgstr "Redigere"
 msgid "Edit content SEO"
 msgstr "Rediger innhold SEO"
 
-#: src/Admin/Editor.php:556 src/Admin/InternalLinkGraphPage.php:32
+#: src/Admin/Editor.php:682 src/Admin/InternalLinkGraphPage.php:32
 msgid "Edit source"
 msgstr "Rediger kilde"
 
-#: src/Admin/Editor.php:177
+#: src/Admin/Editor.php:287
 msgid "Editor Experience 2.0"
 msgstr "Editor Experience 2.0"
 
@@ -2706,7 +2683,7 @@ msgstr "Editor Experience 2.0"
 msgid "Elementor content"
 msgstr "Elementor-innhold"
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid "Eligible for sitemap"
 msgstr "Kvalifisert for nettstedskart"
 
@@ -2718,7 +2695,7 @@ msgstr "Aktiver assistent"
 msgid "Enable optional direct Search Console integration"
 msgstr "Aktiver valgfri direkte integrering av Search Console"
 
-#: src/Admin/Dashboard.php:358
+#: src/Admin/Dashboard.php:388
 msgid "Enable Site Kit companion mode"
 msgstr "Aktiver Site Kit-følgemodus"
 
@@ -2730,7 +2707,7 @@ msgstr "Aktiver AI Assistant først."
 msgid "Enable the AI Assistant in WWB SEO settings first."
 msgstr "Aktiver AI Assistant i WWB SEO-innstillingene først."
 
-#: src/Admin/Editor.php:445
+#: src/Admin/Editor.php:563
 msgid ""
 "Enable the assistant and configure a WordPress AI connector or an OpenAI "
 "fallback key when you want AI suggestions."
@@ -2740,7 +2717,7 @@ msgstr ""
 
 #: src/Analysis/AISearchReadiness.php:43
 msgid "Enable the connected schema graph."
-msgstr "Aktiver den tilkoblede skjemagrafen."
+msgstr "Aktiver den sammenkoblede schema-grafen."
 
 #: src/Admin/BacklinkCenterPage.php:36
 msgid ""
@@ -2752,7 +2729,7 @@ msgstr ""
 
 #: src/Admin/BacklinkCenterPage.php:31
 msgid "Enable the optional Backlink Center workspace"
-msgstr "Aktiver det valgfrie arbeidsområdet for Tilbakekoblingssenter"
+msgstr "Aktiver det valgfrie senteret for eksterne lenker"
 
 #: src/Analysis/AISearchReadiness.php:44
 msgid "Enable the optional llms.txt discovery file."
@@ -2765,7 +2742,7 @@ msgstr ""
 "Aktiver Search Console-modulen under WWB SEO-innstillinger før du kobler "
 "til."
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid ""
 "Enable the sitemap module and resolve robots or canonical warnings if this "
 "page belongs in the sitemap."
@@ -2813,7 +2790,7 @@ msgid "Equal finalized Search Console periods show %s fewer organic clicks."
 msgstr ""
 "Like fullførte Search Console-perioder viser %s færre organiske klikk."
 
-#: src/Admin/LinkIntelligencePage.php:21 src/Admin/TechnicalAuditPage.php:95
+#: src/Admin/LinkIntelligencePage.php:24 src/Admin/TechnicalAuditPage.php:95
 msgid "Errors"
 msgstr "Feil"
 
@@ -2847,7 +2824,7 @@ msgstr "Bevis tillit"
 
 #: src/Admin/ImpactLabPage.php:112
 msgid "evidence mode"
-msgstr "bevismodus"
+msgstr "datamodus"
 
 #: src/Admin/ImpactLabPage.php:131
 msgid "Evidence pipeline"
@@ -2861,7 +2838,7 @@ msgstr "Bevis, ikke oppgavevolum"
 msgid "Evidence:"
 msgstr "Bevis:"
 
-#: src/Admin/Editor.php:331
+#: src/Admin/Editor.php:449
 msgid "Example: Updated title after Search Console review"
 msgstr "Eksempel: Oppdatert tittel etter gjennomgang av Search Console"
 
@@ -2897,11 +2874,11 @@ msgstr "Eksperimentet ble avbrutt. Siden din og SEO-feltene ble ikke endret."
 msgid "Experiments and decisions"
 msgstr "Eksperimenter og beslutninger"
 
-#: src/Admin/Editor.php:251
+#: src/Admin/Editor.php:368
 msgid "Expert controls"
 msgstr "Ekspertkontroller"
 
-#: src/Admin/Editor.php:529
+#: src/Admin/Editor.php:655
 msgid ""
 "Experts only. Valid custom JSON-LD replaces the complete generated graph for"
 " this page. Leave empty to use the guided builder."
@@ -2909,7 +2886,7 @@ msgstr ""
 "Kun eksperter. Gyldig tilpasset JSON-LD erstatter hele den genererte grafen "
 "for denne siden. La stå tomt for å bruke den guidede byggherren."
 
-#: src/Admin/Editor.php:207
+#: src/Admin/Editor.php:317
 msgid "Explainable audit"
 msgstr "Forklarlig revisjon"
 
@@ -2917,7 +2894,7 @@ msgstr "Forklarlig revisjon"
 msgid "Explainable site health"
 msgstr "Forklarlig nettstedshelse"
 
-#: src/Admin/Editor.php:262
+#: src/Admin/Editor.php:379
 msgid "Explicit approval required"
 msgstr "Eksplisitt godkjenning kreves"
 
@@ -2960,13 +2937,13 @@ msgstr ""
 "Raskere WordPress-opplevelser med sterk struktur, metadata, strukturert data"
 " og søkevennlige grunnlag."
 
-#: src/Admin/Editor.php:345 src/Admin/Editor.php:414
+#: src/Admin/Editor.php:463 src/Admin/Editor.php:532
 msgid "Field"
 msgstr "Felt"
 
 #. translators: 1: Number of matching topic clusters, 2: Analysis timestamp.
 #: src/Admin/ContentQualityPage.php:28 src/Admin/InternalLinkGraphPage.php:24
-#: src/Admin/KeywordMapPage.php:38 src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/KeywordMapPage.php:38 src/Admin/LinkIntelligencePage.php:24
 #: src/Admin/SearchConsolePage.php:240 src/Admin/TopicalAuthorityPage.php:37
 msgid "Filter"
 msgstr "Filter"
@@ -2975,7 +2952,7 @@ msgstr "Filter"
 msgid "Final HTML"
 msgstr "Endelig HTML"
 
-#: src/Admin/Navigation.php:191
+#: src/Admin/Navigation.php:194
 msgid "Find broken requests and turn real demand into fixes."
 msgstr "Finn ødelagte forespørsler og gjør reell etterspørsel til rettelser."
 
@@ -2983,11 +2960,11 @@ msgstr "Finn ødelagte forespørsler og gjør reell etterspørsel til rettelser.
 msgid "Find candidates with AI"
 msgstr "Finn kandidater med AI"
 
-#: src/Admin/Navigation.php:188
+#: src/Admin/Navigation.php:191
 msgid "Find incomplete or conflicting structured data."
 msgstr "Finn ufullstendige eller motstridende strukturerte data."
 
-#: src/Admin/Dashboard.php:367
+#: src/Admin/Dashboard.php:397
 msgid ""
 "Find indexability, metadata, schema, image and internal-link issues across "
 "published content."
@@ -2995,11 +2972,11 @@ msgstr ""
 "Finn problemer med indekserbarhet, metadata, skjema, bilder og interne "
 "lenker på tvers av publisert innhold."
 
-#: src/Admin/Navigation.php:172
+#: src/Admin/Navigation.php:175
 msgid "Find pages competing for the same search intent."
 msgstr "Finn sider som konkurrerer om den samme søkehensikten."
 
-#: src/Admin/Editor.php:540
+#: src/Admin/Editor.php:666
 msgid "Find pages that can link here"
 msgstr "Finn sider som kan lenke her"
 
@@ -3029,7 +3006,7 @@ msgstr "Finne type"
 msgid "Finish setup"
 msgstr "Fullfør oppsettet"
 
-#: src/Admin/Editor.php:245
+#: src/Admin/Editor.php:362
 msgid ""
 "First step\n"
 "Second step\n"
@@ -3051,8 +3028,8 @@ msgstr "Fiks link"
 msgid "Fix settings"
 msgstr "Fiks innstillinger"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:229
-#: src/Admin/Editor.php:310 src/Admin/Editor.php:390 src/Core/Migration.php:74
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:339
+#: src/Admin/Editor.php:428 src/Admin/Editor.php:508 src/Core/Migration.php:74
 #: src/Core/Migration.php:82
 msgid "Focus phrase"
 msgstr "Fokusfrase"
@@ -3089,7 +3066,7 @@ msgstr ""
 "For en meningsfull endring av innhold eller metadata, bruk Impact Lab til å "
 "definere ett resultat og sammenligne like Search Console-perioder."
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid ""
 "For everyday work, return to Next actions and start with the highest useful "
 "mission."
@@ -3112,8 +3089,8 @@ msgstr ""
 #: src/Admin/IndexIntelligencePage.php:81
 #: src/Admin/InternalLinkGraphPage.php:14
 #: src/Admin/InternalLinkGraphPage.php:35 src/Admin/KeywordMapPage.php:22
-#: src/Admin/KeywordMapPage.php:51 src/Admin/LinkIntelligencePage.php:14
-#: src/Admin/LinkIntelligencePage.php:27 src/Admin/Navigation.php:128
+#: src/Admin/KeywordMapPage.php:51 src/Admin/LinkIntelligencePage.php:15
+#: src/Admin/LinkIntelligencePage.php:30 src/Admin/Navigation.php:131
 #: src/Admin/OpportunityCenterPage.php:42
 #: src/Admin/OpportunityCenterPage.php:133 src/Admin/ReleaseGuardPage.php:11
 #: src/Admin/ReleaseGuardPage.php:12 src/Admin/ReleaseGuardPage.php:13
@@ -3160,13 +3137,13 @@ msgstr ""
 "Helsideskanning startet. Du kan forlate denne siden mens den fortsetter i "
 "bakgrunnen."
 
-#: src/Admin/Navigation.php:212
+#: src/Admin/Navigation.php:215
 msgid "General settings"
 msgstr "Generelle innstillinger"
 
-#: src/Admin/Editor.php:528
+#: src/Admin/Editor.php:654
 msgid "Generated schema node preview"
-msgstr "Forhåndsvisning av generert skjemanode"
+msgstr "Forhåndsvisning av generert schema-element"
 
 #: src/Admin/BacklinkCenterPage.php:86
 msgid "Get more attention for content"
@@ -3174,7 +3151,7 @@ msgstr "Få mer oppmerksomhet for innhold"
 
 #: src/Admin/BacklinkCenterPage.php:78
 msgid "Get simple backlink ideas"
-msgstr "Få enkle tilbakekoblingsideer"
+msgstr "Få enkle forslag til eksterne lenker"
 
 #. translators: %s: Percentage of measured search visibility owned by the
 #. leading page.
@@ -3193,7 +3170,7 @@ msgstr ""
 "tillatelser gjelder fortsatt: en bruker kan redigere SEO bare for innhold de"
 " ellers har lov til å redigere."
 
-#: src/Admin/Navigation.php:171
+#: src/Admin/Navigation.php:174
 msgid "Give every important search intent a clear destination."
 msgstr "Gi alle viktige søkehensikter en tydelig destinasjon."
 
@@ -3214,7 +3191,7 @@ msgstr ""
 "migrering og plugin-konfigurasjon. Bare administratorer kan endre denne "
 "tilgangsmatrisen."
 
-#: src/Admin/Editor.php:91 src/Admin/Editor.php:369
+#: src/Admin/Editor.php:92 src/Admin/Editor.php:487
 msgid "Go to WordPress save button"
 msgstr "Gå til WordPress lagre-knappen"
 
@@ -3222,7 +3199,7 @@ msgstr "Gå til WordPress lagre-knappen"
 msgid "Goal"
 msgstr "Mål"
 
-#: src/Admin/Editor.php:76 src/Admin/Editor.php:471
+#: src/Admin/Editor.php:77 src/Admin/Editor.php:589
 #: src/Core/BacklinkCenter.php:282
 msgid "Good"
 msgstr "God"
@@ -3270,26 +3247,26 @@ msgstr "Google returnerte ikke en autorisasjonskode."
 #: src/Admin/IndexIntelligencePage.php:53
 #: src/Admin/IndexIntelligencePage.php:54
 msgid "Google evidence"
-msgstr "Google bevis"
+msgstr "Google-data"
 
 #: src/Admin/ImpactLabPage.php:139
 msgid "Google evidence needed"
-msgstr "Google-bevis er nødvendig"
+msgstr "Google-data er nødvendig"
 
 #: src/Admin/IndexIntelligencePage.php:80
 msgid "Google inspection evidence updated."
-msgstr "Googles inspeksjonsbevis er oppdatert."
+msgstr "Googles inspeksjonsdata er oppdatert."
 
 #. translators: %s: UTC date and time of the local indexability scan.
 #: src/Admin/IndexIntelligencePage.php:51
 msgid "Google issues"
 msgstr "Google-problemer"
 
-#: src/Admin/Editor.php:232
+#: src/Admin/Editor.php:349
 msgid "Google preview"
 msgstr "Google forhåndsvisning"
 
-#: src/Admin/Dashboard.php:307 src/Admin/SearchConsolePage.php:43
+#: src/Admin/Dashboard.php:337 src/Admin/SearchConsolePage.php:43
 msgid "Google Search Console"
 msgstr "Google Search Console"
 
@@ -3341,13 +3318,13 @@ msgstr "Veksteksperimenter"
 msgid "Growth insights refreshed."
 msgstr "Vekstinnsikt oppdateres."
 
-#: src/Admin/SchemaDefaultsPage.php:27
+#: src/Admin/SchemaDefaultsPage.php:33
 msgid "Guidance"
 msgstr "Veiledning"
 
-#: src/Admin/Editor.php:485
+#: src/Admin/Editor.php:603
 msgid "Guided schema builder"
-msgstr "Veiledet skjemabygger"
+msgstr "Veiledet schema-bygger"
 
 #: src/Admin/AboutPage.php:46
 msgid "HAVE SOMETHING TO BUILD?"
@@ -3490,7 +3467,7 @@ msgstr "Slik bruker du Neste handlinger"
 msgid "How to use Overview"
 msgstr "Slik bruker du Oversikt"
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid "How to use this workspace"
 msgstr "Slik bruker du dette arbeidsområdet"
 
@@ -3507,7 +3484,7 @@ msgstr "HTML forblir inne i WordPress og sendes aldri til WWB."
 msgid "https://wildwebbuilder.com"
 msgstr "https://wildwebbuilder.com"
 
-#: src/Admin/Editor.php:262
+#: src/Admin/Editor.php:379
 msgid "I understand — allow next save"
 msgstr "Jeg forstår — tillat neste lagring"
 
@@ -3582,7 +3559,7 @@ msgstr "Importer konfigurasjon"
 msgid "Import detected metadata"
 msgstr "Importer oppdagede metadata"
 
-#: src/Admin/Navigation.php:216
+#: src/Admin/Navigation.php:219
 msgid "Import existing metadata from another SEO plugin."
 msgstr "Importer eksisterende metadata fra en annen SEO-plugin."
 
@@ -3614,8 +3591,8 @@ msgstr "Importer validerte omdirigeringer"
 msgid "Important"
 msgstr "Viktig"
 
-#: src/Admin/CannibalizationPage.php:76 src/Admin/Editor.php:222
-#: src/Admin/Editor.php:319 src/Analysis/InternalLinks.php:63
+#: src/Admin/CannibalizationPage.php:76 src/Admin/Editor.php:332
+#: src/Admin/Editor.php:437 src/Analysis/InternalLinks.php:63
 msgid "Important content"
 msgstr "Viktig innhold"
 
@@ -3735,7 +3712,7 @@ msgstr "Indekskontroll"
 msgid "Index date archives"
 msgstr "Indeks datoarkiver"
 
-#: src/Admin/IndexIntelligencePage.php:15 src/Admin/Navigation.php:186
+#: src/Admin/IndexIntelligencePage.php:15 src/Admin/Navigation.php:189
 msgid "Index Intelligence"
 msgstr "Indeks intelligens"
 
@@ -3744,7 +3721,7 @@ msgstr "Indeks intelligens"
 msgid "Index Intelligence Center"
 msgstr "Index Intelligence Center"
 
-#: src/Admin/Dashboard.php:183 src/Admin/Navigation.php:104
+#: src/Admin/Dashboard.php:183 src/Admin/Navigation.php:107
 msgid "Indexability"
 msgstr "Indekserbarhet"
 
@@ -3756,7 +3733,7 @@ msgstr "Indekserbarhetsinspektør"
 msgid "Indexability-aware XML sitemap"
 msgstr "Indexability-aware XML sitemap"
 
-#: src/Admin/Dashboard.php:408 src/Admin/IndexIntelligencePage.php:66
+#: src/Admin/Dashboard.php:438 src/Admin/IndexIntelligencePage.php:66
 #: src/Analysis/AISearchReadiness.php:65
 msgid "Indexable"
 msgstr "Indekserbar"
@@ -3785,11 +3762,11 @@ msgstr ""
 msgid "Inspect"
 msgstr "Undersøke"
 
-#: src/Admin/Dashboard.php:374
+#: src/Admin/Dashboard.php:404
 msgid "Inspect an important page"
 msgstr "Inspiser en viktig side"
 
-#: src/Admin/Navigation.php:182
+#: src/Admin/Navigation.php:185
 msgid ""
 "Inspect crawling, indexing, schema and URL health without hunting through "
 "the menu."
@@ -3858,7 +3835,7 @@ msgstr "interne forbindelser"
 msgid "Internal Link Graph"
 msgstr "Intern lenkegraf"
 
-#: src/Admin/Navigation.php:174
+#: src/Admin/Navigation.php:177
 msgid "Internal link graph"
 msgstr "Intern lenkegraf"
 
@@ -3866,7 +3843,7 @@ msgstr "Intern lenkegraf"
 msgid "Internal Link Graph rebuilt."
 msgstr "Internal Link Graph gjenoppbygd."
 
-#: src/Admin/Dashboard.php:314
+#: src/Admin/Dashboard.php:344
 msgid "Internal links"
 msgstr "Interne lenker"
 
@@ -3945,7 +3922,7 @@ msgstr ""
 msgid "Keep the suggested page as primary."
 msgstr "Behold den foreslåtte siden som primær."
 
-#: src/Admin/Editor.php:88
+#: src/Admin/Editor.php:89
 msgid "Keep this page open while WordPress finishes saving."
 msgstr "Hold denne siden åpen mens WordPress er ferdig med å lagre."
 
@@ -3957,7 +3934,7 @@ msgstr "Søkeord og søkehensiktskart"
 msgid "Keyword Map"
 msgstr "Søkeordkart"
 
-#: src/Admin/Navigation.php:171
+#: src/Admin/Navigation.php:174
 msgid "Keyword map"
 msgstr "Nøkkelord kart"
 
@@ -4059,9 +4036,9 @@ msgstr "læring"
 
 #: src/Admin/ReviewPrompt.php:35
 msgid "Leave a review"
-msgstr "Legg igjen en anmeldelse"
+msgstr "Gi en vurdering"
 
-#: src/Admin/Editor.php:252
+#: src/Admin/Editor.php:369
 msgid ""
 "Leave empty to use the page URL. Set this only when another URL is the "
 "preferred version of substantially duplicate content."
@@ -4088,7 +4065,7 @@ msgstr ""
 "Link direkte til den endelige destinasjonen for å unngå unødvendig "
 "omdirigering."
 
-#: src/Admin/Editor.php:538
+#: src/Admin/Editor.php:664
 msgid "Link from this page"
 msgstr "Link fra denne siden"
 
@@ -4133,7 +4110,7 @@ msgstr ""
 "Link til denne siden fra én eller flere relevante, etablerte sider slik at "
 "besøkende og søkemotorer kan oppdage den."
 
-#: src/Admin/Editor.php:184 src/Admin/Editor.php:195
+#: src/Admin/Editor.php:294 src/Admin/Editor.php:305
 msgid "Links"
 msgstr "Lenker"
 
@@ -4159,7 +4136,8 @@ msgstr ""
 "den. Google Søk oppgir at det ignorerer llms.txt, så denne innstillingen "
 "forbedrer ikke Google-rangeringer eller kvalifisering for AI Overview."
 
-#: src/Admin/ImpactLabPage.php:112 src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/Editor.php:343 src/Admin/ImpactLabPage.php:112
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "Local"
 msgstr "Lokalt"
 
@@ -4178,14 +4156,14 @@ msgid ""
 "Local checks work without an account. External evidence is useful for "
 "specific questions, not a requirement for everyday SEO."
 msgstr ""
-"Lokale sjekker fungerer uten konto. Ekstern bevis er nyttig for spesifikke "
+"Lokale kontroller fungerer uten konto. Eksterne data er nyttige for spesifikke "
 "spørsmål, ikke et krav for daglig SEO."
 
 #: src/Admin/IndexIntelligencePage.php:80
 msgid "Local indexability signals scanned."
 msgstr "Lokale indekserbarhetssignaler skannet."
 
-#: src/Admin/Dashboard.php:408
+#: src/Admin/Dashboard.php:438
 msgid "Local indexability verdict"
 msgstr "Lokal indekserbarhetsdom"
 
@@ -4205,7 +4183,7 @@ msgstr ""
 msgid "Local permission"
 msgstr "Lokal tillatelse"
 
-#: src/Admin/Editor.php:537
+#: src/Admin/Editor.php:663
 msgid "Local recommendations"
 msgstr "Lokale anbefalinger"
 
@@ -4248,9 +4226,9 @@ msgstr ""
 #. translators: %d: Number of experiments that will be checked.
 #: src/Admin/ImpactLabPage.php:106
 msgid "Looks for a new change or newly available evidence."
-msgstr "Ser etter en ny endring eller nylig tilgjengelig bevis."
+msgstr "Ser etter en ny endring eller nye tilgjengelige data."
 
-#: src/Admin/Editor.php:79 src/Admin/Editor.php:210
+#: src/Admin/Editor.php:80 src/Admin/Editor.php:320
 msgid "Looks good"
 msgstr "Ser bra ut"
 
@@ -4288,7 +4266,7 @@ msgstr ""
 "klienten som en preferanse, ikke et krav. Leverandørbruk kan bli fakturert "
 "av den konfigurerte leverandøren."
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid ""
 "Machine-readable facts that describe visible page content to compatible "
 "services."
@@ -4300,9 +4278,9 @@ msgstr ""
 msgid "Main goal"
 msgstr "Hovedmål"
 
-#: src/Admin/Editor.php:487
+#: src/Admin/Editor.php:606
 msgid "Main schema type"
-msgstr "Hovedskjematype"
+msgstr "Primær schema-type"
 
 #: src/Admin/AISearchReadinessPage.php:17
 msgid ""
@@ -4321,23 +4299,15 @@ msgstr "Gjør den planlagte endringen"
 msgid "Make trusted business profiles consistent"
 msgstr "Gjør pålitelige forretningsprofiler konsistente"
 
-#: src/Admin/SeoGuidePage.php:38
-msgid ""
-"Manage global behavior, metadata templates, schema defaults, access and "
-"migration."
-msgstr ""
-"Administrer global atferd, metadatamaler, skjemastandarder, tilgang og "
-"migrering."
-
 #: src/Core/Capabilities.php:29
 msgid "Manage global SEO settings"
 msgstr "Administrer globale SEO-innstillinger"
 
-#: src/Admin/Navigation.php:199
+#: src/Admin/Navigation.php:202
 msgid ""
 "Manage optional search-engine evidence, AI readiness and assisted workflows."
 msgstr ""
-"Administrer valgfri søkemotorbevis, AI-beredskap og assisterte "
+"Administrer valgfrie søkemotordata, AI-beredskap og assisterte "
 "arbeidsflyter."
 
 #: src/Core/Capabilities.php:27
@@ -4348,7 +4318,7 @@ msgstr "Administrer omdirigeringer og 404s"
 msgid "Manual"
 msgstr "Håndbok"
 
-#: src/Admin/Editor.php:322
+#: src/Admin/Editor.php:440
 msgid "Manual edit"
 msgstr "Manuell redigering"
 
@@ -4372,7 +4342,7 @@ msgstr "Merk ferdig"
 msgid "Mark the pages that matter most"
 msgstr "Merk sidene som betyr mest"
 
-#: src/Admin/Editor.php:222
+#: src/Admin/Editor.php:332
 msgid ""
 "Mark this as one of the pages you most want visitors and search engines to "
 "find. WWB will prioritize it in content and internal-link reviews."
@@ -4396,7 +4366,7 @@ msgstr "Maksimalt antall tegn sendt"
 msgid "Maximum important pages"
 msgstr "Maks viktige sider"
 
-#: src/Admin/Editor.php:411
+#: src/Admin/Editor.php:529
 msgid "Maximum optimization"
 msgstr "Maksimal optimalisering"
 
@@ -4437,8 +4407,8 @@ msgid "Merge or refocus only pages that satisfy the same intent."
 msgstr ""
 "Slå sammen eller refokuser bare sider som tilfredsstiller samme hensikt."
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:231
-#: src/Admin/Editor.php:309 src/Admin/Editor.php:392 src/Core/Migration.php:74
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:348
+#: src/Admin/Editor.php:427 src/Admin/Editor.php:510 src/Core/Migration.php:74
 #: src/Core/Migration.php:81 src/Core/TermMeta.php:89
 msgid "Meta description"
 msgstr "Metabeskrivelse"
@@ -4459,7 +4429,7 @@ msgstr "Metabeskrivelse fjernet"
 msgid "Meta description template"
 msgstr "Meta beskrivelse mal"
 
-#: src/Admin/Editor.php:325 src/Admin/Navigation.php:216
+#: src/Admin/Editor.php:443 src/Admin/Navigation.php:219
 #: src/Admin/Settings.php:37 src/Admin/Settings.php:210
 msgid "Migration"
 msgstr "Migrasjon"
@@ -4496,7 +4466,7 @@ msgstr "Manglende URL"
 msgid "Mission in progress"
 msgstr "Oppdrag pågår"
 
-#: src/Admin/Editor.php:232
+#: src/Admin/Editor.php:349
 msgid "Mobile"
 msgstr "Mobil"
 
@@ -4510,7 +4480,7 @@ msgstr "Modellopplæring og utvidet bruk"
 
 #: src/Admin/BacklinkCenterPage.php:31
 msgid "Module and Backlink Strategy"
-msgstr "Modul og tilbakekoblingsstrategi"
+msgstr "Modul og strategi for eksterne lenker"
 
 #: src/Admin/CannibalizationPage.php:78
 msgid "Monitor"
@@ -4557,12 +4527,12 @@ msgstr "Min hypotese"
 msgid "Name"
 msgstr "Navn"
 
-#: src/Admin/Dashboard.php:279 src/Admin/Dashboard.php:280
+#: src/Admin/Dashboard.php:284 src/Admin/Dashboard.php:285
 msgid "Needs analysis"
 msgstr "Trenger analyse"
 
-#: src/Admin/Audit.php:51 src/Admin/Audit.php:76 src/Admin/Editor.php:78
-#: src/Admin/Editor.php:99 src/Admin/Editor.php:474
+#: src/Admin/Audit.php:51 src/Admin/Audit.php:76 src/Admin/Editor.php:79
+#: src/Admin/Editor.php:100 src/Admin/Editor.php:592
 #: src/Admin/SearchConsolePage.php:230
 msgid "Needs attention"
 msgstr "Trenger oppmerksomhet"
@@ -4583,11 +4553,11 @@ msgstr "Trenger obligatoriske felt"
 #. translators: %s: Title of a page with declining organic clicks.
 #: src/Admin/CannibalizationPage.php:78 src/Admin/ContentQualityPage.php:26
 #: src/Admin/Dashboard.php:247 src/Admin/Dashboard.php:268
-#: src/Admin/Dashboard.php:408 src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/Dashboard.php:438 src/Admin/LinkIntelligencePage.php:24
 msgid "Needs review"
 msgstr "Trenger gjennomgang"
 
-#: src/Admin/Dashboard.php:281
+#: src/Admin/Dashboard.php:286
 msgid "Needs Search Console data"
 msgstr "Trenger Search Console-data"
 
@@ -4611,7 +4581,7 @@ msgstr "Ny noindex"
 msgid "Next actions"
 msgstr "Neste handlinger"
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid "No"
 msgstr "Ingen"
 
@@ -4619,7 +4589,7 @@ msgstr "Ingen"
 msgid "No actions in this view"
 msgstr "Ingen handlinger i denne visningen"
 
-#: src/Admin/Editor.php:501
+#: src/Admin/Editor.php:621
 msgid ""
 "No additional fields are needed. WWB SEO uses the page title, description, "
 "canonical URL and site graph automatically."
@@ -4679,9 +4649,9 @@ msgstr "Det finnes ingen H1-overskrift i HTML på siste side."
 
 #: src/Admin/SchemaHealthPage.php:48
 msgid "No incomplete guided schema was found in the last scan."
-msgstr "Ingen ufullstendig veiledet skjema ble funnet i den siste skanningen."
+msgstr "Ingen ufullstendige veiledede schema ble funnet i den siste skanningen."
 
-#: src/Admin/Dashboard.php:402
+#: src/Admin/Dashboard.php:432
 msgid "No local indexability problem detected."
 msgstr "Ingen lokalt indekseringsproblem oppdaget."
 
@@ -4698,7 +4668,7 @@ msgstr ""
 msgid "No open missions. Refresh the analysis to look for new opportunities."
 msgstr "Ingen åpne oppdrag. Oppdater analysen for å se etter nye muligheter."
 
-#: src/Admin/Editor.php:102
+#: src/Admin/Editor.php:103
 msgid "No open suggestions"
 msgstr "Ingen åpne forslag"
 
@@ -4710,7 +4680,7 @@ msgstr "Ingen sider samsvarer med denne visningen"
 #. translators: %s: UTC scan timestamp.
 #: src/Admin/AutopilotPage.php:84
 msgid "No safe metadata gaps found"
-msgstr "Fant ingen trygge metadatahull"
+msgstr "Fant ingen metadata som kan forbedres trygt"
 
 #: src/Admin/TechnicalAuditPage.php:63
 msgid "No scan has been run yet."
@@ -4725,7 +4695,7 @@ msgstr "Ingen scorede funn"
 msgid "No selected values needed changing."
 msgstr "Ingen valgte verdier må endres."
 
-#: src/Admin/Editor.php:334
+#: src/Admin/Editor.php:452
 msgid "No SEO changes have been recorded yet."
 msgstr "Ingen SEO-endringer er registrert ennå."
 
@@ -4750,7 +4720,7 @@ msgstr ""
 "Det ble ikke funnet noen sterk overlapping i de tilgjengelige "
 "toppsøkedataene."
 
-#: src/Admin/Editor.php:547
+#: src/Admin/Editor.php:673
 msgid "No strong unused suggestions found yet."
 msgstr "Ingen sterke ubrukte forslag funnet ennå."
 
@@ -4766,7 +4736,7 @@ msgstr ""
 msgid "No technical SEO issues were found by this scan."
 msgstr "Ingen tekniske SEO-problemer ble funnet ved denne skanningen."
 
-#: src/Admin/Navigation.php:152
+#: src/Admin/Navigation.php:155
 msgid "No tools are available for your role"
 msgstr "Ingen verktøy er tilgjengelig for rollen din"
 
@@ -4802,7 +4772,7 @@ msgstr "Ingen av de valgte sidene kan redigeres."
 msgid "Normalized by the number of analyzed pages"
 msgstr "Normalisert med antall analyserte sider"
 
-#: src/Admin/Editor.php:445
+#: src/Admin/Editor.php:563
 msgid "Not configured"
 msgstr "Ikke konfigurert"
 
@@ -4815,8 +4785,8 @@ msgstr "Ikke bekreftet"
 msgid "Not inspected"
 msgstr "Ikke inspisert"
 
-#: src/Admin/AutopilotPage.php:107 src/Admin/Editor.php:347
-#: src/Admin/Editor.php:348 src/Admin/Editor.php:419
+#: src/Admin/AutopilotPage.php:107 src/Admin/Editor.php:465
+#: src/Admin/Editor.php:466 src/Admin/Editor.php:537
 msgid "Not set"
 msgstr "Ikke satt"
 
@@ -4828,7 +4798,7 @@ msgstr "Notater"
 msgid "Nothing here right now"
 msgstr "Ingenting her akkurat nå"
 
-#: src/Admin/Editor.php:542
+#: src/Admin/Editor.php:668
 msgid ""
 "Nothing is inserted automatically. Review the context, then copy the URL or "
 "ready-made link and place it where it genuinely helps the reader."
@@ -4919,7 +4889,7 @@ msgstr ""
 msgid "One main heading"
 msgstr "Én hovedoverskrift"
 
-#: src/Admin/Dashboard.php:402
+#: src/Admin/Dashboard.php:432
 msgid "One or more local signals need review."
 msgstr "Ett eller flere lokale signaler trenger gjennomgang."
 
@@ -4984,7 +4954,7 @@ msgstr "Åpne"
 msgid "Open actions"
 msgstr "Åpne handlinger"
 
-#: src/Admin/Editor.php:445
+#: src/Admin/Editor.php:563
 msgid "Open AI settings"
 msgstr "Åpne AI-innstillinger"
 
@@ -5004,7 +4974,7 @@ msgstr "Åpne innholdsportefølje"
 msgid "Open decision"
 msgstr "Åpen beslutning"
 
-#: src/Admin/Editor.php:531
+#: src/Admin/Editor.php:657
 msgid "Open Google Rich Results Test"
 msgstr "Åpne Google Rich Results Test"
 
@@ -5012,15 +4982,15 @@ msgstr "Åpne Google Rich Results Test"
 msgid "Open Graph and X Cards"
 msgstr "Åpne Graph- og X-kort"
 
-#: src/Admin/Editor.php:238
+#: src/Admin/Editor.php:355
 msgid "Open Graph description"
 msgstr "Åpne grafbeskrivelse"
 
-#: src/Admin/Editor.php:239
+#: src/Admin/Editor.php:356
 msgid "Open Graph image URL"
 msgstr "Åpne URL for grafbilde"
 
-#: src/Admin/Editor.php:237
+#: src/Admin/Editor.php:354
 msgid "Open Graph title"
 msgstr "Åpne graftittel"
 
@@ -5028,7 +4998,7 @@ msgstr "Åpne graftittel"
 msgid "Open in editor"
 msgstr "Åpne i editor"
 
-#: src/Admin/Dashboard.php:377
+#: src/Admin/Dashboard.php:407
 msgid "Open inspector"
 msgstr "Åpen inspektør"
 
@@ -5063,7 +5033,7 @@ msgstr "Åpne siden"
 
 #: src/Admin/CannibalizationPage.php:53
 msgid "Open reviews"
-msgstr "Åpne anmeldelser"
+msgstr "Åpne gjennomganger"
 
 #: src/Admin/SeoGuidePage.php:48
 msgid "Open Search & AI workspace"
@@ -5085,7 +5055,7 @@ msgstr "Åpne SEO Autopilot"
 msgid "Open SEO Impact Lab"
 msgstr "Åpne SEO Impact Lab"
 
-#: src/Admin/Dashboard.php:361
+#: src/Admin/Dashboard.php:391
 msgid "Open settings"
 msgstr "Åpne innstillinger"
 
@@ -5106,7 +5076,7 @@ msgstr "Åpne den foreslåtte siden"
 msgid "Open technical scan"
 msgstr "Åpne teknisk skanning"
 
-#: src/Admin/Dashboard.php:369
+#: src/Admin/Dashboard.php:399
 msgid "Open technical SEO"
 msgstr "Åpne teknisk SEO"
 
@@ -5114,7 +5084,7 @@ msgstr "Åpne teknisk SEO"
 msgid "Open Technical SEO workspace"
 msgstr "Åpne teknisk SEO-arbeidsområde"
 
-#: src/Admin/Navigation.php:97 src/Admin/WorkflowHelp.php:16
+#: src/Admin/Navigation.php:100 src/Admin/WorkflowHelp.php:16
 msgid "Open the complete SEO Guide"
 msgstr "Åpne den komplette SEO-guiden"
 
@@ -5140,7 +5110,7 @@ msgstr ""
 msgid "Open the URL and confirm that it returns a normal HTML page."
 msgstr "Åpne URL-en og bekreft at den returnerer en normal HTML-side."
 
-#: src/Admin/Dashboard.php:413
+#: src/Admin/Dashboard.php:443
 msgid "Open this page’s WWB SEO panel"
 msgstr "Åpne denne sidens WWB SEO-panel"
 
@@ -5203,7 +5173,7 @@ msgstr ""
 msgid "opportunity"
 msgstr "anledning"
 
-#: src/Admin/Dashboard.php:279
+#: src/Admin/Dashboard.php:284
 msgid "Opportunity Center"
 msgstr "Mulighetssenter"
 
@@ -5219,20 +5189,20 @@ msgstr "Listen over muligheter er oppdatert."
 msgid "Opportunity score"
 msgstr "Mulighetspoeng"
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "Optimization steps"
 msgstr "Optimaliseringstrinn"
 
-#: src/Admin/Editor.php:445 src/Admin/Editor.php:448
+#: src/Admin/Editor.php:563
 msgid "Optimize with AI"
 msgstr "Optimaliser med AI"
 
-#: src/Admin/Audit.php:78 src/Admin/Editor.php:100
+#: src/Admin/Audit.php:78 src/Admin/Editor.php:101
 #: src/Admin/SeoGuidePage.php:48 src/Admin/TechnicalAuditPage.php:133
 msgid "Optional"
 msgstr "Valgfri"
 
-#: src/Admin/Editor.php:445
+#: src/Admin/Editor.php:563
 msgid "Optional AI assistant"
 msgstr "Valgfri AI-assistent"
 
@@ -5276,7 +5246,7 @@ msgid ""
 "outside this range is not automatically bad. Keep it accurate and "
 "distinctive."
 msgstr ""
-"Valgfri anmeldelse: 35–60 tegn vises ofte godt, men en nyttig tittel utenfor"
+"Valgfri anbefaling: 35–60 tegn vises ofte godt, men en nyttig tittel utenfor"
 " dette området er ikke automatisk dårlig. Hold det nøyaktig og særegent."
 
 #: src/Analysis/Analyzer.php:45
@@ -5284,7 +5254,7 @@ msgid ""
 "Optional review: roughly 120–160 characters often fit common snippets, but "
 "search engines may show more, less or different text."
 msgstr ""
-"Valgfri anmeldelse: Omtrent 120–160 tegn passer ofte til vanlige "
+"Valgfri anbefaling: Omtrent 120–160 tegn passer ofte til vanlige "
 "tekstutdrag, men søkemotorer kan vise mer, mindre eller annen tekst."
 
 #: src/Admin/ImpactLabPage.php:200
@@ -5357,7 +5327,7 @@ msgstr "utenfor områdekartet"
 msgid "Overall readiness"
 msgstr "Total beredskap"
 
-#: src/Admin/Editor.php:191 src/Admin/Navigation.php:34
+#: src/Admin/Editor.php:301 src/Admin/Navigation.php:34
 #: src/Admin/WorkflowHelp.php:10
 msgid "Overview"
 msgstr "Oversikt"
@@ -5383,11 +5353,11 @@ msgstr "Hent side"
 msgid "Page is supported internally"
 msgstr "Siden støttes internt"
 
-#: src/AI/Assistant.php:28
+#: src/Admin/Editor.php:274 src/AI/Assistant.php:28
 msgid "Page not found."
 msgstr "Siden ble ikke funnet."
 
-#: src/Admin/Editor.php:85
+#: src/Admin/Editor.php:86
 msgid "Page or SEO changes are not saved yet."
 msgstr "Side- eller SEO-endringer er ikke lagret ennå."
 
@@ -5426,7 +5396,7 @@ msgstr "Sider mister organisk fart"
 
 #: src/Admin/SchemaHealthPage.php:36
 msgid "Pages needing schema work"
-msgstr "Sider som trenger skjemaarbeid"
+msgstr "Sider som trenger bedre schema"
 
 #: src/Admin/SearchConsolePage.php:315
 msgid "Pages receiving impressions"
@@ -5495,15 +5465,15 @@ msgstr "Pinterest-bekreftelsestoken"
 msgid "Placement"
 msgstr "Plassering"
 
-#: src/Admin/Navigation.php:176
+#: src/Admin/Navigation.php:179
 msgid "Plan and review link-building opportunities."
-msgstr "Planlegg og gjennomgå koblingsbyggingsmuligheter."
+msgstr "Planlegg og vurder muligheter for lenkebygging."
 
-#: src/Admin/Navigation.php:166
+#: src/Admin/Navigation.php:169
 msgid "Plan, improve and connect content from one focused workspace."
 msgstr "Planlegg, forbedre og koble innhold fra ett fokusert arbeidsområde."
 
-#: src/Admin/Navigation.php:168
+#: src/Admin/Navigation.php:171
 msgid "Plan, measure and remember which SEO changes actually worked."
 msgstr "Planlegg, mål og husk hvilke SEO-endringer som faktisk fungerte."
 
@@ -5575,7 +5545,7 @@ msgstr ""
 msgid "Prepare safe improvements and approve every change."
 msgstr "Forbered trygge forbedringer og godkjenn hver endring."
 
-#: src/Admin/Editor.php:177
+#: src/Admin/Editor.php:287
 msgid ""
 "Prepare search, social, structured data and internal links in one focused "
 "workflow."
@@ -5587,7 +5557,7 @@ msgstr ""
 msgid "Preparing scan"
 msgstr "Forbereder skanning"
 
-#: src/Admin/Editor.php:409
+#: src/Admin/Editor.php:527
 msgid "Preserves existing wording and fills clear gaps."
 msgstr "Bevarer eksisterende ordlyd og fyller klare hull."
 
@@ -5603,7 +5573,7 @@ msgstr "Forhåndsvis masseendringer"
 msgid "Preview changes"
 msgstr "Forhåndsvis endringer"
 
-#: src/Admin/Editor.php:232
+#: src/Admin/Editor.php:349
 msgid "Preview device"
 msgstr "Forhåndsvis enhet"
 
@@ -5628,7 +5598,7 @@ msgstr "tidligere klikk"
 msgid "Previous clicks"
 msgstr "Tidligere klikk"
 
-#: src/Admin/Editor.php:93
+#: src/Admin/Editor.php:94
 msgid ""
 "Previous metadata was restored in the editor, but is not saved yet. Update "
 "the page to keep it."
@@ -5657,7 +5627,7 @@ msgid "Primary outcome"
 msgstr "Primært resultat"
 
 #. translators: %d: Number of competing pages.
-#: src/Admin/KeywordMapPage.php:48
+#: src/Admin/Editor.php:340 src/Admin/KeywordMapPage.php:48
 msgid "Primary topic"
 msgstr "Primært emne"
 
@@ -5669,14 +5639,14 @@ msgstr "Primært emne og innholdsklynge er obligatorisk."
 msgid "Prioritize meaningful losses by recoverable opportunity."
 msgstr "Prioriter meningsfylte tap etter gjenvinnbare muligheter."
 
-#: src/Admin/Navigation.php:175
+#: src/Admin/Navigation.php:178
 msgid "Prioritize older content with realistic growth potential."
 msgstr "Prioriter eldre innhold med realistisk vekstpotensial."
 
 #: src/Admin/AutopilotPage.php:102 src/Admin/InternalLinkGraphPage.php:32
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 #: src/Admin/OpportunityCenterPage.php:87
-#: src/Admin/TaxonomyLanguagePage.php:21
+#: src/Admin/TaxonomyLanguagePage.php:22
 msgid "priority"
 msgstr "prioritet"
 
@@ -5765,10 +5735,6 @@ msgstr ""
 msgid "Protect the leading page"
 msgstr "Beskytt den ledende siden"
 
-#: src/Admin/Editor.php:448
-msgid "Provider-aware AI optimization"
-msgstr "Leverandørbevisst AI-optimalisering"
-
 #: src/Admin/Settings.php:155
 msgid "Public contact email"
 msgstr "Offentlig kontakt e-post"
@@ -5802,7 +5768,7 @@ msgstr "Publiser eksplisitte AI-crawler-regler"
 msgid "Published"
 msgstr "Publisert"
 
-#: src/Admin/Dashboard.php:404
+#: src/Admin/Dashboard.php:434
 msgid "Published URL"
 msgstr "Publisert URL"
 
@@ -5811,7 +5777,7 @@ msgstr "Publisert URL"
 msgid "published URLs"
 msgstr "publiserte nettadresser"
 
-#: src/Admin/Editor.php:179
+#: src/Admin/Editor.php:289
 msgid "Publishing readiness by area"
 msgstr "Publiseringsberedskap etter område"
 
@@ -5895,7 +5861,7 @@ msgstr ""
 msgid "readiness"
 msgstr "beredskap"
 
-#: src/Admin/Editor.php:98 src/Admin/Editor.php:262 src/Admin/Settings.php:238
+#: src/Admin/Editor.php:99 src/Admin/Editor.php:379 src/Admin/Settings.php:238
 msgid "Ready"
 msgstr "Ferdig"
 
@@ -5909,7 +5875,7 @@ msgstr "klar for gjennomgang"
 
 #: src/Admin/ImpactLabPage.php:139
 msgid "Ready for your review"
-msgstr "Klar for din anmeldelse"
+msgstr "Klar for gjennomgang"
 
 #: src/Admin/ImpactLabPage.php:112
 msgid "ready to decide"
@@ -5925,7 +5891,7 @@ msgstr "Gjenoppbygg revisjonsbuffer"
 
 #: src/Admin/InternalLinkGraphPage.php:20
 msgid "Rebuild link graph"
-msgstr "Gjenoppbygg koblingsgraf"
+msgstr "Bygg lenkegrafen på nytt"
 
 #: src/Admin/ReleaseGuardPage.php:13
 msgid "Recent approved overrides"
@@ -5947,13 +5913,13 @@ msgstr ""
 "Anbefalingen er klar. Se gjennom før-og-etter-forhåndsvisningen nedenfor; "
 "ingenting har endret seg ennå."
 
-#: src/Admin/Editor.php:400
+#: src/Admin/Editor.php:518
 msgid ""
 "Recommendations are based only on this page and never guarantee rankings."
 msgstr ""
 "Anbefalinger er kun basert på denne siden og garanterer aldri rangeringer."
 
-#: src/Admin/Editor.php:92 src/Admin/Editor.php:439
+#: src/Admin/Editor.php:93 src/Admin/Editor.php:557
 msgid ""
 "Recommendations were added to the editor, but are not saved yet. Review "
 "them, then update the page."
@@ -5961,7 +5927,7 @@ msgstr ""
 "Anbefalinger ble lagt til i redaktøren, men er ikke lagret ennå. Gjennomgå "
 "dem, og oppdater deretter siden."
 
-#: src/Admin/Editor.php:410 src/Admin/Editor.php:414 src/Admin/Editor.php:506
+#: src/Admin/Editor.php:528 src/Admin/Editor.php:532 src/Admin/Editor.php:628
 #: src/Admin/SeoGuidePage.php:44
 msgid "Recommended"
 msgstr "Anbefalt"
@@ -5982,17 +5948,13 @@ msgstr ""
 msgid "Recommended for most users"
 msgstr "Anbefalt for de fleste brukere"
 
-#: src/Admin/Editor.php:239
+#: src/Admin/Editor.php:356
 msgid ""
 "Recommended image: 1200 × 630 pixels, crawlable and representative of the "
 "page."
 msgstr ""
 "Anbefalt bilde: 1200 × 630 piksler, gjennomsøkbart og representativt for "
 "siden."
-
-#: src/Admin/Editor.php:451
-msgid "Recommended improvements"
-msgstr "Anbefalte forbedringer"
 
 #: src/Admin/WorkflowHelp.php:26
 msgid "Recommended next step"
@@ -6067,7 +6029,7 @@ msgstr ""
 "Omdiriger verdifulle forespørsler til nærmeste relevante destinasjon og "
 "avvis ufarlig støy."
 
-#: src/Admin/ContentPortfolioPage.php:187 src/Admin/Navigation.php:190
+#: src/Admin/ContentPortfolioPage.php:187 src/Admin/Navigation.php:193
 #: src/Admin/Settings.php:35
 msgid "Redirects"
 msgstr "Omdirigeringer"
@@ -6092,7 +6054,7 @@ msgstr "Oppdater data"
 
 #: src/Admin/Dashboard.php:199
 msgid "Refresh evidence"
-msgstr "Oppdater bevis"
+msgstr "Oppdater datagrunnlaget"
 
 #: src/Admin/IndexIntelligencePage.php:74
 msgid "Refresh Google data"
@@ -6113,7 +6075,7 @@ msgstr ""
 "Oppdater muligheter etter reparasjonen slik at WWB kan bekrefte den "
 "automatisk."
 
-#: src/Admin/Dashboard.php:281
+#: src/Admin/Dashboard.php:286
 msgid "Refresh opportunities prioritized"
 msgstr "Oppdateringsmuligheter prioriteres"
 
@@ -6137,11 +6099,11 @@ msgstr "Oppdater \"%s\""
 msgid "Related terms: %s"
 msgstr "Relaterte vilkår: %s"
 
-#: src/Admin/Navigation.php:193 src/Admin/ReleaseGuardPage.php:9
+#: src/Admin/Navigation.php:196 src/Admin/ReleaseGuardPage.php:9
 msgid "Release Guard"
 msgstr "Frigjøringsvakt"
 
-#: src/Admin/Editor.php:115
+#: src/Admin/Editor.php:116
 msgid "Release Guard found serious SEO changes. Publish or update anyway?"
 msgstr ""
 "Release Guard fant alvorlige SEO-endringer. Publisere eller oppdatere "
@@ -6169,7 +6131,7 @@ msgstr "Relevans %1$d/100 · Risiko: %2$s · Verifiser manuelt"
 msgid "Relevant pages link to and from this page naturally."
 msgstr "Relevante sider lenker til og fra denne siden naturlig."
 
-#: src/Admin/Editor.php:540
+#: src/Admin/Editor.php:666
 msgid ""
 "Relevant source pages you can edit to create a contextual link back to this "
 "page."
@@ -6177,7 +6139,7 @@ msgstr ""
 "Relevante kildesider du kan redigere for å lage en kontekstuell lenke "
 "tilbake til denne siden."
 
-#: src/Admin/Navigation.php:107
+#: src/Admin/Navigation.php:110
 msgid "Remember"
 msgstr "Huske"
 
@@ -6222,11 +6184,11 @@ msgstr "Åpne igjen"
 
 #: src/Analysis/OpportunityCenter.php:163
 msgid "Repair a broken internal link"
-msgstr "Reparer en ødelagt intern kobling"
+msgstr "Reparer en ødelagt intern lenke"
 
 #: src/Admin/ContentQualityPage.php:25
 msgid "Replace guesswork with an explainable review"
-msgstr "Erstatt gjetting med en forklarbar anmeldelse"
+msgstr "Erstatt gjetting med en forståelig gjennomgang"
 
 #: src/Analysis/Analyzer.php:47
 msgid ""
@@ -6241,17 +6203,17 @@ msgstr "Erstatt eller fjern den ødelagte destinasjonen."
 
 #: src/Admin/ContentPortfolioPage.php:206
 msgid "Replace schema with Article"
-msgstr "Erstatt skjema med artikkel"
+msgstr "Bytt schema-type til artikkel"
 
 #: src/Admin/ContentPortfolioPage.php:207
 msgid "Replace schema with Product"
-msgstr "Erstatt skjema med produkt"
+msgstr "Bytt schema-type til produkt"
 
 #: src/Admin/ContentPortfolioPage.php:205
 msgid "Replace schema with WebPage"
-msgstr "Erstatt skjema med webside"
+msgstr "Bytt schema-type til nettside"
 
-#: src/Admin/Editor.php:506
+#: src/Admin/Editor.php:628
 msgid "Required"
 msgstr "Obligatorisk"
 
@@ -6263,7 +6225,7 @@ msgstr "Løs konkurrerende søylesider"
 msgid "Resolve overlapping primary topics"
 msgstr "Løs overlappende hovedemner"
 
-#: src/Admin/Editor.php:204
+#: src/Admin/Editor.php:314
 msgid ""
 "Resolve the essentials first, then use the specialist sections only when you"
 " need them."
@@ -6288,7 +6250,7 @@ msgstr ""
 msgid "Restart full scan"
 msgstr "Start full skanning på nytt"
 
-#: src/Admin/Editor.php:437
+#: src/Admin/Editor.php:555
 msgid "Restore previous metadata"
 msgstr "Gjenopprett tidligere metadata"
 
@@ -6309,7 +6271,7 @@ msgid "Restore the WWB SEO fields saved before this experiment?"
 msgstr ""
 "Vil du gjenopprette WWB SEO-feltene som ble lagret før dette eksperimentet?"
 
-#: src/Admin/Editor.php:126
+#: src/Admin/Editor.php:127
 msgid ""
 "Restore this SEO version? The current SEO values will be saved as a new "
 "revision."
@@ -6317,7 +6279,7 @@ msgstr ""
 "Vil du gjenopprette denne SEO-versjonen? Gjeldende SEO-verdier vil bli "
 "lagret som en ny revisjon."
 
-#: src/Admin/Editor.php:350
+#: src/Admin/Editor.php:468
 msgid "Restore this version"
 msgstr "Gjenopprett denne versjonen"
 
@@ -6342,15 +6304,15 @@ msgstr "Gjenopprettet fra SEO endringshistorikk."
 msgid "Restored from SEO Impact Lab."
 msgstr "Gjenopprettet fra SEO Impact Lab."
 
-#: src/Admin/Editor.php:326
+#: src/Admin/Editor.php:444
 msgid "Restored version"
 msgstr "Gjenopprettet versjon"
 
-#: src/Admin/Editor.php:127
+#: src/Admin/Editor.php:128
 msgid "Restoring SEO version…"
 msgstr "Gjenoppretter SEO-versjon …"
 
-#: src/Admin/Dashboard.php:402
+#: src/Admin/Dashboard.php:432
 msgid "Result:"
 msgstr "Resultat:"
 
@@ -6364,17 +6326,16 @@ msgstr "Vendbar"
 
 #: src/Admin/AISearchReadinessPage.php:20
 msgid "review"
-msgstr "anmeldelse"
+msgstr "gjennomgang"
 
 #. translators: %d: Number of internal links in the topic cluster.
 #: src/Admin/Audit.php:51 src/Admin/Audit.php:77
 #: src/Admin/BacklinkCenterPage.php:65 src/Admin/CannibalizationPage.php:63
 #: src/Admin/CannibalizationPage.php:66 src/Admin/ContentQualityPage.php:28
-#: src/Admin/Editor.php:186 src/Admin/Editor.php:451
-#: src/Admin/IndexIntelligencePage.php:70 src/Admin/KeywordMapPage.php:47
-#: src/Admin/LinkIntelligencePage.php:23 src/Admin/Settings.php:212
-#: src/Admin/TechnicalAuditPage.php:132 src/Admin/TopicalAuthorityPage.php:61
-#: src/Core/BacklinkCenter.php:282
+#: src/Admin/Editor.php:296 src/Admin/IndexIntelligencePage.php:70
+#: src/Admin/KeywordMapPage.php:47 src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/Settings.php:212 src/Admin/TechnicalAuditPage.php:132
+#: src/Admin/TopicalAuthorityPage.php:61 src/Core/BacklinkCenter.php:282
 msgid "Review"
 msgstr "Gjennomgå"
 
@@ -6403,7 +6364,7 @@ msgstr ""
 "Gjennomgå revisjoner, indeksering, skjema, nettstedskart, omdirigeringer, "
 "404-forespørsler og utgivelsessikkerhet."
 
-#: src/Admin/Dashboard.php:375
+#: src/Admin/Dashboard.php:405
 msgid ""
 "Review canonical, robots and sitemap signals together before asking search "
 "engines to index it."
@@ -6428,7 +6389,7 @@ msgstr "Gjennomgå innhold"
 msgid "Review content opportunities instead"
 msgstr "Gjennomgå innholdsmuligheter i stedet"
 
-#: src/Admin/Navigation.php:184
+#: src/Admin/Navigation.php:187
 msgid "Review core on-page checks and optional recommendations."
 msgstr "Gjennomgå kjernekontroller på siden og valgfrie anbefalinger."
 
@@ -6448,7 +6409,7 @@ msgstr "Gjennomgå alle foreslåtte endringer"
 #. translators: %s: Title of a page with declining organic clicks.
 #: src/Admin/Dashboard.php:268
 msgid "Review evidence"
-msgstr "Gjennomgå bevis"
+msgstr "Gå gjennom datagrunnlaget"
 
 #. translators: %d: Number of entity-foundation gaps.
 #: src/Admin/TopicalAuthorityPage.php:54
@@ -6460,7 +6421,7 @@ msgstr "Gå gjennom identitetsinnstillingene"
 msgid "Review intent"
 msgstr "Gjennomgå intensjonen"
 
-#: src/Admin/Navigation.php:202
+#: src/Admin/Navigation.php:205
 msgid "Review machine-readable signals for AI search and answer systems."
 msgstr "Se gjennom maskinlesbare signaler for AI-søke- og svarsystemer."
 
@@ -6482,39 +6443,39 @@ msgstr ""
 
 #: src/Admin/SearchConsolePage.php:309 src/Analysis/OpportunityCenter.php:113
 msgid "Review page"
-msgstr "Gjennomgangsside"
+msgstr "Gå gjennom siden"
 
-#: src/Admin/Dashboard.php:342
+#: src/Admin/Dashboard.php:372
 msgid "Review plugins"
 msgstr "Gjennomgå plugins"
 
-#: src/Admin/Editor.php:400
+#: src/Admin/Editor.php:518
 msgid "Review recommendations"
 msgstr "Gjennomgå anbefalinger"
 
 #: src/Admin/ContentQualityPage.php:34
 msgid "Review recommended"
-msgstr "Anmeldelse anbefales"
+msgstr "Bør gjennomgås"
 
-#: src/Admin/Navigation.php:170
+#: src/Admin/Navigation.php:173
 msgid "Review relevance, helpfulness and evidence-based improvements."
 msgstr "Gjennomgå relevans, hjelpsomhet og evidensbaserte forbedringer."
 
 #: src/Admin/Dashboard.php:161 src/Admin/Dashboard.php:225
-#: src/Admin/Dashboard.php:330
+#: src/Admin/Dashboard.php:360
 msgid "Review settings"
 msgstr "Gå gjennom innstillingene"
 
-#: src/Admin/Editor.php:77 src/Admin/Editor.php:473
-msgid "Review suggested"
-msgstr "Anmeldelse foreslått"
+#: src/Admin/Editor.php:78 src/Admin/Editor.php:591
+msgid "Could be improved"
+msgstr "Kan forbedres"
 
 #. translators: %d: Number of pages without incoming internal links.
 #: src/Analysis/TopicalAuthority.php:95
 msgid "Review the cluster’s coverage"
 msgstr "Se gjennom klyngens dekning"
 
-#: src/Admin/Editor.php:86
+#: src/Admin/Editor.php:87
 msgid ""
 "Review the highlighted fields, then use WordPress Update or Publish to keep "
 "the changes."
@@ -6540,8 +6501,8 @@ msgstr "Gjennomgå-første endringer og forståelig veiledning"
 msgid "Revise and retest"
 msgstr "Revider og test på nytt"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:253
-#: src/Admin/Editor.php:312 src/Admin/Editor.php:397 src/Core/TermMeta.php:91
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:370
+#: src/Admin/Editor.php:430 src/Admin/Editor.php:515 src/Core/TermMeta.php:91
 msgid "Robots"
 msgstr "Roboter"
 
@@ -6549,7 +6510,7 @@ msgstr "Roboter"
 msgid "Robots and canonical agree."
 msgstr "Roboter og kanoniske er enige."
 
-#: src/Admin/Dashboard.php:405
+#: src/Admin/Dashboard.php:435
 msgid "Robots directive"
 msgstr "Robots direktiv"
 
@@ -6606,9 +6567,9 @@ msgstr ""
 
 #: src/Admin/SchemaHealthPage.php:27
 msgid "Run a new technical scan to build the schema health report."
-msgstr "Kjør en ny teknisk skanning for å bygge skjemaets helserapport."
+msgstr "Kjør en ny teknisk skanning for å opprette helserapporten for schema."
 
-#: src/Admin/Dashboard.php:366
+#: src/Admin/Dashboard.php:396
 msgid "Run a technical scan"
 msgstr "Kjør en teknisk skanning"
 
@@ -6623,7 +6584,7 @@ msgstr "Løp igjen"
 msgid "Run analysis"
 msgstr "Kjør analyse"
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "Run analysis again"
 msgstr "Kjør analysen på nytt"
 
@@ -6693,11 +6654,11 @@ msgid "Run your first analysis"
 msgstr "Kjør din første analyse"
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:278
+#: src/Admin/Dashboard.php:283
 msgid "Run your first scan"
 msgstr "Kjør din første skanning"
 
-#: src/Admin/Editor.php:409
+#: src/Admin/Editor.php:527
 msgid "Safe improvement"
 msgstr "Sikker forbedring"
 
@@ -6733,10 +6694,6 @@ msgstr "Lagre avgjørelsen"
 msgid "Save guard rules"
 msgstr "Lagre vaktregler"
 
-#: src/Admin/Editor.php:451
-msgid "Save in WordPress"
-msgstr "Lagre i WordPress"
-
 #: src/Admin/ImpactLabPage.php:127
 msgid "Save manual baseline"
 msgstr "Lagre manuell grunnlinje"
@@ -6749,7 +6706,7 @@ msgstr "Lagre modul og strategi"
 msgid "Save OAuth credentials"
 msgstr "Lagre OAuth-legitimasjon"
 
-#: src/Admin/Editor.php:450
+#: src/Admin/Editor.php:568
 msgid "Save or update the page first so AI reads the latest content."
 msgstr ""
 "Lagre eller oppdater siden først slik at AI leser det siste innholdet."
@@ -6762,9 +6719,9 @@ msgstr "Lagre planen"
 msgid "Save property"
 msgstr "Lagre eiendom"
 
-#: src/Admin/SchemaDefaultsPage.php:41
+#: src/Admin/SchemaDefaultsPage.php:47
 msgid "Save schema defaults"
-msgstr "Lagre skjemastandarder"
+msgstr "Lagre schema-standarder"
 
 #: src/Admin/TemplatesPage.php:55
 msgid "Save SEO templates"
@@ -6782,7 +6739,7 @@ msgstr "Lagre Google OAuth-klient-ID-en og hemmeligheten først."
 msgid "Saved — leave blank to keep it"
 msgstr "Lagret – la stå tomt for å beholde det"
 
-#: src/Admin/Editor.php:87
+#: src/Admin/Editor.php:88
 msgid "Saving page and SEO changes…"
 msgstr "Lagrer side- og SEO-endringer..."
 
@@ -6810,7 +6767,7 @@ msgstr "Skann lokale signaler"
 msgid "Scan paused"
 msgstr "Skanningen er satt på pause"
 
-#: src/Admin/Navigation.php:185
+#: src/Admin/Navigation.php:188
 msgid "Scan published content for technical problems."
 msgstr "Skann publisert innhold for tekniske problemer."
 
@@ -6832,20 +6789,20 @@ msgstr "Skannet %1$d av %2$d-sider."
 msgid "Scanning in the background"
 msgstr "Skanner i bakgrunnen"
 
-#: src/Admin/Editor.php:183 src/Admin/Editor.php:194
+#: src/Admin/Editor.php:293 src/Admin/Editor.php:304
 msgid "Schema"
 msgstr "Skjema"
 
-#: src/Admin/Navigation.php:214 src/Admin/SchemaDefaultsPage.php:14
+#: src/Admin/Navigation.php:217 src/Admin/SchemaDefaultsPage.php:14
 #: src/Admin/SchemaDefaultsPage.php:23
 msgid "Schema defaults"
 msgstr "Skjemastandarder"
 
-#: src/Admin/Editor.php:317
+#: src/Admin/Editor.php:435
 msgid "Schema fields"
 msgstr "Skjemafelt"
 
-#: src/Admin/Navigation.php:188 src/Admin/SchemaHealthPage.php:17
+#: src/Admin/Navigation.php:191 src/Admin/SchemaHealthPage.php:17
 msgid "Schema health"
 msgstr "Skjema helse"
 
@@ -6854,7 +6811,7 @@ msgid "Schema Health Center"
 msgstr "Schema helsesenter"
 
 #. translators: %d: Number of required schema fields that need attention.
-#: src/Admin/Editor.php:494
+#: src/Admin/Editor.php:613
 msgid "Schema is complete"
 msgstr "Skjema er fullført"
 
@@ -6862,8 +6819,8 @@ msgstr "Skjema er fullført"
 msgid "Schema matches content people can actually see on the page."
 msgstr "Skjema samsvarer med innhold folk faktisk kan se på siden."
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:316
-#: src/Admin/Editor.php:398
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:434
+#: src/Admin/Editor.php:516
 msgid "Schema type"
 msgstr "Skjematype"
 
@@ -6880,13 +6837,13 @@ msgstr ""
 " og omvendt spamrisiko 10 %. Dette er planleggingsestimater, ikke Google-"
 "beregninger."
 
-#: src/Admin/ContentPortfolioPage.php:121 src/Admin/Editor.php:181
-#: src/Admin/Editor.php:192
+#: src/Admin/ContentPortfolioPage.php:121 src/Admin/Editor.php:291
+#: src/Admin/Editor.php:302
 msgid "Search"
 msgstr "Søk"
 
 #: src/Admin/Navigation.php:15 src/Admin/Navigation.php:40
-#: src/Admin/Navigation.php:197 src/Admin/SeoGuidePage.php:37
+#: src/Admin/Navigation.php:200 src/Admin/SeoGuidePage.php:37
 msgid "Search & AI"
 msgstr "Søk og AI"
 
@@ -6894,11 +6851,11 @@ msgstr "Søk og AI"
 msgid "Search analyzed content"
 msgstr "Søk i analysert innhold"
 
-#: src/Admin/Navigation.php:15 src/Admin/Navigation.php:198
+#: src/Admin/Navigation.php:15 src/Admin/Navigation.php:201
 msgid "Search and AI workspace"
 msgstr "Søk og AI arbeidsområde"
 
-#: src/Admin/Editor.php:220
+#: src/Admin/Editor.php:330
 msgid "Search appearance"
 msgstr "Søkeutseende"
 
@@ -6906,7 +6863,7 @@ msgstr "Søkeutseende"
 msgid "Search clusters or pages…"
 msgstr "Søk i klynger eller sider …"
 
-#: src/Admin/Navigation.php:201 src/Admin/SearchConsolePage.php:30
+#: src/Admin/Navigation.php:204 src/Admin/SearchConsolePage.php:30
 msgid "Search Console"
 msgstr "Search Console"
 
@@ -6923,7 +6880,7 @@ msgstr ""
 
 #: src/Admin/CannibalizationPage.php:66
 msgid "Search Console evidence"
-msgstr "Search Console bevis"
+msgstr "Data fra Search Console"
 
 #: src/Admin/SearchConsolePage.php:130
 msgid "Search Console property saved."
@@ -6957,7 +6914,7 @@ msgstr ""
 "Søkemotorer kan bruke det som et utdrag, eller velge et avsnitt fra siden."
 
 #. translators: %d: Number of competing pages.
-#: src/Admin/KeywordMapPage.php:48
+#: src/Admin/Editor.php:341 src/Admin/KeywordMapPage.php:48
 msgid "Search intent"
 msgstr "Søkehensikt"
 
@@ -6984,11 +6941,11 @@ msgstr "Søkemulighet: %s"
 msgid "Search pages or topics…"
 msgstr "Søk etter sider eller emner..."
 
-#: src/Admin/Dashboard.php:314
+#: src/Admin/Dashboard.php:344
 msgid "Search performance"
 msgstr "Søkeytelse"
 
-#: src/Admin/Dashboard.php:307
+#: src/Admin/Dashboard.php:337
 msgid "Search performance data"
 msgstr "Søkeresultatdata"
 
@@ -6997,7 +6954,7 @@ msgstr "Søkeresultatdata"
 msgid "Search query"
 msgstr "Søk"
 
-#: src/Admin/Editor.php:220
+#: src/Admin/Editor.php:330
 msgid "Search result"
 msgstr "Søkeresultat"
 
@@ -7017,7 +6974,7 @@ msgstr "Søkesynlighet"
 msgid "Secure encryption"
 msgstr "Sikker kryptering"
 
-#: src/Admin/Navigation.php:169
+#: src/Admin/Navigation.php:172
 msgid "See content health, importance and internal-link coverage."
 msgstr "Se innholdshelse, viktighet og dekning av interne lenker."
 
@@ -7083,11 +7040,11 @@ msgstr ""
 "Velg et Search Console-område som er tilgjengelig for den tilknyttede "
 "kontoen."
 
-#: src/Admin/Editor.php:414
+#: src/Admin/Editor.php:532
 msgid "Select all recommendations"
 msgstr "Velg alle anbefalinger"
 
-#: src/Admin/AutopilotPage.php:105 src/Admin/Editor.php:451
+#: src/Admin/AutopilotPage.php:105 src/Admin/Editor.php:569
 msgid "Select all safe changes"
 msgstr "Velg alle sikre endringer"
 
@@ -7103,7 +7060,7 @@ msgstr "Velg kandidat"
 msgid "Select the strongest page as primary."
 msgstr "Velg den sterkeste siden som primær."
 
-#: src/Admin/Editor.php:96
+#: src/Admin/Editor.php:97
 msgid ""
 "Selected AI improvements are in the editor, but are not saved yet. Review "
 "them, then update the page."
@@ -7123,7 +7080,7 @@ msgstr "SEO-tilgang"
 msgid "SEO access was updated."
 msgstr "SEO-tilgang ble oppdatert."
 
-#: src/Admin/Audit.php:28 src/Admin/Navigation.php:184
+#: src/Admin/Audit.php:28 src/Admin/Navigation.php:187
 msgid "SEO Audit"
 msgstr "SEO revisjon"
 
@@ -7132,15 +7089,15 @@ msgstr "SEO revisjon"
 msgid "SEO Autopilot"
 msgstr "SEO autopilot"
 
-#: src/Admin/Editor.php:340
+#: src/Admin/Editor.php:458
 msgid "SEO change"
 msgstr "SEO endring"
 
-#: src/Admin/Editor.php:329
+#: src/Admin/Editor.php:447
 msgid "SEO change history"
 msgstr "SEO endringshistorikk"
 
-#: src/Admin/Editor.php:83 src/Admin/Editor.php:362
+#: src/Admin/Editor.php:84 src/Admin/Editor.php:480
 msgid "SEO changes saved."
 msgstr "SEO-endringer lagret."
 
@@ -7148,7 +7105,7 @@ msgstr "SEO-endringer lagret."
 msgid "SEO Command Center"
 msgstr "SEO kommandosenter"
 
-#: src/Admin/Editor.php:189
+#: src/Admin/Editor.php:299
 msgid "SEO editor sections"
 msgstr "SEO-redigeringsseksjoner"
 
@@ -7170,11 +7127,11 @@ msgstr ""
 " det ikke."
 
 #: src/Admin/ImpactLabPage.php:13 src/Admin/ImpactLabPage.php:100
-#: src/Admin/Navigation.php:168
+#: src/Admin/Navigation.php:171
 msgid "SEO Impact Lab"
 msgstr "SEO Impact Lab"
 
-#: src/Admin/Dashboard.php:314
+#: src/Admin/Dashboard.php:344
 msgid "SEO improvement"
 msgstr "SEO forbedring"
 
@@ -7186,15 +7143,15 @@ msgstr "SEO-oppdrag og -muligheter"
 msgid "SEO Opportunity Center"
 msgstr "SEO Opportunity Center"
 
-#: src/Admin/Dashboard.php:339
+#: src/Admin/Dashboard.php:369
 msgid "SEO plugin conflict detected"
 msgstr "SEO-plugin-konflikt oppdaget"
 
-#: src/Admin/Editor.php:177
+#: src/Admin/Editor.php:287
 msgid "SEO publishing readiness"
 msgstr "SEO-publiseringsberedskap"
 
-#: src/Admin/Editor.php:262 src/Admin/ReleaseGuardPage.php:9
+#: src/Admin/Editor.php:379 src/Admin/ReleaseGuardPage.php:9
 #: src/Admin/ReleaseGuardPage.php:13
 msgid "SEO Release Guard"
 msgstr "SEO Release Guard"
@@ -7202,10 +7159,6 @@ msgstr "SEO Release Guard"
 #: src/Admin/AccessPage.php:25
 msgid "SEO roles and access"
 msgstr "SEO roller og tilgang"
-
-#: src/Admin/Editor.php:153
-msgid "SEO score"
-msgstr "SEO-poengsum"
 
 #: src/Admin/Navigation.php:16
 msgid "SEO settings workspace"
@@ -7215,17 +7168,17 @@ msgstr "Arbeidsområde for SEO-innstillinger"
 msgid "SEO STATUS"
 msgstr "SEO STATUS"
 
-#: src/Admin/Navigation.php:213 src/Admin/TemplatesPage.php:13
+#: src/Admin/Navigation.php:216 src/Admin/TemplatesPage.php:13
 #: src/Admin/TemplatesPage.php:28
 msgid "SEO templates"
 msgstr "SEO maler"
 
-#: src/Admin/Navigation.php:103
+#: src/Admin/Navigation.php:106
 msgid "SEO terms"
 msgstr "SEO-vilkår"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:230
-#: src/Admin/Editor.php:308 src/Admin/Editor.php:391 src/Core/Migration.php:74
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:347
+#: src/Admin/Editor.php:426 src/Admin/Editor.php:509 src/Core/Migration.php:74
 #: src/Core/Migration.php:80 src/Core/TermMeta.php:88
 msgid "SEO title"
 msgstr "SEO-tittel"
@@ -7246,11 +7199,11 @@ msgstr "SEO-tittel støtter emnet"
 msgid "SEO title template"
 msgstr "SEO-tittelmal"
 
-#: src/Admin/Editor.php:302
+#: src/Admin/Editor.php:420
 msgid "SEO version restored."
 msgstr "SEO-versjon gjenopprettet."
 
-#: src/Admin/Navigation.php:137
+#: src/Admin/Navigation.php:140
 msgid "SEO workspaces"
 msgstr "SEO arbeidsområder"
 
@@ -7275,7 +7228,7 @@ msgstr ""
 "kundeemne- eller tjenesteside og 5 for en kritisk inntekts- eller "
 "konverteringsside."
 
-#: src/Admin/Navigation.php:213
+#: src/Admin/Navigation.php:216
 msgid "Set consistent metadata defaults by content type."
 msgstr "Angi konsistente metadatastandarder etter innholdstype."
 
@@ -7288,7 +7241,7 @@ msgid ""
 "Set safe foundations once, build a current evidence baseline and then "
 "improve one valuable page or issue at a time."
 msgstr ""
-"Sett trygt grunnlag én gang, bygg en gjeldende bevisgrunnlag og forbedre "
+"Sett opp et trygt grunnlag én gang, bygg et oppdatert datagrunnlag og forbedre "
 "deretter én verdifull side eller sak om gangen."
 
 #: src/Admin/SeoGuidePage.php:42
@@ -7304,12 +7257,12 @@ msgstr ""
 " virksomheten og arbeid gjennom én prioritert handling om gangen."
 
 #: src/Admin/Navigation.php:16 src/Admin/Navigation.php:41
-#: src/Admin/Navigation.php:208 src/Admin/SeoGuidePage.php:38
+#: src/Admin/Navigation.php:211 src/Admin/SeoGuidePage.php:38
 #: src/Admin/Settings.php:34
 msgid "Settings"
 msgstr "Innstillinger"
 
-#: src/Admin/Navigation.php:209
+#: src/Admin/Navigation.php:212
 msgid "Settings and administration"
 msgstr "Innstillinger og administrasjon"
 
@@ -7335,7 +7288,7 @@ msgstr "Vis berørte sider og detaljer"
 msgid "Site authority foundation"
 msgstr "Stedsmyndighetsstiftelse"
 
-#: src/Admin/Editor.php:253
+#: src/Admin/Editor.php:370
 msgid "Site default"
 msgstr "Nettsteds standard"
 
@@ -7356,7 +7309,7 @@ msgstr ""
 msgid "Site verification"
 msgstr "Nettstedbekreftelse"
 
-#: src/Admin/Dashboard.php:204 src/Admin/Dashboard.php:287
+#: src/Admin/Dashboard.php:204 src/Admin/Dashboard.php:292
 msgid "Site-wide"
 msgstr "Hele nettstedet"
 
@@ -7364,7 +7317,7 @@ msgstr "Hele nettstedet"
 msgid "Site-wide AI discovery foundations"
 msgstr "Grunnlag for oppdagelse av AI på hele nettstedet"
 
-#: src/Admin/Dashboard.php:310
+#: src/Admin/Dashboard.php:340
 msgid "Site-wide or detected URL"
 msgstr "Nettstedsomfattende eller oppdaget URL"
 
@@ -7376,16 +7329,16 @@ msgstr "Nettstedkart"
 msgid "Smart defaults"
 msgstr "Smarte standardinnstillinger"
 
-#: src/Admin/Editor.php:537
+#: src/Admin/Editor.php:663
 msgid "Smart internal links"
 msgstr "Smarte interne lenker"
 
-#: src/Admin/Editor.php:323 src/Admin/Editor.php:400
+#: src/Admin/Editor.php:441 src/Admin/Editor.php:518
 msgid "Smart SEO Finisher"
 msgstr "Smart SEO Finisher"
 
 #. translators: %s: Date and time when the metadata snapshot was saved.
-#: src/Admin/Editor.php:436
+#: src/Admin/Editor.php:554
 #, php-format
 msgid "Snapshot saved %s"
 msgstr "Øyeblikksbilde lagret %s"
@@ -7407,30 +7360,30 @@ msgstr "Slumre 7 dager"
 msgid "Snoozed"
 msgstr "Utsatt"
 
-#: src/Admin/Editor.php:182 src/Admin/Editor.php:193
+#: src/Admin/Editor.php:292 src/Admin/Editor.php:303
 msgid "Social"
 msgstr "Sosial"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:314
-#: src/Admin/Editor.php:394
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:432
+#: src/Admin/Editor.php:512
 msgid "Social description"
 msgstr "Sosial beskrivelse"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:315
-#: src/Admin/Editor.php:395
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:433
+#: src/Admin/Editor.php:513
 msgid "Social image"
 msgstr "Sosialt bilde"
 
-#: src/Admin/Editor.php:236
+#: src/Admin/Editor.php:353
 msgid "Social preview"
 msgstr "Sosial forhåndsvisning"
 
-#: src/Admin/Editor.php:236
+#: src/Admin/Editor.php:353
 msgid "Social sharing"
 msgstr "Sosial deling"
 
-#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:313
-#: src/Admin/Editor.php:393
+#: src/Admin/AutopilotPage.php:70 src/Admin/Editor.php:431
+#: src/Admin/Editor.php:511
 msgid "Social title"
 msgstr "Sosial tittel"
 
@@ -7467,7 +7420,7 @@ msgstr "Start et eksperiment først"
 msgid "start here"
 msgstr "start her"
 
-#: src/Admin/Editor.php:204
+#: src/Admin/Editor.php:314
 msgid "Start here"
 msgstr "Start her"
 
@@ -7532,7 +7485,7 @@ msgstr "Strateginotater"
 
 #: src/Analysis/TopicalAuthority.php:96
 msgid "Strengthen answer and evidence quality"
-msgstr "Styrke svar- og beviskvalitet"
+msgstr "Styrk kvaliteten på svar og dokumentasjon"
 
 #: src/Analysis/CannibalizationCenter.php:137
 msgid "Strengthen the important page"
@@ -7574,9 +7527,9 @@ msgstr "Sterk, tilkoblet ekspertise"
 msgid "Structured data"
 msgstr "Strukturerte data"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "Structured data (schema)"
-msgstr "Strukturerte data (skjema)"
+msgstr "Strukturerte data (schema)"
 
 #: src/Admin/SeoGuidePage.php:63
 msgid ""
@@ -7586,7 +7539,7 @@ msgstr ""
 "Strukturerte data skal beskrive det synlige innholdet. Det kan gjøre en side"
 " kvalifisert for funksjoner, men garanterer ikke at de vises."
 
-#: src/Admin/Editor.php:553 src/Admin/InternalLinkGraphPage.php:32
+#: src/Admin/Editor.php:679 src/Admin/InternalLinkGraphPage.php:32
 msgid "Suggested anchor:"
 msgstr "Foreslått anker:"
 
@@ -7600,11 +7553,11 @@ msgstr "Foreslått tilnærming"
 msgid "Suggested first move: %s"
 msgstr "Foreslått første trekk: %s"
 
-#: src/Admin/Editor.php:101 src/Admin/Editor.php:537
+#: src/Admin/Editor.php:102 src/Admin/Editor.php:663
 msgid "suggestions"
 msgstr "forslag"
 
-#: src/Admin/Editor.php:231
+#: src/Admin/Editor.php:348
 msgid ""
 "Summarize the page accurately and explain its value. Roughly 120–160 "
 "characters often fit common snippets, but search engines may show more, less"
@@ -7630,11 +7583,11 @@ msgstr "Støttede felt"
 msgid "Supporting references"
 msgstr "Støttereferanser"
 
-#: src/Admin/Editor.php:338
+#: src/Admin/Editor.php:456
 msgid "System"
 msgstr "System"
 
-#: src/Admin/Dashboard.php:383
+#: src/Admin/Dashboard.php:413
 msgid "System health"
 msgstr "Systemhelse"
 
@@ -7654,7 +7607,7 @@ msgstr "Mål"
 msgid "Target redirects again"
 msgstr "Mål omdirigeringer igjen"
 
-#: src/Admin/LinkIntelligencePage.php:21 src/Admin/SitemapPage.php:35
+#: src/Admin/LinkIntelligencePage.php:24 src/Admin/SitemapPage.php:35
 msgid "Taxonomies"
 msgstr "Taksonomier"
 
@@ -7666,7 +7619,7 @@ msgstr ""
 "Taksonomiarkiver som kategorier og produktgrupper kan kontrolleres "
 "uavhengig."
 
-#: src/Admin/Navigation.php:180
+#: src/Admin/Navigation.php:183
 msgid "Technical"
 msgstr "Teknisk"
 
@@ -7675,13 +7628,13 @@ msgid "Technical foundation"
 msgstr "Teknisk fundament"
 
 #. translators: %d: Number of pages included in the latest technical scan.
-#: src/Admin/Dashboard.php:278
+#: src/Admin/Dashboard.php:283
 msgid "Technical scan"
 msgstr "Teknisk skanning"
 
-#: src/Admin/Dashboard.php:270 src/Admin/Dashboard.php:314
+#: src/Admin/Dashboard.php:270 src/Admin/Dashboard.php:344
 #: src/Admin/Navigation.php:14 src/Admin/Navigation.php:39
-#: src/Admin/Navigation.php:185 src/Admin/SeoGuidePage.php:36
+#: src/Admin/Navigation.php:188 src/Admin/SeoGuidePage.php:36
 #: src/Admin/TechnicalAuditPage.php:26
 msgid "Technical SEO"
 msgstr "Teknisk SEO"
@@ -7694,7 +7647,7 @@ msgstr "Teknisk SEO og gjengitt inspektør"
 msgid "Technical SEO issue"
 msgstr "Teknisk SEO-problem"
 
-#: src/Admin/Navigation.php:14 src/Admin/Navigation.php:181
+#: src/Admin/Navigation.php:14 src/Admin/Navigation.php:184
 msgid "Technical SEO workspace"
 msgstr "Teknisk SEO arbeidsområde"
 
@@ -7840,7 +7793,7 @@ msgstr ""
 "Den ledende siden eier omtrent %s%% av målt synlighet. Forsterk den før du "
 "vurderer konsolidering."
 
-#: src/Admin/Editor.php:212
+#: src/Admin/Editor.php:322
 msgid ""
 "The live result is advisory. The saved audit is recalculated on the server "
 "when the page is saved."
@@ -7871,7 +7824,7 @@ msgstr ""
 "Siden har ett klart formål og tilfredsstiller den besøkendes sannsynlige "
 "behov."
 
-#: src/Admin/Dashboard.php:405
+#: src/Admin/Dashboard.php:435
 msgid "The page is not blocked by a WWB noindex directive."
 msgstr "Siden er ikke blokkert av et WWB noindex-direktiv."
 
@@ -7883,7 +7836,7 @@ msgstr "Siden er ikke kvalifisert for XML-nettkartet."
 msgid "The page plan could not be saved."
 msgstr "Sideplanen kunne ikke lagres."
 
-#: src/Admin/Dashboard.php:406
+#: src/Admin/Dashboard.php:436
 msgid ""
 "The page points search engines to another website as the preferred version. "
 "Confirm that this is intentional."
@@ -7891,7 +7844,7 @@ msgstr ""
 "Siden peker søkemotorer til et annet nettsted som den foretrukne versjonen. "
 "Bekreft at dette er med vilje."
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid ""
 "The preferred address when the same or very similar content can be reached "
 "through more than one URL."
@@ -7903,11 +7856,11 @@ msgstr ""
 msgid "The preferred URL changes away from the page itself."
 msgstr "Den foretrukne nettadressen endres bort fra selve siden."
 
-#: src/Admin/Dashboard.php:406
+#: src/Admin/Dashboard.php:436
 msgid "The preferred URL is on this website."
 msgstr "Den foretrukne nettadressen er på denne nettsiden."
 
-#: src/Admin/Editor.php:233
+#: src/Admin/Editor.php:350
 msgid ""
 "The preview may show only two lines, like a search result. The complete "
 "metadata remains visible and editable in the field above."
@@ -7923,7 +7876,7 @@ msgstr ""
 "Den forrige fullførte anbefalingskøen forblir tilgjengelig mens denne "
 "skanningen kjører."
 
-#: src/Admin/Dashboard.php:404
+#: src/Admin/Dashboard.php:434
 msgid "The public address inspected by this local check."
 msgstr "Den offentlige adressen inspisert av denne lokale sjekken."
 
@@ -7966,14 +7919,14 @@ msgstr ""
 "Poengsummen gjenspeiler kun observerbare lokale signaler. Det garanterer "
 "aldri inkludering, sitering eller rangering i et AI-system."
 
-#: src/Admin/Editor.php:205
+#: src/Admin/Editor.php:315
 msgid ""
 "The score summarizes core technical checks. Blue recommendations such as "
 "title length, content depth and link opportunities are advisory and do not "
 "reduce the score."
 msgstr ""
 "Poengsummen oppsummerer kjernetekniske kontroller. Blå anbefalinger som "
-"tittellengde, innholdsdybde og koblingsmuligheter er veiledende og reduserer"
+"tittellengde, innholdsdybde og lenkemuligheter er veiledende og reduserer"
 " ikke poengsummen."
 
 #: src/Admin/SearchConsolePage.php:60
@@ -7984,7 +7937,7 @@ msgstr ""
 "Hemmeligheten og OAuth-tokenene krypteres før lagring ved hjelp av denne "
 "WordPress-installasjonens autentiseringsnøkler."
 
-#: src/Admin/Editor.php:97
+#: src/Admin/Editor.php:98
 msgid "The selected AI improvements were saved with the page."
 msgstr "De valgte AI-forbedringene ble lagret på siden."
 
@@ -7992,7 +7945,7 @@ msgstr "De valgte AI-forbedringene ble lagret på siden."
 msgid "The selected content has no public URL."
 msgstr "Det valgte innholdet har ingen offentlig URL."
 
-#: src/Admin/Dashboard.php:392 src/Analysis/IndexIntelligence.php:69
+#: src/Admin/Dashboard.php:422 src/Analysis/IndexIntelligence.php:69
 msgid "The selected content is not published."
 msgstr "Det valgte innholdet publiseres ikke."
 
@@ -8009,7 +7962,7 @@ msgstr "Den valgte SEO-endringen kunne ikke gjenopprettes."
 msgid "The selected SEO change is no longer available."
 msgstr "Den valgte SEO-endringen er ikke lenger tilgjengelig."
 
-#: src/Admin/Editor.php:94
+#: src/Admin/Editor.php:95
 msgid "The selected SEO recommendations were saved with the page."
 msgstr "De valgte SEO-anbefalingene ble lagret på siden."
 
@@ -8017,7 +7970,7 @@ msgstr "De valgte SEO-anbefalingene ble lagret på siden."
 msgid "The selected SEO revision no longer exists."
 msgstr "Den valgte SEO-revisjonen eksisterer ikke lenger."
 
-#: src/Admin/Editor.php:128
+#: src/Admin/Editor.php:129
 msgid "The SEO version could not be restored."
 msgstr "SEO-versjonen kunne ikke gjenopprettes."
 
@@ -8079,7 +8032,7 @@ msgstr ""
 
 #: src/AI/OpenAIClient.php:241
 msgid "The WordPress AI Client returned unreadable backlink suggestions."
-msgstr "WordPress AI-klienten returnerte uleselige tilbakekoblingsforslag."
+msgstr "WordPress AI-klienten returnerte uleselige forslag til eksterne lenker."
 
 #: src/Analysis/IndexIntelligence.php:45
 msgid "The XML sitemap module is disabled."
@@ -8128,7 +8081,7 @@ msgstr ""
 "Disse søkene er allerede synlige og kan være nærmere en oppnåelig "
 "forbedring. Anbefalinger er veiledning, ikke rangeringsgarantier."
 
-#: src/Admin/Editor.php:245
+#: src/Admin/Editor.php:362
 msgid ""
 "These shortcodes always produce visible HTML. FAQ and how-to markup is added"
 " only when the matching visible content is present."
@@ -8198,8 +8151,8 @@ msgid ""
 "backlinks, sends outreach, runs background checks, or connects to Google "
 "Analytics or Site Kit."
 msgstr ""
-"Dette er et arbeidsområde for manuell planlegging. Den oppretter, legger ut "
-"eller kjøper aldri tilbakekoblinger, sender oppsøkende informasjon, kjører "
+"Dette er et arbeidsområde for manuell planlegging. Det oppretter, publiserer "
+"eller kjøper aldri eksterne lenker, sender henvendelser, kjører "
 "bakgrunnssjekker eller kobler til Google Analytics eller Site Kit."
 
 #. translators: %s: Percentage of organic clicks lost compared with the
@@ -8210,7 +8163,7 @@ msgid "This page lost %s%% of its clicks compared with the previous period."
 msgstr ""
 "Denne siden mistet %s%% av sine klikk sammenlignet med forrige periode."
 
-#: src/Admin/Editor.php:528
+#: src/Admin/Editor.php:654
 msgid ""
 "This preview shows the saved main node. Save the page after editing fields "
 "to refresh it. The public graph also connects the site, organization, page "
@@ -8232,7 +8185,7 @@ msgstr ""
 "Dette lagrede forslaget ville senke den kontrollerbare poengsummen. Kast den"
 " og kjør en ny analyse med de korrigerte sikkerhetstiltakene."
 
-#: src/Admin/Dashboard.php:408
+#: src/Admin/Dashboard.php:438
 msgid ""
 "This verdict checks local configuration only; search engines make the final "
 "indexing decision."
@@ -8293,7 +8246,7 @@ msgstr "Temaplan"
 msgid "Topic:"
 msgstr "Emne:"
 
-#: src/Admin/Navigation.php:173
+#: src/Admin/Navigation.php:176
 msgid "Topical authority"
 msgstr "Aktuell autoritet"
 
@@ -8343,7 +8296,7 @@ msgid ""
 "Turn important SEO changes into evidence: plan the outcome, measure equal "
 "periods and remember what worked on this website."
 msgstr ""
-"Gjør viktige SEO-endringer til bevis: planlegg resultatet, mål like perioder"
+"Gjør viktige SEO-endringer målbare: planlegg resultatet, mål like perioder"
 " og husk hva som fungerte på denne nettsiden."
 
 #: src/Admin/ContentQualityPage.php:23
@@ -8353,7 +8306,7 @@ msgid ""
 "accuracy, experience and original value."
 msgstr ""
 "Gjør prinsipper for relevans og nyttig innhold til forklarlige beslutninger "
-"på sidenivå. Lokale signaler styrer anmeldelsen; folk forblir ansvarlige for"
+"på sidenivå. Lokale signaler styrer gjennomgangen; mennesker er fortsatt ansvarlige for"
 " nøyaktighet, erfaring og original verdi."
 
 #: src/Admin/TopicalAuthorityPage.php:23
@@ -8362,21 +8315,11 @@ msgid ""
 "useful supporting coverage, intentional links and verifiable entity signals."
 msgstr ""
 "Gjør spredte sider om til troverdige emneøkosystemer med én tydelig søyle, "
-"nyttig støttedekning, tilsiktede koblinger og verifiserbare enhetssignaler."
+"nyttig støtteinnhold, planlagte lenker og verifiserbare enhetssignaler."
 
 #: src/Admin/AboutPage.php:46
 msgid "Turn the idea into a practical digital solution"
 msgstr "Gjør ideen om til en praktisk digital løsning"
-
-#: src/Admin/Editor.php:448
-msgid ""
-"Turn the saved page into one reviewable SEO, AIO, GEO and AEO improvement "
-"package. Preview every change, apply only what you approve, and save the "
-"page yourself."
-msgstr ""
-"Gjør den lagrede siden til én gjennomgåbar SEO, AIO, GEO og AEO "
-"forbedringspakke. Forhåndsvis hver endring, bruk bare det du godkjenner, og "
-"lagre siden selv."
 
 #: src/Admin/GrowthCenterPage.php:71
 msgid ""
@@ -8402,7 +8345,7 @@ msgstr ""
 "Gjør verifiserte nettstedssignaler til en fokusert handlingsplan. Start et "
 "oppdrag, fiks problemet og la WWB bekrefte resultatet."
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid "Two or more pages may be trying to answer the same search need."
 msgstr "To eller flere sider prøver kanskje å svare på det samme søkebehovet."
 
@@ -8419,7 +8362,7 @@ msgstr ""
 msgid "Type"
 msgstr "Type"
 
-#: src/Admin/SchemaDefaultsPage.php:40
+#: src/Admin/SchemaDefaultsPage.php:46
 msgid ""
 "Type can be eligible for a Google rich result when all required visible "
 "information is present."
@@ -8439,7 +8382,7 @@ msgstr "utilgjengelige sider"
 msgid "uncertain"
 msgstr "usikker"
 
-#: src/Admin/Navigation.php:174
+#: src/Admin/Navigation.php:177
 msgid "Understand how authority and navigation flow between pages."
 msgstr "Forstå hvordan autoritet og navigasjon flyter mellom sider."
 
@@ -8451,7 +8394,7 @@ msgstr "FORSTÅ PRIORITET"
 msgid "UNDERSTAND THE AUDIT"
 msgstr "FORSTÅ REVISJONEN"
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "Undo applied changes"
 msgstr "Angre brukte endringer"
 
@@ -8470,7 +8413,7 @@ msgstr "Search Console-dimensjonen støttes ikke."
 #. translators: %d: number of selected content items.
 #: src/Admin/ContentPortfolioPage.php:176
 #: src/Admin/ContentPortfolioPage.php:230 src/Admin/Dashboard.php:93
-#: src/Admin/Dashboard.php:301 src/Admin/SchemaHealthPage.php:45
+#: src/Admin/Dashboard.php:331 src/Admin/SchemaHealthPage.php:45
 #: src/Admin/TechnicalAuditPage.php:142 src/Core/NotFoundMonitor.php:86
 msgid "Untitled"
 msgstr "Uten tittel"
@@ -8525,7 +8468,7 @@ msgstr "URL / kontakt"
 msgid "URL inspection"
 msgstr "URL-inspeksjon"
 
-#: src/Admin/Editor.php:237
+#: src/Admin/Editor.php:354
 msgid "Use a clear social title, or leave this empty to reuse the SEO title."
 msgstr ""
 "Bruk en tydelig sosial tittel, eller la denne stå tom for å gjenbruke SEO-"
@@ -8533,7 +8476,7 @@ msgstr ""
 
 #: src/Analysis/AISearchReadiness.php:73
 msgid "Use a specific schema type only when it accurately describes the page."
-msgstr "Bruk bare en bestemt skjematype når den beskriver siden nøyaktig."
+msgstr "Bruk bare en bestemt schema-type når den beskriver siden nøyaktig."
 
 #: src/Core/SearchConsole.php:177 src/Core/SearchConsole.php:306
 msgid "Use a valid Search Console date range."
@@ -8551,7 +8494,7 @@ msgstr ""
 msgid "Use AI tools"
 msgstr "Bruk AI-verktøy"
 
-#: src/Admin/Editor.php:238
+#: src/Admin/Editor.php:355
 msgid ""
 "Use an accurate social summary, or leave this empty to reuse the meta "
 "description."
@@ -8563,7 +8506,7 @@ msgstr ""
 msgid "Use Autopilot for safe preparation"
 msgstr "Bruk autopilot for sikker forberedelse"
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "Use Autopilot only when a safe improvement can be prepared for review."
 msgstr ""
 "Bruk autopilot kun når en sikker forbedring kan forberedes for gjennomgang."
@@ -8591,7 +8534,7 @@ msgstr ""
 "Bruk overskriftsnivåer for å beskrive innholdshierarki, ikke visuell "
 "størrelse."
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "Use Impact Lab for important changes you want to measure."
 msgstr "Bruk Impact Lab for viktige endringer du vil måle."
 
@@ -8603,7 +8546,7 @@ msgstr ""
 "Bruk den til en viktig metadata- eller innholdsendring når du vil lære av "
 "resultatet."
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid ""
 "Use it when you need a specialist tool rather than the everyday priority "
 "queue."
@@ -8644,10 +8587,10 @@ msgid ""
 "Use optional Search Console evidence, AI readiness checks and assisted "
 "workflows."
 msgstr ""
-"Bruk valgfrie Search Console-bevis, AI-beredskapskontroller og assisterte "
+"Bruk valgfrie data fra Search Console, AI-beredskapskontroller og assisterte "
 "arbeidsflyter."
 
-#: src/Admin/Navigation.php:97
+#: src/Admin/Navigation.php:100
 msgid "Use Overview to understand the current state."
 msgstr "Bruk Oversikt for å forstå gjeldende tilstand."
 
@@ -8656,7 +8599,7 @@ msgid ""
 "Use Search & AI for optional read-only Search Console evidence, individual "
 "URL inspection, AI readiness and controlled assistance."
 msgstr ""
-"Bruk Search & AI for valgfri skrivebeskyttet Search Console-bevis, "
+"Bruk Søk og AI for valgfrie, skrivebeskyttede data fra Search Console, "
 "individuell URL-inspeksjon, AI-beredskap og kontrollert assistanse."
 
 #: src/Admin/Dashboard.php:111
@@ -8687,7 +8630,7 @@ msgstr ""
 "Bruk ordene publikum forstår, men skriv naturlig. Gjentakelse gjør ikke en "
 "unyttig side mer nyttig."
 
-#: src/Admin/Editor.php:251
+#: src/Admin/Editor.php:368
 msgid ""
 "Use these controls only when the page needs a different canonical or "
 "indexing directive."
@@ -8707,7 +8650,7 @@ msgstr ""
 "Bruk unike ID-er for å holde ankere, etiketter og hjelpeteknologi "
 "pålitelige."
 
-#: src/Admin/Editor.php:228
+#: src/Admin/Editor.php:338
 msgid ""
 "Used only to rank recommendations. It does not change metadata, content or "
 "rankings by itself."
@@ -8751,7 +8694,7 @@ msgstr ""
 "Bruker én manuell AI-forespørsel med nettsøk gjennom WordPress AI-klienten "
 "når den støttes, eller den konfigurerte OpenAI-reserven."
 
-#: src/Admin/Editor.php:411
+#: src/Admin/Editor.php:529
 msgid "Uses the clearest relevant heading and applies every selected field."
 msgstr ""
 "Bruker den klareste relevante overskriften og bruker hvert valgt felt."
@@ -8798,7 +8741,7 @@ msgstr "Verifiserte profiler"
 msgid "Version %s — Release"
 msgstr "Versjon %s — Utgivelse"
 
-#: src/Admin/CannibalizationPage.php:76 src/Admin/Editor.php:558
+#: src/Admin/CannibalizationPage.php:76 src/Admin/Editor.php:684
 msgid "View"
 msgstr "Utsikt"
 
@@ -8810,7 +8753,7 @@ msgid_plural "View %d mapped pages"
 msgstr[0] "Vis %d kartlagt side"
 msgstr[1] "Vis %d kartlagte sider"
 
-#: src/Admin/Editor.php:207
+#: src/Admin/Editor.php:317
 msgid "View all checks"
 msgstr "Se alle sjekker"
 
@@ -8825,7 +8768,7 @@ msgstr "Se lenker"
 msgid "View page"
 msgstr "Se siden"
 
-#: src/Admin/Dashboard.php:413
+#: src/Admin/Dashboard.php:443
 msgid "View published page"
 msgstr "Se publisert side"
 
@@ -8890,11 +8833,11 @@ msgstr "Venter på data"
 msgid "Warnings"
 msgstr "Advarsler"
 
-#: src/Admin/Editor.php:262
+#: src/Admin/Editor.php:379
 msgid "Watching for SEO regressions before Update or Publish."
 msgstr "Se etter SEO-regresjoner før oppdatering eller publisering."
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid ""
 "Ways of making clear, accurate content easier for answer engines and AI-"
 "assisted search to understand. They do not guarantee inclusion."
@@ -8974,7 +8917,7 @@ msgstr "Når det er nyttig"
 msgid "Where to improve first"
 msgstr "Hvor å forbedre først"
 
-#: src/Admin/Navigation.php:104
+#: src/Admin/Navigation.php:107
 msgid ""
 "Whether the page is allowed and technically prepared to appear in search. It"
 " does not confirm that Google has indexed it."
@@ -9011,7 +8954,7 @@ msgstr "Hvorfor dette må vurderes"
 msgid "Why this plugin exists"
 msgstr "Hvorfor denne plugin eksisterer"
 
-#: src/Admin/Editor.php:403
+#: src/Admin/Editor.php:521
 msgid "Why this verdict?"
 msgstr "Hvorfor denne dommen?"
 
@@ -9048,12 +8991,12 @@ msgid "WordPress block content"
 msgstr "WordPress blokkerer innhold"
 
 #. translators: %s: Local time when WordPress saved the page.
-#: src/Admin/Editor.php:367
+#: src/Admin/Editor.php:485
 #, php-format
 msgid "WordPress confirmed the save at %s."
 msgstr "WordPress bekreftet lagringen på %s."
 
-#: src/Admin/Editor.php:89
+#: src/Admin/Editor.php:90
 msgid "WordPress could not confirm the save."
 msgstr "WordPress kunne ikke bekrefte lagringen."
 
@@ -9073,7 +9016,7 @@ msgstr "WordPress versjon"
 msgid "Worldwide"
 msgstr "Over hele verden"
 
-#: src/Admin/Editor.php:220
+#: src/Admin/Editor.php:330
 msgid "Write a clear promise for searchers and preview it while you work."
 msgstr "Skriv et tydelig løfte for søkere og forhåndsvis det mens du jobber."
 
@@ -9091,9 +9034,9 @@ msgid ""
 "evidence from real queries and impressions."
 msgstr ""
 "WWB kan sammenligne dupliserte fokusfraser lokalt. Koble til Search Console "
-"for bevis fra ekte søk og visninger."
+"for data fra faktiske søk og visninger."
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid "WWB can include this page in the WordPress XML sitemap."
 msgstr "WWB kan inkludere denne siden i WordPress XML sitemap."
 
@@ -9102,8 +9045,8 @@ msgid ""
 "WWB combines estimated impact, page value, evidence confidence, ease and "
 "change safety into an explainable priority."
 msgstr ""
-"WWB kombinerer estimert effekt, sideverdi, bevissikkerhet, brukervennlighet "
-"og endre sikkerhet til en forklarlig prioritet."
+"WWB kombinerer estimert effekt, sideverdi, sikkerheten i datagrunnlaget, brukervennlighet "
+"og endringssikkerhet til en forståelig prioritet."
 
 #: src/Admin/GrowthCenterPage.php:127
 msgid ""
@@ -9130,7 +9073,7 @@ msgstr ""
 msgid "WWB does"
 msgstr "WWB gjør det"
 
-#: src/Admin/Navigation.php:136
+#: src/Admin/Navigation.php:139
 msgid "WWB groups related tools here and keeps their reports separate."
 msgstr "WWB grupperer relaterte verktøy her og holder rapportene atskilt."
 
@@ -9147,15 +9090,15 @@ msgid ""
 "WWB records the before state and compares equal measurement periods when "
 "evidence is available."
 msgstr ""
-"WWB registrerer før-tilstanden og sammenligner like måleperioder når bevis "
+"WWB registrerer utgangspunktet og sammenligner like måleperioder når data "
 "er tilgjengelig."
 
-#: src/Admin/Navigation.php:107
+#: src/Admin/Navigation.php:110
 msgid ""
 "WWB reports evidence and recommendations. You remain in control, and no "
 "score can guarantee rankings."
 msgstr ""
-"WWB rapporterer bevis og anbefalinger. Du har fortsatt kontroll, og ingen "
+"WWB viser datagrunnlaget og anbefalingene. Du har fortsatt kontroll, og ingen "
 "poengsum kan garantere rangeringer."
 
 #: src/Admin/AISearchReadinessPage.php:19
@@ -9163,7 +9106,7 @@ msgid ""
 "WWB reviews entity clarity, content structure, evidence and crawler access "
 "locally. No prompts or content leave WordPress."
 msgstr ""
-"WWB vurderer enhetens klarhet, innholdsstruktur, bevis og søkerobottilgang "
+"WWB vurderer enhetens tydelighet, innholdsstruktur, dokumentasjon og søkerobottilgang "
 "lokalt. Ingen meldinger eller innhold forlater WordPress."
 
 #: src/Analysis/IndexIntelligence.php:43
@@ -9192,7 +9135,7 @@ msgstr ""
 "WWB SEO opprettet en 301-viderekobling fra %1$s til %2$s fordi permalinken "
 "ble endret."
 
-#: src/Admin/Editor.php:84
+#: src/Admin/Editor.php:85
 msgid "WWB SEO is synchronized with the saved WordPress page."
 msgstr "WWB SEO er synkronisert med den lagrede WordPress-siden."
 
@@ -9251,7 +9194,7 @@ msgstr "WWB SEO krever WordPress 6.0 eller nyere."
 msgid "WWB SEO setup"
 msgstr "WWB SEO oppsett"
 
-#: src/Admin/Editor.php:330
+#: src/Admin/Editor.php:448
 msgid ""
 "WWB stores up to 20 SEO versions for this page. Add an optional note before "
 "saving to remember why the change was made."
@@ -9288,16 +9231,16 @@ msgstr ""
 "WWB vil bygge en privat, lokal indeks over lenker mellom publiserte sider. "
 "Ingen innhold sendes noe sted."
 
-#: src/Admin/Navigation.php:96
+#: src/Admin/Navigation.php:99
 msgid "WWB workflow"
 msgstr "WWB arbeidsflyt"
 
-#: src/Admin/Navigation.php:189 src/Admin/SitemapPage.php:13
+#: src/Admin/Navigation.php:192 src/Admin/SitemapPage.php:13
 #: src/Admin/SitemapPage.php:23
 msgid "XML sitemap"
 msgstr "XML nettstedskart"
 
-#: src/Admin/Dashboard.php:407
+#: src/Admin/Dashboard.php:437
 msgid "Yes"
 msgstr "Ja"
 
@@ -9321,7 +9264,7 @@ msgstr ""
 msgid "You are not allowed to manage SEO access."
 msgstr "Du har ikke lov til å administrere SEO-tilgang."
 
-#: src/Admin/Editor.php:297
+#: src/Admin/Editor.php:415
 msgid "You are not allowed to restore SEO versions for this content."
 msgstr "Du har ikke lov til å gjenopprette SEO-versjoner for dette innholdet."
 
@@ -9359,7 +9302,7 @@ msgstr ""
 "Du bestemmer selv om anbefalingen passer til siden. Start, slumre eller "
 "ignorer det uten å endre nettstedet automatisk."
 
-#: src/Admin/Editor.php:451
+#: src/Admin/Editor.php:569
 msgid "You stay in control."
 msgstr "Du holder kontrollen."
 
@@ -9367,7 +9310,7 @@ msgstr "Du holder kontrollen."
 msgid "Your best next actions"
 msgstr "Dine beste neste handlinger"
 
-#: src/Admin/Editor.php:90
+#: src/Admin/Editor.php:91
 msgid ""
 "Your changes remain in the editor. Check the WordPress error and try Update "
 "again."
@@ -9377,7 +9320,7 @@ msgstr ""
 
 #: src/Admin/ImpactLabPage.php:132
 msgid "Your first decision starts with a baseline"
-msgstr "Din første beslutning starter med en grunnlinje"
+msgstr "Den første beslutningen starter med et utgangspunkt"
 
 #: src/Core/BacklinkCenter.php:113
 msgid "your ideal customers"
@@ -9387,13 +9330,13 @@ msgstr "dine ideelle kunder"
 msgid "Your next three SEO missions"
 msgstr "Dine neste tre SEO-oppdrag"
 
-#: src/Admin/Editor.php:204
+#: src/Admin/Editor.php:314
 msgid "Your page at a glance"
-msgstr "Din side på et øyeblikk"
+msgstr "Siden din på et øyeblikk"
 
 #: src/Admin/Dashboard.php:161
 msgid "Your public identity and core defaults are available."
-msgstr "Din offentlige identitet og kjernestandarder er tilgjengelige."
+msgstr "Den offentlige identiteten og de viktigste standardinnstillingene er på plass."
 
 #. translators: %s: UTC scan timestamp.
 #: src/Admin/AutopilotPage.php:84
@@ -9401,7 +9344,7 @@ msgid ""
 "Your reviewed queue is clear. Run another scan after publishing or changing "
 "content."
 msgstr ""
-"Din anmeldte kø er klar. Kjør en ny skanning etter publisering eller endring"
+"Den gjennomgåtte køen er klar. Kjør en ny skanning etter publisering eller endring"
 " av innhold."
 
 #: src/Admin/AutopilotPage.php:80
@@ -9418,7 +9361,7 @@ msgstr "DIN SEO-ARBEIDSFLYT"
 
 #: src/Admin/Dashboard.php:160
 msgid "Your simple setup and improvement path"
-msgstr "Din enkle oppsett og forbedringsvei"
+msgstr "Enkelt oppsett og veien til forbedring"
 
 #. translators: %s: Content title.
 #: src/Analysis/OpportunityCenter.php:150
@@ -9476,11 +9419,11 @@ msgstr ""
 "datakontroller og dine egne personvernforpliktelser før du aktiverer denne "
 "funksjonen."
 
-#: src/Admin/Editor.php:449
+#: src/Admin/Editor.php:567
 msgid "Evidence-driven strategy"
 msgstr "Evidensdrevet strategi"
 
-#: src/Admin/Editor.php:449
+#: src/Admin/Editor.php:567
 msgid ""
 "WWB combines the saved page with available read-only Search Console queries."
 " It never invents search volume or ranking data."
@@ -9488,11 +9431,11 @@ msgstr ""
 "WWB kombinerer den lagrede siden med tilgjengelige skrivebeskyttede Search "
 "Console-spørringer. Den finner aldri opp søkevolum eller rangeringsdata."
 
-#: src/Admin/Editor.php:449
+#: src/Admin/Editor.php:567
 msgid "Include live competitor research"
 msgstr "Inkluder direkte konkurrentundersøkelser"
 
-#: src/Admin/Editor.php:449
+#: src/Admin/Editor.php:567
 msgid ""
 "Optional: allows the configured AI provider to search the web and inspect "
 "current competitor patterns. Results require human review."
@@ -9500,25 +9443,21 @@ msgstr ""
 "Valgfritt: lar den konfigurerte AI-leverandøren søke på nettet og inspisere "
 "gjeldende konkurrentmønstre. Resultatene krever menneskelig vurdering."
 
-#: src/Admin/Editor.php:450
-msgid "Build keyword & metadata strategy"
-msgstr "Bygg søkeord- og metadatastrategi"
-
-#: src/Admin/LinkIntelligencePage.php:10 src/Admin/Navigation.php:192
+#: src/Admin/LinkIntelligencePage.php:10 src/Admin/Navigation.php:195
 msgid "Link Intelligence"
 msgstr "Lenkeinnsikt"
 
-#: src/Admin/LinkIntelligencePage.php:17
+#: src/Admin/LinkIntelligencePage.php:20
 msgid ""
 "Link intelligence refreshed. Review the highest-priority evidence first."
 msgstr ""
-"Linkintelligens er oppdatert. Gå gjennom beviset med høyest prioritet først."
+"Lenkeanalysen er oppdatert. Gå gjennom funnet med høyest prioritet først."
 
-#: src/Admin/LinkIntelligencePage.php:18
+#: src/Admin/LinkIntelligencePage.php:21
 msgid "Build the first link baseline"
-msgstr "Bygg den første koblingens grunnlinje"
+msgstr "Opprett det første utgangspunktet for lenker"
 
-#: src/Admin/LinkIntelligencePage.php:18
+#: src/Admin/LinkIntelligencePage.php:21
 msgid ""
 "Start locally. External checks are optional and limited to keep the scan "
 "considerate and fast."
@@ -9526,149 +9465,149 @@ msgstr ""
 "Start lokalt. Eksterne kontroller er valgfrie og begrensede for å holde "
 "skanningen hensynsfull og rask."
 
-#: src/Admin/LinkIntelligencePage.php:20
+#: src/Admin/LinkIntelligencePage.php:23
 msgid "sources inspected"
 msgstr "kilder inspisert"
 
-#: src/Admin/LinkIntelligencePage.php:20
+#: src/Admin/LinkIntelligencePage.php:23
 msgid "link placements"
-msgstr "koblingsplasseringer"
+msgstr "lenkeplasseringer"
 
-#: src/Admin/LinkIntelligencePage.php:20
+#: src/Admin/LinkIntelligencePage.php:23
 msgid "broken or unsafe"
 msgstr "ødelagt eller utrygg"
 
-#: src/Admin/LinkIntelligencePage.php:20
+#: src/Admin/LinkIntelligencePage.php:23
 msgid "review decisions"
 msgstr "vurdere vedtak"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Severity"
 msgstr "Alvorlighetsgrad"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "All findings"
 msgstr "Alle funn"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Found in"
 msgstr "Funnet i"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Every source"
 msgstr "Hver kilde"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Posts and pages"
 msgstr "Innlegg og sider"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Menus"
 msgstr "Menyer"
 
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 msgid "Author bios"
 msgstr "Forfatter bios"
 
 #. translators: %s: UTC timestamp.
-#: src/Admin/LinkIntelligencePage.php:21
+#: src/Admin/LinkIntelligencePage.php:24
 #, php-format
 msgid "Last scan: %s UTC"
 msgstr "Siste skanning:%sUTC"
 
 #. translators: %s: UTC timestamp.
-#: src/Admin/LinkIntelligencePage.php:22
+#: src/Admin/LinkIntelligencePage.php:25
 msgid "Prioritized link findings"
 msgstr "Prioriterte lenkefunn"
 
 #. translators: %s: UTC timestamp.
-#: src/Admin/LinkIntelligencePage.php:22
+#: src/Admin/LinkIntelligencePage.php:25
 msgid "No findings in this view"
 msgstr "Ingen funn i denne visningen"
 
 #. translators: %s: UTC timestamp.
-#: src/Admin/LinkIntelligencePage.php:22
+#: src/Admin/LinkIntelligencePage.php:25
 msgid "Change the filters or run a fresh scan after editing the site."
 msgstr ""
 "Endre filtrene eller kjør en ny skanning etter å ha redigert nettstedet."
 
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 msgid "Fix"
 msgstr "Fastsette"
 
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 msgid "Found in:"
 msgstr "Funnet i:"
 
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 msgid "Open exact source"
 msgstr "Åpne eksakt kilde"
 
-#: src/Admin/LinkIntelligencePage.php:23
+#: src/Admin/LinkIntelligencePage.php:26
 msgid "Test destination"
 msgstr "Testdestinasjon"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Link Intelligence Center"
 msgstr "Senter for lenkeinnsikt"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid ""
 "Find where a link lives, understand why it matters and repair the highest-"
 "impact destinations first."
 msgstr ""
-"Finn hvor en kobling bor, forstå hvorfor det er viktig og reparer de mest "
+"Finn hvor en lenke finnes, forstå hvorfor den er viktig og reparer de viktigste "
 "effektive destinasjonene først."
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Also check up to 50 external destinations"
 msgstr "Sjekk også opptil 50 eksterne destinasjoner"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Scan link sources"
-msgstr "Skann koblingskilder"
+msgstr "Skann lenkekilder"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Discover"
 msgstr "Oppdage"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Content, menus, taxonomies and author bios."
 msgstr "Innhold, menyer, taksonomier og forfatterbios."
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Prioritize"
 msgstr "Prioriter"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Broken internal paths appear before optional reviews."
 msgstr "Ødelagte interne baner vises før valgfrie vurderinger."
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Open the source"
 msgstr "Åpne kilden"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Every finding identifies where the link was found."
-msgstr "Hvert funn identifiserer hvor koblingen ble funnet."
+msgstr "Hvert funn viser hvor lenken ble funnet."
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Verify"
 msgstr "Verifisere"
 
-#: src/Admin/LinkIntelligencePage.php:26
+#: src/Admin/LinkIntelligencePage.php:29
 msgid "Run the scan again after meaningful changes."
 msgstr "Kjør skanningen igjen etter meningsfulle endringer."
 
-#: src/Admin/Navigation.php:187
+#: src/Admin/Navigation.php:190
 msgid "Taxonomy & languages"
 msgstr "Taksonomi og språk"
 
-#: src/Admin/Navigation.php:187
+#: src/Admin/Navigation.php:190
 msgid "Review archive metadata and multilingual SEO consistency."
 msgstr "Se gjennom arkivmetadata og flerspråklig SEO-konsistens."
 
-#: src/Admin/Navigation.php:192
+#: src/Admin/Navigation.php:195
 msgid ""
 "Find broken destinations and the exact content, menu, term or profile that "
 "contains them."
@@ -9676,11 +9615,11 @@ msgstr ""
 "Finn ødelagte destinasjoner og nøyaktig innhold, meny, term eller profil som"
 " inneholder dem."
 
-#: src/Admin/Navigation.php:204
+#: src/Admin/Navigation.php:207
 msgid "AI & agent access"
 msgstr "AI og agenttilgang"
 
-#: src/Admin/Navigation.php:204
+#: src/Admin/Navigation.php:207
 msgid ""
 "Control permission-aware, read-only SEO abilities for compatible tools."
 msgstr ""
@@ -9812,7 +9751,7 @@ msgid ""
 "Choose which read-only SEO evidence authorized WordPress clients and AI "
 "agents may request."
 msgstr ""
-"Velg hvilke skrivebeskyttede SEO-bevis autoriserte WordPress-klienter og AI-"
+"Velg hvilke skrivebeskyttede SEO-data autoriserte WordPress-klienter og AI-"
 "agenter kan be om."
 
 #: src/Admin/SEOAbilitiesPage.php:15
@@ -9823,15 +9762,15 @@ msgstr "Abilities API er klar"
 msgid "Requires WordPress 6.9+"
 msgstr "Krever WordPress 6.9+"
 
-#: src/Admin/SEOAbilitiesPage.php:16
+#: src/Admin/SEOAbilitiesPage.php:17
 msgid "SEO ability controls saved."
 msgstr "SEO-evnekontroller lagret."
 
-#: src/Admin/SEOAbilitiesPage.php:17
+#: src/Admin/SEOAbilitiesPage.php:18
 msgid "Private by permission, transparent by design"
 msgstr "Privat etter tillatelse, transparent design"
 
-#: src/Admin/SEOAbilitiesPage.php:17
+#: src/Admin/SEOAbilitiesPage.php:18
 msgid ""
 "These abilities never publish, edit, delete or start a scan. WordPress "
 "checks the current user’s WWB report permission for every request."
@@ -9840,48 +9779,48 @@ msgstr ""
 "skanning. WordPress sjekker gjeldende brukers WWB-rapporttillatelse for hver"
 " forespørsel."
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Site SEO summary"
 msgstr "Oppsummering av nettsted SEO"
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Latest technical, link and taxonomy-language evidence counts."
-msgstr "Siste tekniske, lenke og taksonomi-språklige bevis teller."
+msgstr "Antall nyeste tekniske funn, lenkefunn og språkfunn for taksonomier."
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Page SEO evidence"
-msgstr "Side SEO-bevis"
+msgstr "SEO-data for siden"
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Saved metadata and index controls for one post the user can edit."
 msgstr ""
 "Lagrede metadata og indekskontroller for ett innlegg brukeren kan redigere."
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Link intelligence report"
 msgstr "Link etterretningsrapport"
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Latest prioritized link findings without triggering network requests."
-msgstr "Siste prioriterte koblingsfunn uten å utløse nettverksforespørsler."
+msgstr "Nyeste prioriterte lenkefunn uten å starte nettverksforespørsler."
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Taxonomy and language report"
 msgstr "Taksonomi og språkrapport"
 
-#: src/Admin/SEOAbilitiesPage.php:18
+#: src/Admin/SEOAbilitiesPage.php:19
 msgid "Latest archive and multilingual consistency findings."
 msgstr "Siste arkiv og flerspråklige konsistensfunn."
 
-#: src/Admin/SEOAbilitiesPage.php:19
+#: src/Admin/SEOAbilitiesPage.php:20
 msgid "Read only"
 msgstr "Lesebeskyttet"
 
-#: src/Admin/SEOAbilitiesPage.php:20
+#: src/Admin/SEOAbilitiesPage.php:21
 msgid "Save ability controls"
 msgstr "Lagre evnekontroller"
 
-#: src/Admin/SEOAbilitiesPage.php:20
+#: src/Admin/SEOAbilitiesPage.php:21
 msgid ""
 "Disabled abilities disappear from WordPress discovery after the next "
 "request."
@@ -9913,15 +9852,15 @@ msgstr ""
 msgid "Analyze taxonomies and languages"
 msgstr "Analyser taksonomier og språk"
 
-#: src/Admin/TaxonomyLanguagePage.php:16
-msgid "Taxonomy and language evidence refreshed."
-msgstr "Taksonomi og språkbevis oppdatert."
-
 #: src/Admin/TaxonomyLanguagePage.php:17
+msgid "Taxonomy and language evidence refreshed."
+msgstr "Data for taksonomier og språk er oppdatert."
+
+#: src/Admin/TaxonomyLanguagePage.php:18
 msgid "Create a reliable archive baseline"
 msgstr "Lag en pålitelig arkivgrunnlinje"
 
-#: src/Admin/TaxonomyLanguagePage.php:17
+#: src/Admin/TaxonomyLanguagePage.php:18
 msgid ""
 "WWB will review public taxonomies and, when available, translation "
 "relationships from Polylang or WPML."
@@ -9929,27 +9868,27 @@ msgstr ""
 "WWB vil gjennomgå offentlige taksonomier og, når tilgjengelig, "
 "oversettelsesforhold fra Polylang eller WPML."
 
-#: src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "public terms"
 msgstr "offentlige vilkår"
 
-#: src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "language evidence"
-msgstr "språkbevis"
+msgstr "språkdata"
 
-#: src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "detected locales"
 msgstr "oppdagede lokaliteter"
 
-#: src/Admin/TaxonomyLanguagePage.php:18
+#: src/Admin/TaxonomyLanguagePage.php:19
 msgid "decisions to review"
 msgstr "beslutninger om å vurdere"
 
-#: src/Admin/TaxonomyLanguagePage.php:19
+#: src/Admin/TaxonomyLanguagePage.php:20
 msgid "How to read this"
 msgstr "Hvordan lese dette"
 
-#: src/Admin/TaxonomyLanguagePage.php:19
+#: src/Admin/TaxonomyLanguagePage.php:20
 msgid ""
 "Errors indicate contradictory signals. Reviews need a human decision. "
 "Opportunities are optional and do not reduce an SEO score."
@@ -9957,23 +9896,23 @@ msgstr ""
 "Feil indikerer motstridende signaler. Anmeldelser trenger en menneskelig "
 "avgjørelse. Muligheter er valgfrie og reduserer ikke en SEO-poengsum."
 
-#: src/Admin/TaxonomyLanguagePage.php:20
+#: src/Admin/TaxonomyLanguagePage.php:21
 msgid "No conflicts found"
 msgstr "Fant ingen konflikter"
 
-#: src/Admin/TaxonomyLanguagePage.php:20
+#: src/Admin/TaxonomyLanguagePage.php:21
 msgid "The reviewed archive and language signals are internally consistent."
 msgstr "Det gjennomgåtte arkivet og språksignalene er internt konsistente."
 
-#: src/Admin/TaxonomyLanguagePage.php:21
+#: src/Admin/TaxonomyLanguagePage.php:22
 msgid "Applies to:"
 msgstr "Gjelder for:"
 
-#: src/Admin/TaxonomyLanguagePage.php:21
+#: src/Admin/TaxonomyLanguagePage.php:22
 msgid "Open exact item"
 msgstr "Åpne eksakt element"
 
-#: src/Admin/TaxonomyLanguagePage.php:21
+#: src/Admin/TaxonomyLanguagePage.php:22
 msgid "View archive or page"
 msgstr "Se arkiv eller side"
 
@@ -10001,7 +9940,7 @@ msgstr "Intern destinasjon er ikke publisert"
 msgid ""
 "Replace or remove this link because visitors cannot reach the destination."
 msgstr ""
-"Erstatt eller fjern denne koblingen fordi besøkende ikke kan nå "
+"Erstatt eller fjern denne lenken fordi besøkende ikke kan nå "
 "destinasjonen."
 
 #: src/Analysis/LinkIntelligence.php:61
@@ -10013,7 +9952,7 @@ msgid ""
 "Keep the link only when the destination is intentionally excluded from "
 "search."
 msgstr ""
-"Behold koblingen bare når destinasjonen med vilje er ekskludert fra søk."
+"Behold lenken bare når målsiden med vilje er utelatt fra søk."
 
 #: src/Analysis/LinkIntelligence.php:63
 msgid "Link points to a non-canonical page"
@@ -10034,8 +9973,8 @@ msgstr "Ødelagt intern destinasjon"
 #: src/Analysis/LinkIntelligence.php:68
 msgid "Update the URL, add a reviewed redirect or remove the link."
 msgstr ""
-"Oppdater nettadressen, legg til en anmeldt viderekobling eller fjern "
-"koblingen."
+"Oppdater nettadressen, legg til en kontrollert viderekobling eller fjern "
+"lenken."
 
 #: src/Analysis/LinkIntelligence.php:72
 msgid "Unsafe or invalid external URL"
@@ -10043,7 +9982,7 @@ msgstr "Usikker eller ugyldig ekstern URL"
 
 #: src/Analysis/LinkIntelligence.php:72
 msgid "Review the destination before keeping this link."
-msgstr "Se gjennom destinasjonen før du beholder denne koblingen."
+msgstr "Kontroller målsiden før du beholder denne lenken."
 
 #: src/Analysis/LinkIntelligence.php:75
 msgid "External destination could not be reached"
@@ -10051,7 +9990,7 @@ msgstr "Ekstern destinasjon kunne ikke nås"
 
 #: src/Analysis/LinkIntelligence.php:75
 msgid "Open the link manually before replacing or removing it."
-msgstr "Åpne koblingen manuelt før du erstatter eller fjerner den."
+msgstr "Åpne lenken manuelt før du erstatter eller fjerner den."
 
 #. translators: %d: HTTP status code.
 #: src/Analysis/LinkIntelligence.php:77
@@ -10065,7 +10004,7 @@ msgid ""
 "Verify the destination and replace or remove the link when it is no longer "
 "useful."
 msgstr ""
-"Bekreft destinasjonen og erstatt eller fjern koblingen når den ikke lenger "
+"Kontroller målsiden, og erstatt eller fjern lenken når den ikke lenger "
 "er nyttig."
 
 #. translators: 1: menu name, 2: item title.
@@ -10185,7 +10124,7 @@ msgstr "Bruk gyldige Search Console-dimensjoner og datoer."
 #: src/Core/SEOAbilities.php:17
 msgid "Permission-aware, read-only SEO evidence from this WordPress site."
 msgstr ""
-"Tillatelsesbevisste, skrivebeskyttede SEO-bevis fra dette WordPress-"
+"Tilgangsstyrte, skrivebeskyttede SEO-data fra dette WordPress-"
 "nettstedet."
 
 #: src/Core/SEOAbilities.php:21
@@ -10218,7 +10157,7 @@ msgstr "Få linkintelligens"
 msgid ""
 "Returns the latest prioritized link findings without starting a new scan."
 msgstr ""
-"Returnerer de siste prioriterte koblingsfunnene uten å starte en ny "
+"Returnerer de nyeste prioriterte lenkefunnene uten å starte en ny "
 "skanning."
 
 #: src/Core/SEOAbilities.php:24
@@ -10236,3 +10175,273 @@ msgstr ""
 #: src/Core/SEOAbilities.php:29
 msgid "The requested post is unavailable."
 msgstr "Det forespurte innlegget er utilgjengelig."
+
+#: src/Admin/Editor.php:340
+msgid ""
+"Describe the page’s main subject in a short, natural phrase. This helps "
+"content, AI-readiness and keyword-map reviews agree on the same topic."
+msgstr ""
+"Beskriv sidens hovedtema med en kort og naturlig frase. Dette hjelper "
+"innholds-, AI-beredskaps- og søkeordkartanalysene med å bruke samme tema."
+
+#: src/Admin/Editor.php:343
+msgid "Choose intent"
+msgstr "Velg søkeintensjon"
+
+#: src/Admin/Editor.php:343
+msgid "Informational"
+msgstr "Informasjonssøk"
+
+#: src/Admin/Editor.php:343
+msgid "Commercial research"
+msgstr "Kommersiell undersøkelse"
+
+#: src/Admin/Editor.php:343
+msgid "Transactional"
+msgstr "Handlingsrettet"
+
+#: src/Admin/Editor.php:343
+msgid "Navigational"
+msgstr "Navigasjonssøk"
+
+#: src/Admin/Editor.php:346
+msgid ""
+"Choose what a visitor most likely wants to accomplish. WWB can recommend "
+"this in the whole-page optimization."
+msgstr ""
+"Velg hva den besøkende mest sannsynlig ønsker å oppnå. WWB kan anbefale "
+"dette i helsideoptimaliseringen."
+
+#: src/Admin/Editor.php:566
+msgid "Whole-page AI optimization"
+msgstr "AI-optimalisering av hele siden"
+
+#: src/Admin/Editor.php:566
+msgid "Optimize the whole page"
+msgstr "Optimaliser hele siden"
+
+#: src/Admin/Editor.php:566
+msgid ""
+"Get one editable recommendation package for search metadata, social sharing,"
+" page topic, search intent, schema and useful content opportunities. Nothing"
+" changes until you approve it."
+msgstr ""
+"Få én redigerbar anbefalingspakke for søkemetadata, sosial deling, sidetema,"
+" søkeintensjon, schema og nyttige innholdsmuligheter. Ingenting endres før "
+"du godkjenner det."
+
+#: src/Admin/Editor.php:568
+msgid "Recommend everything for this page"
+msgstr "Anbefal alt for denne siden"
+
+#: src/Admin/Editor.php:569
+msgid "Review and edit"
+msgstr "Se gjennom og rediger"
+
+#: src/Admin/Editor.php:569
+msgid "Apply"
+msgstr "Bruk"
+
+#: src/Admin/Editor.php:569
+msgid "Save page"
+msgstr "Lagre siden"
+
+#: src/Admin/Editor.php:569
+msgid "Your complete page package"
+msgstr "Komplett forbedringspakke for siden"
+
+#: src/Admin/Editor.php:569
+msgid ""
+"Edit any proposed value directly below. Uncheck anything you do not want to "
+"use."
+msgstr ""
+"Rediger alle foreslåtte verdier direkte nedenfor. Fjern avmerkingen for det "
+"du ikke vil bruke."
+
+#: src/Admin/Editor.php:569
+msgid "Indexing stays protected"
+msgstr "Indekseringen forblir beskyttet"
+
+#: src/Admin/Editor.php:569
+msgid ""
+"AI does not change robots directives or canonical URLs. Schema types are "
+"suggested, but factual schema details must come from information you verify."
+msgstr ""
+"AI endrer ikke robots-direktiver eller kanoniske nettadresser. Schema-typer "
+"foreslås, men faktiske schema-opplysninger må komme fra informasjon du har "
+"kontrollert."
+
+#: src/Admin/Editor.php:569
+msgid "Apply selected and save page"
+msgstr "Bruk valgte forslag og lagre siden"
+
+#: src/Admin/Editor.php:569
+msgid "Apply without saving"
+msgstr "Bruk uten å lagre"
+
+#: src/Admin/Editor.php:569
+msgid ""
+"Every proposed value is editable. WordPress saves the approved package with "
+"the page and keeps its normal revision and permission checks."
+msgstr ""
+"Alle foreslåtte verdier kan redigeres. WordPress lagrer den godkjente pakken"
+" sammen med siden og beholder sine vanlige kontroller for revisjoner og "
+"tillatelser."
+
+#: src/Admin/Editor.php:605
+msgid "Enter business details once:"
+msgstr "Legg inn bedriftsopplysninger én gang:"
+
+#: src/Admin/Editor.php:605
+msgid ""
+"Reusable values from Schema defaults are inherited automatically. Leave a "
+"field empty to use the site default, or enter a value to override it only on"
+" this page."
+msgstr ""
+"Gjenbrukbare verdier fra Schema-standarder arves automatisk. La et felt stå "
+"tomt for å bruke standardverdien for nettstedet, eller skriv inn en verdi "
+"som bare skal overstyre den på denne siden."
+
+#: src/Admin/Editor.php:605
+msgid "Manage site defaults"
+msgstr "Administrer standardverdier for nettstedet"
+
+#: src/Admin/Editor.php:646
+msgid "Site default:"
+msgstr "Standardverdi for nettstedet:"
+
+#: src/Admin/SchemaDefaultsPage.php:23
+msgid ""
+"Set reusable business details once, then choose the most appropriate "
+"starting schema type for each public content type."
+msgstr ""
+"Angi gjenbrukbare bedriftsopplysninger én gang, og velg deretter den best "
+"egnede schema-typen for hver offentlig innholdstype."
+
+#: src/Admin/SchemaDefaultsPage.php:27
+msgid "Enter once"
+msgstr "Legg inn én gang"
+
+#: src/Admin/SchemaDefaultsPage.php:27
+msgid "Reusable business information"
+msgstr "Gjenbrukbare bedriftsopplysninger"
+
+#: src/Admin/SchemaDefaultsPage.php:27
+msgid ""
+"Pages inherit these values automatically. In the page editor, leave a field "
+"empty to keep using the site default or enter a different value for that "
+"page only."
+msgstr ""
+"Sider arver disse verdiene automatisk. La et felt stå tomt i sideeditoren "
+"for å fortsette å bruke standardverdien for nettstedet, eller skriv inn en "
+"annen verdi bare for denne siden."
+
+#: src/Admin/SchemaDefaultsPage.php:32
+msgid "Content rules"
+msgstr "Innholdsregler"
+
+#: src/Admin/SchemaDefaultsPage.php:32
+msgid "Default schema by content type"
+msgstr "Standard-schema etter innholdstype"
+
+#: src/Admin/SchemaDefaultsPage.php:32
+msgid ""
+"These choices provide a safe starting point. A schema type selected on an "
+"individual page always wins."
+msgstr ""
+"Disse valgene gir et trygt utgangspunkt. En schema-type som velges på en "
+"enkelt side, har alltid prioritet."
+
+#: src/Admin/SeoGuidePage.php:38
+msgid ""
+"Manage global behavior, metadata templates, reusable business schema "
+"details, access and migration."
+msgstr ""
+"Administrer global virkemåte, metadatamaler, gjenbrukbare schema-"
+"opplysninger for bedriften, tilgang og migrering."
+
+#: src/Admin/Editor.php:150 src/Admin/Editor.php:201
+msgid "Analyze SEO"
+msgstr "Analyser SEO"
+
+#: src/Admin/Editor.php:154
+msgid "Now:"
+msgstr "Nå:"
+
+#. translators: %d: Current SEO score from 0 to 100.
+#: src/Admin/Editor.php:206
+msgid "Current SEO score: %d out of 100"
+msgstr "Gjeldende SEO-poeng: %d av 100"
+
+#: src/Admin/Editor.php:155
+msgid "Potential:"
+msgstr "Potensial:"
+
+#: src/Admin/Editor.php:156
+msgid "Improve SEO"
+msgstr "Forbedre SEO"
+
+#: src/Admin/Editor.php:157
+msgid "Undo"
+msgstr "Angre"
+
+#: src/Admin/Editor.php:158
+msgid "SEO improved"
+msgstr "SEO forbedret"
+
+#: src/Admin/Editor.php:159 src/Admin/Editor.php:222
+msgid "This page already has the strongest safe automatic result."
+msgstr "Analysen fant ingen trygge automatiske forbedringer for denne siden."
+
+#: src/Admin/Editor.php:160
+msgid "The request could not be completed. Please try again."
+msgstr "Forespørselen kunne ikke fullføres. Prøv igjen."
+
+#: src/Admin/Editor.php:185
+msgid "WWB SEO"
+msgstr "WWB SEO"
+
+#: src/Admin/Editor.php:240
+msgid "No safe automatic changes are available for this page."
+msgstr "Det finnes ingen trygge automatiske endringer for denne siden."
+
+#: src/Admin/Editor.php:243
+msgid "Applied from the page-list SEO quick optimizer."
+msgstr "Utført fra SEO-hurtigoptimaliseringen i sideoversikten."
+
+#: src/Admin/Editor.php:253
+msgid "The quick-optimization backup is no longer available."
+msgstr ""
+"Sikkerhetskopien fra hurtigoptimaliseringen er ikke lenger tilgjengelig."
+
+#: src/Admin/Editor.php:260
+msgid "Undid the page-list SEO quick optimization."
+msgstr "Angret SEO-hurtigoptimaliseringen fra sideoversikten."
+
+#: src/Admin/Editor.php:270
+msgid "You cannot optimize this page."
+msgstr "Du kan ikke optimalisere denne siden."
+
+#: src/Admin/Editor.php:151
+msgid "Analyzing..."
+msgstr "Analyserer..."
+
+#: src/Admin/Editor.php:152
+msgid "Improving..."
+msgstr "Forbedrer..."
+
+#: src/Admin/Editor.php:153
+msgid "Restoring..."
+msgstr "Gjenoppretter..."
+
+#: src/Admin/Editor.php:150 src/Admin/Editor.php:210
+msgid "Check safe potential"
+msgstr "Sjekk trygt potensial"
+
+#: src/Admin/Editor.php:213
+msgid "Improve with AI"
+msgstr "Forbedre med AI"
+
+#: src/Admin/Editor.php:215
+msgid "Set up AI"
+msgstr "Konfigurer AI"

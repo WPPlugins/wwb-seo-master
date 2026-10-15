@@ -8,10 +8,11 @@ namespace WildWebBuilder\SEOMaster\AI;
 use WildWebBuilder\SEOMaster\Core\Capabilities;
 
 use WildWebBuilder\SEOMaster\Core\Meta;
+use WildWebBuilder\SEOMaster\Core\Options;
 use WildWebBuilder\SEOMaster\Core\SearchConsole;
 
 final class Assistant {
-	public function __construct( private OpenAIClient $client, private Meta $meta, private ?SearchConsole $searchConsole = null ) {}
+	public function __construct( private OpenAIClient $client, private Meta $meta, private ?SearchConsole $searchConsole = null, private ?Options $options = null ) {}
 
 	public static function capability(): string {
 		/** This capability controls access to requests billed to the site's configured AI provider. */
@@ -49,12 +50,18 @@ final class Assistant {
 			'social_title'       => $this->meta->get( $postId, 'og_title' ),
 			'social_description' => $this->meta->get( $postId, 'og_description' ),
 			'schema_type'        => $this->meta->get( $postId, 'schema_type', 'WebPage' ),
+			'primary_topic'      => $this->meta->get( $postId, 'primary_topic' ),
+			'search_intent'      => $this->meta->get( $postId, 'search_intent' ),
 		);
+		$publicName = $this->options ? trim( (string) $this->options->get( 'organization_name' ) ) : '';
+		if ( '' === $publicName ) {
+			$publicName = trim( (string) get_bloginfo( 'name' ) );
+		}
 		try {
 			$result = $this->client->analyze(
 				array(
 					'user_id'        => get_current_user_id(),
-					'site_name'      => get_bloginfo( 'name' ),
+					'site_name'      => $publicName,
 					'language'       => get_locale(),
 					'title'          => sanitize_text_field( $post->post_title ),
 					'seo_title'      => $analyzedMeta['seo_title'],

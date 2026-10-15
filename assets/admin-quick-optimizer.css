@@ -1,0 +1,29 @@
+.column-wwb_seo_score{width:290px}
+.wwb-seo-quick{display:flex;align-items:flex-start;gap:7px;flex-wrap:wrap;min-height:36px}
+.wwb-seo-quick-head{align-items:center;display:flex;gap:7px;flex-wrap:wrap;width:100%}
+.wwb-seo-quick-actions{align-items:center;display:flex;gap:6px;flex-wrap:wrap}
+.wwb-seo-quick-ai{background:#eef0ff!important;border-color:#7467d5!important;color:#4939a5!important;font-weight:600}
+.wwb-seo-quick-ai:hover,.wwb-seo-quick-ai:focus{background:#e2e4ff!important;border-color:#4939a5!important;color:#332574!important}
+.wwb-seo-quick-ai-setup{font-size:12px}
+.wwb-seo-list-score{align-items:baseline;background:#f0f6fc;border:1px solid #c7dced;border-radius:999px;color:#135e96;display:inline-flex;gap:2px;justify-content:center;min-width:62px;padding:5px 9px}
+.wwb-seo-list-score strong{font-size:16px;line-height:1}
+.wwb-seo-list-score small{font-size:10px}
+.wwb-seo-list-score.is-good{background:#edfaef;border-color:#b8e6c2;color:#157239}
+.wwb-seo-list-score.is-review{background:#fff8e5;border-color:#f0d48b;color:#8a5700}
+.wwb-seo-list-score.is-poor{background:#fcecec;border-color:#efb6b6;color:#b32d2e}
+.wwb-seo-quick .spinner{float:none;margin:3px 0 0;display:none}
+.wwb-seo-quick.is-busy .spinner{display:inline-block;visibility:visible}
+.wwb-seo-quick-result{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.wwb-seo-quick-scores{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:#f0f6fc;color:#2c3338}
+.wwb-seo-quick-scores strong{font-size:15px;color:#135e96}
+.wwb-seo-quick-scores i{font-style:normal;color:#8c8f94}
+.wwb-seo-quick-success{display:flex;align-items:center;gap:8px;color:#008a20}
+.wwb-seo-quick-success span{padding:2px 7px;border-radius:999px;background:#edfaef;color:#1e4620}
+.wwb-seo-quick-review{width:100%;padding:8px 10px;border-left:3px solid #dba617;background:#fff8e5;color:#3c434a}
+.wwb-seo-quick-review strong,.wwb-seo-quick-review span{display:block}
+.wwb-seo-quick-review ul{margin:6px 0 6px 18px;font-size:12px}
+.wwb-seo-quick-review li{margin-bottom:3px}
+.wwb-seo-quick-complete{color:#008a20;font-weight:600}
+.wwb-seo-quick-error{color:#b32d2e}
+.wwb-seo-quick-restored{color:#50575e}
+@media(max-width:782px){.column-wwb_seo_score{width:auto}.wwb-seo-quick-result{justify-content:flex-start}.wwb-seo-quick-head{align-items:flex-start;flex-direction:column}}

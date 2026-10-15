@@ -25,6 +25,7 @@
     const scoreComparison=panel.querySelector('.wwb-ai-score-comparison');
     const insights=panel.querySelector('.wwb-ai-insights');
     const applyButton=panel.querySelector('.wwb-ai-apply');
+    const applySaveButton=panel.querySelector('.wwb-ai-apply-save');
     const undoButton=panel.querySelector('.wwb-ai-undo');
 	const selectAll=panel.querySelector('.wwb-ai-select-all');
 	const selectedCount=panel.querySelector('.wwb-ai-selected-count');
@@ -35,12 +36,30 @@
 	let snapshot=null;
 	let pendingSave=false;
 
+	function hasAnswerBlock(content){
+		return /\[wwbseo_answer(?:\s|\])/i.test(String(content||''));
+	}
+
+	function hasFaqQuestion(content,question){
+		const wanted=String(question||'').replace(/\s+/g,' ').trim().toLocaleLowerCase();
+		if(!wanted){return false;}
+		const expression=/\[wwbseo_faq\s+[^\]]*question=(?:"([^"]*)"|'([^']*)')[^\]]*\]/gi;
+		let match;
+		while((match=expression.exec(String(content||'')))!==null){
+			const existing=String(match[1]||match[2]||'').replace(/\s+/g,' ').trim().toLocaleLowerCase();
+			if(existing===wanted){return true;}
+		}
+		return false;
+	}
+
     const fieldMap={
-        seo_title:{label:'SEO title',selector:'[name="wwb_seo[title]"]',impact:'SEO',max:60},
+        seo_title:{label:'SEO title',selector:'[name="wwb_seo[title]"]',impact:'SEO',max:90},
         meta_description:{label:'Meta description',selector:'[name="wwb_seo[description]"]',impact:'SEO',max:160},
         focus_phrase:{label:'Focus phrase',selector:'[name="wwb_seo[focus_keyword]"]',impact:'SEO'},
-        social_title:{label:'Social title',selector:'[name="wwb_seo[og_title]"]',impact:'Social',max:60},
+        social_title:{label:'Social title',selector:'[name="wwb_seo[og_title]"]',impact:'Social',max:90},
         social_description:{label:'Social description',selector:'[name="wwb_seo[og_description]"]',impact:'Social',max:160},
+        primary_topic:{label:'Primary topic',selector:'[name="wwb_seo[primary_topic]"]',impact:'Content / AIO'},
+        search_intent:{label:'Search intent',selector:'[name="wwb_seo[search_intent]"]',impact:'Strategy'},
         schema_type:{label:'Schema type',selector:'[name="wwb_seo[schema_type]"]',impact:'AIO / GEO'}
     };
 
@@ -104,9 +123,24 @@
         return '<div class="wwb-ai-score-card"><span>'+esc(key.toUpperCase())+'</span><div><strong>'+esc(current)+'</strong><i aria-hidden="true">→</i><strong>'+esc(potential)+'</strong></div><small>'+(delta?('+'+esc(delta)+' potential'):'Already strong')+'</small></div>';
     }
 
+    function proposedControl(key,proposed){
+        if(key==='search_intent'){
+            const options=['informational','commercial','transactional','navigational','local'];
+            return '<select class="wwb-ai-proposed" aria-label="Proposed search intent">'+options.map(function(option){return '<option value="'+esc(option)+'" '+(option===proposed?'selected':'')+'>'+esc(option.charAt(0).toUpperCase()+option.slice(1))+'</option>';}).join('')+'</select>';
+        }
+        if(key==='schema_type'){
+            const source=document.querySelector(fieldMap.schema_type.selector);
+            if(source){return '<select class="wwb-ai-proposed" aria-label="Proposed schema type">'+Array.from(source.options).map(function(option){return '<option value="'+esc(option.value)+'" '+(option.value===proposed?'selected':'')+'>'+esc(option.textContent)+'</option>';}).join('')+'</select>';}
+        }
+        const max=fieldMap[key]?.max||(fieldMap[key]?.selector.includes('primary_topic')?120:0);
+        return '<textarea class="wwb-ai-proposed" rows="2" '+(max?'maxlength="'+max+'"':'')+' aria-label="Proposed '+esc(labelFor(key))+'">'+esc(proposed)+'</textarea>';
+    }
+
+    function labelFor(key){return fieldMap[key]?.label||key;}
+
     function improvementCard(key,label,current,proposed,impact,checked){
         if(!proposed||proposed===current){return '';}
-        return '<article class="wwb-ai-change" data-ai-key="'+esc(key)+'"><label class="wwb-ai-change-select"><input type="checkbox" '+(checked?'checked':'')+'><span><strong>'+esc(label)+'</strong><small>'+esc(impact)+'</small></span></label><div class="wwb-ai-diff"><div><span>Current</span><p>'+esc(current||'Not set')+'</p></div><div class="is-proposed"><span>AI improvement</span><p>'+esc(proposed)+'</p></div></div></article>';
+        return '<article class="wwb-ai-change" data-ai-key="'+esc(key)+'"><label class="wwb-ai-change-select"><input type="checkbox" '+(checked?'checked':'')+'><span><strong>'+esc(label)+'</strong><small>'+esc(impact)+'</small></span></label><div class="wwb-ai-diff"><div><span>Current</span><p>'+esc(current||'Not set')+'</p></div><div class="is-proposed"><label><span>Recommended — editable</span>'+proposedControl(key,String(proposed))+'</label></div></div></article>';
     }
 
     function updateSelection(){
@@ -116,6 +150,7 @@
         selectAll.checked=boxes.length>0&&checked===boxes.length;
         selectAll.indeterminate=checked>0&&checked<boxes.length;
         applyButton.disabled=checked===0;
+        applySaveButton.disabled=checked===0;
     }
 
     function render(data){
@@ -130,11 +165,13 @@
         Object.keys(fieldMap).forEach(function(key){
             const config=fieldMap[key];
             const current=rawFieldValue(config.selector);
-            if(recommendationIsSafe(key,data[key])){html+=improvementCard(key,config.label,current||'Not set',data[key],config.impact,current.trim()==='');}
+            const proposed=key==='primary_topic'?(data.primary_topic||data.focus_phrase):data[key];
+            if(recommendationIsSafe(key,proposed)){html+=improvementCard(key,config.label,current||'Not set',proposed,config.impact,current.trim()==='');}
         });
-        if(data.answer_summary){html+=improvementCard('answer_summary','Citation-ready answer','Not present',data.answer_summary,'AEO / GEO',false);}
+        const content=postContent();
+        if(data.answer_summary&&!hasAnswerBlock(content)){html+=improvementCard('answer_summary','Citation-ready answer','Not present',data.answer_summary,'AEO / GEO',false);}
         (data.faq||[]).forEach(function(item,index){
-            html+=improvementCard('faq_'+index,'FAQ: '+item.question,'Not present',item.answer,'AEO / Schema',false);
+            if(!hasFaqQuestion(content,item.question)){html+=improvementCard('faq_'+index,'FAQ: '+item.question,'Not present',item.answer,'AEO / Schema',false);}
         });
         suggestions.innerHTML=html||'<div class="wwb-ai-empty">No safe changes were needed. Review the insights below.</div>';
         const blocks=[];
@@ -199,16 +236,26 @@
 
     analyze.addEventListener('click',runAnalysis);
 	reanalyze.addEventListener('click',runAnalysis);
+	if(wwbSeoLive.autoAnalyze){
+		panel.scrollIntoView({behavior:'smooth',block:'start'});
+		window.setTimeout(runAnalysis,250);
+	}
     suggestions.addEventListener('change',updateSelection);
     selectAll.addEventListener('change',function(){
         suggestions.querySelectorAll('input[type="checkbox"]').forEach(function(box){box.checked=selectAll.checked;});
         updateSelection();
     });
 
-    applyButton.addEventListener('click',function(){
+    function wordpressSaveButton(){
+        const selectors=['.editor-post-publish-button','.editor-post-publish-button__button','.editor-post-publish-panel__toggle','#publish','#save-post'];
+        for(const selector of selectors){const button=document.querySelector(selector);if(button&&!button.disabled){return button;}}
+        return null;
+    }
+
+    function applyRecommendations(saveAfter){
         if(!latest){return;}
 		snapshot={content:postContent(),fields:{}};
-		Object.keys(fieldMap).forEach(function(key){snapshot.fields[key]=fieldValue(fieldMap[key].selector);});
+		Object.keys(fieldMap).forEach(function(key){snapshot.fields[key]=rawFieldValue(fieldMap[key].selector);});
 		let appended='';
 		let skipped=0;
 		let applied=0;
@@ -218,20 +265,25 @@
             if(fieldMap[key]){
                 const analyzed=String(latest.analyzed_meta?.[key]??'').trim();
 				const current=rawFieldValue(fieldMap[key].selector).trim();
-				if(current!==analyzed||!recommendationIsSafe(key,latest[key])){skipped++;return;}
-				setField(fieldMap[key].selector,latest[key]);
+				const proposal=String(card.querySelector('.wwb-ai-proposed')?.value??'').trim();
+				if(current!==analyzed||!recommendationIsSafe(key,proposal)){skipped++;return;}
+				setField(fieldMap[key].selector,proposal);
 				card.classList.add('is-applied');
 				applied++;
 			}
 			else if(key==='answer_summary'){
-				appended+='\n\n[wwbseo_answer title="Short answer"]'+shortcodeText(latest.answer_summary)+'[/wwbseo_answer]';
+				const proposal=String(card.querySelector('.wwb-ai-proposed')?.value??latest.answer_summary).trim();
+				if(!proposal||hasAnswerBlock(snapshot.content+appended)){skipped++;return;}
+				appended+='\n\n[wwbseo_answer]'+shortcodeText(proposal)+'[/wwbseo_answer]';
 				card.classList.add('is-applied');
 				applied++;
 			}
 			else if(key.indexOf('faq_')===0){
 				const item=latest.faq[parseInt(key.substring(4),10)];
 				if(item){
-					appended+='\n\n[wwbseo_faq question="'+shortcodeText(item.question).replace(/"/g,"'")+'"]'+shortcodeText(item.answer)+'[/wwbseo_faq]';
+					const proposal=String(card.querySelector('.wwb-ai-proposed')?.value??item.answer).trim();
+					if(!proposal||hasFaqQuestion(snapshot.content+appended,item.question)){skipped++;return;}
+					appended+='\n\n[wwbseo_faq question="'+shortcodeText(item.question).replace(/"/g,"'")+'"]'+shortcodeText(proposal)+'[/wwbseo_faq]';
 					card.classList.add('is-applied');
 					applied++;
 				}
@@ -257,13 +309,22 @@
 		steps[3].classList.add('is-active');
 		status.textContent=skipped?wwbSeoLive.labels.aiPending+' '+skipped+' changed or invalid field(s) were protected from overwrite.':wwbSeoLive.labels.aiPending;
 		if(window.wwbSeoSaveState){window.wwbSeoSaveState.refresh();}
-	});
+		if(saveAfter){
+			window.setTimeout(function(){
+				const saveButton=wordpressSaveButton();
+				if(saveButton){status.textContent='Applying the approved package and asking WordPress to save the page…';saveButton.click();}
+				else{status.textContent='The recommendations are ready in the editor. Use WordPress Update or Publish to save them.';}
+			},100);
+		}
+	}
+
+    applyButton.addEventListener('click',function(){applyRecommendations(false);});
+    applySaveButton.addEventListener('click',function(){applyRecommendations(true);});
 
     undoButton.addEventListener('click',function(){
         if(!snapshot){return;}
         Object.keys(fieldMap).forEach(function(key){
-            const value=snapshot.fields[key]==='Not set'?'':snapshot.fields[key];
-            setField(fieldMap[key].selector,value);
+            setField(fieldMap[key].selector,snapshot.fields[key]);
         });
 		setContent(snapshot.content);
 		const changeSource=document.querySelector('[name="wwb_seo_change_source"]');

@@ -31,6 +31,7 @@ use WildWebBuilder\SEOMaster\AI\OpenAIClient;
 use WildWebBuilder\SEOMaster\AI\Assistant;
 
 final class Editor {
+	private const QUICK_SNAPSHOT = '_wwb_seo_quick_optimizer_snapshot';
 	public function __construct( private Meta $meta, private Analyzer $analyzer, private ?SchemaBuilder $schemaBuilder = null, private ?InternalLinks $internalLinks = null, private ?SmartFinisher $finisher = null, private ?OpenAIClient $aiClient = null, private ?SEORevisions $revisions = null, private ?SchemaDefaults $schemaDefaults = null, private ?ReleaseGuard $releaseGuard = null ) {
 		$this->schemaBuilder ??= new SchemaBuilder();
 		$this->internalLinks ??= new InternalLinks( $meta );
@@ -72,9 +73,10 @@ final class Editor {
 				'aiNonce'       => $canUseAi ? wp_create_nonce( 'wwb_seo_ai' ) : '',
 				'aiEnabled'     => $canUseAi && $this->aiClient ? ( ! empty( $this->aiClient->settings()['enabled'] ) && $this->aiClient->hasUsableProvider() ) : false,
 				'aiSettingsUrl' => admin_url( 'admin.php?page=wwb-seo-ai' ),
+				'autoAnalyze'   => filter_input( INPUT_GET, 'wwb_ai_analyze', FILTER_VALIDATE_BOOLEAN ) === true,
 				'labels'        => array(
 					'good'                   => __( 'Good', 'wwb-seo-master' ),
-					'improve'                => __( 'Review suggested', 'wwb-seo-master' ),
+					'improve'                => __( 'Could be improved', 'wwb-seo-master' ),
 					'poor'                   => __( 'Needs attention', 'wwb-seo-master' ),
 					'passed'                 => __( 'Looks good', 'wwb-seo-master' ),
 					'descriptionPlaceholder' => __( 'Add a meta description to preview it here.', 'wwb-seo-master' ),
@@ -130,6 +132,43 @@ final class Editor {
 		);
 	}
 
+	public function listAssets( string $hook ): void {
+		if ( $hook !== 'edit.php' || ! current_user_can( Capabilities::VIEW_REPORTS ) ) {
+			return;
+		}
+		$screen = get_current_screen();
+		if ( ! $screen || ! post_type_exists( $screen->post_type ) || ! is_post_type_viewable( $screen->post_type ) ) {
+			return;
+		}
+		wp_enqueue_style( 'wwb-seo-quick-optimizer', plugins_url( 'assets/admin-quick-optimizer.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
+		wp_enqueue_script( 'wwb-seo-quick-optimizer', plugins_url( 'assets/admin-quick-optimizer.js', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION, true );
+		wp_localize_script(
+			'wwb-seo-quick-optimizer',
+			'wwbSeoQuickOptimizer',
+			array(
+				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+				'nonce'     => wp_create_nonce( 'wwb_seo_quick_optimizer' ),
+				'analyze'   => __( 'Check safe potential', 'wwb-seo-master' ),
+				'analyzing' => __( 'Analyzing...', 'wwb-seo-master' ),
+				'improving' => __( 'Improving...', 'wwb-seo-master' ),
+				'undoing'   => __( 'Restoring...', 'wwb-seo-master' ),
+				'current'   => __( 'Now:', 'wwb-seo-master' ),
+				'potential' => __( 'Potential:', 'wwb-seo-master' ),
+				'estimated' => __( 'Estimated after checks', 'wwb-seo-master' ),
+				'improve'   => __( 'Improve SEO', 'wwb-seo-master' ),
+				'undo'      => __( 'Undo', 'wwb-seo-master' ),
+				'done'      => __( 'SEO improved', 'wwb-seo-master' ),
+				'noChange'  => __( 'This page already has the strongest safe automatic result.', 'wwb-seo-master' ),
+				'noAutomatic' => __( 'No safe automatic changes are available for this page.', 'wwb-seo-master' ),
+				'needsReview' => __( 'Needs review', 'wwb-seo-master' ),
+				'reviewContent' => __( 'Review content', 'wwb-seo-master' ),
+				'scoreLabel' => __( 'Current SEO score: %d out of 100', 'wwb-seo-master' ),
+				'allPassed' => __( 'All core checks passed.', 'wwb-seo-master' ),
+				'failed'    => __( 'The request could not be completed. Please try again.', 'wwb-seo-master' ),
+			)
+		);
+	}
+
 	public function boxes(): void {
 		if ( ! current_user_can( Capabilities::EDIT_CONTENT ) ) {
 			return;
@@ -150,7 +189,7 @@ final class Editor {
 	}
 
 	public function addScoreColumn( array $columns ): array {
-		$columns['wwb_seo_score'] = __( 'SEO score', 'wwb-seo-master' );
+		$columns['wwb_seo_score'] = __( 'WWB SEO', 'wwb-seo-master' );
 		return $columns;
 	}
 
@@ -161,9 +200,145 @@ final class Editor {
 		if ( ! $post instanceof \WP_Post ) {
 			echo '&mdash;';
 			return;}
-		$score           = $this->analyzer->score( $this->analyzer->analyze( $post ) );
-		[$label, $color] = $this->scorePresentation( $score );
-		echo '<strong style="color:' . esc_attr( $color ) . '">' . esc_html( $score . '/100' ) . '</strong><br><small>' . esc_html( $label ) . '</small>';
+		$score      = $this->analyzer->score( $this->analyzer->analyze( $post ) );
+		$scoreClass = $score >= 80 ? 'is-good' : ( $score >= 50 ? 'is-review' : 'is-poor' );
+		/* translators: %d: Current SEO score from 0 to 100. */
+		$scoreLabel = sprintf( __( 'Current SEO score: %d out of 100', 'wwb-seo-master' ), $score );
+		if ( ! current_user_can( Capabilities::EDIT_CONTENT ) || ! current_user_can( 'edit_post', $postId ) ) {
+			echo '<span class="wwb-seo-list-score ' . esc_attr( $scoreClass ) . '" aria-label="' . esc_attr( $scoreLabel ) . '"><strong>' . esc_html( (string) $score ) . '</strong><small>/100</small></span>';
+			return;
+		}
+		$aiReady = $this->aiClient && $this->aiClient->hasUsableProvider() && ! empty( $this->aiClient->settings()['enabled'] ) && current_user_can( Assistant::capability() );
+		$aiUrl   = add_query_arg( 'wwb_ai_analyze', '1', get_edit_post_link( $postId, 'raw' ) ?: '' ) . '#wwb-seo-ai-assistant';
+		echo '<div class="wwb-seo-quick" data-post-id="' . esc_attr( (string) $postId ) . '"><div class="wwb-seo-quick-head"><span class="wwb-seo-list-score ' . esc_attr( $scoreClass ) . '" aria-label="' . esc_attr( $scoreLabel ) . '"><strong>' . esc_html( (string) $score ) . '</strong><small>/100</small></span><div class="wwb-seo-quick-actions"><button type="button" class="button button-small wwb-seo-quick-analyze">' . esc_html__( 'Check safe potential', 'wwb-seo-master' ) . '</button>';
+		if ( $aiReady ) {
+			echo '<a class="button button-small wwb-seo-quick-ai" href="' . esc_url( $aiUrl ) . '">' . esc_html__( 'Improve with AI', 'wwb-seo-master' ) . '</a>';
+		} elseif ( current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
+			echo '<a class="button-link wwb-seo-quick-ai-setup" href="' . esc_url( admin_url( 'admin.php?page=wwb-seo-ai' ) ) . '">' . esc_html__( 'Set up AI', 'wwb-seo-master' ) . '</a>';
+		}
+		echo '</div><span class="spinner"></span></div><div class="wwb-seo-quick-result" role="status" aria-live="polite"></div></div>';
+	}
+
+	public function quickAnalyze(): void {
+		$post = $this->authorizeQuickRequest();
+		$result = $this->finisher->recommendation( $post );
+		$plan = $this->quickPlan( $post, $result );
+		wp_send_json_success(
+			array(
+				'current'   => (int) $result['score'],
+				'potential' => max( (int) $result['score'], (int) $plan['prediction']['score'] ),
+				'canImprove' => $plan['changes'] !== array(),
+				'automaticChanges' => count( $plan['changes'] ),
+				'remaining' => count( $plan['prediction']['remaining'] ),
+				'remainingSummary' => $this->remainingSummary( count( $plan['prediction']['remaining'] ) ),
+				'reasons'   => array_values( array_map( static fn( $check ) => sanitize_text_field( (string) ( $check['recommendation'] ?? '' ) ), array_slice( $plan['prediction']['remaining'], 0, 3 ) ) ),
+				'editUrl'   => get_edit_post_link( $post, 'raw' ) ?: '',
+			)
+		);
+	}
+
+	public function quickApply(): void {
+		$post       = $this->authorizeQuickRequest();
+		$before     = $this->revisions->snapshot( $post->ID );
+		$result     = $this->finisher->recommendation( $post );
+		$plan       = $this->quickPlan( $post, $result );
+		if ( $plan['changes'] === array() ) {
+			wp_send_json_error( array( 'message' => __( 'No safe automatic changes are available for this page.', 'wwb-seo-master' ) ), 409 );
+		}
+		foreach ( $plan['changes'] as $field => $value ) {
+			$this->meta->set( $post->ID, $field, $value );
+		}
+		$after = $this->revisions->snapshot( $post->ID );
+		if ( $before === $after ) {
+			wp_send_json_error( array( 'message' => __( 'No safe automatic changes are available for this page.', 'wwb-seo-master' ) ), 409 );
+		}
+		update_post_meta( $post->ID, self::QUICK_SNAPSHOT, array( 'user_id' => get_current_user_id(), 'created' => time(), 'values' => $before ) );
+		$this->revisions->record( $post->ID, $before, $after, 'quick_optimizer', __( 'Applied from the page-list SEO quick optimizer.', 'wwb-seo-master' ) );
+		$this->analyzer->invalidate( $post->ID );
+		$current = $this->analyzer->score( $this->analyzer->analyze( $post ) );
+		$updated = $this->finisher->recommendation( $post );
+		$updatedPlan = $this->quickPlan( $post, $updated );
+		wp_send_json_success( array( 'previous' => (int) $result['score'], 'current' => $current, 'changed' => array_keys( $this->revisions->changes( $before, $after ) ), 'canUndo' => true, 'remaining' => count( $updatedPlan['prediction']['remaining'] ), 'remainingSummary' => $this->remainingSummary( count( $updatedPlan['prediction']['remaining'] ) ), 'editUrl' => get_edit_post_link( $post, 'raw' ) ?: '' ) );
+	}
+
+	private function quickPlan( \WP_Post $post, array $result ): array {
+		$package = is_array( $result['packages']['recommended'] ?? null ) ? $result['packages']['recommended'] : array();
+		$checks = $this->analyzer->analyze( $post );
+		$failed = array();
+		foreach ( $checks as $check ) {
+			if ( is_array( $check ) && empty( $check['passed'] ) ) {
+				$failed[ (string) ( $check['id'] ?? '' ) ] = true;
+			}
+		}
+		$current = array(
+			'focus_keyword' => $this->meta->get( $post->ID, 'focus_keyword' ),
+			'title' => $this->meta->get( $post->ID, 'title', get_the_title( $post ) ),
+			'description' => $this->meta->get( $post->ID, 'description' ),
+			'og_title' => $this->meta->get( $post->ID, 'og_title' ),
+			'og_description' => $this->meta->get( $post->ID, 'og_description' ),
+			'og_image' => $this->meta->get( $post->ID, 'og_image' ),
+		);
+		$changes = array();
+		foreach ( array( 'focus_keyword', 'description', 'og_title', 'og_description', 'og_image' ) as $field ) {
+			$proposed = is_scalar( $package[ $field ] ?? null ) ? trim( (string) $package[ $field ] ) : '';
+			if ( $current[ $field ] === '' && $proposed !== '' ) {
+				$changes[ $field ] = $proposed;
+			}
+		}
+		$proposedTitle = is_scalar( $package['title'] ?? null ) ? trim( (string) $package['title'] ) : '';
+		$storedTitle = $this->meta->get( $post->ID, 'title' );
+		if ( $proposedTitle !== '' && ( $storedTitle === '' || isset( $failed['focus.in_title'] ) ) && $proposedTitle !== $current['title'] ) {
+			$changes['title'] = $proposedTitle;
+		}
+		if ( $this->meta->get( $post->ID, 'schema_type' ) === '' ) {
+			$changes['schema_type'] = $this->schemaDefaults->typeForPost( $post );
+		}
+		$focus = (string) ( $changes['focus_keyword'] ?? $current['focus_keyword'] );
+		if ( $this->meta->get( $post->ID, 'primary_topic' ) === '' && $focus !== '' ) {
+			$changes['primary_topic'] = $focus;
+		}
+		$effective = $current;
+		foreach ( $changes as $field => $value ) {
+			if ( array_key_exists( $field, $effective ) ) {
+				$effective[ $field ] = $value;
+			}
+		}
+		return array( 'changes' => $changes, 'prediction' => $this->finisher->prediction( $checks, $effective ) );
+	}
+
+	private function remainingSummary( int $count ): string {
+		/* translators: %d: Number of SEO checks that need attention. */
+		return sprintf( _n( '%d SEO check needs attention.', '%d SEO checks need attention.', $count, 'wwb-seo-master' ), $count );
+	}
+
+	public function quickUndo(): void {
+		$post     = $this->authorizeQuickRequest();
+		$snapshot = get_post_meta( $post->ID, self::QUICK_SNAPSHOT, true );
+		if ( ! is_array( $snapshot ) || ! is_array( $snapshot['values'] ?? null ) ) {
+			wp_send_json_error( array( 'message' => __( 'The quick-optimization backup is no longer available.', 'wwb-seo-master' ) ), 404 );
+		}
+		$current = $this->revisions->snapshot( $post->ID );
+		foreach ( Meta::FIELDS as $field ) {
+			$this->meta->set( $post->ID, $field, $snapshot['values'][ $field ] ?? '' );
+		}
+		$restored = $this->revisions->snapshot( $post->ID );
+		$this->revisions->record( $post->ID, $current, $restored, 'restore', __( 'Undid the page-list SEO quick optimization.', 'wwb-seo-master' ) );
+		delete_post_meta( $post->ID, self::QUICK_SNAPSHOT );
+		$this->analyzer->invalidate( $post->ID );
+		wp_send_json_success( array( 'current' => $this->analyzer->score( $this->analyzer->analyze( $post ) ) ) );
+	}
+
+	private function authorizeQuickRequest(): \WP_Post {
+		check_ajax_referer( 'wwb_seo_quick_optimizer', 'nonce' );
+		$postId = absint( $_POST['post_id'] ?? 0 );
+		if ( $postId < 1 || ! current_user_can( Capabilities::EDIT_CONTENT ) || ! current_user_can( 'edit_post', $postId ) ) {
+			wp_send_json_error( array( 'message' => __( 'You cannot optimize this page.', 'wwb-seo-master' ) ), 403 );
+		}
+		$post = get_post( $postId );
+		if ( ! $post instanceof \WP_Post || ! is_post_type_viewable( $post->post_type ) ) {
+			wp_send_json_error( array( 'message' => __( 'Page not found.', 'wwb-seo-master' ) ), 404 );
+		}
+		return $post;
 	}
 
 	public function render( \WP_Post $post ): void {
@@ -227,6 +402,13 @@ final class Editor {
 		}
 		echo '</select></label><span class="description">' . esc_html__( 'Used only to rank recommendations. It does not change metadata, content or rankings by itself.', 'wwb-seo-master' ) . '</span></p>';
 		$this->input( $post, 'focus_keyword', __( 'Focus phrase', 'wwb-seo-master' ), array(), __( 'Choose one natural phrase that describes the page’s main search intent. Do not force it into every paragraph.', 'wwb-seo-master' ) );
+		$this->input( $post, 'primary_topic', __( 'Primary topic', 'wwb-seo-master' ), array( 'maxlength' => '120' ), __( 'Describe the page’s main subject in a short, natural phrase. This helps content, AI-readiness and keyword-map reviews agree on the same topic.', 'wwb-seo-master' ) );
+		echo '<p class="wwb-field"><label><strong>' . esc_html__( 'Search intent', 'wwb-seo-master' ) . '</strong><br><select name="wwb_seo[search_intent]">';
+		$currentIntent = $this->meta->get( $post->ID, 'search_intent' );
+		foreach ( array( '' => __( 'Choose intent', 'wwb-seo-master' ), 'informational' => __( 'Informational', 'wwb-seo-master' ), 'commercial' => __( 'Commercial research', 'wwb-seo-master' ), 'transactional' => __( 'Transactional', 'wwb-seo-master' ), 'navigational' => __( 'Navigational', 'wwb-seo-master' ), 'local' => __( 'Local', 'wwb-seo-master' ) ) as $value => $label ) {
+			echo '<option value="' . esc_attr( $value ) . '" ' . selected( $currentIntent, $value, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select></label><span class="description">' . esc_html__( 'Choose what a visitor most likely wants to accomplish. WWB can recommend this in the whole-page optimization.', 'wwb-seo-master' ) . '</span></p>';
 		$this->input( $post, 'title', __( 'SEO title', 'wwb-seo-master' ), array( 'maxlength' => '120' ), __( 'Aim for a clear, unique title. Roughly 35–60 characters often display well, but accuracy matters more than hitting an exact length.', 'wwb-seo-master' ) );
 		$this->textarea( $post, 'description', __( 'Meta description', 'wwb-seo-master' ), array( 'maxlength' => '320' ), __( 'Summarize the page accurately and explain its value. Roughly 120–160 characters often fit common snippets, but search engines may show more, less or different text.', 'wwb-seo-master' ) );
 		echo '<div class="wwb-preview-toolbar"><strong>' . esc_html__( 'Google preview', 'wwb-seo-master' ) . '</strong><div role="group" aria-label="' . esc_attr__( 'Preview device', 'wwb-seo-master' ) . '"><button type="button" class="button button-small is-active" data-wwb-device="desktop">' . esc_html__( 'Desktop', 'wwb-seo-master' ) . '</button><button type="button" class="button button-small" data-wwb-device="mobile">' . esc_html__( 'Mobile', 'wwb-seo-master' ) . '</button></div></div>';
@@ -242,7 +424,7 @@ final class Editor {
 
 		echo '<section class="wwb-editor-panel" id="wwb-panel-schema" role="tabpanel" aria-labelledby="wwb-tab-schema" data-wwb-panel="schema" hidden>';
 		$this->renderSchemaBuilder( $post );
-		echo '<details><summary><strong>' . esc_html__( 'Citation-ready content helpers', 'wwb-seo-master' ) . '</strong></summary><p>' . esc_html__( 'These shortcodes always produce visible HTML. FAQ and how-to markup is added only when the matching visible content is present.', 'wwb-seo-master' ) . '</p><p><code>[wwbseo_answer title="Short answer"]...[/wwbseo_answer]</code></p><p><code>[wwbseo_faq question="A real question?"]A factual answer.[/wwbseo_faq]</code></p><p><code>[wwbseo_howto title="How to do it"]' . esc_html__( "First step\nSecond step\nThird step", 'wwb-seo-master' ) . '[/wwbseo_howto]</code></p></details></section>';
+		echo '<details><summary><strong>' . esc_html__( 'Citation-ready content helpers', 'wwb-seo-master' ) . '</strong></summary><p>' . esc_html__( 'These shortcodes always produce visible HTML. FAQ and how-to markup is added only when the matching visible content is present.', 'wwb-seo-master' ) . '</p><p><code>[wwbseo_answer]...[/wwbseo_answer]</code></p><p><code>[wwbseo_faq question="A real question?"]A factual answer.[/wwbseo_faq]</code></p><p><code>[wwbseo_howto title="How to do it"]' . esc_html__( "First step\nSecond step\nThird step", 'wwb-seo-master' ) . '[/wwbseo_howto]</code></p></details></section>';
 
 		echo '<section class="wwb-editor-panel" id="wwb-panel-links" role="tabpanel" aria-labelledby="wwb-tab-links" data-wwb-panel="links" hidden>';
 		$this->renderLinkSuggestions( $post );
@@ -282,6 +464,7 @@ final class Editor {
 		$type        = isset( $data['schema_type'] ) ? sanitize_text_field( (string) $data['schema_type'] ) : 'WebPage';
 		$schemaInput = isset( $_POST['wwb_schema'] ) && is_array( $_POST['wwb_schema'] ) ? wp_unslash( $_POST['wwb_schema'] ) : array();
 		$schemaData  = $this->schemaBuilder->sanitize( $type, $schemaInput );
+		$schemaData  = array_filter( $schemaData, static fn( mixed $value ): bool => $value !== '' && $value !== array() );
 		$this->meta->set( $postId, 'schema_data', (string) wp_json_encode( $schemaData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
 		$source = sanitize_key( wp_unslash( $_POST['wwb_seo_change_source'] ?? 'manual' ) );
 		$note   = sanitize_text_field( wp_unslash( $_POST['wwb_seo_revision_note'] ?? '' ) );
@@ -442,13 +625,13 @@ final class Editor {
 	private function renderAiAssistant( \WP_Post $post ): void {
 		$ready = $this->aiClient && $this->aiClient->hasUsableProvider() && ! empty( $this->aiClient->settings()['enabled'] );
 		if ( ! $ready ) {
-			echo '<details class="wwb-ai-assistant wwb-ai-unavailable"><summary><span><span class="wwb-finisher-kicker">' . esc_html__( 'Optional AI assistant', 'wwb-seo-master' ) . '</span><strong>' . esc_html__( 'Optimize with AI', 'wwb-seo-master' ) . '</strong></span><span class="wwb-ai-setup-state">' . esc_html__( 'Not configured', 'wwb-seo-master' ) . '</span></summary><div class="wwb-ai-unavailable-body"><p>' . esc_html__( 'Enable the assistant and configure a WordPress AI connector or an OpenAI fallback key when you want AI suggestions.', 'wwb-seo-master' ) . '</p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=wwb-seo-ai' ) ) . '">' . esc_html__( 'Open AI settings', 'wwb-seo-master' ) . '</a></div></details>';
+			echo '<details id="wwb-seo-ai-assistant" class="wwb-ai-assistant wwb-ai-unavailable"><summary><span><span class="wwb-finisher-kicker">' . esc_html__( 'Optional AI assistant', 'wwb-seo-master' ) . '</span><strong>' . esc_html__( 'Optimize with AI', 'wwb-seo-master' ) . '</strong></span><span class="wwb-ai-setup-state">' . esc_html__( 'Not configured', 'wwb-seo-master' ) . '</span></summary><div class="wwb-ai-unavailable-body"><p>' . esc_html__( 'Enable the assistant and configure a WordPress AI connector or an OpenAI fallback key when you want AI suggestions.', 'wwb-seo-master' ) . '</p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=wwb-seo-ai' ) ) . '">' . esc_html__( 'Open AI settings', 'wwb-seo-master' ) . '</a></div></details>';
 			return;
 		}
-		echo '<section class="wwb-ai-assistant" data-post-id="' . esc_attr( (string) $post->ID ) . '"><div class="wwb-ai-heading"><div><span class="wwb-finisher-kicker">' . esc_html__( 'Provider-aware AI optimization', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Optimize with AI', 'wwb-seo-master' ) . '</h3><p>' . esc_html__( 'Turn the saved page into one reviewable SEO, AIO, GEO and AEO improvement package. Preview every change, apply only what you approve, and save the page yourself.', 'wwb-seo-master' ) . '</p></div><div class="wwb-ai-badges"><span>SEO</span><span>AIO</span><span>GEO</span><span>AEO</span></div></div>';
+		echo '<section id="wwb-seo-ai-assistant" class="wwb-ai-assistant" data-post-id="' . esc_attr( (string) $post->ID ) . '"><div class="wwb-ai-heading"><div><span class="wwb-finisher-kicker">' . esc_html__( 'Whole-page AI optimization', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Optimize the whole page', 'wwb-seo-master' ) . '</h3><p>' . esc_html__( 'Get one editable recommendation package for search metadata, social sharing, page topic, search intent, schema and useful content opportunities. Nothing changes until you approve it.', 'wwb-seo-master' ) . '</p></div><div class="wwb-ai-badges"><span>SEO</span><span>AIO</span><span>GEO</span><span>AEO</span></div></div>';
 		echo '<div class="wwb-ai-evidence-mode"><div><strong>' . esc_html__( 'Evidence-driven strategy', 'wwb-seo-master' ) . '</strong><p>' . esc_html__( 'WWB combines the saved page with available read-only Search Console queries. It never invents search volume or ranking data.', 'wwb-seo-master' ) . '</p></div><label><input type="checkbox" class="wwb-ai-competitor-research"> <span><strong>' . esc_html__( 'Include live competitor research', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'Optional: allows the configured AI provider to search the web and inspect current competitor patterns. Results require human review.', 'wwb-seo-master' ) . '</small></span></label></div>';
-		echo '<div class="wwb-ai-start"><button type="button" class="button button-primary button-hero wwb-ai-analyze">' . esc_html__( 'Build keyword & metadata strategy', 'wwb-seo-master' ) . '</button><span class="spinner"></span><span class="wwb-ai-status" role="status" aria-live="polite"></span><small>' . esc_html__( 'Save or update the page first so AI reads the latest content.', 'wwb-seo-master' ) . '</small></div>';
-		echo '<div class="wwb-ai-results" hidden><div class="wwb-ai-progress" aria-label="' . esc_attr__( 'Optimization steps', 'wwb-seo-master' ) . '"><span class="is-complete">1. ' . esc_html__( 'Analyze', 'wwb-seo-master' ) . '</span><span class="is-active">2. ' . esc_html__( 'Review', 'wwb-seo-master' ) . '</span><span>3. ' . esc_html__( 'Add to editor', 'wwb-seo-master' ) . '</span><span>4. ' . esc_html__( 'Save in WordPress', 'wwb-seo-master' ) . '</span></div><div class="wwb-ai-score-comparison"></div><div class="wwb-ai-toolbar"><div><strong>' . esc_html__( 'Recommended improvements', 'wwb-seo-master' ) . '</strong><span class="wwb-ai-selected-count"></span></div><label><input type="checkbox" class="wwb-ai-select-all" checked> ' . esc_html__( 'Select all safe changes', 'wwb-seo-master' ) . '</label></div><div class="wwb-ai-suggestions"></div><div class="wwb-ai-insights"></div><div class="wwb-ai-actions"><button type="button" class="button button-primary wwb-ai-apply">' . esc_html__( 'Add selected improvements to editor', 'wwb-seo-master' ) . '</button><button type="button" class="button wwb-ai-undo" hidden>' . esc_html__( 'Undo applied changes', 'wwb-seo-master' ) . '</button><button type="button" class="button-link wwb-ai-reanalyze">' . esc_html__( 'Run analysis again', 'wwb-seo-master' ) . '</button></div><div class="wwb-ai-safety"><span class="dashicons dashicons-shield"></span><p><strong>' . esc_html__( 'You stay in control.', 'wwb-seo-master' ) . '</strong> ' . esc_html__( 'Adding a suggestion changes only the editor. It is stored permanently only after WordPress confirms Update or Publish.', 'wwb-seo-master' ) . '</p></div></div></section>';
+		echo '<div class="wwb-ai-start"><button type="button" class="button button-primary button-hero wwb-ai-analyze">' . esc_html__( 'Recommend everything for this page', 'wwb-seo-master' ) . '</button><span class="spinner"></span><span class="wwb-ai-status" role="status" aria-live="polite"></span><small>' . esc_html__( 'Save or update the page first so AI reads the latest content.', 'wwb-seo-master' ) . '</small></div>';
+		echo '<div class="wwb-ai-results" hidden><div class="wwb-ai-progress" aria-label="' . esc_attr__( 'Optimization steps', 'wwb-seo-master' ) . '"><span class="is-complete">1. ' . esc_html__( 'Analyze', 'wwb-seo-master' ) . '</span><span class="is-active">2. ' . esc_html__( 'Review and edit', 'wwb-seo-master' ) . '</span><span>3. ' . esc_html__( 'Apply', 'wwb-seo-master' ) . '</span><span>4. ' . esc_html__( 'Save page', 'wwb-seo-master' ) . '</span></div><div class="wwb-ai-score-comparison"></div><div class="wwb-ai-toolbar"><div><strong>' . esc_html__( 'Your complete page package', 'wwb-seo-master' ) . '</strong><span class="wwb-ai-selected-count"></span></div><label><input type="checkbox" class="wwb-ai-select-all" checked> ' . esc_html__( 'Select all safe changes', 'wwb-seo-master' ) . '</label></div><p class="wwb-ai-edit-help">' . esc_html__( 'Edit any proposed value directly below. Uncheck anything you do not want to use.', 'wwb-seo-master' ) . '</p><div class="wwb-ai-suggestions"></div><div class="wwb-ai-protected"><span class="dashicons dashicons-lock"></span><div><strong>' . esc_html__( 'Indexing stays protected', 'wwb-seo-master' ) . '</strong><p>' . esc_html__( 'AI does not change robots directives or canonical URLs. Schema types are suggested, but factual schema details must come from information you verify.', 'wwb-seo-master' ) . '</p></div></div><div class="wwb-ai-insights"></div><div class="wwb-ai-actions"><button type="button" class="button button-primary button-hero wwb-ai-apply-save">' . esc_html__( 'Apply selected and save page', 'wwb-seo-master' ) . '</button><button type="button" class="button wwb-ai-apply">' . esc_html__( 'Apply without saving', 'wwb-seo-master' ) . '</button><button type="button" class="button wwb-ai-undo" hidden>' . esc_html__( 'Undo applied changes', 'wwb-seo-master' ) . '</button><button type="button" class="button-link wwb-ai-reanalyze">' . esc_html__( 'Run analysis again', 'wwb-seo-master' ) . '</button></div><div class="wwb-ai-safety"><span class="dashicons dashicons-shield"></span><p><strong>' . esc_html__( 'You stay in control.', 'wwb-seo-master' ) . '</strong> ' . esc_html__( 'Every proposed value is editable. WordPress saves the approved package with the page and keeps its normal revision and permission checks.', 'wwb-seo-master' ) . '</p></div></div></section>';
 	}
 
 	private function input( \WP_Post $post, string $field, string $label, array $attributes = array(), string $help = '' ): void {
@@ -470,7 +653,7 @@ final class Editor {
 		if ( $score >= 80 ) {
 			return array( __( 'Good', 'wwb-seo-master' ), '#16833b' );}
 		if ( $score >= 50 ) {
-			return array( __( 'Review suggested', 'wwb-seo-master' ), '#b26200' );}
+			return array( __( 'Could be improved', 'wwb-seo-master' ), '#b26200' );}
 		return array( __( 'Needs attention', 'wwb-seo-master' ), '#c62828' );
 	}
 
@@ -484,6 +667,7 @@ final class Editor {
 		$errors = $this->schemaBuilder->validate( $current, $this->schemaBuilder->resolvedData( $post->ID, $current, $data, $this->meta->get( $post->ID, 'title', get_the_title( $post ) ) ) );
 		echo '<section class="wwb-schema-builder" id="wwb-seo-guided-schema"><h3>' . esc_html__( 'Guided schema builder', 'wwb-seo-master' ) . '</h3>';
 		echo '<p>' . esc_html__( 'Choose the type that best matches the main visible content. Required fields must be complete before WWB SEO publishes the selected structured-data node.', 'wwb-seo-master' ) . '</p>';
+		echo '<p class="wwb-schema-inheritance"><strong>' . esc_html__( 'Enter business details once:', 'wwb-seo-master' ) . '</strong> ' . esc_html__( 'Reusable values from Schema defaults are inherited automatically. Leave a field empty to use the site default, or enter a value to override it only on this page.', 'wwb-seo-master' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wwb-seo-schema-defaults' ) ) . '">' . esc_html__( 'Manage site defaults', 'wwb-seo-master' ) . '</a></p>';
 		echo '<p><label><strong>' . esc_html__( 'Main schema type', 'wwb-seo-master' ) . '</strong><br><select class="wwb-schema-type" name="wwb_seo[schema_type]">';
 		foreach ( $types as $type => $definition ) {
 			$suffix = $definition['google'] ? __( ' — Google rich-result type', 'wwb-seo-master' ) : __( ' — semantic type', 'wwb-seo-master' );
@@ -495,6 +679,7 @@ final class Editor {
 		echo '<div class="wwb-schema-status ' . ( $errors === array() ? 'is-complete' : 'is-incomplete' ) . '" aria-live="polite"><strong>' . esc_html( $schemaStatus ) . '</strong><span>' . esc_html__( ' Complete markup can make a page eligible, but Google never guarantees a rich result.', 'wwb-seo-master' ) . '</span></div>';
 		foreach ( $types as $type => $definition ) {
 			$active = $type === $current;
+			$typeDefaults = $this->schemaDefaults->dataForType( $type );
 			echo '<fieldset class="wwb-schema-panel" data-schema-panel="' . esc_attr( $type ) . '" ' . ( $active ? '' : 'hidden' ) . '><legend class="screen-reader-text">' . esc_html( $definition['label'] ) . '</legend>';
 			echo '<p class="description">' . esc_html( $definition['description'] ) . '</p>';
 			if ( $definition['fields'] === array() ) {
@@ -503,7 +688,9 @@ final class Editor {
 				$value    = $data[ $key ] ?? ( $field['type'] === 'lines' ? array() : '' );
 				$value    = is_array( $value ) ? implode( "\n", $value ) : (string) $value;
 				$required = ! empty( $field['required'] );
-				echo '<div class="wwb-schema-field" data-schema-field="' . esc_attr( $key ) . '" data-required="' . ( $required ? '1' : '0' ) . '"><label><strong>' . esc_html( $field['label'] ) . '</strong> <span class="wwb-schema-requirement">' . esc_html( $required ? __( 'Required', 'wwb-seo-master' ) : __( 'Recommended', 'wwb-seo-master' ) ) . '</span><br>';
+				$defaultValue = $typeDefaults[ $key ] ?? ( $field['type'] === 'lines' ? array() : '' );
+				$defaultText  = is_array( $defaultValue ) ? implode( "\n", $defaultValue ) : (string) $defaultValue;
+				echo '<div class="wwb-schema-field" data-schema-field="' . esc_attr( $key ) . '" data-required="' . ( $required ? '1' : '0' ) . '" data-default-value="' . esc_attr( $defaultText ) . '"><label><strong>' . esc_html( $field['label'] ) . '</strong> <span class="wwb-schema-requirement">' . esc_html( $required ? __( 'Required', 'wwb-seo-master' ) : __( 'Recommended', 'wwb-seo-master' ) ) . '</span><br>';
 				$disabled = disabled( $active, false, false );
 				if ( $field['type'] === 'textarea' || $field['type'] === 'lines' ) {
 					echo '<textarea class="widefat" rows="' . ( $field['type'] === 'lines' ? '5' : '3' ) . '" name="wwb_schema[' . esc_attr( $key ) . ']"' . ( isset( $field['maxlength'] ) ? ' maxlength="' . esc_attr( (string) $field['maxlength'] ) . '"' : '' ) . esc_attr( $disabled ) . '>' . esc_textarea( $value ) . '</textarea>';
@@ -513,13 +700,19 @@ final class Editor {
 						echo '<option value="' . esc_attr( $choice ) . '" ' . selected( $value, $choice, false ) . '>' . esc_html( $label ) . '</option>';}
 					echo '</select>';
 				} else {
-					$inputType = in_array( $field['type'], array( 'url', 'email', 'number', 'datetime-local' ), true ) ? $field['type'] : 'text';
-					echo '<span class="wwb-schema-control"><input class="widefat" type="' . esc_attr( $inputType ) . '" name="wwb_schema[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '"' . ( isset( $field['maxlength'] ) ? ' maxlength="' . esc_attr( (string) $field['maxlength'] ) . '"' : '' ) . ( isset( $field['placeholder'] ) ? ' placeholder="' . esc_attr( $field['placeholder'] ) . '"' : '' ) . esc_attr( $disabled ) . '>';
+					$isCoordinate = in_array( $key, array( 'latitude', 'longitude' ), true );
+					$inputType    = $isCoordinate ? 'text' : ( in_array( $field['type'], array( 'url', 'email', 'number', 'datetime-local' ), true ) ? $field['type'] : 'text' );
+					$numberAttrs  = $field['type'] === 'number' ? ( $isCoordinate ? ' inputmode="decimal" autocomplete="off"' : ' step="any"' ) : '';
+					echo '<span class="wwb-schema-control"><input class="widefat" type="' . esc_attr( $inputType ) . '" name="wwb_schema[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '"' . $numberAttrs . ( isset( $field['maxlength'] ) ? ' maxlength="' . esc_attr( (string) $field['maxlength'] ) . '"' : '' ) . ( isset( $field['placeholder'] ) ? ' placeholder="' . esc_attr( $field['placeholder'] ) . '"' : '' ) . esc_attr( $disabled ) . '>';
 					if ( in_array( $key, array( 'image', 'logo', 'thumbnail_url' ), true ) ) {
 						echo '<button type="button" class="button wwb-schema-media"' . ( $active ? '' : ' disabled' ) . '>' . esc_html__( 'Choose image', 'wwb-seo-master' ) . '</button>';}
 					echo '</span>';
 				}
-				echo '</label><p class="description">' . esc_html( $field['description'] ) . '</p><small class="wwb-schema-counter"></small><div class="wwb-schema-error"></div></div>';
+				echo '</label><p class="description">' . esc_html( $field['description'] ) . '</p>';
+				if ( $defaultText !== '' ) {
+					echo '<p class="description wwb-schema-default-value"><strong>' . esc_html__( 'Site default:', 'wwb-seo-master' ) . '</strong> ' . esc_html( str_replace( "\n", ', ', $defaultText ) ) . '</p>';
+				}
+				echo '<small class="wwb-schema-counter"></small><div class="wwb-schema-error"></div></div>';
 			}
 			echo '</fieldset>';
 		}

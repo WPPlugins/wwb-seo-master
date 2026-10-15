@@ -37,7 +37,7 @@ final class SEORevisions {
 		if ( $changes === array() ) {
 			return false;
 		}
-		$allowedSources = array( 'manual', 'smart_finisher', 'ai', 'migration', 'restore', 'bulk', 'autopilot' );
+		$allowedSources = array( 'manual', 'smart_finisher', 'quick_optimizer', 'ai', 'migration', 'restore', 'bulk', 'autopilot' );
 		$source         = in_array( $source, $allowedSources, true ) ? $source : 'manual';
 		$history        = $this->history( $postId );
 		array_unshift(

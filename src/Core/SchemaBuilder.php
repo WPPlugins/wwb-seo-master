@@ -196,7 +196,7 @@ final class SchemaBuilder {
 		foreach ( $types[ $type ]['fields'] as $key => $field ) {
 			$value = $input[ $key ] ?? '';
 			if ( $field['type'] === 'lines' ) {
-				$lines          = preg_split( '/\R/u', (string) $value );
+				$lines          = is_array( $value ) ? $value : preg_split( '/\R/u', (string) $value );
 				$lines          = is_array( $lines ) ? $lines : array();
 				$output[ $key ] = array_values( array_filter( array_map( 'sanitize_text_field', $lines ), static fn( $line )=>$line !== '' ) );
 			} elseif ( $field['type'] === 'url' ) {
@@ -204,7 +204,7 @@ final class SchemaBuilder {
 			} elseif ( $field['type'] === 'email' ) {
 				$output[ $key ] = sanitize_email( (string) $value );
 			} elseif ( $field['type'] === 'number' ) {
-				$output[ $key ] = is_numeric( $value ) ? (string) (float) $value : '';
+				$output[ $key ] = $this->sanitizeNumber( $value, $key );
 			} elseif ( $field['type'] === 'select' ) {
 				$output[ $key ] = isset( $field['choices'][ (string) $value ] ) ? (string) $value : '';
 			} elseif ( $field['type'] === 'textarea' ) {
@@ -240,7 +240,13 @@ final class SchemaBuilder {
 	}
 
 	public function resolvedData( int $postId, string $type, array $data, string $title ): array {
-		$data = $this->sanitize( $type, $data );
+		$data     = $this->sanitize( $type, $data );
+		$defaults = ( new SchemaDefaults( $this ) )->dataForType( $type );
+		foreach ( $defaults as $key => $value ) {
+			if ( ! isset( $data[ $key ] ) || $data[ $key ] === '' || $data[ $key ] === array() ) {
+				$data[ $key ] = $value;
+			}
+		}
 		if ( $type === 'Article' ) {
 			$post = get_post( $postId );
 			if ( $data['headline'] === '' ) {
@@ -502,6 +508,24 @@ final class SchemaBuilder {
 		} elseif ( is_string( $extra ) ) {
 			$field['placeholder'] = $extra;}
 		return $field;
+	}
+
+	private function sanitizeNumber( mixed $value, string $key ): string {
+		$value = trim( str_replace( array( "\u{2212}", "\u{2013}", "\u{2014}" ), '-', (string) $value ) );
+		if ( preg_match( '/^-?\d+,\d+$/', $value ) ) {
+			$value = str_replace( ',', '.', $value );
+		}
+		if ( ! is_numeric( $value ) ) {
+			return '';
+		}
+		$number = (float) $value;
+		if ( 'latitude' === $key && ( $number < -90 || $number > 90 ) ) {
+			return '';
+		}
+		if ( 'longitude' === $key && ( $number < -180 || $number > 180 ) ) {
+			return '';
+		}
+		return (string) $number;
 	}
 
 	private function dateTime( string $value ): string {

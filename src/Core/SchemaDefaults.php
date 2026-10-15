@@ -5,6 +5,13 @@ namespace WildWebBuilder\SEOMaster\Core;
 
 final class SchemaDefaults {
 	public const KEY = 'wwb_seo_schema_defaults';
+	public const DATA_KEY = '_data';
+	private const REUSABLE_TYPES = array( 'LocalBusiness', 'Organization', 'Service' );
+	private const REUSABLE_FIELDS = array(
+		'LocalBusiness' => array( 'name', 'image', 'telephone', 'price_range', 'street_address', 'locality', 'postal_code', 'country', 'latitude', 'longitude', 'opening_hours', 'same_as' ),
+		'Organization'  => array( 'name', 'logo', 'telephone', 'email', 'same_as' ),
+		'Service'       => array( 'provider', 'area_served' ),
+	);
 
 	public function __construct( private ?SchemaBuilder $builder = null ) {
 		$this->builder ??= new SchemaBuilder();
@@ -32,7 +39,30 @@ final class SchemaDefaults {
 				$output[ $postType->name ] = $type;
 			}
 		}
+		$shared = isset( $input[ self::DATA_KEY ] ) && is_array( $input[ self::DATA_KEY ] ) ? $input[ self::DATA_KEY ] : array();
+		foreach ( self::REUSABLE_TYPES as $type ) {
+			$clean = $this->builder->sanitize( $type, $shared[ $type ] ?? array() );
+			$clean = array_intersect_key( $clean, array_flip( self::REUSABLE_FIELDS[ $type ] ) );
+			$clean = array_filter( $clean, static fn( mixed $value ): bool => $value !== '' && $value !== array() );
+			if ( $clean !== array() ) {
+				$output[ self::DATA_KEY ][ $type ] = $clean;
+			}
+		}
 		return $output;
+	}
+
+	public function dataForType( string $type ): array {
+		if ( ! in_array( $type, self::REUSABLE_TYPES, true ) ) {
+			return array();
+		}
+		$all  = $this->all();
+		$data = isset( $all[ self::DATA_KEY ][ $type ] ) && is_array( $all[ self::DATA_KEY ][ $type ] ) ? $all[ self::DATA_KEY ][ $type ] : array();
+		$data = array_intersect_key( $this->builder->sanitize( $type, $data ), array_flip( self::REUSABLE_FIELDS[ $type ] ) );
+		return array_filter( $data, static fn( mixed $value ): bool => $value !== '' && $value !== array() );
+	}
+
+	public function reusableFields( string $type ): array {
+		return self::REUSABLE_FIELDS[ $type ] ?? array();
 	}
 
 	public function typeForPost( int|\WP_Post $post ): string {

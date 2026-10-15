@@ -79,9 +79,10 @@ final class SmartFinisher {
 		$wordCount          = count( $document['words'] );
 		$confidence         = $wordCount >= 250 && $postTitle !== '' ? 'high' : ( $wordCount >= 80 ? 'medium' : 'low' );
 		$verdict            = $score >= 80 ? __( 'Strong foundation', 'wwb-seo-master' ) : ( $score >= 50 ? __( 'Good foundation — improvements recommended', 'wwb-seo-master' ) : __( 'Important SEO work recommended', 'wwb-seo-master' ) );
+		$prediction = $this->prediction( $checks, $packages['recommended'] );
 		return array(
 			'score'           => $score,
-			'predicted_score' => $this->predictedScore( $checks, $packages['recommended'] ),
+			'predicted_score' => $prediction['score'],
 			'verdict'         => $verdict,
 			'confidence'      => $confidence,
 			/* translators: %d: Number of SEO checks that need attention. */
@@ -89,6 +90,35 @@ final class SmartFinisher {
 			'reasons'         => array_map( static fn( $check )=> (string) $check['recommendation'], array_slice( $failed, 0, 5 ) ),
 			'packages'        => $packages,
 		);
+	}
+
+	/**
+	 * Simulate the checks affected by a metadata package without changing the post.
+	 *
+	 * @return array{score:int,checks:array,remaining:array}
+	 */
+	public function prediction( array $checks, array $package ): array {
+		foreach ( $checks as &$check ) {
+			if ( $check['id'] === 'meta.title_length' ) {
+				$length          = $this->length( (string) ( $package['title'] ?? '' ) );
+				$check['passed'] = $length >= 35 && $length <= 60;
+			} elseif ( $check['id'] === 'meta.description' ) {
+				$length          = $this->length( (string) ( $package['description'] ?? '' ) );
+				$check['passed'] = $length > 0;
+			} elseif ( $check['id'] === 'meta.description_length' ) {
+				$length          = $this->length( (string) ( $package['description'] ?? '' ) );
+				$check['passed'] = $length === 0 || ( $length >= 120 && $length <= 160 );
+			} elseif ( $check['id'] === 'focus.present' ) {
+				$check['passed'] = (string) ( $package['focus_keyword'] ?? '' ) !== '';
+			} elseif ( $check['id'] === 'focus.in_title' ) {
+				$focus           = (string) ( $package['focus_keyword'] ?? '' );
+				$title           = (string) ( $package['title'] ?? '' );
+				$check['passed'] = $focus === '' || str_contains( $this->lower( $title ), $this->lower( $focus ) );
+			}
+		}
+		unset( $check );
+		$remaining = array_values( array_filter( $checks, static fn( $check ) => empty( $check['passed'] ) ) );
+		return array( 'score' => $this->analyzer->score( $checks ), 'checks' => $checks, 'remaining' => $remaining );
 	}
 
 	public function snapshot( int $postId ): array {
@@ -108,26 +138,6 @@ final class SmartFinisher {
 				'values'  => $values,
 			)
 		);
-	}
-
-	private function predictedScore( array $checks, array $package ): int {
-		foreach ( $checks as &$check ) {
-			if ( $check['id'] === 'meta.title_length' ) {
-				$length          = $this->length( $package['title'] );
-				$check['passed'] = $length >= 35 && $length <= 60;
-			} elseif ( $check['id'] === 'meta.description' ) {
-				$length          = $this->length( $package['description'] );
-				$check['passed'] = $length > 0;
-			} elseif ( $check['id'] === 'meta.description_length' ) {
-				$length          = $this->length( $package['description'] );
-				$check['passed'] = $length === 0 || ( $length >= 120 && $length <= 160 );
-			} elseif ( $check['id'] === 'focus.present' ) {
-				$check['passed'] = $package['focus_keyword'] !== '';
-			} elseif ( $check['id'] === 'focus.in_title' ) {
-				$check['passed'] = $package['focus_keyword'] === '' || str_contains( $this->lower( $package['title'] ), $this->lower( $package['focus_keyword'] ) );}
-		}
-		unset( $check );
-		return $this->analyzer->score( $checks );
 	}
 
 	private function focus( array $document, string $fallback ): string {
