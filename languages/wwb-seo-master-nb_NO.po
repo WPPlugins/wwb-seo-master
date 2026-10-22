@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.4\n"
+"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00+0200\n"
@@ -437,8 +437,8 @@ msgid ""
 "A short plan helps you spend time where evidence and business value suggest "
 "the greatest practical benefit."
 msgstr ""
-"En kort plan hjelper deg å bruke tid der datagrunnlaget og forretningsverdien tyder på "
-"den største praktiske fordelen."
+"En kort plan hjelper deg å bruke tid der datagrunnlaget og "
+"forretningsverdien tyder på den største praktiske fordelen."
 
 #: src/Admin/OpportunityCenterPage.php:110
 msgid ""
@@ -711,8 +711,8 @@ msgid ""
 "AI could not create backlink candidates. Check the AI settings and try "
 "again."
 msgstr ""
-"AI kunne ikke foreslå eksterne lenker. Sjekk AI-innstillingene og"
-" prøv igjen."
+"AI kunne ikke foreslå eksterne lenker. Sjekk AI-innstillingene og prøv "
+"igjen."
 
 #: src/Admin/Settings.php:172
 msgid "AI crawler policy"
@@ -1894,7 +1894,8 @@ msgstr ""
 #: src/Admin/ContentQualityPage.php:30
 msgid "Complete the human quality review and monitor real search evidence."
 msgstr ""
-"Fullfør den manuelle kvalitetsgjennomgangen og følg med på faktiske søkedata."
+"Fullfør den manuelle kvalitetsgjennomgangen og følg med på faktiske "
+"søkedata."
 
 #: src/Admin/Dashboard.php:256
 msgid "Complete your public identity"
@@ -2067,7 +2068,8 @@ msgstr "Innhold og lenker"
 
 #: src/Admin/ContentPortfolioPage.php:103
 msgid "Content analysis completed. Internal link counts are now up to date."
-msgstr "Innholdsanalysen er fullført. Tallene for interne lenker er oppdatert."
+msgstr ""
+"Innholdsanalysen er fullført. Tallene for interne lenker er oppdatert."
 
 #. translators: %d: Number of competing pages.
 #: src/Admin/KeywordMapPage.php:48
@@ -4156,8 +4158,8 @@ msgid ""
 "Local checks work without an account. External evidence is useful for "
 "specific questions, not a requirement for everyday SEO."
 msgstr ""
-"Lokale kontroller fungerer uten konto. Eksterne data er nyttige for spesifikke "
-"spørsmål, ikke et krav for daglig SEO."
+"Lokale kontroller fungerer uten konto. Eksterne data er nyttige for "
+"spesifikke spørsmål, ikke et krav for daglig SEO."
 
 #: src/Admin/IndexIntelligencePage.php:80
 msgid "Local indexability signals scanned."
@@ -4649,7 +4651,8 @@ msgstr "Det finnes ingen H1-overskrift i HTML på siste side."
 
 #: src/Admin/SchemaHealthPage.php:48
 msgid "No incomplete guided schema was found in the last scan."
-msgstr "Ingen ufullstendige veiledede schema ble funnet i den siste skanningen."
+msgstr ""
+"Ingen ufullstendige veiledede schema ble funnet i den siste skanningen."
 
 #: src/Admin/Dashboard.php:432
 msgid "No local indexability problem detected."
@@ -7241,8 +7244,8 @@ msgid ""
 "Set safe foundations once, build a current evidence baseline and then "
 "improve one valuable page or issue at a time."
 msgstr ""
-"Sett opp et trygt grunnlag én gang, bygg et oppdatert datagrunnlag og forbedre "
-"deretter én verdifull side eller sak om gangen."
+"Sett opp et trygt grunnlag én gang, bygg et oppdatert datagrunnlag og "
+"forbedre deretter én verdifull side eller sak om gangen."
 
 #: src/Admin/SeoGuidePage.php:42
 msgid "Set the foundation"
@@ -7926,8 +7929,8 @@ msgid ""
 "reduce the score."
 msgstr ""
 "Poengsummen oppsummerer kjernetekniske kontroller. Blå anbefalinger som "
-"tittellengde, innholdsdybde og lenkemuligheter er veiledende og reduserer"
-" ikke poengsummen."
+"tittellengde, innholdsdybde og lenkemuligheter er veiledende og reduserer "
+"ikke poengsummen."
 
 #: src/Admin/SearchConsolePage.php:60
 msgid ""
@@ -8032,7 +8035,8 @@ msgstr ""
 
 #: src/AI/OpenAIClient.php:241
 msgid "The WordPress AI Client returned unreadable backlink suggestions."
-msgstr "WordPress AI-klienten returnerte uleselige forslag til eksterne lenker."
+msgstr ""
+"WordPress AI-klienten returnerte uleselige forslag til eksterne lenker."
 
 #: src/Analysis/IndexIntelligence.php:45
 msgid "The XML sitemap module is disabled."
@@ -8151,8 +8155,8 @@ msgid ""
 "backlinks, sends outreach, runs background checks, or connects to Google "
 "Analytics or Site Kit."
 msgstr ""
-"Dette er et arbeidsområde for manuell planlegging. Det oppretter, publiserer "
-"eller kjøper aldri eksterne lenker, sender henvendelser, kjører "
+"Dette er et arbeidsområde for manuell planlegging. Det oppretter, publiserer"
+" eller kjøper aldri eksterne lenker, sender henvendelser, kjører "
 "bakgrunnssjekker eller kobler til Google Analytics eller Site Kit."
 
 #. translators: %s: Percentage of organic clicks lost compared with the
@@ -8296,8 +8300,8 @@ msgid ""
 "Turn important SEO changes into evidence: plan the outcome, measure equal "
 "periods and remember what worked on this website."
 msgstr ""
-"Gjør viktige SEO-endringer målbare: planlegg resultatet, mål like perioder"
-" og husk hva som fungerte på denne nettsiden."
+"Gjør viktige SEO-endringer målbare: planlegg resultatet, mål like perioder "
+"og husk hva som fungerte på denne nettsiden."
 
 #: src/Admin/ContentQualityPage.php:23
 msgid ""
@@ -8306,8 +8310,8 @@ msgid ""
 "accuracy, experience and original value."
 msgstr ""
 "Gjør prinsipper for relevans og nyttig innhold til forklarlige beslutninger "
-"på sidenivå. Lokale signaler styrer gjennomgangen; mennesker er fortsatt ansvarlige for"
-" nøyaktighet, erfaring og original verdi."
+"på sidenivå. Lokale signaler styrer gjennomgangen; mennesker er fortsatt "
+"ansvarlige for nøyaktighet, erfaring og original verdi."
 
 #: src/Admin/TopicalAuthorityPage.php:23
 msgid ""
@@ -8587,8 +8591,8 @@ msgid ""
 "Use optional Search Console evidence, AI readiness checks and assisted "
 "workflows."
 msgstr ""
-"Bruk valgfrie data fra Search Console, AI-beredskapskontroller og assisterte "
-"arbeidsflyter."
+"Bruk valgfrie data fra Search Console, AI-beredskapskontroller og assisterte"
+" arbeidsflyter."
 
 #: src/Admin/Navigation.php:100
 msgid "Use Overview to understand the current state."
@@ -9045,8 +9049,8 @@ msgid ""
 "WWB combines estimated impact, page value, evidence confidence, ease and "
 "change safety into an explainable priority."
 msgstr ""
-"WWB kombinerer estimert effekt, sideverdi, sikkerheten i datagrunnlaget, brukervennlighet "
-"og endringssikkerhet til en forståelig prioritet."
+"WWB kombinerer estimert effekt, sideverdi, sikkerheten i datagrunnlaget, "
+"brukervennlighet og endringssikkerhet til en forståelig prioritet."
 
 #: src/Admin/GrowthCenterPage.php:127
 msgid ""
@@ -9090,24 +9094,24 @@ msgid ""
 "WWB records the before state and compares equal measurement periods when "
 "evidence is available."
 msgstr ""
-"WWB registrerer utgangspunktet og sammenligner like måleperioder når data "
-"er tilgjengelig."
+"WWB registrerer utgangspunktet og sammenligner like måleperioder når data er"
+" tilgjengelig."
 
 #: src/Admin/Navigation.php:110
 msgid ""
 "WWB reports evidence and recommendations. You remain in control, and no "
 "score can guarantee rankings."
 msgstr ""
-"WWB viser datagrunnlaget og anbefalingene. Du har fortsatt kontroll, og ingen "
-"poengsum kan garantere rangeringer."
+"WWB viser datagrunnlaget og anbefalingene. Du har fortsatt kontroll, og "
+"ingen poengsum kan garantere rangeringer."
 
 #: src/Admin/AISearchReadinessPage.php:19
 msgid ""
 "WWB reviews entity clarity, content structure, evidence and crawler access "
 "locally. No prompts or content leave WordPress."
 msgstr ""
-"WWB vurderer enhetens tydelighet, innholdsstruktur, dokumentasjon og søkerobottilgang "
-"lokalt. Ingen meldinger eller innhold forlater WordPress."
+"WWB vurderer enhetens tydelighet, innholdsstruktur, dokumentasjon og "
+"søkerobottilgang lokalt. Ingen meldinger eller innhold forlater WordPress."
 
 #: src/Analysis/IndexIntelligence.php:43
 msgid "WWB robots metadata contains noindex."
@@ -9336,7 +9340,9 @@ msgstr "Siden din på et øyeblikk"
 
 #: src/Admin/Dashboard.php:161
 msgid "Your public identity and core defaults are available."
-msgstr "Den offentlige identiteten og de viktigste standardinnstillingene er på plass."
+msgstr ""
+"Den offentlige identiteten og de viktigste standardinnstillingene er på "
+"plass."
 
 #. translators: %s: UTC scan timestamp.
 #: src/Admin/AutopilotPage.php:84
@@ -9344,8 +9350,8 @@ msgid ""
 "Your reviewed queue is clear. Run another scan after publishing or changing "
 "content."
 msgstr ""
-"Den gjennomgåtte køen er klar. Kjør en ny skanning etter publisering eller endring"
-" av innhold."
+"Den gjennomgåtte køen er klar. Kjør en ny skanning etter publisering eller "
+"endring av innhold."
 
 #: src/Admin/AutopilotPage.php:80
 msgid "Your safe automation layer is ready"
@@ -9556,8 +9562,8 @@ msgid ""
 "Find where a link lives, understand why it matters and repair the highest-"
 "impact destinations first."
 msgstr ""
-"Finn hvor en lenke finnes, forstå hvorfor den er viktig og reparer de viktigste "
-"effektive destinasjonene først."
+"Finn hvor en lenke finnes, forstå hvorfor den er viktig og reparer de "
+"viktigste effektive destinasjonene først."
 
 #: src/Admin/LinkIntelligencePage.php:29
 msgid "Also check up to 50 external destinations"
@@ -9940,8 +9946,7 @@ msgstr "Intern destinasjon er ikke publisert"
 msgid ""
 "Replace or remove this link because visitors cannot reach the destination."
 msgstr ""
-"Erstatt eller fjern denne lenken fordi besøkende ikke kan nå "
-"destinasjonen."
+"Erstatt eller fjern denne lenken fordi besøkende ikke kan nå destinasjonen."
 
 #: src/Analysis/LinkIntelligence.php:61
 msgid "Link points to a noindex page"
@@ -9951,8 +9956,7 @@ msgstr "Link peker til en noindex-side"
 msgid ""
 "Keep the link only when the destination is intentionally excluded from "
 "search."
-msgstr ""
-"Behold lenken bare når målsiden med vilje er utelatt fra søk."
+msgstr "Behold lenken bare når målsiden med vilje er utelatt fra søk."
 
 #: src/Analysis/LinkIntelligence.php:63
 msgid "Link points to a non-canonical page"
@@ -10004,8 +10008,8 @@ msgid ""
 "Verify the destination and replace or remove the link when it is no longer "
 "useful."
 msgstr ""
-"Kontroller målsiden, og erstatt eller fjern lenken når den ikke lenger "
-"er nyttig."
+"Kontroller målsiden, og erstatt eller fjern lenken når den ikke lenger er "
+"nyttig."
 
 #. translators: 1: menu name, 2: item title.
 #: src/Analysis/LinkIntelligence.php:104
@@ -10124,8 +10128,7 @@ msgstr "Bruk gyldige Search Console-dimensjoner og datoer."
 #: src/Core/SEOAbilities.php:17
 msgid "Permission-aware, read-only SEO evidence from this WordPress site."
 msgstr ""
-"Tilgangsstyrte, skrivebeskyttede SEO-data fra dette WordPress-"
-"nettstedet."
+"Tilgangsstyrte, skrivebeskyttede SEO-data fra dette WordPress-nettstedet."
 
 #: src/Core/SEOAbilities.php:21
 msgid "Get SEO site summary"
@@ -10157,8 +10160,7 @@ msgstr "Få linkintelligens"
 msgid ""
 "Returns the latest prioritized link findings without starting a new scan."
 msgstr ""
-"Returnerer de nyeste prioriterte lenkefunnene uten å starte en ny "
-"skanning."
+"Returnerer de nyeste prioriterte lenkefunnene uten å starte en ny skanning."
 
 #: src/Core/SEOAbilities.php:24
 msgid "Get taxonomy and language intelligence"
@@ -10445,3 +10447,29 @@ msgstr "Forbedre med AI"
 #: src/Admin/Editor.php:215
 msgid "Set up AI"
 msgstr "Konfigurer AI"
+
+#: src/Core/Environment.php:57
+msgid "PHP security support"
+msgstr "PHP-sikkerhetsstøtte"
+
+#: src/Core/Environment.php:89
+msgid ""
+"This PHP branch no longer receives upstream security fixes. Ask your hosting"
+" provider to upgrade PHP to a currently supported, fully patched release."
+msgstr ""
+"Denne PHP-grenen mottar ikke lenger sikkerhetsoppdateringer fra PHP-"
+"prosjektet. Be hostingleverandøren oppgradere PHP til en støttet og "
+"fullstendig oppdatert versjon."
+
+#: src/Core/Environment.php:96
+#, php-format
+msgid ""
+"A critical PHP security update is available. Ask your hosting provider to "
+"update PHP to version %s or newer in this branch."
+msgstr ""
+"En kritisk sikkerhetsoppdatering for PHP er tilgjengelig. Be "
+"hostingleverandøren oppdatere PHP til versjon %s eller nyere i denne grenen."
+
+#: src/Admin/Dashboard.php:355
+msgid "Security update"
+msgstr "Sikkerhetsoppdatering"

@@ -162,6 +162,7 @@ final class Editor {
 				'noAutomatic' => __( 'No safe automatic changes are available for this page.', 'wwb-seo-master' ),
 				'needsReview' => __( 'Needs review', 'wwb-seo-master' ),
 				'reviewContent' => __( 'Review content', 'wwb-seo-master' ),
+				/* translators: %d: Current SEO score from 0 to 100. */
 				'scoreLabel' => __( 'Current SEO score: %d out of 100', 'wwb-seo-master' ),
 				'allPassed' => __( 'All core checks passed.', 'wwb-seo-master' ),
 				'failed'    => __( 'The request could not be completed. Please try again.', 'wwb-seo-master' ),
@@ -702,8 +703,11 @@ final class Editor {
 				} else {
 					$isCoordinate = in_array( $key, array( 'latitude', 'longitude' ), true );
 					$inputType    = $isCoordinate ? 'text' : ( in_array( $field['type'], array( 'url', 'email', 'number', 'datetime-local' ), true ) ? $field['type'] : 'text' );
-					$numberAttrs  = $field['type'] === 'number' ? ( $isCoordinate ? ' inputmode="decimal" autocomplete="off"' : ' step="any"' ) : '';
-					echo '<span class="wwb-schema-control"><input class="widefat" type="' . esc_attr( $inputType ) . '" name="wwb_schema[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '"' . $numberAttrs . ( isset( $field['maxlength'] ) ? ' maxlength="' . esc_attr( (string) $field['maxlength'] ) . '"' : '' ) . ( isset( $field['placeholder'] ) ? ' placeholder="' . esc_attr( $field['placeholder'] ) . '"' : '' ) . esc_attr( $disabled ) . '>';
+					echo '<span class="wwb-schema-control"><input class="widefat" type="' . esc_attr( $inputType ) . '" name="wwb_schema[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '"';
+					if ( $field['type'] === 'number' ) {
+						echo $isCoordinate ? ' inputmode="decimal" autocomplete="off"' : ' step="any"';
+					}
+					echo ( isset( $field['maxlength'] ) ? ' maxlength="' . esc_attr( (string) $field['maxlength'] ) . '"' : '' ) . ( isset( $field['placeholder'] ) ? ' placeholder="' . esc_attr( $field['placeholder'] ) . '"' : '' ) . esc_attr( $disabled ) . '>';
 					if ( in_array( $key, array( 'image', 'logo', 'thumbnail_url' ), true ) ) {
 						echo '<button type="button" class="button wwb-schema-media"' . ( $active ? '' : ' disabled' ) . '>' . esc_html__( 'Choose image', 'wwb-seo-master' ) . '</button>';}
 					echo '</span>';

@@ -18,7 +18,7 @@ namespace WildWebBuilder\SEOMaster\Core;
 final class Environment {
 	public function checks(): array {
 		global $wp_version;
-		return array(
+		$checks = array(
 			array(
 				'label' => __( 'PHP version', 'wwb-seo-master' ),
 				'ok'    => version_compare( PHP_VERSION, '8.0', '>=' ),
@@ -50,6 +50,52 @@ final class Environment {
 				'help'  => __( 'Readable permalinks are recommended for visitors and make redirect management easier.', 'wwb-seo-master' ),
 			),
 		);
+
+		$phpSecurity = $this->phpSecurityStatus();
+		if ( ! $phpSecurity['secure'] ) {
+			$checks[] = array(
+				'label'    => __( 'PHP security support', 'wwb-seo-master' ),
+				'ok'       => true,
+				'advisory' => true,
+				'value'    => PHP_VERSION,
+				'help'     => $phpSecurity['help'],
+			);
+		}
+
+		return $checks;
+	}
+
+	/**
+	 * Report whether the current PHP runtime includes the October 2026 fixes.
+	 *
+	 * This is advisory rather than a plugin requirement, so it must not reduce
+	 * the SEO health score or prevent WWB SEO Master from loading.
+	 *
+	 * @return array{secure:bool,help:string}
+	 */
+	private function phpSecurityStatus(): array {
+		$branch = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+		$fixed  = array(
+			'8.2' => '8.2.35',
+			'8.3' => '8.3.36',
+			'8.4' => '8.4.27',
+			'8.5' => '8.5.12',
+		);
+
+		if ( version_compare( PHP_VERSION, '8.2', '<' ) ) {
+			return array(
+				'secure' => false,
+				'help'   => __( 'This PHP branch no longer receives upstream security fixes. Ask your hosting provider to upgrade PHP to a currently supported, fully patched release.', 'wwb-seo-master' ),
+			);
+		}
+
+		if ( isset( $fixed[ $branch ] ) && version_compare( PHP_VERSION, $fixed[ $branch ], '<' ) ) {
+			/* translators: %s: First PHP patch release in this branch containing the October 2026 security fixes. */
+			$help = sprintf( __( 'A critical PHP security update is available. Ask your hosting provider to update PHP to version %s or newer in this branch.', 'wwb-seo-master' ), $fixed[ $branch ] );
+			return array( 'secure' => false, 'help' => $help );
+		}
+
+		return array( 'secure' => true, 'help' => '' );
 	}
 
 	public function siteKit(): array {

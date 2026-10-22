@@ -1,27 +1,41 @@
-=== WWB SEO Master – Complete SEO Toolkit ===
+=== WWB SEO Master – WordPress SEO ===
 Contributors: aleksa64
-Tags: seo, metadata, schema, sitemap, artificial intelligence
+Tags: seo, schema, xml sitemap, redirection, content analysis
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.51.4
+Stable tag: 5.51.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Complete WordPress SEO toolkit with prioritized actions, metadata, schema, sitemaps, internal links and optional AI assistance.
+WordPress SEO plugin with guided priorities, metadata, schema, XML sitemaps, redirects, internal links and optional review-first AI.
 
 == Description ==
 
 = SEO made easier =
 
 WWB SEO Master is a free WordPress SEO plugin that helps search engines understand
-your website and helps you control how your pages can appear in search results and
-when shared on social media. You do not need to be an SEO expert: the plugin
-explains what it finds, why it matters and what you can do next.
+your website and helps you control how pages can appear in search results and on
+social media. You do not need to be an SEO expert. The plugin explains what it
+finds, why it matters and what you should work on first.
 
-Start with the essentials such as SEO titles and meta descriptions, then use the
-technical, structured-data and content tools when you need them. Modules can be
-enabled separately, so you stay in control of what runs on your site.
+Developed and maintained by [Wild Web Builder](https://www.wildwebbuilder.com/),
+an independent WordPress and web-systems studio.
+
+= What can you use it for? =
+
+* See the most important SEO tasks first instead of working through a confusing checklist.
+* Improve SEO titles, meta descriptions and search previews for individual pages.
+* Control canonical URLs, indexing, social sharing and structured data.
+* Find technical problems, broken links, missing metadata and internal-link opportunities.
+* Create and manage redirects, XML sitemaps, breadcrumbs and robots rules.
+* Review content quality, keyword focus, competing pages and pages that need refreshing.
+* Prepare safe, reviewable AI suggestions without allowing automatic publishing.
+* Measure selected SEO changes and remember what worked on your own website.
+
+Start with the guided Overview and Next actions pages. Use the specialist tools only
+when you need them. Features are grouped into clear workspaces, and modules can be
+enabled separately so you stay in control of what runs on your site.
 
 = Support independent development =
 
@@ -246,6 +260,13 @@ index remains available at `/wp-sitemap.xml`.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.51.5 =
+* Added a non-blocking system-health warning for unsupported or unpatched PHP runtimes affected by the October 2026 critical security fixes.
+* Unified Search Console credential encryption with the same authenticated secret store used by optional AI credentials.
+* Fixed the page-list quick analyzer so its loading state is removed after a successful result.
+* Reworked the WordPress.org title, tags and introduction for clearer SEO-plugin discovery, plain-language workflows and visible Wild Web Builder attribution.
+* Verified activation, metadata storage, public SEO endpoints and read-only Abilities API registration on WordPress 7.2 Beta 1.
 
 = 5.51.4 =
 * Improved German, Spanish, French, Norwegian and Brazilian Portuguese terminology across the main SEO workflows.

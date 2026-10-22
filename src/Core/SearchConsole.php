@@ -718,37 +718,10 @@ final class SearchConsole {
 	}
 
 	private function encrypt( string $value ): string {
-		if ( $value === '' ) {
-			return '';}
-		if ( ! function_exists( 'openssl_encrypt' ) ) {
-			return '';}
-		$key = hash( 'sha256', ( defined( 'AUTH_KEY' ) ? AUTH_KEY : '' ) . ( defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : '' ), true );
-		try {
-			$iv = random_bytes( 16 );
-		} catch ( \Throwable ) {
-			return '';}
-		$encrypted = openssl_encrypt( $value, 'aes-256-cbc', $key, OPENSSL_RAW_DATA, $iv );
-		if ( ! is_string( $encrypted ) ) {
-			return '';}
-		$mac = hash_hmac( 'sha256', $iv . $encrypted, $key, true );
-		return base64_encode( $iv . $mac . $encrypted );
+		return ( new SecretStore() )->encrypt( $value );
 	}
 
 	private function decrypt( string $value ): string {
-		if ( $value === '' ) {
-			return '';}
-		if ( ! function_exists( 'openssl_decrypt' ) ) {
-			return '';}
-		$decoded = base64_decode( $value, true );
-		if ( ! is_string( $decoded ) || strlen( $decoded ) < 49 ) {
-			return '';}
-		$key       = hash( 'sha256', ( defined( 'AUTH_KEY' ) ? AUTH_KEY : '' ) . ( defined( 'SECURE_AUTH_KEY' ) ? SECURE_AUTH_KEY : '' ), true );
-		$iv        = substr( $decoded, 0, 16 );
-		$mac       = substr( $decoded, 16, 32 );
-		$encrypted = substr( $decoded, 48 );
-		if ( ! hash_equals( $mac, hash_hmac( 'sha256', $iv . $encrypted, $key, true ) ) ) {
-			return '';}
-		$plain = openssl_decrypt( $encrypted, 'aes-256-cbc', $key, OPENSSL_RAW_DATA, $iv );
-		return is_string( $plain ) ? $plain : '';
+		return ( new SecretStore() )->decrypt( $value );
 	}
 }

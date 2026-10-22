@@ -220,7 +220,7 @@ final class Dashboard {
 		$tasks       = array();
 		$urgent      = 0;
 		foreach ( $this->environment->checks() as $check ) {
-			if ( ! empty( $check['ok'] ) ) { continue; }
+			if ( ! empty( $check['ok'] ) || ! empty( $check['advisory'] ) ) { continue; }
 			++$urgent;
 			$tasks[] = $this->commandItem( 96, 'high', __( 'Quick check', 'wwb-seo-master' ), __( 'Technical setup', 'wwb-seo-master' ), (string) $check['label'], (string) $check['help'], __( 'Review this system requirement before relying on SEO output.', 'wwb-seo-master' ), admin_url( 'admin.php?page=wwb-seo-settings' ), __( 'Review settings', 'wwb-seo-master' ) );
 		}
@@ -350,10 +350,10 @@ final class Dashboard {
 		$siteKit   = $this->environment->siteKit();
 		$conflicts = $this->environment->conflicts();
 		foreach ( $this->environment->checks() as $check ) {
-			if ( ! $check['ok'] ) {
+			if ( ! $check['ok'] || ! empty( $check['advisory'] ) ) {
 				$items[] = array(
-					'priority' => 'Fix first',
-					'color'    => '#b32d2e',
+					'priority' => ! empty( $check['advisory'] ) ? __( 'Security update', 'wwb-seo-master' ) : 'Fix first',
+					'color'    => ! empty( $check['advisory'] ) ? '#b26200' : '#b32d2e',
 					'title'    => $check['label'],
 					'help'     => $check['help'],
 					'url'      => $settings,
@@ -412,7 +412,8 @@ final class Dashboard {
 	private function health(): void {
 		echo '<h2>' . esc_html__( 'System health', 'wwb-seo-master' ) . '</h2><table class="widefat striped" style="max-width:900px"><tbody>';
 		foreach ( $this->environment->checks() as $check ) {
-			echo '<tr><td style="width:28px"><span class="dashicons ' . ( $check['ok'] ? 'dashicons-yes-alt' : 'dashicons-warning' ) . '" style="color:' . ( $check['ok'] ? '#16833b' : '#b32d2e' ) . '"></span></td><th>' . esc_html( $check['label'] ) . '</th><td>' . esc_html( $check['value'] ) . '</td><td>' . esc_html( $check['help'] ) . '</td></tr>';}
+			$warning = ! empty( $check['advisory'] ) || ! $check['ok'];
+			echo '<tr><td style="width:28px"><span class="dashicons ' . ( $warning ? 'dashicons-warning' : 'dashicons-yes-alt' ) . '" style="color:' . ( $warning ? ( ! empty( $check['advisory'] ) ? '#b26200' : '#b32d2e' ) : '#16833b' ) . '"></span></td><th>' . esc_html( $check['label'] ) . '</th><td>' . esc_html( $check['value'] ) . '</td><td>' . esc_html( $check['help'] ) . '</td></tr>';}
 		echo '</tbody></table>';
 	}
 

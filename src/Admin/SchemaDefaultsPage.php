@@ -64,8 +64,11 @@ final class SchemaDefaultsPage {
 			} else {
 				$isCoordinate = in_array( $key, array( 'latitude', 'longitude' ), true );
 				$inputType    = $isCoordinate ? 'text' : ( in_array( $field['type'], array( 'url', 'email', 'number' ), true ) ? $field['type'] : 'text' );
-				$numberAttrs  = $field['type'] === 'number' ? ( $isCoordinate ? ' inputmode="decimal" autocomplete="off"' : ' step="any"' ) : '';
-				echo '<input class="widefat" type="' . esc_attr( $inputType ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"' . $numberAttrs . ( isset( $field['maxlength'] ) ? ' maxlength="' . esc_attr( (string) $field['maxlength'] ) . '"' : '' ) . '>';
+				echo '<input class="widefat" type="' . esc_attr( $inputType ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"';
+				if ( $field['type'] === 'number' ) {
+					echo $isCoordinate ? ' inputmode="decimal" autocomplete="off"' : ' step="any"';
+				}
+				echo ( isset( $field['maxlength'] ) ? ' maxlength="' . esc_attr( (string) $field['maxlength'] ) . '"' : '' ) . '>';
 			}
 			echo '<span class="description">' . esc_html( (string) $field['description'] ) . '</span></label>';
 		}

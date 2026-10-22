@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.4\n"
+"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00+0200\n"
@@ -10641,3 +10641,30 @@ msgstr "Mejorar con IA"
 #: src/Admin/Editor.php:215
 msgid "Set up AI"
 msgstr "Configurar IA"
+
+#: src/Core/Environment.php:57
+msgid "PHP security support"
+msgstr "Soporte de seguridad de PHP"
+
+#: src/Core/Environment.php:89
+msgid ""
+"This PHP branch no longer receives upstream security fixes. Ask your hosting"
+" provider to upgrade PHP to a currently supported, fully patched release."
+msgstr ""
+"Esta rama de PHP ya no recibe correcciones de seguridad del proyecto PHP. "
+"Pide a tu proveedor de alojamiento que actualice PHP a una versión "
+"compatible y completamente actualizada."
+
+#: src/Core/Environment.php:96
+#, php-format
+msgid ""
+"A critical PHP security update is available. Ask your hosting provider to "
+"update PHP to version %s or newer in this branch."
+msgstr ""
+"Hay disponible una actualización de seguridad crítica de PHP. Pide a tu "
+"proveedor de alojamiento que actualice PHP a la versión %s o posterior de "
+"esta rama."
+
+#: src/Admin/Dashboard.php:355
+msgid "Security update"
+msgstr "Actualización de seguridad"

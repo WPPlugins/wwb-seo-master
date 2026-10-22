@@ -1,5 +1,12 @@
 WWB SEO Master release history
 
+= 5.51.5 =
+* Added a non-blocking system-health warning for unsupported or unpatched PHP runtimes affected by the October 2026 critical security fixes.
+* Unified Search Console credential encryption with the shared authenticated secret store.
+* Fixed the page-list quick analyzer so its loading state is removed after a successful result.
+* Reworked the WordPress.org title, tags and introduction for clearer SEO-plugin discovery, plain-language workflows and visible Wild Web Builder attribution.
+* Verified core compatibility on WordPress 7.2 Beta 1.
+
 = 5.51.4 =
 * Improved German, Spanish, French, Norwegian and Brazilian Portuguese terminology across the main SEO workflows.
 * Replaced literal or misleading translations for search appearance, focus phrases, structured data, indexing analysis and Google evidence.

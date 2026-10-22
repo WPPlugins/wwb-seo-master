@@ -60,7 +60,7 @@
                 updateVisibleScore(root, analysis.current);
                 var action = analysis.canImprove ? '<button type="button" class="button button-primary button-small wwb-seo-quick-apply">' + escapeHtml(config.improve) + '</button>' : (Number(analysis.remaining) ? '<small>' + escapeHtml(config.noAutomatic) + '</small>' : '<small>' + escapeHtml(config.noChange) + '</small>');
                 output.innerHTML = '<div class="wwb-seo-quick-scores"><span>' + escapeHtml(config.current) + ' <strong>' + Number(analysis.current) + '</strong></span><i aria-hidden="true">→</i><span>' + escapeHtml(config.estimated) + ' <strong>' + Number(analysis.potential) + '</strong></span></div>' + action + reviewMarkup(analysis);
-                button.hidden = true;
+                button.remove();
             } else if (button.classList.contains('wwb-seo-quick-apply')) {
                 setBusy(root, button, config.improving);
                 var applied = await request('wwb_seo_quick_apply', postId);
