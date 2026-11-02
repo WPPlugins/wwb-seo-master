@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.51.5\n"
+"Project-Id-Version: WWB SEO Master – Complete WordPress SEO Toolkit 5.51.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-10-15T10:21:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"

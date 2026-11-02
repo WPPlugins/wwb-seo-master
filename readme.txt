@@ -1,10 +1,10 @@
-=== WWB SEO Master – WordPress SEO ===
+=== WWB SEO Master – Complete WordPress SEO Toolkit ===
 Contributors: aleksa64
 Tags: seo, schema, xml sitemap, redirection, content analysis
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.51.5
+Stable tag: 5.51.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -260,6 +260,11 @@ index remains available at `/wp-sitemap.xml`.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.51.6 =
+* Prevented stale cached editor assets from being mixed with newer page-editor markup after plugin updates.
+* Added defensive live-preview handling so optional editor elements cannot leave the SEO panel unusable.
+* Reverified AI recommendation saving in the block editor and WooCommerce editor compatibility.
 
 = 5.51.5 =
 * Added a non-blocking system-health warning for unsupported or unpatched PHP runtimes affected by the October 2026 critical security fixes.

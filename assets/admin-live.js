@@ -308,7 +308,13 @@
 		if (!status) return;
 		status.textContent = label;
 		var card = status.closest('.wwb-editor-status');
-		card.dataset.state = state;
+		if (card) card.dataset.state = state;
+	}
+
+	function setText(selector, value) {
+		var element = root.querySelector(selector);
+		if (element) element.textContent = value;
+		return element;
 	}
 
 	function updateReadiness(result, value, style) {
@@ -360,10 +366,10 @@
         var result = analyze();
         var value = score(result.checks);
         var style = presentation(value);
-        var ring = root.querySelector('.wwb-score-ring');
-        root.querySelector('.wwb-score-value').textContent = value;
-        root.querySelector('.wwb-score-label').textContent = style[0];
-        ring.style.setProperty('--wwb-score-color', style[1]);
+		var ring = root.querySelector('.wwb-score-ring');
+		setText('.wwb-score-value', value);
+		setText('.wwb-score-label', style[0]);
+		if (ring) ring.style.setProperty('--wwb-score-color', style[1]);
 		updateReadiness(result, value, style);
 
         Object.keys(result.checks).forEach(function (id) {
@@ -374,26 +380,28 @@
             var passed = result.checks[id][0];
             row.classList.toggle('is-passed', passed);
             row.classList.toggle('is-failed', !passed);
-            row.querySelector('.wwb-check-symbol').textContent = passed ? '✓' : '•';
-            row.querySelector('.wwb-check-message').textContent = passed ? wwbSeoLive.labels.passed : row.dataset.recommendation;
-            row.querySelector('.wwb-check-observed').textContent = String(result.checks[id][1]);
+			var symbol = row.querySelector('.wwb-check-symbol');
+			var message = row.querySelector('.wwb-check-message');
+			var observed = row.querySelector('.wwb-check-observed');
+			if (symbol) symbol.textContent = passed ? '✓' : '•';
+			if (message) message.textContent = passed ? wwbSeoLive.labels.passed : row.dataset.recommendation;
+			if (observed) observed.textContent = String(result.checks[id][1]);
         });
 
-        root.querySelector('.wwb-preview-title').textContent = result.title;
-        root.querySelector('.wwb-preview-description').textContent = result.description || wwbSeoLive.labels.descriptionPlaceholder;
-        root.querySelector('.wwb-preview-description').setAttribute('title', result.description || '');
-        root.querySelector('.wwb-preview-url').textContent = root.dataset.postUrl || wwbSeoLive.postUrl;
+		setText('.wwb-preview-title', result.title);
+		var previewDescription = setText('.wwb-preview-description', result.description || wwbSeoLive.labels.descriptionPlaceholder);
+		if (previewDescription) previewDescription.setAttribute('title', result.description || '');
+		setText('.wwb-preview-url', root.dataset.postUrl || wwbSeoLive.postUrl);
         var socialTitle = text(field('og_title') && field('og_title').value) || result.title;
         var socialDescription = text(field('og_description') && field('og_description').value) || result.description;
-        root.querySelector('.wwb-social-title').textContent = socialTitle;
-        root.querySelector('.wwb-social-description').textContent = socialDescription;
+		setText('.wwb-social-title', socialTitle);
+		setText('.wwb-social-description', socialDescription);
         var image = root.querySelector('.wwb-social-image');
         var imageUrl = safeImage(text(field('og_image') && field('og_image').value));
-        image.hidden = imageUrl === '';
-        if (imageUrl) {
-            image.src = imageUrl;
-        } else {
-            image.removeAttribute('src');
+		if (image) {
+			image.hidden = imageUrl === '';
+			if (imageUrl) image.src = imageUrl;
+			else image.removeAttribute('src');
         }
         updateCounters();
     }
@@ -531,7 +539,14 @@
 			}
 		});
 	}
-	render();
+	try {
+		render();
+	} catch (error) {
+		// Preserve the server-rendered editor if another plugin replaces an
+		// optional live-preview element.
+		activatePanel('overview', false);
+		root.classList.add('wwb-live-preview-degraded');
+	}
 	baselineTimer = window.setInterval(initializeSaveStateWhenReady, 250);
 	initializeSaveStateWhenReady();
 }());

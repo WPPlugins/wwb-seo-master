@@ -50,16 +50,16 @@ final class Editor {
 		$screen = get_current_screen();
 		if ( ! $screen || ! post_type_exists( $screen->post_type ) || ! is_post_type_viewable( $screen->post_type ) ) {
 			return;}
-		wp_enqueue_style( 'wwb-seo-live', plugins_url( 'assets/admin-live.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
-		wp_enqueue_style( 'wwb-seo-release-guard', plugins_url( 'assets/admin-release-guard.css', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION );
-		wp_enqueue_script( 'wwb-seo-live', plugins_url( 'assets/admin-live.js', WWBSEOMA_FILE ), array( 'wp-data' ), WWBSEOMA_VERSION, true );
-		wp_enqueue_script( 'wwb-seo-schema', plugins_url( 'assets/admin-schema.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION, true );
-		wp_enqueue_script( 'wwb-seo-finisher', plugins_url( 'assets/admin-finisher.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION, true );
-		wp_enqueue_script( 'wwb-seo-revisions', plugins_url( 'assets/admin-revisions.js', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION, true );
-		wp_enqueue_script( 'wwb-seo-release-guard', plugins_url( 'assets/admin-release-guard.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), WWBSEOMA_VERSION, true );
+		wp_enqueue_style( 'wwb-seo-live', plugins_url( 'assets/admin-live.css', WWBSEOMA_FILE ), array(), $this->assetVersion( 'assets/admin-live.css' ) );
+		wp_enqueue_style( 'wwb-seo-release-guard', plugins_url( 'assets/admin-release-guard.css', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), $this->assetVersion( 'assets/admin-release-guard.css' ) );
+		wp_enqueue_script( 'wwb-seo-live', plugins_url( 'assets/admin-live.js', WWBSEOMA_FILE ), array( 'wp-data' ), $this->assetVersion( 'assets/admin-live.js' ), true );
+		wp_enqueue_script( 'wwb-seo-schema', plugins_url( 'assets/admin-schema.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), $this->assetVersion( 'assets/admin-schema.js' ), true );
+		wp_enqueue_script( 'wwb-seo-finisher', plugins_url( 'assets/admin-finisher.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), $this->assetVersion( 'assets/admin-finisher.js' ), true );
+		wp_enqueue_script( 'wwb-seo-revisions', plugins_url( 'assets/admin-revisions.js', WWBSEOMA_FILE ), array(), $this->assetVersion( 'assets/admin-revisions.js' ), true );
+		wp_enqueue_script( 'wwb-seo-release-guard', plugins_url( 'assets/admin-release-guard.js', WWBSEOMA_FILE ), array( 'wwb-seo-live' ), $this->assetVersion( 'assets/admin-release-guard.js' ), true );
 		$canUseAi = current_user_can( Assistant::capability() );
 		if ( $canUseAi ) {
-			wp_enqueue_script( 'wwb-seo-ai', plugins_url( 'assets/admin-ai.js', WWBSEOMA_FILE ), array( 'wwb-seo-live', 'wp-data' ), WWBSEOMA_VERSION, true );}
+			wp_enqueue_script( 'wwb-seo-ai', plugins_url( 'assets/admin-ai.js', WWBSEOMA_FILE ), array( 'wwb-seo-live', 'wp-data' ), $this->assetVersion( 'assets/admin-ai.js' ), true );}
 		wp_enqueue_media();
 		$post_url = get_permalink( get_the_ID() );
 		wp_localize_script(
@@ -140,8 +140,8 @@ final class Editor {
 		if ( ! $screen || ! post_type_exists( $screen->post_type ) || ! is_post_type_viewable( $screen->post_type ) ) {
 			return;
 		}
-		wp_enqueue_style( 'wwb-seo-quick-optimizer', plugins_url( 'assets/admin-quick-optimizer.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
-		wp_enqueue_script( 'wwb-seo-quick-optimizer', plugins_url( 'assets/admin-quick-optimizer.js', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION, true );
+		wp_enqueue_style( 'wwb-seo-quick-optimizer', plugins_url( 'assets/admin-quick-optimizer.css', WWBSEOMA_FILE ), array(), $this->assetVersion( 'assets/admin-quick-optimizer.css' ) );
+		wp_enqueue_script( 'wwb-seo-quick-optimizer', plugins_url( 'assets/admin-quick-optimizer.js', WWBSEOMA_FILE ), array(), $this->assetVersion( 'assets/admin-quick-optimizer.js' ), true );
 		wp_localize_script(
 			'wwb-seo-quick-optimizer',
 			'wwbSeoQuickOptimizer',
@@ -168,6 +168,12 @@ final class Editor {
 				'failed'    => __( 'The request could not be completed. Please try again.', 'wwb-seo-master' ),
 			)
 		);
+	}
+
+	/** Use file changes to prevent stale optimized admin assets after updates. */
+	private function assetVersion( string $relativePath ): string {
+		$modified = filemtime( WWBSEOMA_DIR . $relativePath );
+		return $modified ? WWBSEOMA_VERSION . '.' . $modified : WWBSEOMA_VERSION;
 	}
 
 	public function boxes(): void {

@@ -1,5 +1,10 @@
 WWB SEO Master release history
 
+= 5.51.6 =
+* Prevented stale cached editor assets from being mixed with newer page-editor markup after plugin updates.
+* Added defensive live-preview handling so optional editor elements cannot leave the SEO panel unusable.
+* Reverified AI recommendation saving in the block editor and WooCommerce editor compatibility.
+
 = 5.51.5 =
 * Added a non-blocking system-health warning for unsupported or unpatched PHP runtimes affected by the October 2026 critical security fixes.
 * Unified Search Console credential encryption with the shared authenticated secret store.
