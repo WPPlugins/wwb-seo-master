@@ -4,9 +4,11 @@
 namespace WildWebBuilder\SEOMaster\Admin;
 
 use WildWebBuilder\SEOMaster\Core\Capabilities;
+use WildWebBuilder\SEOMaster\Core\Options;
 
 final class Navigation {
 	private const PARENT = 'wwb-seo-v4';
+	public function __construct( private Options $options ) {}
 
 	/** Register the four workspace landing pages. */
 	public function menu(): void {
@@ -168,6 +170,7 @@ final class Navigation {
 				'title' => __( 'Content workspace', 'wwb-seo-master' ),
 				'description' => __( 'Plan, improve and connect content from one focused workspace.', 'wwb-seo-master' ),
 				'items' => array(
+					...( $this->options->enabled( 'woocommerce' ) && function_exists( 'wc_get_products' ) ? array( array( 'slug' => 'wwb-seo-woocommerce', 'title' => __( 'WooCommerce SEO', 'wwb-seo-master' ), 'description' => __( 'Review product readiness, variants and product structured data.', 'wwb-seo-master' ), 'icon' => 'dashicons-cart', 'capability' => Capabilities::VIEW_REPORTS ) ) : array() ),
 					array( 'slug' => 'wwb-seo-impact-lab', 'title' => __( 'SEO Impact Lab', 'wwb-seo-master' ), 'description' => __( 'Plan, measure and remember which SEO changes actually worked.', 'wwb-seo-master' ), 'icon' => 'dashicons-experiment', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-content', 'title' => __( 'Content portfolio', 'wwb-seo-master' ), 'description' => __( 'See content health, importance and internal-link coverage.', 'wwb-seo-master' ), 'icon' => 'dashicons-portfolio', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-content-quality', 'title' => __( 'Content quality', 'wwb-seo-master' ), 'description' => __( 'Review relevance, helpfulness and evidence-based improvements.', 'wwb-seo-master' ), 'icon' => 'dashicons-editor-spellcheck', 'capability' => Capabilities::VIEW_REPORTS ),

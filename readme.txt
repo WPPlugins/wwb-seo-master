@@ -4,7 +4,7 @@ Tags: seo, schema, xml sitemap, redirection, content analysis
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.51.6
+Stable tag: 5.52.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ an independent WordPress and web-systems studio.
 * Review content quality, keyword focus, competing pages and pages that need refreshing.
 * Prepare safe, reviewable AI suggestions without allowing automatic publishing.
 * Measure selected SEO changes and remember what worked on your own website.
+* Enable an optional WooCommerce SEO module for product analysis and product or variant structured data.
 
 Start with the guided Overview and Next actions pages. Use the specialist tools only
 when you need them. Features are grouped into clear workspaces, and modules can be
@@ -260,6 +261,14 @@ index remains available at `/wp-sitemap.xml`.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.52.0 =
+* Added an optional WooCommerce SEO module that remains off by default and loads only when WooCommerce is active.
+* Added a responsive WooCommerce SEO Center with bounded product analysis, readiness guidance and direct product actions.
+* Added server-rendered Product and ProductGroup structured data for simple and variable products, including offers, availability, identifiers, brands and real review aggregates when available.
+* Added safe variant handling for color, size, material, pattern and additional product attributes without inventing prices, stock data or reviews.
+* Added complete German, Spanish, French, Norwegian Bokmål and Brazilian Portuguese translations for the WooCommerce workflow.
+* Verified module on/off isolation, standard page output, simple and variable products, WordPress 7.1.3, PHP 8.3 and all official Plugin Check categories.
 
 = 5.51.6 =
 * Prevented stale cached editor assets from being mixed with newer page-editor markup after plugin updates.

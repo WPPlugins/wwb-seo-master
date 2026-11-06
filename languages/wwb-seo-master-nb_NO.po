@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete WordPress SEO Toolkit 5.51.6\n"
+"Project-Id-Version: WWB SEO Master – Complete WordPress SEO Toolkit 5.52.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00+0200\n"
@@ -10473,3 +10473,135 @@ msgstr ""
 #: src/Admin/Dashboard.php:355
 msgid "Security update"
 msgstr "Sikkerhetsoppdatering"
+
+#: src/Admin/WooCommercePage.php:24
+msgid "All products"
+msgstr "Alle produkter"
+
+#: src/Admin/WooCommercePage.php:26
+msgid "Core product signals are present."
+msgstr "De viktigste produktsignalene er på plass."
+
+#: src/Admin/WooCommercePage.php:26
+msgid "Edit product SEO"
+msgstr "Rediger produkt-SEO"
+
+#: src/Admin/WooCommercePage.php:21
+msgid ""
+"Install and activate WooCommerce to analyze products. Standard WWB SEO "
+"features continue to work normally."
+msgstr ""
+"Installer og aktiver WooCommerce for å analysere produkter. De vanlige SEO-"
+"funksjonene i WWB fortsetter å virke normalt."
+
+#: src/Analysis/WooCommerceSEO.php:28
+msgid "Missing SKU or global identifier"
+msgstr "Mangler SKU eller global identifikator"
+
+#: src/Analysis/WooCommerceSEO.php:27
+msgid "Missing custom SEO description"
+msgstr "Mangler egendefinert SEO-beskrivelse"
+
+#: src/Analysis/WooCommerceSEO.php:26
+msgid "Missing price"
+msgstr "Mangler pris"
+
+#: src/Analysis/WooCommerceSEO.php:30
+msgid "Missing product category"
+msgstr "Mangler produktkategori"
+
+#: src/Analysis/WooCommerceSEO.php:25
+msgid "Missing product description"
+msgstr "Mangler produktbeskrivelse"
+
+#: src/Analysis/WooCommerceSEO.php:24
+msgid "Missing product image"
+msgstr "Mangler produktbilde"
+
+#: src/Admin/WooCommercePage.php:27
+msgid "No products match this view."
+msgstr "Ingen produkter samsvarer med denne visningen."
+
+#: src/Admin/WooCommercePage.php:24
+msgid "Out of stock"
+msgstr "Utsolgt"
+
+#: src/Admin/WooCommercePage.php:25
+msgid "Product"
+msgstr "Produkt"
+
+#: src/Admin/WooCommercePage.php:25
+msgid "Readiness"
+msgstr "Klargjøringsgrad"
+
+#: src/Admin/WooCommercePage.php:30
+msgid ""
+"Readiness measures controllable product data, not rankings. WWB never "
+"invents reviews, prices or stock information."
+msgstr ""
+"Klargjøringsgraden måler produktdata du kan kontrollere, ikke rangeringer. "
+"WWB finner aldri på anmeldelser, priser eller lagerinformasjon."
+
+#: src/Admin/Navigation.php:173
+msgid "Review product readiness, variants and product structured data."
+msgstr "Kontroller produktdata, varianter og strukturert produktinformasjon."
+
+#: src/Admin/WooCommercePage.php:20
+msgid ""
+"Review product search readiness, structured data and the issues most likely "
+"to weaken product visibility."
+msgstr ""
+"Kontroller søkeklargjøring, strukturerte data og problemene som mest "
+"sannsynlig svekker produktsynligheten."
+
+#: src/Admin/Settings.php:86
+msgid ""
+"The WooCommerce module adds product analysis and product structured data "
+"only when both this switch and WooCommerce are active."
+msgstr ""
+"WooCommerce-modulen legger bare til produktanalyse og strukturerte "
+"produktdata når både denne bryteren og WooCommerce er aktivert."
+
+#: src/Analysis/WooCommerceSEO.php:31
+msgid "Variable product has no variations"
+msgstr "Variabelt produkt har ingen varianter"
+
+#: src/Admin/WooCommercePage.php:20
+msgid "WWB SEO MASTER · COMMERCE"
+msgstr "WWB SEO MASTER · NETTBUTIKK"
+
+#: src/Admin/WooCommercePage.php:25
+msgid "What to review"
+msgstr "Dette bør kontrolleres"
+
+#: src/Admin/WooCommercePage.php:11
+msgid "WooCommerce SEO"
+msgstr "WooCommerce-SEO"
+
+#: src/Admin/WooCommercePage.php:20
+msgid "WooCommerce SEO Center"
+msgstr "WooCommerce SEO-senter"
+
+#: src/Admin/Settings.php:83
+msgid "WooCommerce SEO module"
+msgstr "WooCommerce SEO-modul"
+
+#: src/Admin/WooCommercePage.php:21
+msgid "WooCommerce is not active"
+msgstr "WooCommerce er ikke aktivert"
+
+#: src/Admin/WooCommercePage.php:23
+msgid "products in this view"
+msgstr "produkter i denne visningen"
+
+#: src/Admin/WooCommercePage.php:23
+msgid "published products"
+msgstr "publiserte produkter"
+
+#: src/Admin/WooCommercePage.php:23
+msgid "shown with issues"
+msgstr "vises med problemer"
+
+#: src/Admin/WooCommercePage.php:23
+msgid "variable products shown"
+msgstr "variable produkter som vises"

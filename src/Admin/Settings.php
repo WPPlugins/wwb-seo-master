@@ -80,8 +80,10 @@ final class Settings {
 			'site_kit_mode'       => __( 'Google Site Kit companion mode', 'wwb-seo-master' ),
 			'search_console'      => __( 'Direct read-only Search Console', 'wwb-seo-master' ),
 			'conflict_protection' => __( 'Disable overlapping output when a major SEO plugin is active', 'wwb-seo-master' ),
+			'woocommerce'         => __( 'WooCommerce SEO module', 'wwb-seo-master' ),
 		) as $name => $label ) {
 			$this->toggle( $key, $values, $name, $label );}
+		echo '<p class="wwb-note">' . esc_html__( 'The WooCommerce module adds product analysis and product structured data only when both this switch and WooCommerce are active.', 'wwb-seo-master' ) . '</p>';
 		$this->toggle( $key, $values, 'indexnow', __( 'Notify IndexNow when public URLs change', 'wwb-seo-master' ) );
 		echo '<p class="wwb-note">' . esc_html__( 'Optional and off by default. Eligible URLs are queued locally and submitted in batches. No page content is sent.', 'wwb-seo-master' ) . '</p>';
 		$queue  = get_option( \WildWebBuilder\SEOMaster\Core\IndexNow::QUEUE, array() );

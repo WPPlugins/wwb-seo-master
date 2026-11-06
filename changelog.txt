@@ -1,5 +1,12 @@
 WWB SEO Master release history
 
+= 5.52.0 =
+* Added an optional WooCommerce SEO module that remains off by default and loads only when WooCommerce is active.
+* Added a responsive WooCommerce SEO Center with bounded product analysis and direct product actions.
+* Added Product and ProductGroup structured data for simple products and variants without inventing commercial data.
+* Added complete translations for the new WooCommerce workflow.
+* Verified module isolation, standard page output, product variants and all official Plugin Check categories.
+
 = 5.51.6 =
 * Prevented stale cached editor assets from being mixed with newer page-editor markup after plugin updates.
 * Added defensive live-preview handling so optional editor elements cannot leave the SEO panel unusable.

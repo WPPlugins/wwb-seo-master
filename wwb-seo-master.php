@@ -17,7 +17,7 @@
  * Plugin Name: WWB SEO Master – Complete WordPress SEO Toolkit
  * Plugin URI: https://www.wildwebbuilder.com/
  * Description: WordPress SEO plugin with guided priorities, metadata, schema, XML sitemaps, redirects, internal links and optional review-first AI.
- * Version: 5.51.6
+ * Version: 5.52.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -35,7 +35,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.51.6' );
+define( 'WWBSEOMA_VERSION', '5.52.0' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -95,6 +95,7 @@ require_once WWBSEOMA_DIR . 'src/Analysis/TopicalAuthority.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/ContentQuality.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/LinkIntelligence.php';
 require_once WWBSEOMA_DIR . 'src/Analysis/TaxonomyLanguageIntelligence.php';
+require_once WWBSEOMA_DIR . 'src/Analysis/WooCommerceSEO.php';
 require_once WWBSEOMA_DIR . 'src/AI/OpenAIClient.php';
 require_once WWBSEOMA_DIR . 'src/AI/Assistant.php';
 require_once WWBSEOMA_DIR . 'src/Frontend/SchemaGraph.php';
@@ -137,6 +138,7 @@ require_once WWBSEOMA_DIR . 'src/Admin/SEOAbilitiesPage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/ReviewPrompt.php';
 require_once WWBSEOMA_DIR . 'src/Admin/SeoGuidePage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/AboutPage.php';
+require_once WWBSEOMA_DIR . 'src/Admin/WooCommercePage.php';
 require_once WWBSEOMA_DIR . 'src/Admin/Navigation.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/Multilingual.php';
 require_once WWBSEOMA_DIR . 'src/Integrations/PageBuilders.php';

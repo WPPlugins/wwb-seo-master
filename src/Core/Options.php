@@ -44,6 +44,7 @@ final class Options {
 			'pinterest_verification'   => '',
 			'site_kit_mode'            => 0,
 			'conflict_protection'      => 1,
+			'woocommerce'             => 0,
 			'author_archives'          => 'index',
 			'date_archives'            => 'index',
 			'attachment_pages'         => 'keep',
@@ -81,7 +82,7 @@ final class Options {
 	public function sanitize( mixed $input ): array {
 		$input  = is_array( $input ) ? $input : array();
 		$output = $this->defaults();
-		foreach ( array( 'enabled', 'metadata', 'schema', 'social', 'sitemap', 'llms_txt', 'crawler_controls', 'redirects', 'auto_redirects', 'breadcrumbs', 'monitor_404', 'search_console', 'indexnow', 'site_kit_mode', 'conflict_protection', 'setup_complete', 'delete_data_on_uninstall' ) as $key ) {
+		foreach ( array( 'enabled', 'metadata', 'schema', 'social', 'sitemap', 'llms_txt', 'crawler_controls', 'redirects', 'auto_redirects', 'breadcrumbs', 'monitor_404', 'search_console', 'indexnow', 'site_kit_mode', 'conflict_protection', 'woocommerce', 'setup_complete', 'delete_data_on_uninstall' ) as $key ) {
 			$output[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 		}
 		$output['organization_name']      = sanitize_text_field( (string) ( $input['organization_name'] ?? '' ) );

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete WordPress SEO Toolkit 5.51.6\n"
+"Project-Id-Version: WWB SEO Master – Complete WordPress SEO Toolkit 5.52.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00+0200\n"
@@ -10753,3 +10753,135 @@ msgstr ""
 #: src/Admin/Dashboard.php:355
 msgid "Security update"
 msgstr "Sicherheitsupdate"
+
+#: src/Admin/WooCommercePage.php:24
+msgid "All products"
+msgstr "Alle Produkte"
+
+#: src/Admin/WooCommercePage.php:26
+msgid "Core product signals are present."
+msgstr "Die wichtigsten Produktsignale sind vorhanden."
+
+#: src/Admin/WooCommercePage.php:26
+msgid "Edit product SEO"
+msgstr "Produkt-SEO bearbeiten"
+
+#: src/Admin/WooCommercePage.php:21
+msgid ""
+"Install and activate WooCommerce to analyze products. Standard WWB SEO "
+"features continue to work normally."
+msgstr ""
+"Installiere und aktiviere WooCommerce, um Produkte zu analysieren. Die "
+"normalen WWB-SEO-Funktionen arbeiten weiterhin wie gewohnt."
+
+#: src/Analysis/WooCommerceSEO.php:28
+msgid "Missing SKU or global identifier"
+msgstr "SKU oder globale Kennung fehlt"
+
+#: src/Analysis/WooCommerceSEO.php:27
+msgid "Missing custom SEO description"
+msgstr "Individuelle SEO-Beschreibung fehlt"
+
+#: src/Analysis/WooCommerceSEO.php:26
+msgid "Missing price"
+msgstr "Preis fehlt"
+
+#: src/Analysis/WooCommerceSEO.php:30
+msgid "Missing product category"
+msgstr "Produktkategorie fehlt"
+
+#: src/Analysis/WooCommerceSEO.php:25
+msgid "Missing product description"
+msgstr "Produktbeschreibung fehlt"
+
+#: src/Analysis/WooCommerceSEO.php:24
+msgid "Missing product image"
+msgstr "Produktbild fehlt"
+
+#: src/Admin/WooCommercePage.php:27
+msgid "No products match this view."
+msgstr "Keine Produkte entsprechen dieser Ansicht."
+
+#: src/Admin/WooCommercePage.php:24
+msgid "Out of stock"
+msgstr "Nicht vorrätig"
+
+#: src/Admin/WooCommercePage.php:25
+msgid "Product"
+msgstr "Produkt"
+
+#: src/Admin/WooCommercePage.php:25
+msgid "Readiness"
+msgstr "Bereitschaft"
+
+#: src/Admin/WooCommercePage.php:30
+msgid ""
+"Readiness measures controllable product data, not rankings. WWB never "
+"invents reviews, prices or stock information."
+msgstr ""
+"Die Bereitschaft bewertet kontrollierbare Produktdaten, nicht Rankings. WWB "
+"erfindet niemals Bewertungen, Preise oder Bestandsangaben."
+
+#: src/Admin/Navigation.php:173
+msgid "Review product readiness, variants and product structured data."
+msgstr "Produktbereitschaft, Varianten und strukturierte Produktdaten prüfen."
+
+#: src/Admin/WooCommercePage.php:20
+msgid ""
+"Review product search readiness, structured data and the issues most likely "
+"to weaken product visibility."
+msgstr ""
+"Prüfe die Suchbereitschaft, strukturierte Daten und Probleme, die die "
+"Produktsichtbarkeit am ehesten schwächen."
+
+#: src/Admin/Settings.php:86
+msgid ""
+"The WooCommerce module adds product analysis and product structured data "
+"only when both this switch and WooCommerce are active."
+msgstr ""
+"Das WooCommerce-Modul fügt Produktanalysen und strukturierte Produktdaten "
+"nur hinzu, wenn sowohl dieser Schalter als auch WooCommerce aktiv sind."
+
+#: src/Analysis/WooCommerceSEO.php:31
+msgid "Variable product has no variations"
+msgstr "Variables Produkt hat keine Varianten"
+
+#: src/Admin/WooCommercePage.php:20
+msgid "WWB SEO MASTER · COMMERCE"
+msgstr "WWB SEO MASTER · COMMERCE"
+
+#: src/Admin/WooCommercePage.php:25
+msgid "What to review"
+msgstr "Zu prüfen"
+
+#: src/Admin/WooCommercePage.php:11
+msgid "WooCommerce SEO"
+msgstr "WooCommerce-SEO"
+
+#: src/Admin/WooCommercePage.php:20
+msgid "WooCommerce SEO Center"
+msgstr "WooCommerce SEO Center"
+
+#: src/Admin/Settings.php:83
+msgid "WooCommerce SEO module"
+msgstr "WooCommerce-SEO-Modul"
+
+#: src/Admin/WooCommercePage.php:21
+msgid "WooCommerce is not active"
+msgstr "WooCommerce ist nicht aktiv"
+
+#: src/Admin/WooCommercePage.php:23
+msgid "products in this view"
+msgstr "Produkte in dieser Ansicht"
+
+#: src/Admin/WooCommercePage.php:23
+msgid "published products"
+msgstr "veröffentlichte Produkte"
+
+#: src/Admin/WooCommercePage.php:23
+msgid "shown with issues"
+msgstr "mit Problemen angezeigt"
+
+#: src/Admin/WooCommercePage.php:23
+msgid "variable products shown"
+msgstr "angezeigte variable Produkte"

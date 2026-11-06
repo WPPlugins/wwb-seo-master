@@ -49,6 +49,7 @@ use WildWebBuilder\SEOMaster\Admin\ReviewPrompt;
 use WildWebBuilder\SEOMaster\Admin\SeoGuidePage;
 use WildWebBuilder\SEOMaster\Admin\AboutPage;
 use WildWebBuilder\SEOMaster\Admin\Navigation;
+use WildWebBuilder\SEOMaster\Admin\WooCommercePage;
 use WildWebBuilder\SEOMaster\AI\OpenAIClient;
 use WildWebBuilder\SEOMaster\AI\Assistant;
 use WildWebBuilder\SEOMaster\Analysis\Analyzer;
@@ -72,6 +73,7 @@ use WildWebBuilder\SEOMaster\Analysis\TopicalAuthority;
 use WildWebBuilder\SEOMaster\Analysis\ContentQuality;
 use WildWebBuilder\SEOMaster\Analysis\LinkIntelligence;
 use WildWebBuilder\SEOMaster\Analysis\TaxonomyLanguageIntelligence;
+use WildWebBuilder\SEOMaster\Analysis\WooCommerceSEO;
 use WildWebBuilder\SEOMaster\Frontend\Presenter;
 use WildWebBuilder\SEOMaster\Frontend\SchemaGraph;
 use WildWebBuilder\SEOMaster\Frontend\ArchivePresenter;
@@ -197,7 +199,7 @@ final class Plugin {
 		$reviewPrompt      = new ReviewPrompt();
 		$seoGuidePage      = new SeoGuidePage();
 		$aboutPage         = new AboutPage();
-		$navigation        = new Navigation();
+		$navigation        = new Navigation( $options );
 		$secretStore       = new SecretStore();
 		$openAI            = new OpenAIClient( $secretStore );
 		$aiAssistant       = new Assistant( $openAI, $meta, new SearchConsole(), $options );
@@ -240,7 +242,9 @@ final class Plugin {
 		$settings          = new Settings( $options, $redirects, $monitor, $migration, $transfer, $redirectCsv, $dashboard );
 		$multilingual      = new Multilingual();
 		$builders          = new PageBuilders();
-		$woocommerce       = new WooCommerce();
+		$woocommerce       = new WooCommerce( $options );
+		$woocommerceSEO    = new WooCommerceSEO( $meta );
+		$woocommercePage   = new WooCommercePage( $woocommerceSEO, $options );
 
 		add_action( 'init', array( $meta, 'register' ) );
 		add_action( 'init', array( $breadcrumbs, 'register' ) );
@@ -292,6 +296,7 @@ final class Plugin {
 		add_action( 'admin_enqueue_scripts', array( $seoGuidePage, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $aboutPage, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $navigation, 'assets' ) );
+		add_action( 'admin_enqueue_scripts', array( $woocommercePage, 'assets' ) );
 		add_action( 'current_screen', array( $navigation, 'contextualHelp' ) );
 		add_action( 'admin_enqueue_scripts', array( $dashboard, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $audit, 'assets' ) );
@@ -327,6 +332,7 @@ final class Plugin {
 		add_action( 'admin_menu', array( $seoGuidePage, 'menu' ) );
 		add_action( 'admin_menu', array( $aboutPage, 'menu' ) );
 		add_action( 'admin_menu', array( $navigation, 'menu' ) );
+		add_action( 'admin_menu', array( $woocommercePage, 'menu' ) );
 		add_action( 'admin_menu', array( $navigation, 'organize' ), 999 );
 		add_filter( 'submenu_file', array( $navigation, 'activeWorkspace' ) );
 		add_action( 'admin_notices', array( $reviewPrompt, 'render' ) );

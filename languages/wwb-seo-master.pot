@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete WordPress SEO Toolkit 5.51.6\n"
+"Project-Id-Version: WWB SEO Master – Complete WordPress SEO Toolkit 5.52.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-10-15T10:21:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -9573,4 +9573,128 @@ msgstr ""
 
 #: src/Admin/Dashboard.php:355
 msgid "Security update"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:24
+msgid "All products"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:26
+msgid "Core product signals are present."
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:26
+msgid "Edit product SEO"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:21
+msgid ""
+"Install and activate WooCommerce to analyze products. Standard WWB SEO "
+"features continue to work normally."
+msgstr ""
+
+#: src/Analysis/WooCommerceSEO.php:28
+msgid "Missing SKU or global identifier"
+msgstr ""
+
+#: src/Analysis/WooCommerceSEO.php:27
+msgid "Missing custom SEO description"
+msgstr ""
+
+#: src/Analysis/WooCommerceSEO.php:26
+msgid "Missing price"
+msgstr ""
+
+#: src/Analysis/WooCommerceSEO.php:30
+msgid "Missing product category"
+msgstr ""
+
+#: src/Analysis/WooCommerceSEO.php:25
+msgid "Missing product description"
+msgstr ""
+
+#: src/Analysis/WooCommerceSEO.php:24
+msgid "Missing product image"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:27
+msgid "No products match this view."
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:24
+msgid "Out of stock"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:25
+msgid "Product"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:25
+msgid "Readiness"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:30
+msgid ""
+"Readiness measures controllable product data, not rankings. WWB never "
+"invents reviews, prices or stock information."
+msgstr ""
+
+#: src/Admin/Navigation.php:173
+msgid "Review product readiness, variants and product structured data."
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:20
+msgid ""
+"Review product search readiness, structured data and the issues most likely "
+"to weaken product visibility."
+msgstr ""
+
+#: src/Admin/Settings.php:86
+msgid ""
+"The WooCommerce module adds product analysis and product structured data "
+"only when both this switch and WooCommerce are active."
+msgstr ""
+
+#: src/Analysis/WooCommerceSEO.php:31
+msgid "Variable product has no variations"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:20
+msgid "WWB SEO MASTER · COMMERCE"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:25
+msgid "What to review"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:11
+msgid "WooCommerce SEO"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:20
+msgid "WooCommerce SEO Center"
+msgstr ""
+
+#: src/Admin/Settings.php:83
+msgid "WooCommerce SEO module"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:21
+msgid "WooCommerce is not active"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:23
+msgid "products in this view"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:23
+msgid "published products"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:23
+msgid "shown with issues"
+msgstr ""
+
+#: src/Admin/WooCommercePage.php:23
+msgid "variable products shown"
 msgstr ""
