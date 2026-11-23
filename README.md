@@ -1,7 +1,29 @@
-# WWB SEO Master 5.51.0
+# WWB SEO Master 5.55.2
 
 WWB SEO Master is a privacy-first WordPress SEO toolkit requiring WordPress
 6.0+ and PHP 8.0+. It has no license check, advertising or telemetry.
+
+Version 5.53.0 prepares editorial SEO metadata for WordPress 7.2 autosaves and
+revisions, aligns the read-only Abilities with the finalized object schema, and
+adds optional Search Console reports for branded and visual or multimodal
+discovery. Unavailable Google data is shown as unavailable rather than zero.
+
+Version 5.54.0 adds an evidence-led AI Visibility Center that separates measured
+Google discovery, locally verified crawler eligibility and prioritized guidance.
+It does not estimate or invent Google's dedicated generative-AI visibility data.
+
+Version 5.55.0 streamlines the administration experience around one clear path:
+Overview, Next actions, Autopilot and Impact Lab. Specialist workspaces now open
+in a focused Essentials view, Settings follows a user-first structure, and the
+editor places safe page improvements before diagnostic detail.
+
+Version 5.55.1 removes stale priority actions when their page has been deleted,
+trashed or unpublished, and avoids presenting internal WordPress administration
+addresses as public page context.
+
+Version 5.55.2 makes full-site Autopilot work visible with live progress,
+analyzed-page counts, last activity, retry feedback and a persistent completion
+summary.
 
 Version 5.6 adds provider-aware AI support. On WordPress 7.0+, the plugin first
 uses the built-in `wp_ai_client_prompt()` API when a configured connector can

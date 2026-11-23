@@ -55,6 +55,7 @@ final class OpportunityCenter {
 		$data   = $this->data();
 		$states = $this->states();
 		$tasks  = is_array( $data['tasks'] ?? null ) ? $data['tasks'] : array();
+		$tasks  = array_values( array_filter( $tasks, array( $this, 'hasCurrentTarget' ) ) );
 		foreach ( $tasks as &$task ) {
 			$state = is_array( $states[ $task['id'] ] ?? null ) ? $states[ $task['id'] ] : array();
 			$status = sanitize_key( (string) ( $state['status'] ?? 'open' ) );
@@ -101,6 +102,9 @@ final class OpportunityCenter {
 		$tasks = array();
 		foreach ( is_array( $report['issues'] ?? null ) ? $report['issues'] : array() as $issue ) {
 			$postId   = absint( $issue['postId'] ?? 0 );
+			if ( $postId > 0 && ! $this->hasCurrentTarget( array( 'post_id' => $postId ) ) ) {
+				continue;
+			}
 			$severity = sanitize_key( (string) ( $issue['severity'] ?? 'info' ) );
 			$tasks[]  = $this->task(
 				$severity === 'warning' || $severity === 'error' ? 'high' : 'medium',
@@ -236,6 +240,24 @@ final class OpportunityCenter {
 			$value = get_post_meta( $postId, Meta::PREFIX . 'cornerstone', true ) === '1' ? 5 : 3;
 		}
 		return $value * 20;
+	}
+
+	/**
+	 * Do not keep actions for content that was deleted, trashed or made private
+	 * after the source analysis completed.
+	 */
+	private function hasCurrentTarget( array $task ): bool {
+		$postId = absint( $task['post_id'] ?? 0 );
+		if ( $postId < 1 ) {
+			return true;
+		}
+		$post = get_post( $postId );
+		$edit = get_edit_post_link( $postId, 'raw' );
+		return $post instanceof \WP_Post
+			&& $post->post_status === 'publish'
+			&& is_post_type_viewable( $post->post_type )
+			&& is_string( $edit )
+			&& $edit !== '';
 	}
 
 	private function unique( array $tasks ): array {

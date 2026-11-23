@@ -34,8 +34,8 @@ final class Navigation {
 
 		$visible = array(
 			'wwb-seo-v4-overview'       => __( 'Overview', 'wwb-seo-master' ),
-			'wwb-seo-autopilot'         => __( 'SEO Autopilot', 'wwb-seo-master' ),
 			'wwb-seo-opportunities'     => __( 'Next actions', 'wwb-seo-master' ),
+			'wwb-seo-autopilot'         => __( 'SEO Autopilot', 'wwb-seo-master' ),
 			'wwb-seo-impact-lab'        => __( 'Impact Lab', 'wwb-seo-master' ),
 			'wwb-seo-work-content'      => __( 'Content', 'wwb-seo-master' ),
 			'wwb-seo-work-technical'    => __( 'Technical SEO', 'wwb-seo-master' ),
@@ -83,6 +83,7 @@ final class Navigation {
 	public function assets( string $hook ): void {
 		wp_enqueue_style( 'wwb-seo-navigation', plugins_url( 'assets/admin-navigation.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
 		if ( str_contains( $hook, 'wwb-seo' ) ) {
+			wp_enqueue_style( 'wwb-seo-design-system', plugins_url( 'assets/admin-design-system.css', WWBSEOMA_FILE ), array( 'wwb-seo-navigation' ), WWBSEOMA_VERSION );
 			wp_enqueue_style( 'wwb-seo-help', plugins_url( 'assets/admin-help.css', WWBSEOMA_FILE ), array( 'wwb-seo-navigation' ), WWBSEOMA_VERSION );
 		}
 		if ( str_starts_with( $hook, 'wwb-seo_page_wwb-seo-work-' ) ) {
@@ -137,17 +138,21 @@ final class Navigation {
 			return;
 		}
 		$group = $groups[ $workspace ];
+		$showAll = isset( $_GET['view'] ) && sanitize_key( wp_unslash( $_GET['view'] ) ) === 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display preference.
 		echo '<div class="wrap wwb-workspace"><header class="wwb-workspace-hero"><span class="wwb-workspace-kicker">WWB SEO MASTER · ' . esc_html( WWBSEOMA_VERSION ) . '</span><h1>' . esc_html( $group['title'] ) . '</h1><p>' . esc_html( $group['description'] ) . '</p></header>';
-		WorkflowHelp::explainer( __( 'How to use this workspace', 'wwb-seo-master' ), __( 'Use it when you need a specialist tool rather than the everyday priority queue.', 'wwb-seo-master' ), __( 'WWB groups related tools here and keeps their reports separate.', 'wwb-seo-master' ), __( 'Choose only the tool that answers your current question. You do not need to use every tool.', 'wwb-seo-master' ), __( 'For everyday work, return to Next actions and start with the highest useful mission.', 'wwb-seo-master' ) );
+		WorkflowHelp::explainer( sprintf( /* translators: %s: Workspace name. */ __( 'How to use %s', 'wwb-seo-master' ), $group['short'] ), $group['description'], __( 'WWB keeps related reports and controls together without changing content automatically.', 'wwb-seo-master' ), __( 'Choose the tool that answers your current question. You never need to use every tool.', 'wwb-seo-master' ), __( 'For everyday work, return to Next actions and start with the highest useful mission.', 'wwb-seo-master' ) );
 		echo '<nav class="wwb-workspace-switcher" aria-label="' . esc_attr__( 'SEO workspaces', 'wwb-seo-master' ) . '">';
 		foreach ( $groups as $slug => $candidate ) {
 			$class = $slug === $workspace ? ' is-current' : '';
 			echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $this->url( $slug ) ) . '"' . ( $slug === $workspace ? ' aria-current="page"' : '' ) . '>' . esc_html( $candidate['short'] ) . '</a>';
 		}
-		echo '</nav><div class="wwb-workspace-grid">';
+		echo '</nav><div class="wwb-workspace-view"><div><strong>' . esc_html__( 'Choose your view', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'Essentials keeps the workspace focused. All tools reveals specialist controls.', 'wwb-seo-master' ) . '</small></div><nav aria-label="' . esc_attr__( 'Workspace detail level', 'wwb-seo-master' ) . '"><a class="' . esc_attr( $showAll ? '' : 'is-current' ) . '" href="' . esc_url( $this->url( $workspace ) ) . '">' . esc_html__( 'Essentials', 'wwb-seo-master' ) . '</a><a class="' . esc_attr( $showAll ? 'is-current' : '' ) . '" href="' . esc_url( add_query_arg( array( 'page' => $workspace, 'view' => 'all' ), admin_url( 'admin.php' ) ) ) . '">' . esc_html__( 'All tools', 'wwb-seo-master' ) . '</a></nav></div><div class="wwb-workspace-grid">';
 		$shown = 0;
 		foreach ( $group['items'] as $item ) {
 			if ( ! current_user_can( $item['capability'] ) ) {
+				continue;
+			}
+			if ( ! $showAll && ! empty( $item['advanced'] ) ) {
 				continue;
 			}
 			++$shown;
@@ -171,15 +176,14 @@ final class Navigation {
 				'description' => __( 'Plan, improve and connect content from one focused workspace.', 'wwb-seo-master' ),
 				'items' => array(
 					...( $this->options->enabled( 'woocommerce' ) && function_exists( 'wc_get_products' ) ? array( array( 'slug' => 'wwb-seo-woocommerce', 'title' => __( 'WooCommerce SEO', 'wwb-seo-master' ), 'description' => __( 'Review product readiness, variants and product structured data.', 'wwb-seo-master' ), 'icon' => 'dashicons-cart', 'capability' => Capabilities::VIEW_REPORTS ) ) : array() ),
-					array( 'slug' => 'wwb-seo-impact-lab', 'title' => __( 'SEO Impact Lab', 'wwb-seo-master' ), 'description' => __( 'Plan, measure and remember which SEO changes actually worked.', 'wwb-seo-master' ), 'icon' => 'dashicons-experiment', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-content', 'title' => __( 'Content portfolio', 'wwb-seo-master' ), 'description' => __( 'See content health, importance and internal-link coverage.', 'wwb-seo-master' ), 'icon' => 'dashicons-portfolio', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-content-quality', 'title' => __( 'Content quality', 'wwb-seo-master' ), 'description' => __( 'Review relevance, helpfulness and evidence-based improvements.', 'wwb-seo-master' ), 'icon' => 'dashicons-editor-spellcheck', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-keyword-map', 'title' => __( 'Keyword map', 'wwb-seo-master' ), 'description' => __( 'Give every important search intent a clear destination.', 'wwb-seo-master' ), 'icon' => 'dashicons-location-alt', 'capability' => Capabilities::EDIT_CONTENT ),
 					array( 'slug' => 'wwb-seo-cannibalization', 'title' => __( 'Cannibalization', 'wwb-seo-master' ), 'description' => __( 'Find pages competing for the same search intent.', 'wwb-seo-master' ), 'icon' => 'dashicons-randomize', 'capability' => Capabilities::VIEW_REPORTS ),
-					array( 'slug' => 'wwb-seo-topical-authority', 'title' => __( 'Topical authority', 'wwb-seo-master' ), 'description' => __( 'Build stronger topic clusters and identify missing coverage.', 'wwb-seo-master' ), 'icon' => 'dashicons-networking', 'capability' => Capabilities::EDIT_CONTENT ),
-					array( 'slug' => 'wwb-seo-link-graph', 'title' => __( 'Internal link graph', 'wwb-seo-master' ), 'description' => __( 'Understand how authority and navigation flow between pages.', 'wwb-seo-master' ), 'icon' => 'dashicons-share', 'capability' => Capabilities::EDIT_CONTENT ),
-					array( 'slug' => 'wwb-seo-growth', 'title' => __( 'Content refresh', 'wwb-seo-master' ), 'description' => __( 'Prioritize older content with realistic growth potential.', 'wwb-seo-master' ), 'icon' => 'dashicons-update', 'capability' => Capabilities::VIEW_REPORTS ),
-					array( 'slug' => 'wwb-seo-backlinks', 'title' => __( 'Backlink Center', 'wwb-seo-master' ), 'description' => __( 'Plan and review link-building opportunities.', 'wwb-seo-master' ), 'icon' => 'dashicons-admin-links', 'capability' => Capabilities::EDIT_CONTENT ),
+					array( 'slug' => 'wwb-seo-topical-authority', 'title' => __( 'Topical authority', 'wwb-seo-master' ), 'description' => __( 'Build stronger topic clusters and identify missing coverage.', 'wwb-seo-master' ), 'icon' => 'dashicons-networking', 'capability' => Capabilities::EDIT_CONTENT, 'advanced' => true ),
+					array( 'slug' => 'wwb-seo-link-graph', 'title' => __( 'Internal link graph', 'wwb-seo-master' ), 'description' => __( 'Understand how authority and navigation flow between pages.', 'wwb-seo-master' ), 'icon' => 'dashicons-share', 'capability' => Capabilities::EDIT_CONTENT, 'advanced' => true ),
+					array( 'slug' => 'wwb-seo-growth', 'title' => __( 'Content refresh', 'wwb-seo-master' ), 'description' => __( 'Prioritize older content with realistic growth potential.', 'wwb-seo-master' ), 'icon' => 'dashicons-update', 'capability' => Capabilities::VIEW_REPORTS, 'advanced' => true ),
+					array( 'slug' => 'wwb-seo-backlinks', 'title' => __( 'Backlink Center', 'wwb-seo-master' ), 'description' => __( 'Plan and review link-building opportunities.', 'wwb-seo-master' ), 'icon' => 'dashicons-admin-links', 'capability' => Capabilities::EDIT_CONTENT, 'advanced' => true ),
 				),
 			),
 			'wwb-seo-work-technical' => array(
@@ -190,22 +194,22 @@ final class Navigation {
 					array( 'slug' => 'wwb-seo-v4-audit', 'title' => __( 'SEO Audit', 'wwb-seo-master' ), 'description' => __( 'Review core on-page checks and optional recommendations.', 'wwb-seo-master' ), 'icon' => 'dashicons-yes-alt', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-v4-technical', 'title' => __( 'Technical SEO', 'wwb-seo-master' ), 'description' => __( 'Scan published content for technical problems.', 'wwb-seo-master' ), 'icon' => 'dashicons-admin-tools', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-v4-indexability', 'title' => __( 'Index Intelligence', 'wwb-seo-master' ), 'description' => __( 'Compare local index, canonical and sitemap signals.', 'wwb-seo-master' ), 'icon' => 'dashicons-search', 'capability' => Capabilities::VIEW_REPORTS ),
-					array( 'slug' => 'wwb-seo-taxonomy-language', 'title' => __( 'Taxonomy & languages', 'wwb-seo-master' ), 'description' => __( 'Review archive metadata and multilingual SEO consistency.', 'wwb-seo-master' ), 'icon' => 'dashicons-translation', 'capability' => Capabilities::VIEW_REPORTS ),
+					array( 'slug' => 'wwb-seo-taxonomy-language', 'title' => __( 'Taxonomy & languages', 'wwb-seo-master' ), 'description' => __( 'Review archive metadata and multilingual SEO consistency.', 'wwb-seo-master' ), 'icon' => 'dashicons-translation', 'capability' => Capabilities::VIEW_REPORTS, 'advanced' => true ),
 					array( 'slug' => 'wwb-seo-schema-health', 'title' => __( 'Schema health', 'wwb-seo-master' ), 'description' => __( 'Find incomplete or conflicting structured data.', 'wwb-seo-master' ), 'icon' => 'dashicons-editor-code', 'capability' => Capabilities::VIEW_REPORTS ),
-					array( 'slug' => 'wwb-seo-sitemap', 'title' => __( 'XML sitemap', 'wwb-seo-master' ), 'description' => __( 'Control which public content appears in the sitemap.', 'wwb-seo-master' ), 'icon' => 'dashicons-media-code', 'capability' => Capabilities::MANAGE_SETTINGS ),
-					array( 'slug' => 'wwb-seo-v4-redirects', 'title' => __( 'Redirects', 'wwb-seo-master' ), 'description' => __( 'Create and manage safe URL redirects.', 'wwb-seo-master' ), 'icon' => 'dashicons-redo', 'capability' => Capabilities::MANAGE_REDIRECTS ),
-					array( 'slug' => 'wwb-seo-v4-404', 'title' => __( '404 Monitor', 'wwb-seo-master' ), 'description' => __( 'Find broken requests and turn real demand into fixes.', 'wwb-seo-master' ), 'icon' => 'dashicons-warning', 'capability' => Capabilities::MANAGE_REDIRECTS ),
+					array( 'slug' => 'wwb-seo-sitemap', 'title' => __( 'XML sitemap', 'wwb-seo-master' ), 'description' => __( 'Control which public content appears in the sitemap.', 'wwb-seo-master' ), 'icon' => 'dashicons-media-code', 'capability' => Capabilities::MANAGE_SETTINGS, 'advanced' => true ),
+					array( 'slug' => 'wwb-seo-v4-redirects', 'title' => __( 'Redirects', 'wwb-seo-master' ), 'description' => __( 'Create and manage safe URL redirects.', 'wwb-seo-master' ), 'icon' => 'dashicons-redo', 'capability' => Capabilities::MANAGE_REDIRECTS, 'advanced' => true ),
+					array( 'slug' => 'wwb-seo-v4-404', 'title' => __( '404 Monitor', 'wwb-seo-master' ), 'description' => __( 'Find broken requests and turn real demand into fixes.', 'wwb-seo-master' ), 'icon' => 'dashicons-warning', 'capability' => Capabilities::MANAGE_REDIRECTS, 'advanced' => true ),
 					array( 'slug' => 'wwb-seo-link-intelligence', 'title' => __( 'Link Intelligence', 'wwb-seo-master' ), 'description' => __( 'Find broken destinations and the exact content, menu, term or profile that contains them.', 'wwb-seo-master' ), 'icon' => 'dashicons-admin-links', 'capability' => Capabilities::VIEW_REPORTS ),
-					array( 'slug' => 'wwb-seo-release-guard', 'title' => __( 'Release Guard', 'wwb-seo-master' ), 'description' => __( 'Catch SEO regressions before important content changes go live.', 'wwb-seo-master' ), 'icon' => 'dashicons-shield-alt', 'capability' => Capabilities::MANAGE_SETTINGS ),
+					array( 'slug' => 'wwb-seo-release-guard', 'title' => __( 'Release Guard', 'wwb-seo-master' ), 'description' => __( 'Catch SEO regressions before important content changes go live.', 'wwb-seo-master' ), 'icon' => 'dashicons-shield-alt', 'capability' => Capabilities::MANAGE_SETTINGS, 'advanced' => true ),
 				),
 			),
 			'wwb-seo-work-search-ai' => array(
 				'short' => __( 'Search & AI', 'wwb-seo-master' ),
 				'title' => __( 'Search and AI workspace', 'wwb-seo-master' ),
-				'description' => __( 'Manage optional search-engine evidence, AI readiness and assisted workflows.', 'wwb-seo-master' ),
+				'description' => __( 'Manage measured search evidence, AI visibility, crawler eligibility and assisted workflows.', 'wwb-seo-master' ),
 				'items' => array(
 					array( 'slug' => 'wwb-seo-v4-search-console', 'title' => __( 'Search Console', 'wwb-seo-master' ), 'description' => __( 'Connect optional read-only Google evidence and inspect URLs.', 'wwb-seo-master' ), 'icon' => 'dashicons-chart-area', 'capability' => Capabilities::MANAGE_SETTINGS ),
-					array( 'slug' => 'wwb-seo-ai-readiness', 'title' => __( 'AI Readiness', 'wwb-seo-master' ), 'description' => __( 'Review machine-readable signals for AI search and answer systems.', 'wwb-seo-master' ), 'icon' => 'dashicons-visibility', 'capability' => Capabilities::VIEW_REPORTS ),
+					array( 'slug' => 'wwb-seo-ai-readiness', 'title' => __( 'AI Visibility', 'wwb-seo-master' ), 'description' => __( 'Separate measured Google discovery from local readiness and crawler eligibility.', 'wwb-seo-master' ), 'icon' => 'dashicons-visibility', 'capability' => Capabilities::VIEW_REPORTS ),
 					array( 'slug' => 'wwb-seo-ai', 'title' => __( 'AI Assistant', 'wwb-seo-master' ), 'description' => __( 'Configure optional AI help and its privacy controls.', 'wwb-seo-master' ), 'icon' => 'dashicons-superhero-alt', 'capability' => Capabilities::MANAGE_SETTINGS ),
 					array( 'slug' => 'wwb-seo-abilities', 'title' => __( 'AI & agent access', 'wwb-seo-master' ), 'description' => __( 'Control permission-aware, read-only SEO abilities for compatible tools.', 'wwb-seo-master' ), 'icon' => 'dashicons-lock', 'capability' => Capabilities::MANAGE_SETTINGS ),
 				),

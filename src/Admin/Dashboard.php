@@ -337,6 +337,10 @@ final class Dashboard {
 			return array( 'label' => __( 'Google Search Console', 'wwb-seo-master' ), 'detail' => (string) ( $task['title'] ?? __( 'Search performance data', 'wwb-seo-master' ) ) );
 		}
 		$target = (string) ( $task['url'] ?? '' );
+		$targetPath = (string) wp_parse_url( $target, PHP_URL_PATH );
+		if ( str_contains( $targetPath, '/wp-admin/' ) ) {
+			return array( 'label' => __( 'Site-wide', 'wwb-seo-master' ), 'detail' => home_url( '/' ) );
+		}
 		return array( 'label' => __( 'Site-wide or detected URL', 'wwb-seo-master' ), 'detail' => $target !== '' ? $target : home_url( '/' ) );
 	}
 

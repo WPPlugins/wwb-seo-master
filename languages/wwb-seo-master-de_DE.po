@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WWB SEO Master – Complete WordPress SEO Toolkit 5.52.0\n"
+"Project-Id-Version: WWB SEO Master – Complete SEO Toolkit 5.55.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "POT-Creation-Date: 2026-09-30T14:46:36+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00+0200\n"
@@ -10885,3 +10885,543 @@ msgstr "mit Problemen angezeigt"
 #: src/Admin/WooCommercePage.php:23
 msgid "variable products shown"
 msgstr "angezeigte variable Produkte"
+
+#: src/Core/SearchConsole.php:277
+msgid "Choose at least one country or device."
+msgstr "Wähle mindestens ein Land oder Gerät aus."
+
+#: src/Admin/SearchConsolePage.php:218
+msgid "NEW GOOGLE EVIDENCE"
+msgstr "NEUE GOOGLE-DATEN"
+
+#: src/Admin/SearchConsolePage.php:218
+msgid "How people discover this website"
+msgstr "Wie Menschen diese Website entdecken"
+
+#: src/Admin/SearchConsolePage.php:218
+msgid ""
+"Use first-party Search Console data to separate brand demand from other "
+"discovery and to understand visibility from visual search."
+msgstr ""
+"Nutze eigene Search-Console-Daten, um Markennachfrage von anderer "
+"Auffindbarkeit zu trennen und die Sichtbarkeit in der visuellen Suche zu "
+"verstehen."
+
+#: src/Admin/SearchConsolePage.php:221
+msgid ""
+"Google provides branded classification only for eligible top-level "
+"properties with sufficient query and impression volume. Missing rows mean "
+"unavailable—not zero traffic."
+msgstr ""
+"Google stellt die Markenklassifizierung nur für berechtigte Top-Level-"
+"Properties mit ausreichendem Suchanfragen- und Impressionsvolumen bereit. "
+"Fehlende Zeilen bedeuten nicht verfügbar – nicht null Traffic."
+
+#: src/Admin/SearchConsolePage.php:225
+msgid "Branded and non-branded search"
+msgstr "Markenbezogene und markenunabhängige Suche"
+
+#: src/Admin/SearchConsolePage.php:225
+msgid ""
+"See whether people already know the brand or discover the site through "
+"broader searches."
+msgstr ""
+"Erkenne, ob Menschen die Marke bereits kennen oder die Website über "
+"allgemeinere Suchanfragen entdecken."
+
+#: src/Admin/SearchConsolePage.php:227
+msgid "Not available for this property"
+msgstr "Für diese Property nicht verfügbar"
+
+#: src/Admin/SearchConsolePage.php:227
+msgid ""
+"Google did not return branded-classification rows for this property and "
+"period. This does not mean branded traffic is zero."
+msgstr ""
+"Google hat für diese Property und diesen Zeitraum keine Zeilen zur "
+"Markenklassifizierung zurückgegeben. Das bedeutet nicht, dass der Marken-"
+"Traffic null ist."
+
+#: src/Admin/SearchConsolePage.php:225
+msgid "Branded"
+msgstr "Markenbezogen"
+
+#: src/Admin/SearchConsolePage.php:231
+msgid "Non-branded"
+msgstr "Markenunabhängig"
+
+#: src/Admin/SearchConsolePage.php:243
+msgid "Visual and multimodal search"
+msgstr "Visuelle und multimodale Suche"
+
+#: src/Admin/SearchConsolePage.php:243
+msgid ""
+"Google Lens, Circle to Search and image-upload searches reported by Google."
+msgstr ""
+"Von Google gemeldete Suchanfragen über Google Lens, Circle to Search und "
+"Bild-Uploads."
+
+#: src/Admin/SearchConsolePage.php:245
+msgid "No multimodal data available"
+msgstr "Keine multimodalen Daten verfügbar"
+
+#: src/Admin/SearchConsolePage.php:245
+msgid ""
+"Google did not return multimodal rows for this property and period. WWB does"
+" not estimate or invent visibility."
+msgstr ""
+"Google hat für diese Property und diesen Zeitraum keine multimodalen Zeilen "
+"zurückgegeben. WWB schätzt oder erfindet keine Sichtbarkeit."
+
+#: src/Admin/SearchConsolePage.php:264
+msgid "Technical details"
+msgstr "Technische Details"
+
+#: src/Admin/AISearchReadinessPage.php:15
+#: src/Admin/AISearchReadinessPage.php:61
+msgid "AI Visibility Center"
+msgstr "KI-Sichtbarkeitszentrum"
+
+#: src/Admin/AISearchReadinessPage.php:15 src/Admin/Navigation.php:208
+#: src/Admin/TopicalAuthorityPage.php:75
+msgid "AI Visibility"
+msgstr "KI-Sichtbarkeit"
+
+#: src/Admin/AISearchReadinessPage.php:45
+msgid "AI visibility evidence and local readiness were refreshed."
+msgstr ""
+"KI-Sichtbarkeitsnachweise und lokale Bereitschaft wurden aktualisiert."
+
+#: src/Admin/AISearchReadinessPage.php:51
+msgid "Build local evidence before measuring readiness"
+msgstr "Erstellen Sie lokale Beweise, bevor Sie die Bereitschaft messen"
+
+#: src/Admin/AISearchReadinessPage.php:51
+msgid ""
+"Run the analysis to review entity clarity, content structure, evidence and "
+"crawler access locally. No prompts or content leave WordPress."
+msgstr ""
+"Führen Sie die Analyse aus, um die Klarheit der Entität, die "
+"Inhaltsstruktur, die Beweise und den Crawler-Zugriff lokal zu überprüfen. "
+"Keine Eingabeaufforderungen oder Inhalte verlassen WordPress."
+
+#: src/Admin/AISearchReadinessPage.php:57
+msgid ""
+"Local readiness analyzes up to 500 recently modified published pages. "
+"Measured Google evidence, local checks and recommendations are kept separate"
+" so estimates are never presented as traffic data."
+msgstr ""
+"Die lokale Bereitschaft analysiert bis zu 500 kürzlich geänderte "
+"veröffentlichte Seiten. Gemessene Google-Beweise, lokale Überprüfungen und "
+"Empfehlungen werden getrennt gehalten, sodass Schätzungen niemals als "
+"Verkehrsdaten dargestellt werden."
+
+#: src/Admin/AISearchReadinessPage.php:61
+msgid ""
+"Understand measured search discovery, confirm eligibility for AI search and "
+"improve content that machines can verify and cite—without pretending that a "
+"score guarantees visibility."
+msgstr ""
+"Verstehen Sie die gemessene Sucherkennung, bestätigen Sie die Eignung für "
+"die KI-Suche und verbessern Sie Inhalte, die von Maschinen überprüft und "
+"zitiert werden können – ohne so zu tun, als ob eine Bewertung die "
+"Sichtbarkeit garantiert."
+
+#: src/Admin/AISearchReadinessPage.php:63
+msgid "Refresh visibility evidence"
+msgstr "Sichtbarkeitsnachweise aktualisieren"
+
+#: src/Admin/AISearchReadinessPage.php:67
+#: src/Admin/AISearchReadinessPage.php:94
+msgid "Measured"
+msgstr "Gemessen"
+
+#: src/Admin/AISearchReadinessPage.php:67
+msgid "Read-only data returned by Google Search Console."
+msgstr "Von der Google Search Console zurückgegebene schreibgeschützte Daten."
+
+#: src/Admin/AISearchReadinessPage.php:67
+msgid "Verified locally"
+msgstr "Lokal überprüft"
+
+#: src/Admin/AISearchReadinessPage.php:67
+msgid "Observable settings, crawler access, metadata and content signals."
+msgstr ""
+"Beobachtbare Einstellungen, Crawler-Zugriff, Metadaten und Inhaltssignale."
+
+#: src/Admin/AISearchReadinessPage.php:67
+msgid ""
+"A prioritized recommendation—not measured traffic or a ranking promise."
+msgstr ""
+"Eine priorisierte Empfehlung – kein gemessener Traffic oder ein Ranking-"
+"Versprechen."
+
+#: src/Admin/AISearchReadinessPage.php:71
+msgid "Measured Google evidence"
+msgstr "Gemessene Google-Beweise"
+
+#: src/Admin/AISearchReadinessPage.php:71
+msgid ""
+"The latest finalized 28-day window available through the read-only Search "
+"Console API."
+msgstr ""
+"Das letzte endgültige 28-Tage-Fenster, das über die schreibgeschützte Search"
+" Console API verfügbar ist."
+
+#: src/Admin/AISearchReadinessPage.php:73
+msgid "Connect optional Google evidence"
+msgstr "Verbinden Sie optionale Google-Beweise"
+
+#: src/Admin/AISearchReadinessPage.php:73
+msgid ""
+"Local readiness works without an account. Connect Search Console when you "
+"want measured branded and visual-search evidence."
+msgstr ""
+"Die lokale Bereitschaft funktioniert ohne Konto. Verbinden Sie die Search "
+"Console, wenn Sie messbare Marken- und visuelle Suchbeweise wünschen."
+
+#: src/Admin/AISearchReadinessPage.php:82
+msgid "Google evidence could not be refreshed"
+msgstr "Google-Beweise konnten nicht aktualisiert werden"
+
+#: src/Admin/AISearchReadinessPage.php:82
+msgid "Review connection"
+msgstr "Überprüfen Sie die Verbindung"
+
+#: src/Admin/AISearchReadinessPage.php:86
+msgid "Branded discovery"
+msgstr "Gebrandete Entdeckung"
+
+#: src/Admin/AISearchReadinessPage.php:86
+msgid ""
+"Google classifies searches only for eligible properties with sufficient "
+"data."
+msgstr ""
+"Google klassifiziert Suchanfragen nur nach geeigneten Immobilien mit "
+"ausreichenden Daten."
+
+#: src/Admin/AISearchReadinessPage.php:87
+msgid "Discovery from Google Lens, Circle to Search and image uploads."
+msgstr "Erkennung von Google Lens, Circle to Search und Bild-Uploads."
+
+#: src/Admin/AISearchReadinessPage.php:88
+msgid "Google report"
+msgstr "Google-Bericht"
+
+#: src/Admin/AISearchReadinessPage.php:88
+msgid "Generative AI visibility"
+msgstr "Generative KI-Sichtbarkeit"
+
+#: src/Admin/AISearchReadinessPage.php:88
+msgid ""
+"Google exposes its dedicated AI visibility report in Search Console, but not"
+" as a documented Search Analytics API dimension. WWB will not invent this "
+"number."
+msgstr ""
+"Google stellt seinen speziellen KI-Sichtbarkeitsbericht in der Search "
+"Console zur Verfügung, jedoch nicht als dokumentierte Search Analytics API-"
+"Dimension. WWB wird diese Zahl nicht erfinden."
+
+#: src/Admin/AISearchReadinessPage.php:88
+msgid "Open the Google report"
+msgstr "Öffnen Sie den Google-Bericht"
+
+#: src/Admin/AISearchReadinessPage.php:98
+msgid "Not available"
+msgstr "Nicht verfügbar"
+
+#: src/Admin/AISearchReadinessPage.php:98
+msgid "Google did not return this report. This does not mean zero traffic."
+msgstr ""
+"Google hat diesen Bericht nicht zurückgegeben. Das bedeutet nicht, dass es "
+"keinen Verkehr gibt."
+
+#: src/Admin/AISearchReadinessPage.php:106
+msgid "Public search visibility"
+msgstr "Sichtbarkeit in der öffentlichen Suche"
+
+#: src/Admin/AISearchReadinessPage.php:106
+msgid "WordPress allows search engines to index the website."
+msgstr "WordPress ermöglicht Suchmaschinen, die Website zu indizieren."
+
+#: src/Admin/AISearchReadinessPage.php:106
+msgid "WordPress is asking search engines not to index the website."
+msgstr "WordPress fordert Suchmaschinen auf, die Website nicht zu indizieren."
+
+#: src/Admin/AISearchReadinessPage.php:107
+msgid "AI search crawlers"
+msgstr "KI-Suchcrawler"
+
+#: src/Admin/AISearchReadinessPage.php:107
+msgid "WWB does not block supported AI search crawlers."
+msgstr "WWB blockiert keine unterstützten KI-Suchcrawler."
+
+#: src/Admin/AISearchReadinessPage.php:107
+msgid ""
+"WWB blocks AI search crawlers, which can reduce visibility in AI answers."
+msgstr ""
+"WWB blockiert KI-Suchcrawler, was die Sichtbarkeit von KI-Antworten "
+"verringern kann."
+
+#: src/Admin/AISearchReadinessPage.php:108
+msgid "WWB allows supported tools to retrieve pages when a user asks."
+msgstr ""
+"WWB ermöglicht unterstützten Tools, Seiten abzurufen, wenn ein Benutzer "
+"danach fragt."
+
+#: src/Admin/AISearchReadinessPage.php:108
+msgid "User-requested AI retrieval is blocked by the current crawler policy."
+msgstr ""
+"Der vom Benutzer angeforderte KI-Abruf wird durch die aktuelle Crawler-"
+"Richtlinie blockiert."
+
+#: src/Admin/AISearchReadinessPage.php:109
+msgid "Model training preference"
+msgstr "Präferenz für Modelltraining"
+
+#: src/Admin/AISearchReadinessPage.php:109
+msgid ""
+"Model-training crawlers are allowed. This is separate from search "
+"visibility."
+msgstr ""
+"Modelltrainings-Crawler sind erlaubt. Dies ist unabhängig von der "
+"Suchsichtbarkeit."
+
+#: src/Admin/AISearchReadinessPage.php:109
+msgid ""
+"Model-training crawlers are blocked. This does not automatically block AI "
+"search visibility."
+msgstr ""
+"Modelltrainings-Crawler sind blockiert. Dadurch wird die Sichtbarkeit der "
+"KI-Suche nicht automatisch blockiert."
+
+#: src/Admin/AISearchReadinessPage.php:111
+msgid "Eligibility and crawler controls"
+msgstr "Berechtigungs- und Crawler-Kontrollen"
+
+#: src/Admin/AISearchReadinessPage.php:111
+msgid "Can AI search systems access the website?"
+msgstr "Können KI-Suchsysteme auf die Website zugreifen?"
+
+#: src/Admin/AISearchReadinessPage.php:113
+msgid "Review crawler policy"
+msgstr "Überprüfen Sie die Crawler-Richtlinie"
+
+#: src/Admin/AISearchReadinessPage.php:120
+msgid "Google AI visibility control"
+msgstr "Google AI-Sichtbarkeitskontrolle"
+
+#: src/Admin/AISearchReadinessPage.php:120
+msgid ""
+"Google manages inclusion in generative Search features inside Search "
+"Console. Its read-only API cannot verify or change that setting."
+msgstr ""
+"Google verwaltet die Einbeziehung in generative Suchfunktionen in der Search"
+" Console. Die schreibgeschützte API kann diese Einstellung nicht überprüfen "
+"oder ändern."
+
+#: src/Admin/AISearchReadinessPage.php:120
+msgid "Check the setting in Google Search Console"
+msgstr "Überprüfen Sie die Einstellung in der Google Search Console"
+
+#: src/Admin/AISearchReadinessPage.php:125
+msgid "Local readiness—not visibility"
+msgstr "Lokale Bereitschaft – keine Sichtbarkeit"
+
+#: src/Admin/AISearchReadinessPage.php:125
+msgid ""
+"This score reflects observable local signals only. It never claims that an "
+"AI system displayed, cited or ranked the website."
+msgstr ""
+"Dieser Wert spiegelt nur beobachtbare lokale Signale wider. Es wird niemals "
+"behauptet, dass ein KI-System die Website angezeigt, zitiert oder bewertet "
+"hat."
+
+#: src/Admin/Navigation.php:205
+msgid ""
+"Manage measured search evidence, AI visibility, crawler eligibility and "
+"assisted workflows."
+msgstr ""
+"Verwalten Sie gemessene Suchbeweise, KI-Sichtbarkeit, Crawler-Berechtigung "
+"und unterstützte Arbeitsabläufe."
+
+#: src/Admin/Navigation.php:208
+msgid ""
+"Separate measured Google discovery from local readiness and crawler "
+"eligibility."
+msgstr ""
+"Trennen Sie die gemessene Google-Erkennung von der lokalen Bereitschaft und "
+"Crawler-Eignung."
+
+#: src/Admin/SeoGuidePage.php:37
+msgid ""
+"Use optional Search Console evidence, AI visibility checks, crawler "
+"eligibility and assisted workflows."
+msgstr ""
+"Nutzen Sie optionale Search Console-Beweise, KI-Sichtbarkeitsprüfungen, "
+"Crawler-Berechtigung und unterstützte Arbeitsabläufe."
+
+#: src/Admin/SeoGuidePage.php:48
+msgid ""
+"Use Search & AI for optional read-only Search Console evidence, individual "
+"URL inspection, AI visibility, crawler eligibility and controlled "
+"assistance."
+msgstr ""
+"Nutzen Sie Search & AI für optionale schreibgeschützte Search Console-"
+"Beweise, individuelle URL-Inspektion, KI-Sichtbarkeit, Crawler-Berechtigung "
+"und kontrollierte Unterstützung."
+
+#: src/Admin/Navigation.php:143
+msgid "How to use %s"
+msgstr "So verwenden Sie %s"
+
+#: src/Admin/Navigation.php:143
+msgid ""
+"WWB keeps related reports and controls together without changing content "
+"automatically."
+msgstr ""
+"WWB hält zusammengehörige Berichte und Kontrollen zusammen, ohne den Inhalt "
+"automatisch zu ändern."
+
+#: src/Admin/Navigation.php:143
+msgid ""
+"Choose the tool that answers your current question. You never need to use "
+"every tool."
+msgstr ""
+"Wählen Sie das Tool, das Ihre aktuelle Frage beantwortet. Sie müssen nie "
+"jedes Werkzeug verwenden."
+
+#: src/Admin/Navigation.php:149
+msgid "Choose your view"
+msgstr "Wählen Sie Ihre Ansicht"
+
+#: src/Admin/Navigation.php:149
+msgid ""
+"Essentials keeps the workspace focused. All tools reveals specialist "
+"controls."
+msgstr ""
+"Essentials sorgt dafür, dass der Arbeitsplatz fokussiert bleibt. Alle "
+"Werkzeuge zeigen spezielle Bedienelemente an."
+
+#: src/Admin/Navigation.php:149
+msgid "Workspace detail level"
+msgstr "Detailebene des Arbeitsbereichs"
+
+#: src/Admin/Navigation.php:149
+msgid "Essentials"
+msgstr "Wesentliches"
+
+#: src/Admin/Navigation.php:149
+msgid "All tools"
+msgstr "Alle Werkzeuge"
+
+#: src/Admin/ReviewPrompt.php:40
+msgid "Remind me later"
+msgstr "Erinnere mich später daran"
+
+#: src/Admin/Editor.php:386
+msgid "Improve this page"
+msgstr "Verbessern Sie diese Seite"
+
+#: src/Admin/Editor.php:386
+msgid ""
+"Review the score, apply one safe improvement package, then save the page."
+msgstr ""
+"Überprüfen Sie die Bewertung, wenden Sie ein sicheres Verbesserungspaket an "
+"und speichern Sie dann die Seite."
+
+#: src/Admin/Settings.php:69
+msgid ""
+"Set the public identity and essential behavior first. Open the specialist "
+"sections only when you need them."
+msgstr ""
+"Legen Sie zuerst die öffentliche Identität und das wesentliche Verhalten "
+"fest. Öffnen Sie die Fachbereiche nur, wenn Sie sie benötigen."
+
+#: src/Admin/Settings.php:70
+msgid "Settings sections"
+msgstr "Abschnitte „Einstellungen“."
+
+#: src/Admin/Settings.php:70
+msgid "Jump to"
+msgstr "Springe zu"
+
+#: src/Admin/Settings.php:70
+msgid "Core features"
+msgstr "Kernfunktionen"
+
+#: src/Admin/Settings.php:70
+msgid "Search behavior"
+msgstr "Suchverhalten"
+
+#: src/Admin/Settings.php:70
+msgid "Integrations"
+msgstr "Integrationen"
+
+#: src/Admin/Settings.php:70
+msgid "Data & privacy"
+msgstr "Daten & Privatsphäre"
+
+#: src/Admin/Editor.php:514 src/Admin/Editor.php:591
+msgid "Recommended page improvements"
+msgstr "Empfohlene Seitenverbesserungen"
+
+#: src/Admin/AutopilotPage.php:22
+msgid "of"
+msgstr "von"
+
+#: src/Admin/AutopilotPage.php:22
+msgid "pages analyzed"
+msgstr "Seiten analysiert"
+
+#: src/Admin/AutopilotPage.php:22
+msgid "Last activity:"
+msgstr "Letzte Aktivität:"
+
+#: src/Admin/AutopilotPage.php:22
+msgid "Progress could not be refreshed. WWB will try again automatically."
+msgstr ""
+"Der Fortschritt konnte nicht aktualisiert werden. WWB wird es automatisch "
+"erneut versuchen."
+
+#: src/Admin/AutopilotPage.php:98
+msgid "Live status: WWB updates this panel as each background batch finishes."
+msgstr ""
+"Live-Status: WWB aktualisiert dieses Panel, wenn jeder Hintergrundstapel "
+"abgeschlossen ist."
+
+#: src/Admin/AutopilotPage.php:98
+msgid "Website scan progress"
+msgstr "Fortschritt des Website-Scans"
+
+#: src/Admin/AutopilotPage.php:98
+msgid "Last activity: %s UTC"
+msgstr "Letzte Aktivität: %s UTC"
+
+#: src/Admin/AutopilotPage.php:98
+msgid ""
+"You can leave this page. WordPress will continue the queued scan in the "
+"background."
+msgstr ""
+"Sie können diese Seite verlassen. WordPress setzt den Scan in der "
+"Warteschlange im Hintergrund fort."
+
+#: src/Admin/AutopilotPage.php:106
+msgid "Full-site scan complete"
+msgstr "Vollständiger Site-Scan abgeschlossen"
+
+#: src/Admin/AutopilotPage.php:106
+msgid "%1$d pages analyzed · %2$d recommendations ready for review"
+msgstr "%1$d Seiten analysiert · %2$d Empfehlungen zur Überprüfung bereit"
+
+#: src/Admin/AutopilotPage.php:106
+msgid "Finished: %s UTC"
+msgstr "Fertig: %s UTC"
+
+#: src/Admin/AutopilotPage.php:127
+msgid ""
+"Full-site scan started. Live progress is shown directly below and updates "
+"automatically."
+msgstr ""
+"Vollständiger Site-Scan gestartet. Der Live-Fortschritt wird direkt darunter"
+" angezeigt und automatisch aktualisiert."

@@ -1,5 +1,36 @@
 WWB SEO Master release history
 
+= 5.55.2 =
+* Added live, prominent Autopilot progress and last-activity feedback.
+* Added a clear full-site scan completion summary and refresh-retry status.
+
+= 5.55.1 =
+* Removed stale priority actions that pointed to deleted, trashed or unpublished content.
+* Kept WordPress administration addresses out of the public URL context shown in the queue.
+
+= 5.55.0 =
+* Streamlined the main workflow and reordered the visible administration menu.
+* Added Essentials and All tools workspace views.
+* Reorganized Settings and simplified the page-editor improvement path.
+* Added a shared accessible and responsive administration design foundation.
+* Delayed review requests until meaningful use and fixed mobile access-table overflow.
+
+= 5.54.0 =
+* Rebuilt AI Readiness as an evidence-led AI Visibility Center inside the existing Search and AI workspace.
+* Clearly separates measured Search Console data, locally verified eligibility signals and recommendations.
+* Added branded and visual or multimodal discovery summaries with explicit unavailable states instead of false zeroes.
+* Added crawler eligibility checks that keep AI search, user-requested retrieval and model-training preferences distinct.
+* Added an honest Google generative-AI report handoff because Google does not expose that dedicated report as a documented Search Analytics API dimension.
+* Updated the SEO Guide, workspace navigation and contextual links for the new workflow.
+
+= 5.53.0 =
+* Added native WordPress revision and autosave support for page-level SEO, social, schema, indexing and content-planning metadata.
+* Added branded versus non-branded Search Console reporting for eligible Google properties without treating unavailable data as zero.
+* Added first-party visual and multimodal search reporting for Google Lens, Circle to Search and image-upload discovery.
+* Added validated multi-country and multi-device Search Analytics filtering support for future report views.
+* Hardened read-only SEO Abilities with explicit object input schemas for consistent WordPress 7.2 JSON and REST handling.
+* Kept the independent encrypted SecretStore after WordPress removed its experimental Secrets API before 7.2 RC1.
+
 = 5.52.0 =
 * Added an optional WooCommerce SEO module that remains off by default and loads only when WooCommerce is active.
 * Added a responsive WooCommerce SEO Center with bounded product analysis and direct product actions.

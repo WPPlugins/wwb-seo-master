@@ -14,10 +14,10 @@
  */
 
 /**
- * Plugin Name: WWB SEO Master – Complete WordPress SEO Toolkit
+ * Plugin Name: WWB SEO Master – Complete SEO Toolkit
  * Plugin URI: https://www.wildwebbuilder.com/
  * Description: WordPress SEO plugin with guided priorities, metadata, schema, XML sitemaps, redirects, internal links and optional review-first AI.
- * Version: 5.52.0
+ * Version: 5.55.2
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Wild Web Builder
@@ -35,7 +35,7 @@ if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
 	return;
 }
 
-define( 'WWBSEOMA_VERSION', '5.52.0' );
+define( 'WWBSEOMA_VERSION', '5.55.2' );
 define( 'WWBSEOMA_FILE', __FILE__ );
 define( 'WWBSEOMA_DIR', plugin_dir_path( __FILE__ ) );
 

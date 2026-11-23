@@ -19,7 +19,7 @@ final class AutopilotPage {
 		if ( $hook === 'wwb-seo_page_wwb-seo-autopilot' ) {
 			wp_enqueue_style( 'wwb-seo-autopilot', plugins_url( 'assets/admin-autopilot.css', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION );
 			wp_enqueue_script( 'wwb-seo-autopilot', plugins_url( 'assets/admin-autopilot.js', WWBSEOMA_FILE ), array(), WWBSEOMA_VERSION, true );
-			wp_localize_script( 'wwb-seo-autopilot', 'wwbSeoAutopilot', array( 'confirmApply' => __( 'Apply only the selected SEO fields? The previous values will remain available in SEO change history.', 'wwb-seo-master' ), 'ajaxUrl' => admin_url( 'admin-ajax.php' ), 'statusNonce' => wp_create_nonce( 'wwb_seo_autopilot_status' ), 'complete' => __( 'Scan complete. Loading the new recommendation queue…', 'wwb-seo-master' ), 'running' => __( 'Scanning in the background', 'wwb-seo-master' ), 'paused' => __( 'Scan paused', 'wwb-seo-master' ), 'stopped' => __( 'Scan stopped', 'wwb-seo-master' ) ) );
+			wp_localize_script( 'wwb-seo-autopilot', 'wwbSeoAutopilot', array( 'confirmApply' => __( 'Apply only the selected SEO fields? The previous values will remain available in SEO change history.', 'wwb-seo-master' ), 'ajaxUrl' => admin_url( 'admin-ajax.php' ), 'statusNonce' => wp_create_nonce( 'wwb_seo_autopilot_status' ), 'complete' => __( 'Scan complete. Loading the new recommendation queue…', 'wwb-seo-master' ), 'running' => __( 'Scanning in the background', 'wwb-seo-master' ), 'paused' => __( 'Scan paused', 'wwb-seo-master' ), 'stopped' => __( 'Scan stopped', 'wwb-seo-master' ), 'of' => __( 'of', 'wwb-seo-master' ), 'pagesAnalyzed' => __( 'pages analyzed', 'wwb-seo-master' ), 'lastActivity' => __( 'Last activity:', 'wwb-seo-master' ), 'connectionIssue' => __( 'Progress could not be refreshed. WWB will try again automatically.', 'wwb-seo-master' ) ) );
 		}
 	}
 
@@ -71,11 +71,15 @@ final class AutopilotPage {
 		echo '<div class="wrap wwb-autopilot" data-scan-status="' . esc_attr( $state['status'] ) . '"><section class="wwb-autopilot-hero"><div><span>WWB SEO MASTER · ' . esc_html( WWBSEOMA_VERSION ) . '</span><h1>' . esc_html__( 'SEO Autopilot', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Turn verified SEO gaps into reviewable fixes. Nothing changes until you approve it.', 'wwb-seo-master' ) . '</p></div><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_autopilot_scan">';
 		wp_nonce_field( 'wwb_seo_autopilot_scan' );
 		echo '<button class="button button-primary button-hero">' . esc_html( in_array( $state['status'], array( 'running', 'paused' ), true ) ? __( 'Restart full scan', 'wwb-seo-master' ) : __( 'Scan entire website', 'wwb-seo-master' ) ) . '</button></form></section>';
+		$this->notices();
+		if ( in_array( $state['status'], array( 'running', 'paused', 'stopped' ), true ) ) {
+			$this->progress( $state );
+		} elseif ( $state['status'] === 'complete' && $state['started'] !== '' ) {
+			$this->completed( $state, count( $items ) );
+		}
 		WorkflowHelp::journey( 'autopilot' );
 		WorkflowHelp::explainer( __( 'How to use Autopilot', 'wwb-seo-master' ), __( 'Use it when you want WWB to find safe metadata gaps across published content.', 'wwb-seo-master' ), __( 'WWB scans in the background and prepares before-and-after suggestions.', 'wwb-seo-master' ), __( 'Nothing is published automatically. You select the fields and approve only accurate suggestions.', 'wwb-seo-master' ), __( 'Run the scan, review one recommendation at a time, then return to Next actions.', 'wwb-seo-master' ) );
-		$this->notices();
 		echo '<section class="wwb-autopilot-trust"><div><span class="dashicons dashicons-visibility"></span><strong>' . esc_html__( 'Preview first', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'See every before-and-after value.', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-lock"></span><strong>' . esc_html__( 'Approval required', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'Choose exactly which fields to apply.', 'wwb-seo-master' ) . '</small></div><div><span class="dashicons dashicons-backup"></span><strong>' . esc_html__( 'Reversible', 'wwb-seo-master' ) . '</strong><small>' . esc_html__( 'Every accepted change enters SEO history.', 'wwb-seo-master' ) . '</small></div></section>';
-		if ( in_array( $state['status'], array( 'running', 'paused', 'stopped' ), true ) ) { $this->progress( $state ); }
 		if ( $report['generated'] === '' ) {
 			echo '<section class="wwb-autopilot-empty"><span class="dashicons dashicons-superhero-alt"></span><h2>' . esc_html__( 'Your safe automation layer is ready', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Scan every published page in small background batches. You can leave this screen and return later; WWB never rewrites page content.', 'wwb-seo-master' ) . '</p></section></div>';
 			return;
@@ -91,11 +95,15 @@ final class AutopilotPage {
 		$processed = min( $total, max( 0, (int) $state['processed'] ) );
 		$percent = $total > 0 ? (int) round( ( $processed / $total ) * 100 ) : 0;
 		$labels = array( 'running' => __( 'Scanning in the background', 'wwb-seo-master' ), 'paused' => __( 'Scan paused', 'wwb-seo-master' ), 'stopped' => __( 'Scan stopped', 'wwb-seo-master' ) );
-		echo '<section class="wwb-autopilot-progress" data-wwb-progress><header><div><span class="dashicons dashicons-update"></span><strong data-wwb-progress-label>' . esc_html( $labels[ $state['status'] ] ?? __( 'Preparing scan', 'wwb-seo-master' ) ) . '</strong><small>' . esc_html__( 'The previous completed recommendation queue remains available while this scan runs.', 'wwb-seo-master' ) . '</small></div><b data-wwb-progress-percent>' . esc_html( (string) $percent ) . '%</b></header><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . esc_attr( (string) $percent ) . '"><i style="width:' . esc_attr( (string) $percent ) . '%"></i></div><footer><span data-wwb-progress-count>' . esc_html( sprintf( /* translators: 1: Processed pages. 2: Total pages. */ __( '%1$d of %2$d pages analyzed', 'wwb-seo-master' ), $processed, $total ) ) . '</span><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_autopilot_control">';
+		echo '<section class="wwb-autopilot-progress" data-wwb-progress aria-live="polite"><header><div><span class="dashicons dashicons-update"></span><strong data-wwb-progress-label>' . esc_html( $labels[ $state['status'] ] ?? __( 'Preparing scan', 'wwb-seo-master' ) ) . '</strong><small>' . esc_html__( 'Live status: WWB updates this panel as each background batch finishes.', 'wwb-seo-master' ) . '</small></div><b data-wwb-progress-percent>' . esc_html( (string) $percent ) . '%</b></header><div class="track" role="progressbar" aria-label="' . esc_attr__( 'Website scan progress', 'wwb-seo-master' ) . '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . esc_attr( (string) $percent ) . '"><i style="width:' . esc_attr( (string) $percent ) . '%"></i></div><div class="wwb-progress-details"><strong data-wwb-progress-count>' . esc_html( sprintf( /* translators: 1: Processed pages. 2: Total pages. */ __( '%1$d of %2$d pages analyzed', 'wwb-seo-master' ), $processed, $total ) ) . '</strong><span data-wwb-progress-activity>' . esc_html( sprintf( /* translators: %s: UTC timestamp of the latest scan activity. */ __( 'Last activity: %s UTC', 'wwb-seo-master' ), (string) $state['updated'] ) ) . '</span></div><p class="wwb-progress-connection" data-wwb-progress-connection hidden></p><footer><span>' . esc_html__( 'You can leave this page. WordPress will continue the queued scan in the background.', 'wwb-seo-master' ) . '</span><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="wwb_seo_autopilot_control">';
 		wp_nonce_field( 'wwb_seo_autopilot_control' );
 		if ( $state['status'] === 'running' ) { echo '<button class="button" name="mode" value="pause">' . esc_html__( 'Pause', 'wwb-seo-master' ) . '</button>'; }
 		else { echo '<button class="button button-primary" name="mode" value="resume">' . esc_html__( 'Continue', 'wwb-seo-master' ) . '</button>'; }
 		echo '<button class="button-link-delete" name="mode" value="stop">' . esc_html__( 'Stop scan', 'wwb-seo-master' ) . '</button></form></footer></section>';
+	}
+
+	private function completed( array $state, int $recommendations ): void {
+		echo '<section class="wwb-autopilot-complete" aria-live="polite"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span><div><strong>' . esc_html__( 'Full-site scan complete', 'wwb-seo-master' ) . '</strong><p>' . esc_html( sprintf( /* translators: 1: Number of analyzed pages. 2: Number of recommendations ready for review. */ __( '%1$d pages analyzed · %2$d recommendations ready for review', 'wwb-seo-master' ), absint( $state['processed'] ), $recommendations ) ) . '</p><small>' . esc_html( sprintf( /* translators: %s: UTC timestamp when the scan finished. */ __( 'Finished: %s UTC', 'wwb-seo-master' ), (string) $state['updated'] ) ) . '</small></div></section>';
 	}
 
 	private function card( array $item, array $labels ): void {
@@ -116,7 +124,7 @@ final class AutopilotPage {
 	private function notices(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- These are read-only status notices after nonce-protected redirects.
 		if ( isset( $_GET['started'] ) ) {
-			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Full-site scan started. You may leave this page while it continues in the background.', 'wwb-seo-master' ) . '</p></div>'; }
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Full-site scan started. Live progress is shown directly below and updates automatically.', 'wwb-seo-master' ) . '</p></div>'; }
 		if ( isset( $_GET['applied'] ) ) { echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Selected changes applied and saved to SEO change history.', 'wwb-seo-master' ) . '</p></div>'; }
 		if ( isset( $_GET['dismissed'] ) ) { echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Recommendation dismissed.', 'wwb-seo-master' ) . '</p></div>'; }
 		if ( isset( $_GET['apply_error'] ) ) { echo '<div class="notice notice-error inline"><p>' . esc_html__( 'The recommendation could not be applied. Refresh the queue and try again.', 'wwb-seo-master' ) . '</p></div>'; }

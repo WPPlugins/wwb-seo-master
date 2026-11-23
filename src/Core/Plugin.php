@@ -104,6 +104,7 @@ final class Plugin {
 
 	private static function activateSite(): void {
 		update_option( 'wwb_seo_schema_version', 5200, false );
+		add_option( 'wwb_seo_activated_at', time(), '', false );
 		Capabilities::install();
 		add_rewrite_rule( '^wwb-seo-sitemap\.xml$', 'index.php?wwb_seo_legacy_sitemap=1', 'top' );
 		add_rewrite_rule( '^llms\.txt$', 'index.php?wwb_seo_llms_txt=1', 'top' );
@@ -190,8 +191,9 @@ final class Plugin {
 		$linkGraph         = new InternalLinkGraph( $meta, $keywordMap, $contentPortfolio );
 		$linkGraphPage     = new InternalLinkGraphPage( $linkGraph );
 		$releaseGuardPage  = new ReleaseGuardPage( $releaseGuard );
+		$searchConsole     = new SearchConsole();
 		$aiReadiness       = new AISearchReadiness( $meta, $options );
-		$aiReadinessPage   = new AISearchReadinessPage( $aiReadiness );
+		$aiReadinessPage   = new AISearchReadinessPage( $aiReadiness, $searchConsole, $options );
 		$topicalAuthority  = new TopicalAuthority( $keywordMap, $linkGraph, $aiReadiness );
 		$topicalPage       = new TopicalAuthorityPage( $topicalAuthority );
 		$contentQuality    = new ContentQuality( $meta, new ContentDocument(), $keywordMap );
@@ -202,7 +204,7 @@ final class Plugin {
 		$navigation        = new Navigation( $options );
 		$secretStore       = new SecretStore();
 		$openAI            = new OpenAIClient( $secretStore );
-		$aiAssistant       = new Assistant( $openAI, $meta, new SearchConsole(), $options );
+		$aiAssistant       = new Assistant( $openAI, $meta, $searchConsole, $options );
 		$aiSettings        = new AISettingsPage( $openAI );
 		$backlinkCenter    = new BacklinkCenter();
 		$backlinkPage      = new BacklinkCenterPage( $backlinkCenter, $openAI );
@@ -216,7 +218,6 @@ final class Plugin {
 		$migration         = new Migration( $meta, $revisions );
 		$transfer          = new Transfer( $options, $redirects );
 		$audit             = new Audit( $analyzer );
-		$searchConsole     = new SearchConsole();
 		$searchConsolePage = new SearchConsolePage( $searchConsole, $options );
 		$technicalScanner  = new TechnicalScanner( $meta, $schemaBuilder, $schemaDefaults, new RenderedInspector() );
 		$technicalPage     = new TechnicalAuditPage( $technicalScanner );

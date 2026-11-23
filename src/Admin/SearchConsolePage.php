@@ -165,6 +165,7 @@ final class SearchConsolePage {
 		$decay         = $this->service->contentDecay( 28, 10 );
 		$cannibal      = $this->service->cannibalization( 28, 10 );
 		$tracker       = $this->service->keywordTracker( 28, 250 );
+		$discovery     = $this->service->discoveryReports( 28 );
 		if ( is_wp_error( $comparison ) ) {
 			$this->error( $comparison );
 			return;}
@@ -190,6 +191,7 @@ final class SearchConsolePage {
 		foreach ( $cards as $label => $value ) {
 			echo '<div class="postbox" style="padding:16px"><small>' . esc_html( $label ) . '</small><strong style="display:block;font-size:24px;margin-top:6px">' . esc_html( $value[0] ) . '</strong><span style="color:' . esc_attr( str_starts_with( $value[1], '+' ) ? '#16833b' : '#646970' ) . '">' . esc_html( $value[1] ) . ' ' . esc_html__( 'vs previous period', 'wwb-seo-master' ) . '</span></div>';}
 		echo '</div>';
+		if ( ! is_wp_error( $discovery ) ) { $this->discoveryReports( $discovery ); }
 		$this->opportunityTable( $opportunities );
 		if ( ! is_wp_error( $tracker ) ) { $this->rankTracker( $tracker ); }
 		if ( ! is_wp_error( $decay ) ) { $this->decayTable( $decay ); }
@@ -208,6 +210,59 @@ final class SearchConsolePage {
 			if ( is_array( $inspection ) ) {
 				$this->inspectionResult( $inspection );}
 		}
+	}
+
+	private function discoveryReports( array $reports ): void {
+		$branded    = wp_parse_args( (array) ( $reports['branded'] ?? array() ), array( 'status' => 'unavailable', 'rows' => array(), 'totals' => array(), 'message' => '' ) );
+		$multimodal = wp_parse_args( (array) ( $reports['multimodal'] ?? array() ), array( 'status' => 'unavailable', 'rows' => array(), 'totals' => array(), 'message' => '' ) );
+		echo '<section class="wwb-sc-discovery"><div class="wwb-sc-section-head"><div><span class="wwb-sc-eyebrow">' . esc_html__( 'NEW GOOGLE EVIDENCE', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'How people discover this website', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Use first-party Search Console data to separate brand demand from other discovery and to understand visibility from visual search.', 'wwb-seo-master' ) . '</p></div><span class="wwb-sc-period">' . esc_html( (string) ( $reports['period_start'] ?? '' ) ) . ' – ' . esc_html( (string) ( $reports['period_end'] ?? '' ) ) . '</span></div><div class="wwb-sc-discovery-grid">';
+		$this->brandedReport( $branded );
+		$this->multimodalReport( $multimodal );
+		echo '</div><p class="description">' . esc_html__( 'Google provides branded classification only for eligible top-level properties with sufficient query and impression volume. Missing rows mean unavailable—not zero traffic.', 'wwb-seo-master' ) . '</p></section>';
+	}
+
+	private function brandedReport( array $report ): void {
+		echo '<article class="wwb-sc-discovery-card"><div class="wwb-sc-card-title"><span class="dashicons dashicons-megaphone" aria-hidden="true"></span><div><h3>' . esc_html__( 'Branded and non-branded search', 'wwb-seo-master' ) . '</h3><p>' . esc_html__( 'See whether people already know the brand or discover the site through broader searches.', 'wwb-seo-master' ) . '</p></div></div>';
+		if ( 'available' !== $report['status'] ) {
+			$this->unavailableReport( __( 'Not available for this property', 'wwb-seo-master' ), __( 'Google did not return branded-classification rows for this property and period. This does not mean branded traffic is zero.', 'wwb-seo-master' ), (string) $report['message'] );
+			echo '</article>';
+			return;
+		}
+		$labels = array( 'BRANDED' => __( 'Branded', 'wwb-seo-master' ), 'NON_BRANDED' => __( 'Non-branded', 'wwb-seo-master' ) );
+		echo '<div class="wwb-sc-split">';
+		foreach ( (array) $report['rows'] as $row ) {
+			$key = strtoupper( sanitize_key( (string) ( $row['key'] ?? '' ) ) );
+			$key = 'NON_BRANDED' === $key ? $key : ( 'BRANDED' === $key ? $key : '' );
+			if ( '' === $key ) { continue; }
+			echo '<div><span>' . esc_html( $labels[ $key ] ) . '</span><strong>' . esc_html( number_format_i18n( (float) ( $row['clicks'] ?? 0 ), 0 ) ) . '</strong><small>' . esc_html__( 'clicks', 'wwb-seo-master' ) . ' · ' . esc_html( number_format_i18n( (float) ( $row['impressions'] ?? 0 ), 0 ) ) . ' ' . esc_html__( 'impressions', 'wwb-seo-master' ) . '</small></div>';
+		}
+		echo '</div></article>';
+	}
+
+	private function multimodalReport( array $report ): void {
+		echo '<article class="wwb-sc-discovery-card"><div class="wwb-sc-card-title"><span class="dashicons dashicons-format-image" aria-hidden="true"></span><div><h3>' . esc_html__( 'Visual and multimodal search', 'wwb-seo-master' ) . '</h3><p>' . esc_html__( 'Google Lens, Circle to Search and image-upload searches reported by Google.', 'wwb-seo-master' ) . '</p></div></div>';
+		if ( 'available' !== $report['status'] ) {
+			$this->unavailableReport( __( 'No multimodal data available', 'wwb-seo-master' ), __( 'Google did not return multimodal rows for this property and period. WWB does not estimate or invent visibility.', 'wwb-seo-master' ), (string) $report['message'] );
+			echo '</article>';
+			return;
+		}
+		$totals = wp_parse_args( (array) $report['totals'], array( 'clicks' => 0, 'impressions' => 0, 'ctr' => 0 ) );
+		echo '<div class="wwb-sc-multimodal-total"><div><strong>' . esc_html( number_format_i18n( (float) $totals['clicks'], 0 ) ) . '</strong><span>' . esc_html__( 'clicks', 'wwb-seo-master' ) . '</span></div><div><strong>' . esc_html( number_format_i18n( (float) $totals['impressions'], 0 ) ) . '</strong><span>' . esc_html__( 'impressions', 'wwb-seo-master' ) . '</span></div><div><strong>' . esc_html( number_format_i18n( (float) $totals['ctr'] * 100, 1 ) . '%' ) . '</strong><span>' . esc_html__( 'CTR', 'wwb-seo-master' ) . '</span></div></div>';
+		$rows = array_slice( (array) $report['rows'], 0, 3 );
+		if ( $rows !== array() ) {
+			echo '<ol class="wwb-sc-visual-pages">';
+			foreach ( $rows as $row ) {
+				echo '<li><a href="' . esc_url( (string) ( $row['key'] ?? '' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( wp_html_excerpt( preg_replace( '#^https?://#', '', (string) ( $row['key'] ?? '' ) ), 48, '…' ) ) . '</a><span>' . esc_html( number_format_i18n( (float) ( $row['clicks'] ?? 0 ), 0 ) ) . ' ' . esc_html__( 'clicks', 'wwb-seo-master' ) . '</span></li>';
+			}
+			echo '</ol>';
+		}
+		echo '</article>';
+	}
+
+	private function unavailableReport( string $title, string $description, string $technicalMessage = '' ): void {
+		echo '<div class="wwb-sc-unavailable"><span class="dashicons dashicons-info-outline" aria-hidden="true"></span><div><strong>' . esc_html( $title ) . '</strong><p>' . esc_html( $description ) . '</p>';
+		if ( '' !== $technicalMessage ) { echo '<details><summary>' . esc_html__( 'Technical details', 'wwb-seo-master' ) . '</summary><code>' . esc_html( $technicalMessage ) . '</code></details>'; }
+		echo '</div></div>';
 	}
 
 	private function rankTracker( array $tracker ): void {

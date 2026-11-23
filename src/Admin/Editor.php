@@ -383,8 +383,12 @@ final class Editor {
 		echo '</nav><div class="wwb-editor-panels">';
 
 		echo '<section class="wwb-editor-panel" id="wwb-panel-overview" role="tabpanel" aria-labelledby="wwb-tab-overview" data-wwb-panel="overview">';
-		echo '<div class="wwb-panel-heading"><div><span>' . esc_html__( 'Start here', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Your page at a glance', 'wwb-seo-master' ) . '</h3></div><p>' . esc_html__( 'Resolve the essentials first, then use the specialist sections only when you need them.', 'wwb-seo-master' ) . '</p></div>';
+		echo '<div class="wwb-panel-heading"><div><span>' . esc_html__( 'Start here', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Improve this page', 'wwb-seo-master' ) . '</h3></div><p>' . esc_html__( 'Review the score, apply one safe improvement package, then save the page.', 'wwb-seo-master' ) . '</p></div>';
 		echo '<div class="wwb-score-card"><div class="wwb-score-ring" style="--wwb-score-color:' . esc_attr( $scoreColor ) . '"><span class="wwb-score-value">' . esc_html( (string) $score ) . '</span><small>/100</small></div><div><strong class="wwb-score-label">' . esc_html( $scoreLabel ) . '</strong><p>' . esc_html__( 'The score summarizes core technical checks. Blue recommendations such as title length, content depth and link opportunities are advisory and do not reduce the score.', 'wwb-seo-master' ) . '</p></div></div>';
+		$this->renderFinisher( $post );
+		if ( current_user_can( Assistant::capability() ) ) {
+			$this->renderAiAssistant( $post );
+		}
 		$this->renderReleaseGuard();
 		echo '<details class="wwb-audit-details"><summary><strong>' . esc_html__( 'Explainable audit', 'wwb-seo-master' ) . '</strong><span>' . esc_html__( 'View all checks', 'wwb-seo-master' ) . '</span></summary><ul>';
 		foreach ( $checks as $check ) {
@@ -392,10 +396,6 @@ final class Editor {
 			echo '<li data-check-id="' . esc_attr( $check['id'] ) . '" data-severity="' . esc_attr( $check['severity'] ) . '" data-recommendation="' . esc_attr( $check['recommendation'] ) . '"><strong><span class="wwb-check-symbol">' . esc_html( $symbol ) . '</span> ' . esc_html( $check['label'] ?? $check['id'] ) . '</strong>: <span class="wwb-check-message">' . esc_html( $check['passed'] ? __( 'Looks good', 'wwb-seo-master' ) : $check['recommendation'] ) . '</span> <small>(<span class="wwb-check-observed">' . esc_html( (string) $check['observed'] ) . '</span>)</small></li>';
 		}
 		echo '</ul><p><small>' . esc_html__( 'The live result is advisory. The saved audit is recalculated on the server when the page is saved.', 'wwb-seo-master' ) . '</small></p></details>';
-		$this->renderFinisher( $post );
-		if ( current_user_can( Assistant::capability() ) ) {
-			$this->renderAiAssistant( $post );
-		}
 		$this->renderRevisions( $post );
 		echo '</section>';
 
@@ -477,6 +477,7 @@ final class Editor {
 		$note   = sanitize_text_field( wp_unslash( $_POST['wwb_seo_revision_note'] ?? '' ) );
 		$this->revisions->record( $postId, $before, $this->revisions->snapshot( $postId ), $source, $note );
 		$this->analyzer->invalidate( $postId );
+		update_option( 'wwb_seo_review_milestone', 1, false );
 	}
 
 	public function restoreRevision(): void {
@@ -510,7 +511,7 @@ final class Editor {
 		);
 		$sources = array(
 			'manual'         => __( 'Manual edit', 'wwb-seo-master' ),
-			'smart_finisher' => __( 'Smart SEO Finisher', 'wwb-seo-master' ),
+			'smart_finisher' => __( 'Recommended page improvements', 'wwb-seo-master' ),
 			'ai'             => __( 'AI optimization', 'wwb-seo-master' ),
 			'migration'      => __( 'Migration', 'wwb-seo-master' ),
 			'restore'        => __( 'Restored version', 'wwb-seo-master' ),
@@ -587,7 +588,7 @@ final class Editor {
 			'robots'         => __( 'Robots', 'wwb-seo-master' ),
 			'schema_type'    => __( 'Schema type', 'wwb-seo-master' ),
 		);
-		echo '<details class="wwb-finisher"><summary><span><span class="wwb-finisher-kicker">' . esc_html__( 'Smart SEO Finisher', 'wwb-seo-master' ) . '</span><strong>' . esc_html( $result['verdict'] ) . '</strong></span><span class="wwb-finisher-open">' . esc_html__( 'Review recommendations', 'wwb-seo-master' ) . '</span></summary><div class="wwb-finisher-body"><p>' . esc_html( $result['summary'] ) . ' ' . esc_html__( 'Recommendations are based only on this page and never guarantee rankings.', 'wwb-seo-master' ) . '</p>';
+		echo '<details class="wwb-finisher"><summary><span><span class="wwb-finisher-kicker">' . esc_html__( 'Recommended page improvements', 'wwb-seo-master' ) . '</span><strong>' . esc_html( $result['verdict'] ) . '</strong></span><span class="wwb-finisher-open">' . esc_html__( 'Review recommendations', 'wwb-seo-master' ) . '</span></summary><div class="wwb-finisher-body"><p>' . esc_html( $result['summary'] ) . ' ' . esc_html__( 'Recommendations are based only on this page and never guarantee rankings.', 'wwb-seo-master' ) . '</p>';
 		echo '<p><strong>' . esc_html__( 'Confidence:', 'wwb-seo-master' ) . '</strong> ' . esc_html( ucfirst( (string) $result['confidence'] ) ) . '</p>';
 		if ( $result['reasons'] !== array() ) {
 			echo '<details><summary>' . esc_html__( 'Why this verdict?', 'wwb-seo-master' ) . '</summary><ul>';

@@ -235,6 +235,57 @@ final class SearchConsole {
 		);
 	}
 
+	/**
+	 * Return the new first-party Search Analytics discovery reports.
+	 *
+	 * Empty responses are deliberately marked unavailable instead of being
+	 * represented as zero traffic. Google only exposes branded classification
+	 * for eligible top-level properties with sufficient volume.
+	 */
+	public function discoveryReports( int $days = 28 ): array|\WP_Error {
+		$days     = max( 2, min( 90, $days ) );
+		$end      = gmdate( 'Y-m-d', strtotime( '-2 days' ) );
+		$start    = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 1 ) . ' days' ) );
+		$branded  = $this->analyticsSpecial( array( 'brandedClassification' ), $start, $end, 'web', 10 );
+		$multimodal = $this->analyticsSpecial( array( 'page' ), $start, $end, 'webMultimodal', 25 );
+
+		if ( is_wp_error( $branded ) && is_wp_error( $multimodal ) ) {
+			return $branded;
+		}
+
+		return array(
+			'period_start' => $start,
+			'period_end'   => $end,
+			'branded'      => $this->availabilityReport( $branded ),
+			'multimodal'   => $this->availabilityReport( $multimodal ),
+		);
+	}
+
+	/**
+	 * Query a combined set of countries or devices using Google's filterLists.
+	 *
+	 * @param string[] $countries ISO 3166-1 alpha-3 country codes.
+	 * @param string[] $devices   DESKTOP, MOBILE and/or TABLET.
+	 */
+	public function filteredTotals( array $countries = array(), array $devices = array(), int $days = 28 ): array|\WP_Error {
+		$countries = array_values( array_unique( array_filter( array_map( static function ( $country ) {
+			$country = strtoupper( sanitize_text_field( (string) $country ) );
+			return preg_match( '/^[A-Z]{3}$/', $country ) ? $country : '';
+		}, $countries ) ) ) );
+		$devices = array_values( array_intersect( array_unique( array_map( static fn( $device ) => strtoupper( sanitize_key( (string) $device ) ), $devices ) ), array( 'DESKTOP', 'MOBILE', 'TABLET' ) ) );
+		if ( array() === $countries && array() === $devices ) {
+			return new \WP_Error( 'missing_filters', __( 'Choose at least one country or device.', 'wwb-seo-master' ) );
+		}
+		$days  = max( 2, min( 90, $days ) );
+		$end   = gmdate( 'Y-m-d', strtotime( '-2 days' ) );
+		$start = gmdate( 'Y-m-d', strtotime( '-' . ( $days + 1 ) . ' days' ) );
+		$lists = array();
+		if ( $countries !== array() ) { $lists[] = array( 'dimension' => 'country', 'expressions' => $countries ); }
+		if ( $devices !== array() ) { $lists[] = array( 'dimension' => 'device', 'expressions' => $devices ); }
+		$rows = $this->analyticsSpecial( array( 'date' ), $start, $end, 'web', 100, array( array( 'groupType' => 'and', 'filterLists' => $lists ) ) );
+		return is_wp_error( $rows ) ? $rows : $this->sumRows( $rows );
+	}
+
 	public function opportunities( int $days = 28, int $limit = 10 ): array|\WP_Error {
 		$rows = $this->analytics( 'query', $days, 100 );
 		if ( is_wp_error( $rows ) ) {
@@ -532,6 +583,65 @@ final class SearchConsole {
 		}
 		set_transient( $cacheKey, $rows, HOUR_IN_SECONDS );
 		return $rows;
+	}
+
+	private function analyticsSpecial( array $dimensions, string $start, string $end, string $type, int $limit, array $filterGroups = array() ): array|\WP_Error {
+		$allowedDimensions = array( 'query', 'page', 'date', 'device', 'country', 'brandedClassification' );
+		$dimensions = array_values( array_intersect( array_map( 'strval', $dimensions ), $allowedDimensions ) );
+		if ( empty( $dimensions ) || ! in_array( $type, array( 'web', 'webMultimodal' ), true ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $start ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $end ) || $start > $end ) {
+			return new \WP_Error( 'invalid_analytics_request', __( 'Use valid Search Console dimensions and dates.', 'wwb-seo-master' ) );
+		}
+		$property = $this->property();
+		if ( '' === $property ) {
+			return new \WP_Error( 'missing_property', __( 'Choose a Search Console property first.', 'wwb-seo-master' ) );
+		}
+		$limit    = max( 1, min( 1000, $limit ) );
+		$cacheKey = 'wwb_seo_sc_' . md5( $property . '|' . implode( ',', $dimensions ) . '|' . $start . '|' . $end . '|' . $type . '|' . $limit . '|' . wp_json_encode( $filterGroups ) );
+		$cached   = get_transient( $cacheKey );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		$body = array(
+			'startDate'       => $start,
+			'endDate'         => $end,
+			'dimensions'      => $dimensions,
+			'type'            => $type,
+			'aggregationType' => 'auto',
+			'rowLimit'        => $limit,
+			'dataState'       => 'final',
+		);
+		if ( $filterGroups !== array() ) {
+			$body['dimensionFilterGroups'] = $filterGroups;
+		}
+		$data = $this->request( 'POST', 'https://www.googleapis.com/webmasters/v3/sites/' . rawurlencode( $property ) . '/searchAnalytics/query', $body );
+		if ( is_wp_error( $data ) ) {
+			return $data;
+		}
+		$rows = array();
+		foreach ( is_array( $data['rows'] ?? null ) ? $data['rows'] : array() as $row ) {
+			if ( ! is_array( $row ) ) { continue; }
+			$keys = array_map( 'sanitize_text_field', (array) ( $row['keys'] ?? array() ) );
+			$rows[] = array(
+				'key'         => (string) ( $keys[0] ?? '' ),
+				'keys'        => $keys,
+				'clicks'      => (float) ( $row['clicks'] ?? 0 ),
+				'impressions' => (float) ( $row['impressions'] ?? 0 ),
+				'ctr'         => (float) ( $row['ctr'] ?? 0 ),
+				'position'    => (float) ( $row['position'] ?? 0 ),
+			);
+		}
+		set_transient( $cacheKey, $rows, HOUR_IN_SECONDS );
+		return $rows;
+	}
+
+	private function availabilityReport( array|\WP_Error $rows ): array {
+		if ( is_wp_error( $rows ) ) {
+			return array( 'status' => 'unavailable', 'rows' => array(), 'totals' => array(), 'message' => $rows->get_error_message() );
+		}
+		if ( array() === $rows ) {
+			return array( 'status' => 'unavailable', 'rows' => array(), 'totals' => array(), 'message' => '' );
+		}
+		return array( 'status' => 'available', 'rows' => $rows, 'totals' => $this->sumRows( $rows ), 'message' => '' );
 	}
 
 	private function sumRows( array $rows ): array {

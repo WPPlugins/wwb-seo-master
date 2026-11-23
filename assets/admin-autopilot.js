@@ -23,16 +23,22 @@
 	var progress = document.querySelector('[data-wwb-progress]');
 	if (!workspace || !progress || workspace.dataset.scanStatus !== 'running') return;
 	var completed = false;
+	var failures = 0;
 	function poll() {
 		var body = new URLSearchParams({ action: 'wwb_seo_autopilot_status', nonce: wwbSeoAutopilot.statusNonce });
 		fetch(wwbSeoAutopilot.ajaxUrl, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: body.toString() })
 			.then(function (response) { return response.json(); })
 			.then(function (response) {
-				if (!response.success) return;
+				if (!response.success) throw new Error('status');
+				failures = 0;
 				var state = response.data;
 				var percent = Math.max(0, Math.min(100, parseInt(state.percent || 0, 10)));
 				progress.querySelector('[data-wwb-progress-percent]').textContent = percent + '%';
-				progress.querySelector('[data-wwb-progress-count]').textContent = state.processed + ' / ' + state.total;
+				progress.querySelector('[data-wwb-progress-count]').textContent = state.processed + ' ' + wwbSeoAutopilot.of + ' ' + state.total + ' ' + wwbSeoAutopilot.pagesAnalyzed;
+				var activity = progress.querySelector('[data-wwb-progress-activity]');
+				if (activity) activity.textContent = wwbSeoAutopilot.lastActivity + ' ' + state.updated + ' UTC';
+				var connection = progress.querySelector('[data-wwb-progress-connection]');
+				if (connection) { connection.hidden = true; connection.textContent = ''; }
 				var track = progress.querySelector('.track');
 				track.setAttribute('aria-valuenow', percent);
 				track.querySelector('i').style.width = percent + '%';
@@ -44,7 +50,12 @@
 				}
 				if (state.status === 'running') window.setTimeout(poll, 1800);
 			})
-			.catch(function () { window.setTimeout(poll, 5000); });
+			.catch(function () {
+				failures += 1;
+				var connection = progress.querySelector('[data-wwb-progress-connection]');
+				if (connection && failures >= 2) { connection.textContent = wwbSeoAutopilot.connectionIssue; connection.hidden = false; }
+				window.setTimeout(poll, 5000);
+			});
 	}
 	window.setTimeout(poll, 500);
 }());

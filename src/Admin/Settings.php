@@ -66,16 +66,17 @@ final class Settings {
 		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			return; }
 		$values = $this->options->all();
-		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html( sprintf( /* translators: %s: Installed plugin version. */ __( 'Version %s — Release', 'wwb-seo-master' ), WWBSEOMA_VERSION ) ) . '</span><h1>' . esc_html__( 'WWB SEO Master', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Fast SEO with connected entities, consistent indexability, AI crawler controls and an opt-in AI assistant. No advertising or telemetry.', 'wwb-seo-master' ) . '</p></div><form method="post" action="options.php">';
+		echo '<div class="wrap wwb-settings"><div class="wwb-hero"><span class="wwb-badge">' . esc_html( sprintf( /* translators: %s: Installed plugin version. */ __( 'Version %s — Release', 'wwb-seo-master' ), WWBSEOMA_VERSION ) ) . '</span><h1>' . esc_html__( 'Settings and administration', 'wwb-seo-master' ) . '</h1><p>' . esc_html__( 'Set the public identity and essential behavior first. Open the specialist sections only when you need them.', 'wwb-seo-master' ) . '</p></div>';
+		echo '<nav class="wwb-settings-nav" aria-label="' . esc_attr__( 'Settings sections', 'wwb-seo-master' ) . '"><strong>' . esc_html__( 'Jump to', 'wwb-seo-master' ) . '</strong><a href="#wwb-settings-identity">' . esc_html__( 'Public identity', 'wwb-seo-master' ) . '</a><a href="#wwb-settings-modules">' . esc_html__( 'Core features', 'wwb-seo-master' ) . '</a><a href="#wwb-settings-search">' . esc_html__( 'Search behavior', 'wwb-seo-master' ) . '</a><a href="#wwb-settings-ai">' . esc_html__( 'Search & AI', 'wwb-seo-master' ) . '</a><a href="#wwb-settings-integrations">' . esc_html__( 'Integrations', 'wwb-seo-master' ) . '</a><a href="#wwb-settings-data">' . esc_html__( 'Data & privacy', 'wwb-seo-master' ) . '</a></nav><form method="post" action="options.php">';
 		settings_fields( 'wwb_seo_v4' );
 		$key = Options::KEY;
 		echo '<input type="hidden" name="' . esc_attr( $key ) . '[setup_complete]" value="1"><div class="wwb-grid">';
+		$this->identityCard( $key, $values );
 		$this->moduleCard( $key, $values );
 		$this->archiveCard( $key, $values );
-		$this->identityCard( $key, $values );
 		$this->aiCard( $key, $values );
 		$this->crawlerCard( $key, $values );
-		echo '<section class="wwb-card"><h2>' . esc_html__( 'Integrations and safety', 'wwb-seo-master' ) . '</h2>';
+		echo '<section class="wwb-card" id="wwb-settings-integrations"><h2>' . esc_html__( 'Integrations and safety', 'wwb-seo-master' ) . '</h2>';
 		foreach ( array(
 			'site_kit_mode'       => __( 'Google Site Kit companion mode', 'wwb-seo-master' ),
 			'search_console'      => __( 'Direct read-only Search Console', 'wwb-seo-master' ),
@@ -94,7 +95,7 @@ final class Settings {
 		foreach ( array( 'google_verification' => __( 'Google verification token', 'wwb-seo-master' ), 'bing_verification' => __( 'Bing verification token', 'wwb-seo-master' ), 'pinterest_verification' => __( 'Pinterest verification token', 'wwb-seo-master' ) ) as $name => $label ) {
 			echo '<div class="wwb-field"><label>' . esc_html( $label ) . '</label><input type="text" maxlength="200" pattern="[A-Za-z0-9._-]*" name="' . esc_attr( $key ) . '[' . esc_attr( $name ) . ']" value="' . esc_attr( (string) $values[ $name ] ) . '"></div>';
 		}
-		echo '</section><section class="wwb-card wwb-danger"><h2>' . esc_html__( 'Data lifecycle', 'wwb-seo-master' ) . '</h2>';
+		echo '</section><section class="wwb-card wwb-danger" id="wwb-settings-data"><h2>' . esc_html__( 'Data lifecycle', 'wwb-seo-master' ) . '</h2>';
 		$this->toggle( $key, $values, 'delete_data_on_uninstall', __( 'Permanently delete WWB data when the plugin is deleted', 'wwb-seo-master' ) );
 		echo '<p class="wwb-note">' . esc_html__( 'Recommended for clean removal. When enabled, deleting the plugin removes its settings, reports, cached data and WWB metadata. Deactivation never deletes anything. Turn this off only if you plan to reinstall and want to keep the data.', 'wwb-seo-master' ) . '</p></section></div>';
 		submit_button();
@@ -110,7 +111,7 @@ final class Settings {
 		$mode           = (string) ( $values['author_archives'] ?? 'index' );
 		$dateMode       = (string) ( $values['date_archives'] ?? 'index' );
 		$attachmentMode = (string) ( $values['attachment_pages'] ?? 'keep' );
-		echo '<section class="wwb-card"><h2>' . esc_html__( 'Archive indexing', 'wwb-seo-master' ) . '</h2>';
+		echo '<section class="wwb-card" id="wwb-settings-search"><h2>' . esc_html__( 'Archive indexing', 'wwb-seo-master' ) . '</h2>';
 		echo '<div class="wwb-field"><label for="wwb-author-archives">' . esc_html__( 'Author archives', 'wwb-seo-master' ) . '</label>';
 		echo '<select id="wwb-author-archives" name="' . esc_attr( $key ) . '[author_archives]">';
 		echo '<option value="index" ' . selected( $mode, 'index', false ) . '>' . esc_html__( 'Index author archives', 'wwb-seo-master' ) . '</option>';
@@ -132,7 +133,7 @@ final class Settings {
 	}
 
 	private function moduleCard( string $key, array $values ): void {
-		echo '<section class="wwb-card"><h2>' . esc_html__( 'Core SEO modules', 'wwb-seo-master' ) . '</h2>';
+		echo '<section class="wwb-card" id="wwb-settings-modules"><h2>' . esc_html__( 'Core SEO modules', 'wwb-seo-master' ) . '</h2>';
 		foreach ( array(
 			'enabled'        => __( 'WWB SEO master switch', 'wwb-seo-master' ),
 			'metadata'       => __( 'Titles, descriptions, canonical and robots', 'wwb-seo-master' ),
@@ -149,7 +150,7 @@ final class Settings {
 	}
 
 	private function identityCard( string $key, array $values ): void {
-		echo '<section class="wwb-card"><h2>' . esc_html__( 'Public identity and knowledge graph', 'wwb-seo-master' ) . '</h2><p class="wwb-note">' . esc_html__( 'Use facts that are publicly visible and consistent across your website.', 'wwb-seo-master' ) . '</p>';
+		echo '<section class="wwb-card" id="wwb-settings-identity"><h2>' . esc_html__( 'Public identity and knowledge graph', 'wwb-seo-master' ) . '</h2><p class="wwb-note">' . esc_html__( 'Use facts that are publicly visible and consistent across your website.', 'wwb-seo-master' ) . '</p>';
 		echo '<div class="wwb-field"><label>' . esc_html__( 'Identity type', 'wwb-seo-master' ) . '</label><select name="' . esc_attr( $key ) . '[site_type]"><option value="organization" ' . selected( $values['site_type'], 'organization', false ) . '>' . esc_html__( 'Organization', 'wwb-seo-master' ) . '</option><option value="person" ' . selected( $values['site_type'], 'person', false ) . '>' . esc_html__( 'Person', 'wwb-seo-master' ) . '</option></select></div>';
 		foreach ( array(
 			'organization_name'      => array( 'text', __( 'Public name', 'wwb-seo-master' ) ),
@@ -162,7 +163,7 @@ final class Settings {
 	}
 
 	private function aiCard( string $key, array $values ): void {
-		echo '<section class="wwb-card"><h2>' . esc_html__( 'AI discovery file', 'wwb-seo-master' ) . '</h2>';
+		echo '<section class="wwb-card" id="wwb-settings-ai"><h2>' . esc_html__( 'AI discovery file', 'wwb-seo-master' ) . '</h2>';
 		$this->toggle( $key, $values, 'llms_txt', __( 'Publish a dynamic /llms.txt', 'wwb-seo-master' ) );
 		echo '<p class="wwb-note">' . esc_html__( 'llms.txt is an experimental convention for services that choose to read it. Google Search states that it ignores llms.txt, so this setting does not improve Google rankings or AI Overview eligibility.', 'wwb-seo-master' ) . '</p>';
 		echo '<div class="wwb-field"><label>' . esc_html__( 'Maximum important pages', 'wwb-seo-master' ) . '</label><input type="number" min="5" max="50" name="' . esc_attr( $key ) . '[llms_limit]" value="' . esc_attr( (string) $values['llms_limit'] ) . '"></div>';
@@ -171,7 +172,7 @@ final class Settings {
 	}
 
 	private function crawlerCard( string $key, array $values ): void {
-		echo '<section class="wwb-card"><h2>' . esc_html__( 'AI crawler policy', 'wwb-seo-master' ) . '</h2>';
+		echo '<section class="wwb-card" id="wwb-settings-crawlers"><h2>' . esc_html__( 'AI crawler policy', 'wwb-seo-master' ) . '</h2>';
 		$this->toggle( $key, $values, 'crawler_controls', __( 'Publish explicit AI crawler rules', 'wwb-seo-master' ) );
 		foreach ( array(
 			'ai_search'   => array( __( 'AI search indexing', 'wwb-seo-master' ), __( 'OAI-SearchBot, Claude-SearchBot, PerplexityBot', 'wwb-seo-master' ) ),

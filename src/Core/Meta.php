@@ -33,6 +33,7 @@ final class Meta {
 					'type'              => 'string',
 					'single'            => true,
 					'show_in_rest'      => true,
+					'revisions_enabled' => true,
 					'sanitize_callback' => $sanitize,
 					'auth_callback'     => static fn( $allowed, $key, $objectId ) => current_user_can( Capabilities::EDIT_CONTENT ) && current_user_can( 'edit_post', $objectId ),
 				)

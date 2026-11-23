@@ -1,10 +1,10 @@
-=== WWB SEO Master – Complete WordPress SEO Toolkit ===
+=== WWB SEO Master – Complete SEO Toolkit ===
 Contributors: aleksa64
 Tags: seo, schema, xml sitemap, redirection, content analysis
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 5.52.0
+Stable tag: 5.55.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -203,7 +203,11 @@ The optional Search Console module communicates with these Google endpoints:
 
 The OAuth client ID, authorization code, encrypted client secret and encrypted
 tokens are used for authentication. Selected property, date ranges, report
-dimensions and administrator-entered inspection URLs are sent as needed. The
+dimensions, optional country and device filters, and administrator-entered
+inspection URLs are sent as needed. Eligible properties can also request
+Google's branded-versus-non-branded classification and visual or multimodal
+search results. When Google does not provide one of these reports, WWB displays
+it as unavailable rather than reporting zero traffic. The
 module requests the read-only `webmasters.readonly` scope. Performance results
 are cached locally for one hour and inspection results for six hours. Disconnect
 removes stored tokens and the selected property. Google use is subject to the
@@ -256,11 +260,49 @@ index remains available at `/wp-sitemap.xml`.
 7. Optional provider-aware AI prepares one reviewable SEO, AIO, GEO and AEO improvement package without automatic publishing.
 8. Content workspace groups the portfolio, content quality, keyword mapping and related specialist tools.
 9. Technical SEO workspace provides direct access to audits, index intelligence, schema health, sitemaps and redirects.
-10. Search and AI workspace keeps optional Search Console evidence, AI readiness and assisted workflows together.
+10. Search and AI workspace keeps optional Search Console evidence, AI visibility and assisted workflows together.
 11. The practical SEO Guide explains the recommended workflow, priorities and limits in plain language.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.55.2 =
+
+* Added prominent live Autopilot scan progress with percentage, analyzed-page count and last activity.
+* Added a persistent completion summary with the number of analyzed pages and recommendations.
+* Added automatic progress-reconnection feedback when a status refresh temporarily fails.
+
+= 5.55.1 =
+
+* Removed priority-queue actions for pages that were deleted, trashed, unpublished or are no longer editable.
+* Prevented internal WordPress administration addresses from being presented as detected public URLs.
+
+= 5.55.0 =
+
+* Streamlined the main workflow so Overview, Next actions, Autopilot and Impact Lab appear in the order people use them.
+* Added focused Essentials and All tools views to the specialist workspaces.
+* Reorganized Settings around public identity, core behavior, search, AI, integrations and data privacy.
+* Moved safe page-improvement actions earlier in the editor and clarified the recommended next step.
+* Added shared visual, accessibility and responsive design foundations across administration screens.
+* Made review requests respectful: they appear only after meaningful use and can be postponed.
+* Fixed narrow-screen overflow in role and access controls.
+
+= 5.54.0 =
+
+* Rebuilt AI Readiness as an evidence-led AI Visibility Center inside the existing Search and AI workspace.
+* Clearly separates measured Search Console data, locally verified eligibility signals and recommendations.
+* Added branded and visual or multimodal discovery summaries with explicit unavailable states instead of false zeroes.
+* Added crawler eligibility checks that keep AI search, user-requested retrieval and model-training preferences distinct.
+* Added an honest Google generative-AI report handoff because Google does not expose that dedicated report as a documented Search Analytics API dimension.
+* Updated the SEO Guide, workspace navigation and contextual links for the new workflow.
+
+= 5.53.0 =
+* Added native WordPress revision and autosave support for page-level SEO, social, schema, indexing and content-planning metadata.
+* Added branded versus non-branded Search Console reporting for eligible Google properties without treating unavailable data as zero.
+* Added first-party visual and multimodal search reporting for Google Lens, Circle to Search and image-upload discovery.
+* Added validated multi-country and multi-device Search Analytics filtering support for future report views.
+* Hardened read-only SEO Abilities with explicit object input schemas for consistent WordPress 7.2 JSON and REST handling.
+* Kept the independent encrypted SecretStore after WordPress removed its experimental Secrets API before 7.2 RC1.
 
 = 5.52.0 =
 * Added an optional WooCommerce SEO module that remains off by default and loads only when WooCommerce is active.
