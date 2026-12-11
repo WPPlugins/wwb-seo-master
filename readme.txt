@@ -2,9 +2,9 @@
 Contributors: aleksa64
 Tags: seo, schema, xml sitemap, redirection, content analysis
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 5.55.2
+Stable tag: 5.55.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -265,6 +265,10 @@ index remains available at `/wp-sitemap.xml`.
 12. Settings workspace organizes global behavior, templates, schema defaults, access controls and configuration transfer.
 
 == Changelog ==
+
+= 5.55.3 =
+* Added guidance for finding generative AI reports in Google Search Console and reviewing Microsoft Bing's AI preferences.
+* Improved narrow-screen layout in AI Visibility and limited connection settings links to users with the required permissions.
 
 = 5.55.2 =
 

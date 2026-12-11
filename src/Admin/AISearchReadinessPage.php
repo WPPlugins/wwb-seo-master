@@ -46,7 +46,9 @@ final class AISearchReadinessPage {
 		}
 		$this->legend();
 		$this->visibility();
+		$this->googleAIReports();
 		$this->eligibility();
+		$this->bingPreferences();
 		if ( $report['generated'] === '' ) {
 			echo '<section class="wwb-ai-ready-empty"><span class="dashicons dashicons-search"></span><h2>' . esc_html__( 'Build local evidence before measuring readiness', 'wwb-seo-master' ) . '</h2><p>' . esc_html__( 'Run the analysis to review entity clarity, content structure, evidence and crawler access locally. No prompts or content leave WordPress.', 'wwb-seo-master' ) . '</p></section></div>';
 			return;
@@ -79,13 +81,22 @@ final class AISearchReadinessPage {
 		}
 		$reports = $this->searchConsole->discoveryReports( 28 );
 		if ( is_wp_error( $reports ) ) {
-			echo '<div class="wwb-ai-connect is-warning"><span class="dashicons dashicons-warning"></span><div><h3>' . esc_html__( 'Google evidence could not be refreshed', 'wwb-seo-master' ) . '</h3><p>' . esc_html( $reports->get_error_message() ) . '</p></div><a class="button" href="' . esc_url( add_query_arg( 'page', 'wwb-seo-v4-search-console', admin_url( 'admin.php' ) ) ) . '">' . esc_html__( 'Review connection', 'wwb-seo-master' ) . '</a></div></section>';
+			echo '<div class="wwb-ai-connect is-warning"><span class="dashicons dashicons-warning"></span><div><h3>' . esc_html__( 'Google evidence could not be refreshed', 'wwb-seo-master' ) . '</h3><p>' . esc_html( $reports->get_error_message() ) . '</p></div>';
+			if ( current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
+				echo '<a class="button" href="' . esc_url( add_query_arg( 'page', 'wwb-seo-v4-search-console', admin_url( 'admin.php' ) ) ) . '">' . esc_html__( 'Review connection', 'wwb-seo-master' ) . '</a>';
+			}
+			echo '</div></section>';
 			return;
 		}
 		echo '<div class="wwb-ai-metrics">';
 		$this->metric( __( 'Branded discovery', 'wwb-seo-master' ), $reports['branded'] ?? array(), __( 'Google classifies searches only for eligible properties with sufficient data.', 'wwb-seo-master' ) );
 		$this->metric( __( 'Visual and multimodal search', 'wwb-seo-master' ), $reports['multimodal'] ?? array(), __( 'Discovery from Google Lens, Circle to Search and image uploads.', 'wwb-seo-master' ) );
-		echo '<article class="wwb-ai-metric is-ai-report"><span class="wwb-ai-evidence-badge is-guidance">' . esc_html__( 'Google report', 'wwb-seo-master' ) . '</span><h3>' . esc_html__( 'Generative AI visibility', 'wwb-seo-master' ) . '</h3><strong>—</strong><p>' . esc_html__( 'Google exposes its dedicated AI visibility report in Search Console, but not as a documented Search Analytics API dimension. WWB will not invent this number.', 'wwb-seo-master' ) . '</p><a target="_blank" rel="noopener noreferrer" href="https://search.google.com/search-console">' . esc_html__( 'Open the Google report', 'wwb-seo-master' ) . ' ↗</a></article></div></section>';
+		echo '</div></section>';
+	}
+
+	private function googleAIReports(): void {
+		echo '<section class="wwb-ai-visibility"><header><div><span>' . esc_html__( 'Google report', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Generative AI visibility', 'wwb-seo-master' ) . '</h2></div></header>';
+		echo '<div class="wwb-ai-connect"><span class="dashicons dashicons-chart-area" aria-hidden="true"></span><div><h3>' . esc_html__( 'Find questions your website could answer better', 'wwb-seo-master' ) . '</h3><p>' . esc_html__( 'In Search Console, use AI query groups in Insights to spot questions worth answering with first-hand examples or original research. Use the generative AI performance report to review clicks and click-through rate where Google provides them.', 'wwb-seo-master' ) . '</p><p>' . esc_html__( 'View these reports in your Google account. The read-only connection in WWB currently covers other Search Console reports, including branded and visual search.', 'wwb-seo-master' ) . '</p></div><a class="button" href="https://search.google.com/search-console">' . esc_html__( 'Open Google Search Console', 'wwb-seo-master' ) . '</a></div></section>';
 	}
 
 	private function metric( string $title, array $report, string $description ): void {
@@ -98,6 +109,11 @@ final class AISearchReadinessPage {
 			echo '<strong class="wwb-ai-unavailable">' . esc_html__( 'Not available', 'wwb-seo-master' ) . '</strong><p>' . esc_html__( 'Google did not return this report. This does not mean zero traffic.', 'wwb-seo-master' ) . '</p>';
 		}
 		echo '<p>' . esc_html( $description ) . '</p></article>';
+	}
+
+	private function bingPreferences(): void {
+		echo '<section class="wwb-ai-visibility"><header><div><span>' . esc_html__( 'Microsoft Bing', 'wwb-seo-master' ) . '</span><h2>' . esc_html__( 'Review Bing AI preferences', 'wwb-seo-master' ) . '</h2></div></header>';
+		echo '<div class="wwb-ai-connect"><span class="dashicons dashicons-info-outline" aria-hidden="true"></span><div><h3>' . esc_html__( 'Check existing NoArchive and NoCache directives', 'wwb-seo-master' ) . '</h3><p>' . esc_html__( 'Check your theme, SEO plugins and server headers for these older directives before adopting the new Bing preferences. Microsoft treats AI training and use as a source in AI answers as separate choices. Restricting use in AI answers can reduce visibility in those answers while keeping pages eligible for ordinary Bing search.', 'wwb-seo-master' ) . '</p></div><a class="button" href="https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/">' . esc_html__( 'Read Microsoft’s transition guidance', 'wwb-seo-master' ) . '</a></div></section>';
 	}
 
 	private function eligibility(): void {

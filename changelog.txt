@@ -1,5 +1,9 @@
 WWB SEO Master release history
 
+= 5.55.3 =
+* Added Google and Bing AI visibility guidance.
+* Improved the mobile layout and connection error links in AI Visibility.
+
 = 5.55.2 =
 * Added live, prominent Autopilot progress and last-activity feedback.
 * Added a clear full-site scan completion summary and refresh-retry status.
